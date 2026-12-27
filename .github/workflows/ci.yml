@@ -62,6 +62,6 @@ jobs:
               kicad-cli pcb drc --format json \
                 -o "build/kicad_reports/${b}_drc.json" \
                 "hardware/boards/${b}/RM27_${b}.kicad_pcb" || true
-              python3 -c "import json; d=json.load(open(\"build/kicad_reports/${b}_drc.json\")); v=d.get(\"violations\",[]); u=d.get(\"unconnected_items\",[]); bt={}; [bt.__setitem__(x[\"type\"], bt.get(x[\"type\"],0)+1) for x in v]; print(\"${b}: violations=\", len(v), bt, \"unconnected=\", len(u))"
+              python3 -c "import json, sys; d=json.load(open(\"build/kicad_reports/${b}_drc.json\")); v=d.get(\"violations\",[]); u=d.get(\"unconnected_items\",[]); bt={}; [bt.__setitem__(x[\"type\"], bt.get(x[\"type\"],0)+1) for x in v]; print(\"${b}: violations=\", len(v), bt, \"unconnected=\", len(u)); bad={k:bt[k] for k in (\"clearance\",\"courtyards_overlap\",\"hole_clearance\",\"hole_to_hole\",\"holes_co_located\",\"items_not_allowed\",\"solder_mask_bridge\") if bt.get(k,0)>0}; assert not bad, f\"${b} hard PCB DRC failures: {bad}\""
             done
           '

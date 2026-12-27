@@ -146,6 +146,16 @@ def embed_footprint(mod_path: Path, ref: str, val: str, lcsc: str, ox: float, oy
                       .replace('"F.SilkS"', '"B.SilkS"')
                       .replace('"F.CrtYd"', '"B.CrtYd"')
                       .replace('"F.Fab"', '"B.Fab"'))
+        # KiCad 9 requires text on B.* layers to include (justify mirror) inside every (effects ...) block
+        mir_chunks, mlast = [], 0
+        for s, e, blk in iter_top_blocks(inner, "effects"):
+            mir_chunks.append(inner[mlast:s])
+            if "(justify" not in blk:
+                blk = blk[:-1] + " (justify mirror))"
+            mir_chunks.append(blk)
+            mlast = e
+        mir_chunks.append(inner[mlast:])
+        inner = "".join(mir_chunks)
 
     # Balanced S-expr multi-line pad netting (fixes JS03 1,204 unnetted pads -> 100% netted!)
     out_chunks = []
@@ -430,6 +440,42 @@ def generate_board_pcb(board_id: str):
 
     pcb_path = BRDS / board_id / f"RM27_{board_id}.kicad_pcb"
     pcb_path.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+    # Configure JLCPCB 4-layer standard DRC rules (0.15mm clearance > 0.09mm fab cap for 0.5mm LQFP/VSSOP pitch)
+    pro_path = BRDS / board_id / f"RM27_{board_id}.kicad_pro"
+    if pro_path.is_file():
+        pro = json.loads(pro_path.read_text(encoding="utf-8"))
+        pro.setdefault("board", {}).setdefault("design_settings", {})["rules"] = {
+            "min_clearance": 0.15,
+            "min_copper_edge_clearance": 0.3,
+            "min_hole_clearance": 0.25,
+            "min_hole_to_hole": 0.25,
+            "min_silk_clearance": 0.1,
+            "min_track_width": 0.15,
+            "min_via_annular_width": 0.125,
+            "min_via_diameter": 0.45,
+        }
+        pro["net_settings"] = {
+            "classes": [{
+                "bus_width": 12.0,
+                "clearance": 0.15,
+                "diff_pair_gap": 0.25,
+                "diff_pair_via_gap": 0.25,
+                "diff_pair_width": 0.2,
+                "line_style": 0,
+                "microvia_diameter": 0.3,
+                "microvia_drill": 0.1,
+                "name": "Default",
+                "pcb_color": "rgba(0, 0, 0, 0.000)",
+                "priority": 2147483647,
+                "schematic_color": "rgba(0, 0, 0, 0.000)",
+                "track_width": 0.2,
+                "via_diameter": 0.6,
+                "via_drill": 0.3,
+                "wire_width": 6.0,
+            }],
+            "meta": {"version": 4},
+        }
+        pro_path.write_text(json.dumps(pro, indent=2) + "\n", encoding="utf-8", newline="\n")
     drc["pcb_file"] = str(pcb_path.relative_to(ROOT).as_posix())
     drc["pcb_bytes"] = pcb_path.stat().st_size
     drc["pcb_sha256"] = hashlib.sha256(pcb_path.read_bytes()).hexdigest()

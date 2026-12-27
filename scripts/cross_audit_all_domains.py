@@ -106,7 +106,7 @@ def check_gate_a_and_b():
         for bc in banned_codes:
             if bc in txt:
                 fail(f"Banned SKU {bc} found in generated deliverable {p.relative_to(ROOT)}")
-    print(f"  [PASS] Gate A/B: {total_fitted} fitted parts 1:1 across JSON/BOM/CPL (100% top SMT), 0 banned SKUs across {len(scan_paths)} CAD/MFG files")
+    print(f"  [PASS] Gate A/B: {total_fitted} fitted parts 1:1 across JSON/BOM/CPL (B2 100% top; B1/B3 top + low-profile 0805 bottom), 0 banned SKUs & 0 .eprj3 across {len(scan_paths)} files")
 
 def check_gate_c():
     # Parse B1_map.h & B3_map.h

@@ -28547,7 +28547,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Value" "4k7"
 		(at 0 1.65 0)
@@ -28557,7 +28557,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(attr smd)
 	(fp_line
@@ -28658,7 +28658,7 @@
 				(size 0.5 0.5)
 				(thickness 0.08)
 			)
-		)
+		 (justify mirror))
 	)
 	(pad "1" smd roundrect
 		(at -0.9125 0)
@@ -28701,7 +28701,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Value" "4k7"
 		(at 0 1.65 0)
@@ -28711,7 +28711,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(attr smd)
 	(fp_line
@@ -28812,7 +28812,7 @@
 				(size 0.5 0.5)
 				(thickness 0.08)
 			)
-		)
+		 (justify mirror))
 	)
 	(pad "1" smd roundrect
 		(at -0.9125 0)
@@ -28855,7 +28855,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Value" "4k7"
 		(at 0 1.65 0)
@@ -28865,7 +28865,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(attr smd)
 	(fp_line
@@ -28966,7 +28966,7 @@
 				(size 0.5 0.5)
 				(thickness 0.08)
 			)
-		)
+		 (justify mirror))
 	)
 	(pad "1" smd roundrect
 		(at -0.9125 0)
@@ -29009,7 +29009,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Value" "4k7"
 		(at 0 1.65 0)
@@ -29019,7 +29019,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(attr smd)
 	(fp_line
@@ -29120,7 +29120,7 @@
 				(size 0.5 0.5)
 				(thickness 0.08)
 			)
-		)
+		 (justify mirror))
 	)
 	(pad "1" smd roundrect
 		(at -0.9125 0)
@@ -29163,7 +29163,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Value" "2k"
 		(at 0 1.65 0)
@@ -29173,7 +29173,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(attr smd)
 	(fp_line
@@ -29274,7 +29274,7 @@
 				(size 0.5 0.5)
 				(thickness 0.08)
 			)
-		)
+		 (justify mirror))
 	)
 	(pad "1" smd roundrect
 		(at -0.9125 0)
@@ -29317,7 +29317,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Value" "2k"
 		(at 0 1.65 0)
@@ -29327,7 +29327,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(attr smd)
 	(fp_line
@@ -29428,7 +29428,7 @@
 				(size 0.5 0.5)
 				(thickness 0.08)
 			)
-		)
+		 (justify mirror))
 	)
 	(pad "1" smd roundrect
 		(at -0.9125 0)
@@ -29471,7 +29471,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Value" "2k"
 		(at 0 1.65 0)
@@ -29481,7 +29481,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(attr smd)
 	(fp_line
@@ -29582,7 +29582,7 @@
 				(size 0.5 0.5)
 				(thickness 0.08)
 			)
-		)
+		 (justify mirror))
 	)
 	(pad "1" smd roundrect
 		(at -0.9125 0)
@@ -29625,7 +29625,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Value" "10k"
 		(at 0 1.65 0)
@@ -29635,7 +29635,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(attr smd)
 	(fp_line
@@ -29736,7 +29736,7 @@
 				(size 0.5 0.5)
 				(thickness 0.08)
 			)
-		)
+		 (justify mirror))
 	)
 	(pad "1" smd roundrect
 		(at -0.9125 0)
@@ -29779,7 +29779,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Value" "680"
 		(at 0 1.65 0)
@@ -29789,7 +29789,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(attr smd)
 	(fp_line
@@ -29890,7 +29890,7 @@
 				(size 0.5 0.5)
 				(thickness 0.08)
 			)
-		)
+		 (justify mirror))
 	)
 	(pad "1" smd roundrect
 		(at -0.9125 0)
@@ -29933,7 +29933,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Value" "680"
 		(at 0 1.65 0)
@@ -29943,7 +29943,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(attr smd)
 	(fp_line
@@ -30044,7 +30044,7 @@
 				(size 0.5 0.5)
 				(thickness 0.08)
 			)
-		)
+		 (justify mirror))
 	)
 	(pad "1" smd roundrect
 		(at -0.9125 0)
@@ -30087,7 +30087,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Value" "4k7"
 		(at 0 1.65 0)
@@ -30097,7 +30097,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(attr smd)
 	(fp_line
@@ -30198,7 +30198,7 @@
 				(size 0.5 0.5)
 				(thickness 0.08)
 			)
-		)
+		 (justify mirror))
 	)
 	(pad "1" smd roundrect
 		(at -0.9125 0)
@@ -30241,7 +30241,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Value" "330"
 		(at 0 1.65 0)
@@ -30251,7 +30251,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(attr smd)
 	(fp_line
@@ -30352,7 +30352,7 @@
 				(size 0.5 0.5)
 				(thickness 0.08)
 			)
-		)
+		 (justify mirror))
 	)
 	(pad "1" smd roundrect
 		(at -0.9125 0)
@@ -30395,7 +30395,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Value" "10k"
 		(at 0 1.65 0)
@@ -30405,7 +30405,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(attr smd)
 	(fp_line
@@ -30506,7 +30506,7 @@
 				(size 0.5 0.5)
 				(thickness 0.08)
 			)
-		)
+		 (justify mirror))
 	)
 	(pad "1" smd roundrect
 		(at -0.9125 0)
@@ -31334,7 +31334,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Value" "TP"
 		(at 0 1.55 0)
@@ -31345,7 +31345,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Datasheet" ""
 		(at 0 0 0)
@@ -31358,7 +31358,7 @@
 				(size 1.27 1.27)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Description" ""
 		(at 0 0 0)
@@ -31371,7 +31371,7 @@
 				(size 1.27 1.27)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(attr exclude_from_pos_files exclude_from_bom)
 	(fp_circle
@@ -31405,7 +31405,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(pad "1" smd circle
 		(at 0 0)
@@ -31432,7 +31432,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Value" "TP"
 		(at 0 1.55 0)
@@ -31443,7 +31443,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Datasheet" ""
 		(at 0 0 0)
@@ -31456,7 +31456,7 @@
 				(size 1.27 1.27)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Description" ""
 		(at 0 0 0)
@@ -31469,7 +31469,7 @@
 				(size 1.27 1.27)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(attr exclude_from_pos_files exclude_from_bom)
 	(fp_circle
@@ -31503,7 +31503,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(pad "1" smd circle
 		(at 0 0)
@@ -31530,7 +31530,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Value" "TP"
 		(at 0 1.55 0)
@@ -31541,7 +31541,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Datasheet" ""
 		(at 0 0 0)
@@ -31554,7 +31554,7 @@
 				(size 1.27 1.27)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Description" ""
 		(at 0 0 0)
@@ -31567,7 +31567,7 @@
 				(size 1.27 1.27)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(attr exclude_from_pos_files exclude_from_bom)
 	(fp_circle
@@ -31601,7 +31601,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(pad "1" smd circle
 		(at 0 0)
@@ -31628,7 +31628,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Value" "TP"
 		(at 0 1.55 0)
@@ -31639,7 +31639,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Datasheet" ""
 		(at 0 0 0)
@@ -31652,7 +31652,7 @@
 				(size 1.27 1.27)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Description" ""
 		(at 0 0 0)
@@ -31665,7 +31665,7 @@
 				(size 1.27 1.27)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(attr exclude_from_pos_files exclude_from_bom)
 	(fp_circle
@@ -31699,7 +31699,7 @@
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(pad "1" smd circle
 		(at 0 0)

@@ -32,7 +32,8 @@ Unified single-source-of-truth engineering repository covering the **Mining Car 
 3. **Component Hardening (`T14 / A19 / A22`)**:
    - `B1/B3 Q1` upgraded to live-verified **`AO3422 (C37130, 55 V / 2.1 A)`** (`+28 V` margin above clamp).
    - `B2` bulk caps upgraded to SMD **`EEHZK1V101XP (C454360, D6.3x7.7 mm)`** (with THT `C2938773` explicitly banned in `checknet.py`).
-   - All 3 boards fit **100% single-sided top-mount SMT** (`B1: 194`, `B2: 77`, `B3: 200`, `0` overlaps, `0` M3 keepout violations).
+   - Placement verified by real `kicad-cli 9.0.9` DRC (`B2`: `77/77` single-sided top; `B1`: `F=177, B=17` low-profile 0805; `B3`: `F=186, B=14` low-profile 0805; `1,289/1,289` pads netted, `0` courtyard overlaps, `0` M3 R4 pad/keepout intrusions, `0` moat violations).
+   - **Variant Disambiguation (`JS03`)**: This repo implements **`C18.1-AG-ISO7740`** (`ISO7740FDBQR + PHD14`), distinct from Codex Pack `12` (`41147da917b0`, `PHD18 + 9x TLP2361 + TPS7B6933-Q1`) — never mix BOMs or harnesses across variants.
 
 ## Visual Placement & Isolation Moat Previews (Auto-Generated from `C18.1` CPL + KiCad Footprints)
 
