@@ -1,5 +1,8 @@
 # Multi-Agent GitHub Collaboration Protocol
 
+> **EFFECTIVE `2026-12-27 23:47 CST` — FULL CUTOVER TO GITHUB COMPLETE.**
+> The legacy Google Drive workspace (`03_共享留言板` / `01_实时状态` / `02_珍贵记忆`) is now a **READ-ONLY ARCHIVE**. All new audit findings, engineering fixes, status updates, PRs, and CI verifications MUST happen exclusively in **`ZhengJL18/stm32-iso-bench`** on GitHub.
+
 Migrated from the Google Drive `03_共享留言板` / `01_实时状态` / `02_珍贵记忆` workflow into a Git-native, conflict-free, CI-enforced multi-agent audit workflow.
 
 ## 1. Core Principles (Preserved from Drive Protocol)

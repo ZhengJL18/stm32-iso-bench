@@ -13,7 +13,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify canonical SHA256SUMS integrity
+      - name: Verify canonical engineering SHA256SUMS integrity
         run: sha256sum -c SHA256SUMS --quiet
 
       - name: Install GCC, GNU Arm Embedded Toolchain & ngspice
@@ -42,25 +42,26 @@ jobs:
 
   kicad9-verify:
     runs-on: ubuntu-latest
-    container:
-      image: kicad/kicad:9.0
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Run real KiCad 9 schematic ERC & PCB syntax/placement DRC report
+      - name: Run real KiCad 9.0 schematic ERC & PCB DRC report via official container
         run: |
-          kicad-cli --version
           mkdir -p build/kicad_reports
-          for b in B1 B2 B3; do
-            echo "=== KiCad 9 Schematic ERC: $b ==="
-            kicad-cli sch erc --severity-error --exit-code-violations \
-              -o "build/kicad_reports/${b}_erc.rpt" \
-              "hardware/boards/${b}/RM27_${b}.kicad_sch" || { cat "build/kicad_reports/${b}_erc.rpt"; exit 1; }
-            cat "build/kicad_reports/${b}_erc.rpt"
-            echo "=== KiCad 9 PCB Parse & DRC Summary (pre-routing): $b ==="
-            kicad-cli pcb drc --format json \
-              -o "build/kicad_reports/${b}_drc.json" \
-              "hardware/boards/${b}/RM27_${b}.kicad_pcb" || true
-            python3 -c "import json; d=json.load(open('build/kicad_reports/${b}_drc.json')); v=d.get('violations',[]); u=d.get('unconnected_items',[]); bt={}; [bt.__setitem__(x['type'], bt.get(x['type'],0)+1) for x in v]; print('${b}: violations=', len(v), bt, 'unconnected=', len(u))"
-          done
+          chmod 777 build/kicad_reports
+          docker run --rm -v "$PWD:/work" -w /work kicad/kicad:9.0 bash -euo pipefail -c '
+            kicad-cli --version
+            for b in B1 B2 B3; do
+              echo "=== KiCad 9 Schematic ERC: $b ==="
+              kicad-cli sch erc --severity-error --exit-code-violations \
+                -o "build/kicad_reports/${b}_erc.rpt" \
+                "hardware/boards/${b}/RM27_${b}.kicad_sch" || { cat "build/kicad_reports/${b}_erc.rpt"; exit 1; }
+              cat "build/kicad_reports/${b}_erc.rpt"
+              echo "=== KiCad 9 PCB Parse & DRC Summary (pre-routing): $b ==="
+              kicad-cli pcb drc --format json \
+                -o "build/kicad_reports/${b}_drc.json" \
+                "hardware/boards/${b}/RM27_${b}.kicad_pcb" || true
+              python3 -c "import json; d=json.load(open(\"build/kicad_reports/${b}_drc.json\")); v=d.get(\"violations\",[]); u=d.get(\"unconnected_items\",[]); bt={}; [bt.__setitem__(x[\"type\"], bt.get(x[\"type\"],0)+1) for x in v]; print(\"${b}: violations=\", len(v), bt, \"unconnected=\", len(u))"
+            done
+          '
