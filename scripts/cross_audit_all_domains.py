@@ -83,13 +83,18 @@ def check_gate_a_and_b():
                 if fitted[c]["code"] != "C454360":
                     fail(f"B2 bulk cap {c} must be SMD EEHZK1V101XP (C454360), got {fitted[c]}")
 
-    # Sweep ALL generated schematics, PCBs, BOMs, CPLs, and JLCEDA .esch2/.epcb2 for banned SKUs
+    # Enforce Single ECAD SSOT: zero parallel .eprj3 / .esch2 / .epcb2 trees committed in repo!
+    dual_cad = [p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*")
+                if p.is_file() and p.suffix.lower() in (".eprj3", ".esch2", ".epcb2")
+                and not p.relative_to(ROOT).as_posix().startswith(".git/")]
+    if dual_cad:
+        fail(f"Dual-ECAD SSOT violation: parallel EasyEDA/JLCEDA files found (KiCad 9 is sole SSOT): {dual_cad}")
+
+    # Sweep ALL generated schematics, PCBs, BOMs, and CPLs for banned SKUs
     scan_paths = [
         *MFG.glob("*.csv"),
         *BRDS.rglob("*.kicad_sch"),
         *BRDS.rglob("*.kicad_pcb"),
-        *(HW / "jlc_eda_pro").rglob("*.esch2"),
-        *(HW / "jlc_eda_pro").rglob("*.epcb2"),
     ]
     for p in scan_paths:
         txt = p.read_text(encoding="utf-8", errors="ignore")

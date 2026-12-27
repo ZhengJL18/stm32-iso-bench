@@ -36,7 +36,7 @@ Individual layer commands:
 
 ## 2. Explicit Open Audit Targets (Where We Actively Invite Counterexamples!)
 
-1. **Final Copper Routing & Live KiCad/JLCEDA DRC**: `RM27_{B1,B2,B3}.kicad_pcb` and `ROBOMINI2027-C181.eprj3` currently have verified single-sided placement, 4-layer stackups, `B2` `2.5 mm` split galvanic moat planes, exact `C08.1` holes, BOM, and CPL — **final signal trace routing and full Gerber/DRC sign-off is the remaining pre-fab human/EDA step**.
+1. **Final Copper Routing & Live KiCad 9 DRC**: `hardware/boards/{B1,B2,B3}/RM27_{B1,B2,B3}.kicad_pcb` (the sole ECAD SSOT — parallel `.eprj3` trees are intentionally banned by CI) currently have verified single-sided placement, 4-layer stackups, `B2` `2.5 mm` split galvanic moat planes, exact `C08.1` holes, BOM, and CPL — **final signal trace routing and live KiCad 9 DRC = 0 / Gerber export is the remaining pre-fab human step**.
 2. **`B3` `FEED5` Drop Sensitivity (`firmware/src/rm_safe.c:127`)**: `C10.3` enforces strict 0 ms single-sample drop lockout once `feed_seen = true` (tested by `test_safe.c:49,300-301` and `74/74` mutants). Hardware bench measurement must confirm `MG90S` `1.2-1.5 A` acceleration inrush does not dip `PA5` below `2628` (`4.10 V`), or add an explicit hardware RC / agreed firmware glitch window with updated mutants.
 3. **`B1/B3` `100 Ohm / 1 W` External Return Limiters (`B1 R65/R68`, `B3 R65..R68`)**: Verify with actual `DS3225` servo & `Hobbywing 30A ESC` units that `100 Ohm` on signal return introduces zero PWM jitter across full `14 A` flywheel spin-up.
 4. **External Chassis / Encoder / Oscilloscope Sneak-Path Grounding (`T12`)**: Physical bench verification per `docs/01_WIRING_AND_OFFBOARD_POWER.md` (`>= 10 MOhm` between `B2 TP3` and `TP5` on assembled robot).

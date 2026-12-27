@@ -3,7 +3,7 @@
 > **HARD ENGINEERING BOUNDARY**: Simulation (`ngspice-41`, `Renode 1.17.1`, `Z3`, `OpenCascade`, `68/68` netlist mutants) proves design consistency under modeled assumptions—it is **NOT** hardware sign-off. Every gate below MUST pass sequentially with measured scope/DMM logs before any battery power or arena run.
 
 ## Gate 0 — Pre-Fab Sign-Off (Before Ordering PCBs)
-- [ ] Complete final signal trace routing on `hardware/boards/{B1,B2,B3}/RM27_{B1,B2,B3}.kicad_pcb` (or native `hardware/jlc_eda_pro/ROBOMINI2027-C181/`) and run live **KiCad 9 DRC = 0 errors / 0 unrouted nets** (or JLCEDA Pro DRC = 0).
+- [ ] Complete final signal trace routing on the sole ECAD SSOT `hardware/boards/{B1,B2,B3}/RM27_{B1,B2,B3}.kicad_pcb` and run live **KiCad 9 DRC = 0 errors / 0 unrouted nets** before generating Gerbers (never maintain a parallel `.eprj3` branch).
 - [ ] Replace silkscreen placeholders `TEAM:TBC` / `DRAWN:TBC` with official team name, designer name, and date (§5.7).
 - [ ] Verify BOM order lines lock **exact default-LOW `ISO7740FDBQR (C544482)`** (NEVER default-HIGH!), **`AO3422 (C37130)`** for `B1/B3 Q1`, and **SMD `EEHZK1V101XP (C454360)`** (NEVER THT `C2938773`!).
 

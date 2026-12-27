@@ -23,3 +23,6 @@ Every item below came from a real counterexample or defect caught during multi-a
 8. **NEVER Skip Negative Controls & NEVER Confuse Simulation with Bench Sign-Off**:
    - Every test suite requires a proven failure when a defect is injected (`68/68` HW mutants, `74/74` FW mutants, Renode `0xC010BAAD/41`).
    - Physical fabrication & live battery power remain strictly gated by [`docs/02_BRINGUP_AND_BENCH_GATES.md`](../../docs/02_BRINGUP_AND_BENCH_GATES.md).
+9. **Single ECAD Source of Truth — KiCad 9 Only (Zero Parallel `.eprj3` Trees)**:
+   - `hardware/src/` -> `hardware/boards/{B1,B2,B3}/RM27_{B1,B2,B3}.{kicad_sch,kicad_pcb}` is the **sole** authoritative ECAD source.
+   - Never commit parallel `.eprj3` / `.esch2` / `.epcb2` copies (enforced by `scripts/cross_audit_all_domains.py` in CI) so hardware never splits into two divergent lines. Use `JLCEDA Pro` strictly as a read-only live LCSC SKU/package oracle, or one-way Gerber/manufacturing check after KiCad 9 DRC = 0.
