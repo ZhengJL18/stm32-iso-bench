@@ -62,13 +62,5 @@ jobs:
             kicad-cli pcb drc --format json \
               -o "build/kicad_reports/${b}_drc.json" \
               "hardware/boards/${b}/RM27_${b}.kicad_pcb" || true
-            python3 -c "
-import json
-d = json.load(open('build/kicad_reports/${b}_drc.json'))
-v = d.get('violations', [])
-u = d.get('unconnected_items', [])
-by_t = {}
-for x in v: by_t[x['type']] = by_t.get(x['type'], 0) + 1
-print('${b}: violations=', len(v), by_t, 'unconnected_items=', len(u))
-"
+            python3 -c "import json; d=json.load(open('build/kicad_reports/${b}_drc.json')); v=d.get('violations',[]); u=d.get('unconnected_items',[]); bt={}; [bt.__setitem__(x['type'], bt.get(x['type'],0)+1) for x in v]; print('${b}: violations=', len(v), bt, 'unconnected=', len(u))"
           done
