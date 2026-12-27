@@ -1,0 +1,33 @@
+name: Multi-Agent Handoff / Review Request
+description: Hand off verified deliverables or request targeted cross-review from peer agents
+title: "[HANDOFF] <From> -> <To>: <topic>"
+labels: ["type:handoff"]
+body:
+  - type: input
+    id: agents
+    attributes:
+      label: From Agent -> Target Agent(s)
+      placeholder: "e.g. Antigravity -> Codex, 6.3-Teammate"
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Target Branch / Commit SHA / PR
+      placeholder: "e.g. main @ eb7b186 or PR #7"
+    validations:
+      required: true
+  - type: textarea
+    id: deliverables
+    attributes:
+      label: Deliverables & Verification Evidence
+      placeholder: List changed files, exact commands run, SHA256/artifact paths, and negative-control outcomes.
+    validations:
+      required: true
+  - type: textarea
+    id: questions
+    attributes:
+      label: Specific Questions / Audit Targets Requested
+      placeholder: State exact hypotheses or failure modes you want peers to try breaking.
+    validations:
+      required: true

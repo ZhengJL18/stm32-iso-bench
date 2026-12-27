@@ -21,7 +21,7 @@
    - `B2 J2` (`VH-02`): carries switched `3S VM` (pin 1) and **`PGND`** (pin 2).
    - **ZERO ohmic bridge** between `GND_CTRL` (`TP3`) and `PGND` (`TP5`) on `B2` (`>= 2.5 mm` 4-layer copper-free moat).
    - **Off-board sneak-path check (MANDATORY before power-on!)**: Codex `return_path.py` proved that even with an isolated `B2`, an accidental `0.10 Ohm` chassis/encoder-shell/BEC/oscilloscope ground clip bridging `B1 GND` to `B2 PGND` diverts **`7.307 A`** when `J2.2` opens! Disconnect battery star ground and confirm **`>= 10 MOhm`** DC resistance between `B2 TP3 (GND_CTRL)` and `B2 TP5 (PGND)` after attaching encoders, motor housings, standoffs, and BECs!
-2. **`B1/B3` External ESC & Big-Servo Signal-Return Limiters (`R65..R68 = 100 Ohm / 1 W C35218`)**:
+2. **`B1/B3` External ESC & Big-Servo Signal-Return Limiters (`B1 R65/R68`, `B3 R65..R68` = `100 Ohm / 1 W C35218`)**:
    - `B1 J15 (LIFT)`, `J18 (AUX)` and `B3 J15 (YAW)`, `J16 (PITCH)`, `J17 (ESC_L)`, `J18 (ESC_R)` are 2-pin `SIG + RTN` sockets with **`100 Ohm / 1 W`** between pin 2 and controller `GND`.
    - `ngspice-41` verified: intact `14 A` ESC detour drops `2.82 A -> 3.5 mA` (`804x` reduction); open ESC main `-` is clamped `12.92 A -> 124.8 mA` (`< 1 A` `ZH-02` limit).
    - **NEVER connect ESC BEC red wires** to `B3`.

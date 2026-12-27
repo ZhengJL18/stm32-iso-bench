@@ -2,12 +2,12 @@
 """
 ROBOMINI 2027 — Native JLCEDA Pro 4.1.117 Three-Board C18.1 `.eprj3` Project Builder.
 Reads authoritative `hardware/reports/{B1,B2,B3}.json` (424 fitted live-LCSC parts across 75 SKUs),
-builds native `.eprj3` (`ROBOMINI2027-C18_1`) via `lceda-pro` CLI, imports changes to all 3 PCBs
-with C08.1 outlines, 4x NPTH 3.4mm holes, 4mm keepouts, B2 2.5mm galvanic moat marking, and §5.7 silkscreen,
-closes the CLI session cleanly (0 alive sessions), runs `lceda-pro format validate`, and exports to
-`hardware/jlc_eda_pro/ROBOMINI2027-C18_1/`.
+builds native `.eprj3` (`ROBOMINI2027-C181`) via `lceda-pro` CLI (`--code-file` to avoid Windows 32 KB arg limits),
+imports changes to all 3 PCBs with C08.1 outlines, 4x NPTH 3.4mm holes, 4mm keepouts, B2 2.5mm galvanic moat
+marking, and §5.7 silkscreen, closes the CLI session cleanly (0 alive sessions), runs `lceda-pro format validate`,
+and exports to `hardware/jlc_eda_pro/ROBOMINI2027-C181/`.
 """
-import json, shutil, subprocess, time
+import json, shutil, subprocess, tempfile, time
 from pathlib import Path
 
 CLI       = r"C:\Program Files\lceda-pro\lceda-pro.exe"
@@ -24,6 +24,20 @@ def cli(args, timeout=300):
     if idx < 0:
         raise RuntimeError(f"Non-JSON CLI output rc={r.returncode}: {out[:300]} | {r.stderr[:300]}")
     return json.loads(out[idx:])
+
+def invoke_js(sid: str, code_body: str, payload: dict, timeout_ms: int = 600000):
+    src = f"const __DATA__ = {json.dumps(payload, ensure_ascii=False)};\n" + code_body
+    with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tf:
+        tf.write(src)
+        tf_path = Path(tf.name)
+    try:
+        return cli(
+            ["invoke", "--session", sid, "--ext-uuid", "eda",
+             "--timeout", str(timeout_ms), "--code-file", tf_path.as_posix()],
+            timeout=int(timeout_ms / 1000) + 30,
+        )
+    finally:
+        tf_path.unlink(missing_ok=True)
 
 def load_board_spec(board_id: str, name: str):
     man = json.loads((REP / f"{board_id}.json").read_text(encoding="utf-8"))
@@ -101,8 +115,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const withTimeout = (p, ms, tag) => Promise.race([
   p, new Promise((_, rej) => setTimeout(() => rej(new Error('TIMEOUT:' + tag)), ms))
 ]);
-const B = __CLI__.args.board;
-const U = __CLI__.args.uuids;
+const B = __DATA__.board;
+const U = __DATA__.uuids;
 
 await eda.dmt_EditorControl.openDocument(U.pageUuid);
 await sleep(1200);
@@ -155,7 +169,16 @@ for (const item of B.comps) {
   const y = isMcu ? 460  : (70 + row * 72);
   if (!isMcu) idx++;
 
-  const comp = await withTimeout(eda.sch_PrimitiveComponent.create(dev, x, y, undefined, 0, false, true, true), 10000, 'comp_' + item.ref);
+  let comp = null;
+  for (let att = 1; att <= 3; att++) {
+    try {
+      comp = await withTimeout(eda.sch_PrimitiveComponent.create(dev, x, y, undefined, 0, false, true, true), 35000, 'comp_' + item.ref + '_a' + att);
+      break;
+    } catch (e) {
+      if (att === 3) throw e;
+      await sleep(1500);
+    }
+  }
   const pid = comp.getState_PrimitiveId();
   try { await eda.sch_PrimitiveComponent.modify(pid, { designator: item.ref }); } catch (e) {}
   const pins = await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(pid);
@@ -253,9 +276,7 @@ try:
     uuid_map = {b["name"]: b for b in r_init["value"]["boards"]}
     for b in BOARDS:
         print(f">>> Building native JLCEDA {b['name']} ({len(b['comps'])} parts)...", flush=True)
-        rb = cli(["invoke", "--session", sid, "--ext-uuid", "eda", "--timeout", "360000",
-                  "--args", json.dumps({"board": b, "uuids": uuid_map[b["name"]]}),
-                  "--code", JS_BUILD_BOARD], timeout=380)
+        rb = invoke_js(sid, JS_BUILD_BOARD, {"board": b, "uuids": uuid_map[b["name"]]}, timeout_ms=600000)
         assert rb.get("ok"), rb
         rv = rb["value"]
         report["boards"][b["name"]] = rv
@@ -277,7 +298,7 @@ for fp in sorted(PROJ_DIR.rglob("*")):
         rel = fp.relative_to(PROJ_DIR).as_posix()
         report["format_validate"][rel] = {"bytes": fp.stat().st_size, "summary": summ}
         print(f"  [VALIDATE] {rel:42s} | {fp.stat().st_size:8d} B | errors={errs}")
-        if errs != 0 and fp.suffix.lower() == ".esch2":
+        if errs != 0:
             all_ok = False
 
 # Copy validated native .eprj3 cleanly into repo

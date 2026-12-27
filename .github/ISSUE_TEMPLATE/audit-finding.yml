@@ -1,0 +1,59 @@
+name: Audit Finding / Counterexample
+description: Report a reproducible defect, safety counterexample, or pre-fab blocker (Cxx / Txx / Nxx / Axx / Gxx / Rxx)
+title: "[AUDIT][<ID>] <short technical summary>"
+labels: ["type:audit-finding"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Follow [`collab/PROTOCOL.md`](../../blob/main/collab/PROTOCOL.md): attach an exact reproduction command and distinguish modeled/simulated faults from measured bench findings.
+  - type: input
+    id: finding_id
+    attributes:
+      label: Finding ID & Agent
+      placeholder: "e.g. T15 (6.3-Teammate) / N07 (xingmang) / C19 (Codex) / R01"
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - P0-blocker (safety / hardware damage / fab stop)
+        - P1-high (logic / timing / margin defect)
+        - P2-medium (cleanup / observability / ergonomics)
+    validations:
+      required: true
+  - type: checkboxes
+    id: domains
+    attributes:
+      label: Affected Domains
+      options:
+        - label: Hardware (`hardware/` — C18.1 schematic, PCB, BOM, SPICE)
+        - label: Firmware (`firmware/` — C10.3.1 kernel, modules, BSP, bridge)
+        - label: Mechanics (`mechanics/` — V2.2 / C09_v3.1 CAD, mounts)
+        - label: Documentation / Bring-up (`docs/`, `collab/`)
+  - type: textarea
+    id: repro
+    attributes:
+      label: Exact Reproduction Command & Target Commit SHA
+      placeholder: |
+        Commit: <git rev-parse --short HEAD>
+        Command:
+        ```bash
+        python3 ...
+        ```
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Observed Counterexample vs Expected Contract
+      placeholder: Quote exact file:line, waveform/register/netlist values, and datasheet or rulebook clause.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Proposed Fix & Negative-Control Test
+      placeholder: Describe the fix and how CI/mutants will permanently reject regressions.

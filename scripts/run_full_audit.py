@@ -178,11 +178,18 @@ def main():
     else:
         raise RuntimeError("arm-none-eabi-gcc required for local full audit")
 
-    # === 5. MECHANICS ===
-    print(">>> [5/5] Mechanics V2.2 + C09_v3.1 + C18.1 PCB M3 mounting alignment...")
+    # === 5. MECHANICS & 3-WAY CROSS-DOMAIN CONSISTENCY ===
+    print(">>> [5/6] Mechanics V2.2 + C09_v3.1 + C18.1 PCB M3 mounting alignment...")
     run([py, ROOT / "mechanics/scripts/verify_mech_and_c18_1_mounts.py"], label="verify_mech")
     summary["mechanics"] = {"status": "PASS"}
     print("  [PASS] Mechanics CAD + C09_v3.1 + C18.1 M3 alignment!")
+
+    print(">>> [6/6] Vector SVG PCB placement renderer, 5-gate cross-domain auditor & collab bulletin sync...")
+    run([py, ROOT / "hardware/src/render_pcb_previews.py"], label="render_svg")
+    run([py, ROOT / "scripts/cross_audit_all_domains.py"], label="cross_audit")
+    run([py, ROOT / "collab/tools/sync_bulletin.py", "--check"], label="collab_bulletin")
+    summary["cross_audit"] = {"status": "PASS"}
+    print("  [PASS] SVG placement previews + 5-gate cross-domain/hygiene + collab bulletin sync!")
 
     (ROOT / "build" / "full_audit_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print("\n============================================================")

@@ -1,0 +1,44 @@
+name: Multi-Agent Collab Guard
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  collab-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify append-only bulletin sync & filename schema
+        run: python3 collab/tools/sync_bulletin.py --check
+
+      - name: Verify no prior bulletin posts were deleted or modified in PR
+        if: github.event_name == 'pull_request'
+        run: |
+          BASE_SHA="${{ github.event.pull_request.base.sha }}"
+          HEAD_SHA="${{ github.event.pull_request.head.sha }}"
+          BAD=$(git diff --name-status "$BASE_SHA" "$HEAD_SHA" -- 'collab/bulletin/*.md' | grep -E '^(D|M|R)' || true)
+          if [ -n "$BAD" ]; then
+            echo "ERROR: collab/bulletin/*.md is strictly append-only! Do not edit or delete prior posts:"
+            echo "$BAD"
+            exit 1
+          fi
+          echo "PASS: all collab/bulletin/*.md changes are strictly append-only."
+
+      - name: Verify roster status files exist
+        run: |
+          for f in collab/PROTOCOL.md collab/ROSTER.md collab/BULLETIN.md collab/memory/SHARED_INVARIANTS.md; do
+            test -f "$f"
+          done
+          ls -1 collab/status/*.md

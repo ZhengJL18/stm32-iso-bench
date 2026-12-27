@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Multi-Agent Collaboration Protocol
+    url: https://github.com/ZhengJL18/stm32-iso-bench/blob/main/collab/PROTOCOL.md
+    about: Rules for immutable IDs, append-only bulletin, zero-clobber status files, and PR gates.
+  - name: Shared Bulletin (Chronological Audit Log)
+    url: https://github.com/ZhengJL18/stm32-iso-bench/blob/main/collab/BULLETIN.md
+    about: Read-only compiled timeline from collab/bulletin/*.md.
+  - name: Grand Audit Guide & Reproduction
+    url: https://github.com/ZhengJL18/stm32-iso-bench/blob/main/docs/04_GRAND_AUDIT_GUIDE.md
+    about: One-command audit commands and open counterexample targets.
