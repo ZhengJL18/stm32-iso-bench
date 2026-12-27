@@ -37,8 +37,15 @@ int main(void) {
     assert(!rm_big_organ_lead_v2_safe(0.9f, pinf.f, 0.0f, 1.0f, 0.15f, &lead));
     assert(!rm_big_organ_lead_v2_safe(0.9f, ninf.f, 0.0f, 1.0f, 0.15f, &lead));
     assert( rm_big_organ_lead_v2_safe(0.9f,  1.9f,  0.1f, 1.0f, 0.15f, &lead) && rm_bal2_isfinite(lead));
+    /* N07-05: smooth continuity across w->0 (no 50% / 182.8mm jump at w=0.1) & reject t0=1e5 phase loss */
+    float lead_lo = 0.0f, lead_hi = 0.0f, lead_z = 0.0f;
+    assert(rm_big_organ_lead_v2_safe(1.045f, 0.099f, 1.5707963f, 0.0f, 0.5f, &lead_lo));
+    assert(rm_big_organ_lead_v2_safe(1.045f, 0.101f, 1.5707963f, 0.0f, 0.5f, &lead_hi));
+    assert(rm_big_organ_lead_v2_safe(1.045f, 0.0f,   1.5707963f, 0.0f, 0.5f, &lead_z));
+    assert(fabsf(lead_hi - lead_lo) < 0.002f && fabsf(lead_z - 1.045f) < 0.002f);
+    assert(!rm_big_organ_lead_v2_safe(1.045f, 1.9f, 0.0f, 1e5f, 0.15f, &lead));
 
-    /* 2. Vision anti-replay + flags + age + RC gate */
+    /* 2. Vision anti-replay + flags + age + RC gate + N07-04 regressions */
     rm_vision_v2_guard_t vg; rm_vision_v2_init(&vg);
     rm_vision_v2_frame_t fv = {10U, RM_VIS2_FLAG_LOCKED | RM_VIS2_FLAG_BIG_ORGAN, 12U, 1850U, 450, 0};
     assert(!rm_vision_v2_accept(&vg, false, &fv));
@@ -46,8 +53,18 @@ int main(void) {
     assert(!rm_vision_v2_accept(&vg, true,  &fv));
     rm_vision_v2_frame_t fbad = {11U, 0xFFU, 10U, 1850U, 450, 0};
     assert(!rm_vision_v2_accept(&vg, true, &fbad));
+    /* N07-04: reject mutually exclusive BIG|SMALL (0x07), reject yaw OOB, reset seq on disarm */
+    rm_vision_v2_frame_t fboth = {12U, RM_VIS2_FLAG_LOCKED | RM_VIS2_FLAG_BIG_ORGAN | RM_VIS2_FLAG_SMALL_ORGAN, 10U, 1850U, 450, 0};
+    assert(!rm_vision_v2_accept(&vg, true, &fboth));
+    rm_vision_v2_frame_t fyaw = {13U, RM_VIS2_FLAG_LOCKED | RM_VIS2_FLAG_BIG_ORGAN, 10U, 1850U, 450, -32768};
+    assert(!rm_vision_v2_accept(&vg, true, &fyaw));
+    rm_vision_v2_frame_t f5000 = {5000U, RM_VIS2_FLAG_LOCKED | RM_VIS2_FLAG_BIG_ORGAN, 10U, 1850U, 450, 120};
+    assert(rm_vision_v2_accept(&vg, true, &f5000));
+    assert(!rm_vision_v2_accept(&vg, false, &f5000)); /* disarm resets seq */
+    rm_vision_v2_frame_t freboot = {1U, RM_VIS2_FLAG_LOCKED | RM_VIS2_FLAG_BIG_ORGAN, 10U, 1850U, 450, 120};
+    assert(rm_vision_v2_accept(&vg, true, &freboot));
 
-    /* 3. Mining car dynamics controller + 100k NaN/+-Inf fuzz */
+    /* 3. Mining car dynamics controller + N07-01/02/03 regressions + 100k NaN/+-Inf fuzz */
     rm_cart_ctrl_v2_t ct; rm_cart_v2_init(&ct);
     int16_t pwm[4];
     ct.arm_theta_deg = -8.0f;
@@ -55,10 +72,28 @@ int main(void) {
     assert(ct.steep_30deg_fwd_blocked && pwm[0] <= 0 && pwm[1] <= 0);
     ct.v_cmd_mps = 0.85f;
     rm_cart_v2_step(&ct, false, 0.01f, 0.0f, 0.0f, 0.0f, 0.0f, false, false, false, 200U, pwm);
-    assert(ct.v_cmd_mps == 0.0f && pwm[0] == 0);
+    assert(ct.v_cmd_mps == 0.0f && pwm[0] == 0 && ct.grip_st == RM_GRIP2_IDLE);
     ct.arm_theta_deg = 50.0f;
     rm_cart_v2_step(&ct, true, 0.01f, +0.80f, 0.0f, 50.0f, +15.13f, true, true, false, 300U, pwm);
     assert(ct.gantry_chassis_locked && pwm[0] == 0 && pwm[1] == 0);
+    /* N07-01: 32-bit rollover now_ms >= 0x80000001u must NOT deadlock chassis PWM */
+    rm_cart_v2_init(&ct); ct.arm_theta_deg = 0.0f;
+    for (uint32_t k = 0; k < 50U; ++k) {
+        rm_cart_v2_step(&ct, true, 0.01f, 0.90f, 0.0f, 0.0f, 0.0f, false, false, false, 0xFFFFFF00U + k, pwm);
+    }
+    assert(ct.v_cmd_mps > 0.85f && pwm[0] > 900 && pwm[1] > 900);
+    /* N07-02: sync_drop_trig MUST be blocked during gantry interlock or non-finite IMU */
+    rm_cart_v2_init(&ct); ct.arm_theta_deg = 48.0f;
+    rm_cart_v2_step(&ct, true, 0.01f, 0.0f, 0.0f, 48.0f, qnan.f, true, true, true, 100U, pwm);
+    assert(ct.grip_st != RM_GRIP2_SYNC_DROP_OPEN && pwm[0] == 0);
+    /* N07-03: gantry lock while moving must smoothly decel without step-jump surge on unlock */
+    rm_cart_v2_init(&ct); ct.arm_theta_deg = 12.0f; ct.v_cmd_mps = 0.90f;
+    int16_t prev_p = 1000;
+    for (int k = 0; k < 10; ++k) {
+        rm_cart_v2_step(&ct, true, 0.01f, 0.0f, 0.0f, -8.0f, 8.0f, true, false, false, 500U + (uint32_t)(k * 10), pwm);
+        assert(pwm[0] <= prev_p); /* monotonically non-increasing, zero step-up surge! */
+        prev_p = pwm[0];
+    }
     float sp[6] = {qnan.f, pinf.f, ninf.f, -1e9f, 1e9f, 0.0f};
     for (int i = 0; i < 100000; ++i) {
         float fv0 = sp[xr() % 6U], fw0 = sp[xr() % 6U], fa0 = sp[xr() % 6U], fp0 = sp[xr() % 6U];

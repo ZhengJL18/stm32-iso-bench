@@ -65,16 +65,27 @@ void bsp_c18_1_init_safe_pins(void) {
 }
 
 void bsp_c18_1_apply_safety_outputs(bool arm_req, bool arm_stb, bool wdi, bool feeder_req) {
-    /* Strict de-energize ordering: cut feeder & strobe before clearing ARM_REQ */
+    if (!arm_req) {
+        /* Strict de-energize ordering: cut feeder, strobe & WDI BEFORE clearing ARM_REQ */
 #if defined(RM_BOARD_B3)
-    if (!arm_req) feeder_req = false;
-    rm_gpio_write(RM_FEED_REQ_PORT, RM_FEED_REQ_BIT, feeder_req);
+        rm_gpio_write(RM_FEED_REQ_PORT, RM_FEED_REQ_BIT, false);
 #else
-    (void)feeder_req;
+        (void)feeder_req;
 #endif
-    rm_gpio_write(RM_ARM_STB_PORT, RM_ARM_STB_BIT, arm_req && arm_stb);
-    rm_gpio_write(RM_WDI_PORT,     RM_WDI_BIT,     arm_req && wdi);
-    rm_gpio_write(RM_ARM_REQ_PORT, RM_ARM_REQ_BIT, arm_req);
+        rm_gpio_write(RM_ARM_STB_PORT, RM_ARM_STB_BIT, false);
+        rm_gpio_write(RM_WDI_PORT,     RM_WDI_BIT,     false);
+        rm_gpio_write(RM_ARM_REQ_PORT, RM_ARM_REQ_BIT, false);
+    } else {
+        /* N07-06 FIX: Strict energize ordering — release U10.CLR_N (ARM_REQ) BEFORE ARM_STB / FEED_REQ */
+        rm_gpio_write(RM_ARM_REQ_PORT, RM_ARM_REQ_BIT, true);
+        rm_gpio_write(RM_WDI_PORT,     RM_WDI_BIT,     wdi);
+        rm_gpio_write(RM_ARM_STB_PORT, RM_ARM_STB_BIT, arm_stb);
+#if defined(RM_BOARD_B3)
+        rm_gpio_write(RM_FEED_REQ_PORT, RM_FEED_REQ_BIT, feeder_req);
+#else
+        (void)feeder_req;
+#endif
+    }
 }
 
 void bsp_c18_1_read_safety_inputs(bool *estop_ok, bool *key_ok, bool *k_open,
