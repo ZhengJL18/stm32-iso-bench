@@ -21,7 +21,7 @@ Every item below came from a real counterexample or defect caught during multi-a
 7. **NEVER Normalize Line Endings on Frozen Evidence CSVs (`CI Run 52127494291`)**:
    - `.gitattributes` locks `reference/peer/c18_frozen/*.csv -text` so `hardware/scripts/return_path.py` verifies exact byte SHA256 across Windows/macOS/Linux.
 8. **NEVER Skip Negative Controls & NEVER Confuse Simulation with Bench Sign-Off**:
-   - Every test suite requires a proven failure when a defect is injected (`68/68` HW mutants, `74/74` FW mutants, Renode `0xC010BAAD/41`).
+   - Every test suite requires a proven failure when a defect is injected (`69/69` HW mutants, `74/74` FW mutants, Renode `0xC010BAAD/41`).
    - Physical fabrication & live battery power remain strictly gated by [`docs/02_BRINGUP_AND_BENCH_GATES.md`](../../docs/02_BRINGUP_AND_BENCH_GATES.md).
 9. **Single ECAD Source of Truth — KiCad 9 Only (Zero Parallel `.eprj3` Trees)**:
    - `hardware/src/` -> `hardware/boards/{B1,B2,B3}/RM27_{B1,B2,B3}.{kicad_sch,kicad_pcb}` is the **sole** authoritative ECAD source.

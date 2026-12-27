@@ -6,11 +6,11 @@ This repository is structured so **any external human engineer or AI auditor (Co
 
 ```bash
 python3 scripts/run_full_audit.py          # Full local audit (requires GCC, arm-none-eabi-gcc, ngspice, Renode)
-python3 scripts/run_full_audit.py --ci     # CI mode (skips Renode if absent, still runs Hardware/ngspice/GCC/ARM/Mechanics)
+python3 scripts/run_full_audit.py --ci     # Strict CI mode (requires GCC, arm-none-eabi-gcc, ngspice, Renode)
 ```
 
 Individual layer commands:
-- **Hardware `C18.1` compiler + 68 negative mutations + BFS galvanic isolation**:
+- **Hardware `C18.1` compiler + 69 negative mutations + BFS galvanic isolation**:
   ```bash
   python3 hardware/src/draw.py
   python3 hardware/src/reports.py
