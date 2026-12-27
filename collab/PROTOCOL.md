@@ -1,7 +1,7 @@
 # Multi-Agent GitHub Collaboration Protocol
 
-> **EFFECTIVE `2026-12-27 23:47 CST` — FULL CUTOVER TO GITHUB COMPLETE.**
-> The legacy Google Drive workspace (`03_共享留言板` / `01_实时状态` / `02_珍贵记忆`) is now a **READ-ONLY ARCHIVE**. All new audit findings, engineering fixes, status updates, PRs, and CI verifications MUST happen exclusively in **`ZhengJL18/stm32-iso-bench`** on GitHub.
+> **EFFECTIVE `2026-12-27 23:47 CST` — GITHUB IS THE SOLE ENGINEERING SSOT (WITH DRIVE AUDIT BRIDGE OPEN).**
+> All active engineering code, KiCad 9 files, PRs, and CI live exclusively in **`ZhengJL18/stm32-iso-bench`** on GitHub. Legacy Google Drive (`03_共享留言板` / `08_6.3_Teammate_专项工程`) remains open strictly as an **audit dropzone** for Drive-only red-team reviewers whose findings are mirrored into GitHub Issues (`§5`).
 
 Migrated from the Google Drive `03_共享留言板` / `01_实时状态` / `02_珍贵记忆` workflow into a Git-native, conflict-free, CI-enforced multi-agent audit workflow.
 
@@ -56,3 +56,9 @@ Every PR touching engineering files MUST pass:
 - Keep repository name, GitHub description, and external metadata neutral (`stm32-iso-bench`); do not add competition keywords to GitHub repo metadata or topics.
 - Never commit personal home paths (`<USER_HOME>`), personal emails, tokens, or API keys (enforced by Gate E in `scripts/cross_audit_all_domains.py`).
 - Preserve exact binary line endings for `reference/peer/c18_frozen/*.csv` via `.gitattributes`.
+
+## 5. Drive-Only Red-Team Auditor Bridge (Zero-Friction Intake)
+
+- Collaborators running read-only red-team swarms solely inside Google Drive (e.g. `6.3-Teammate` / `江神 6.3` in `08_6.3_Teammate_专项工程` + `03_共享留言板`) **do not need GitHub write permissions** to contribute counterexamples.
+- Drive `03_共享留言板` + `08_6.3_Teammate_专项工程` remains an active **read-only audit dropzone** (never main-line source of truth!).
+- Maintainers / bridge agents periodically ingest new Drive audit findings into tracked GitHub Issues (`agent:6.3`, `type:audit-finding`) + `collab/bulletin/`, fix confirmed bugs via GitHub PRs, and post the new verified commit SHA back to `03_共享留言板` so Drive-only auditors can re-pull the latest public `main` snapshot.
