@@ -82,6 +82,8 @@ def calculate(data):
     need(0.99<slow<1 and t['echo_guard_ms']<t['frame_age_ms'],'clock accuracy')
     # Sender age and receiver round-trip are each truncated to 1 ms.
     actual_age=(t['frame_age_ms']-t['echo_guard_ms']+2)/slow
+    actual_rtt=(t['rtt_max_ms']-2+1)/slow
+    need(t['rtt_max_ms']<=t['frame_age_ms'] and actual_rtt<t['rtt_max_ms'],'standalone RTT guard')
     need(actual_age<t['frame_age_ms'] and t['reset_hold_ms']>t['permit_reset_ms'],'clock guard and reset')
     actual_loss=actual_age+(t['link_ms']+t['tick_max_ms']+2)/slow+t['watchdog_max_ms']+t['power_fall_ms']
     need(actual_loss<r['loss_max_ms'],'loss including clock uncertainty')
@@ -124,7 +126,7 @@ def main():
     arg.add_argument('--generate',action='store_true');ns=arg.parse_args()
     data=json.loads(SPEC.read_text()); h,rows,report=calculate(data)
     print(json.dumps(report,ensure_ascii=False,indent=2))
-    for k,v in [('shunt_part','C105144'),('shunt_mohm',20),('gain',50),('nbits',10),('vdda_nominal_mV',5000),('link_ms',490),('feeder_max_ms',1990),('watchdog_max_ms',220),('watchdog_toggle_ms',25),('home_invalid_ms',1),('echo_guard_ms',2),('feed_fall_ms',95)]:
+    for k,v in [('shunt_part','C105144'),('shunt_mohm',20),('gain',50),('nbits',10),('vdda_nominal_mV',5000),('link_ms',490),('feeder_max_ms',1990),('watchdog_max_ms',220),('watchdog_toggle_ms',25),('home_invalid_ms',1),('echo_guard_ms',2),('feed_fall_ms',95),('rtt_max_ms',51)]:
         corrupt=deepcopy(data)
         corrupt['timing' if k.endswith('_ms') else 'sense'][k]=v
         try:calculate(corrupt)

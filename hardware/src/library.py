@@ -71,9 +71,23 @@ def ssop16_dbq():
         y=round((i-3.5)*step,4)
         s+=pad(i+1,-p,y,w,h)+pad(16-i,p,y,w,h)
     return name,fp(name,'TI DBQ SSOP-16-150mil (ISO7740FDBQR C544482) 0.635mm pitch, 3.0kVrms galvanic barrier',s)
+def cp_d8():
+    name='RM_CP_D8_6p3x7p7'
+    # Panasonic EEH-ZK D8 (6.3x7.7mm, C454360) datasheet land pattern (T15):
+    # inner gap 1.80mm, pad 3.20x1.60mm -> centers +/-2.50mm (5.00mm pitch), body 6.6x6.6mm chamfered anode
+    s=rect(8.8,7.2,'F.CrtYd',.05)
+    # Chamfered F.Fab outline (pin 1 = anode on left)
+    s+=line(-3.3,-2.3,-2.3,-3.3,'F.Fab',.10)+line(-2.3,-3.3,3.3,-3.3,'F.Fab',.10)
+    s+=line(3.3,-3.3,3.3,3.3,'F.Fab',.10)+line(3.3,3.3,-2.3,3.3,'F.Fab',.10)
+    s+=line(-2.3,3.3,-3.3,2.3,'F.Fab',.10)+line(-3.3,2.3,-3.3,-2.3,'F.Fab',.10)
+    # Silkscreen polarity & non-overlapping body lines (outside pads)
+    s+=line(-2.3,-3.45,3.45,-3.45,'F.SilkS',.12)+line(-2.3,3.45,3.45,3.45,'F.SilkS',.12)
+    s+=dot(-3.8,-2.8,.20,'F.SilkS',.12,'solid')
+    s+=pad(1,-2.50,0,3.20,1.60)+pad(2,2.50,0,3.20,1.60)
+    return name,fp(name,'Panasonic EEH-ZK D8 6.3x7.7mm (C454360) exact datasheet land pattern: 5.0mm pitch, 3.2x1.6mm pads (T15)',s)
 def write_footprints():
     PRETTY.mkdir(exist_ok=True,parents=True)
-    for name,s in [chips(0),chips(1),ind(),hole(),ssop16_dbq()]:
+    for name,s in [chips(0),chips(1),ind(),hole(),ssop16_dbq(),cp_d8()]:
         (PRETTY/(name+'.kicad_mod')).write_text(s)
     used={d.spec.pattern for b in allboards() for d in b.devices.values()}
     ledger={}

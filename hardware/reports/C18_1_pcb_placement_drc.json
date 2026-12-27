@@ -23,22 +23,22 @@
         50
       ]
     ],
-    "total_devices": 194,
-    "placed_devices": 194,
-    "f_cu_count": 177,
-    "b_cu_count": 17,
+    "total_devices": 195,
+    "placed_devices": 195,
+    "f_cu_count": 175,
+    "b_cu_count": 20,
     "edge_violations": 0,
     "keepout_violations": 0,
     "pad_r4_violations": 0,
     "overlap_violations": 0,
     "moat_violations": 0,
-    "expected_netted_pads": 558,
-    "actual_netted_pads": 558,
+    "expected_netted_pads": 560,
+    "actual_netted_pads": 560,
     "pcb_file": "hardware/boards/B1/RM27_B1.kicad_pcb",
-    "pcb_bytes": 634073,
-    "pcb_sha256": "5e3eb4ed3f952a375d0d299cc24c0a27b80c3c941e2222a4a07b078abf009cf7",
-    "bom_unique_skus": 59,
-    "cpl_fitted_parts": 177
+    "pcb_bytes": 630192,
+    "pcb_sha256": "604fe4a8eb39fb64f301089e272b319c38f01101bad2a3a45d1b624c3ce9c509",
+    "bom_unique_skus": 60,
+    "cpl_fitted_parts": 178
   },
   {
     "board": "B2",
@@ -76,8 +76,8 @@
     "expected_netted_pads": 209,
     "actual_netted_pads": 209,
     "pcb_file": "hardware/boards/B2/RM27_B2.kicad_pcb",
-    "pcb_bytes": 236568,
-    "pcb_sha256": "26821641c2ebf28490fcec792f68f4cdb7d8fb47c2f8f983e1fa15672c64e624",
+    "pcb_bytes": 223123,
+    "pcb_sha256": "8c0837d93e29766f15286b7f54d38a6633869cb077523830e9716655fde5ef0b",
     "bom_unique_skus": 17,
     "cpl_fitted_parts": 67
   },
@@ -105,21 +105,21 @@
         51
       ]
     ],
-    "total_devices": 200,
-    "placed_devices": 200,
+    "total_devices": 201,
+    "placed_devices": 201,
     "f_cu_count": 186,
-    "b_cu_count": 14,
+    "b_cu_count": 15,
     "edge_violations": 0,
     "keepout_violations": 0,
     "pad_r4_violations": 0,
     "overlap_violations": 0,
     "moat_violations": 0,
-    "expected_netted_pads": 522,
-    "actual_netted_pads": 522,
+    "expected_netted_pads": 524,
+    "actual_netted_pads": 524,
     "pcb_file": "hardware/boards/B3/RM27_B3.kicad_pcb",
-    "pcb_bytes": 639510,
-    "pcb_sha256": "d75db808e49ab5792c4107ee830a328ebb1007c0578f41f20810ec0505da98ef",
-    "bom_unique_skus": 64,
-    "cpl_fitted_parts": 180
+    "pcb_bytes": 635564,
+    "pcb_sha256": "cfd7afe4565a8b901e86cee6315c192bba2af7555312f1a2ebef3aaf62462d21",
+    "bom_unique_skus": 65,
+    "cpl_fitted_parts": 181
   }
 ]

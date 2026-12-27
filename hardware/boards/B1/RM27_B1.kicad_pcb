@@ -934,366 +934,26 @@
 	)
 
 )
-(footprint "RM27:CP_Elec_6.3x7.7" (layer "F.Cu") (uuid "d8ee18de-3c4c-5135-b709-3337045e7ce0") (at 5.95 23.80 0.0)
+(footprint "RM27:RM_CP_D8_6p3x7p7" (layer "F.Cu") (uuid "d8ee18de-3c4c-5135-b709-3337045e7ce0") (at 51.65 23.85 0.0)
   (property "LCSC" "C454360" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
-	(version 20241229)
-	(generator "kicad-footprint-generator")
-	(layer "F.Cu")
-	(descr "SMD capacitor, aluminum electrolytic, Nichicon, 6.3x7.7mm")
-	(tags "capacitor electrolytic")
-	(property "Reference" "C20"
-		(at 0 -4.35 0)
-		(layer "F.Fab")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Value" "100u/35V"
-		(at 0 4.35 0)
-		(layer "F.Fab")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(attr smd)
-	(fp_line
-		(start -4.4375 -1.8475)
-		(end -3.65 -1.8475)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start -4.04375 -2.24125)
-		(end -4.04375 -1.45375)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start -3.41 -2.345563)
-		(end -3.41 -1.06)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start -3.41 -2.345563)
-		(end -2.345563 -3.41)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start -3.41 2.345563)
-		(end -3.41 1.06)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start -3.41 2.345563)
-		(end -2.345563 3.41)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start -2.345563 -3.41)
-		(end 3.41 -3.41)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start -2.345563 3.41)
-		(end 3.41 3.41)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start 3.41 -3.41)
-		(end 3.41 -1.06)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start 3.41 3.41)
-		(end 3.41 1.06)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start -4.7 -1.05)
-		(end -4.7 1.05)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start -4.7 1.05)
-		(end -3.55 1.05)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start -3.55 -2.4)
-		(end -3.55 -1.05)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start -3.55 -2.4)
-		(end -2.4 -3.55)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start -3.55 -1.05)
-		(end -4.7 -1.05)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start -3.55 1.05)
-		(end -3.55 2.4)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start -3.55 2.4)
-		(end -2.4 3.55)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start -2.4 -3.55)
-		(end 3.55 -3.55)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start -2.4 3.55)
-		(end 3.55 3.55)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start 3.55 -3.55)
-		(end 3.55 -1.05)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start 3.55 -1.05)
-		(end 4.7 -1.05)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start 3.55 1.05)
-		(end 3.55 3.55)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start 4.7 -1.05)
-		(end 4.7 1.05)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start 4.7 1.05)
-		(end 3.55 1.05)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start -3.3 -2.3)
-		(end -3.3 2.3)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.Fab")
-	)
-	(fp_line
-		(start -3.3 -2.3)
-		(end -2.3 -3.3)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.Fab")
-	)
-	(fp_line
-		(start -3.3 2.3)
-		(end -2.3 3.3)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.Fab")
-	)
-	(fp_line
-		(start -2.704838 -1.33)
-		(end -2.074838 -1.33)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.Fab")
-	)
-	(fp_line
-		(start -2.389838 -1.645)
-		(end -2.389838 -1.015)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.Fab")
-	)
-	(fp_line
-		(start -2.3 -3.3)
-		(end 3.3 -3.3)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.Fab")
-	)
-	(fp_line
-		(start -2.3 3.3)
-		(end 3.3 3.3)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.Fab")
-	)
-	(fp_line
-		(start 3.3 -3.3)
-		(end 3.3 3.3)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.Fab")
-	)
-	(fp_circle
-		(center 0 0)
-		(end 3.15 0)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill no)
-		(layer "F.Fab")
-	)
-	(fp_text user "${REFERENCE}"
-		(at 0 0 0)
-		(layer "F.Fab")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(pad "1" smd roundrect
-		(at -2.7 0)
-		(size 3.5 1.6)
-		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.15625)
-	 (net 106 "VB"))
-	(pad "2" smd roundrect
-		(at 2.7 0)
-		(size 3.5 1.6)
-		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.15625)
-	 (net 51 "GND"))
-	(embedded_fonts no)
-	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_6.3x7.7.step"
-		(offset
-			(xyz 0 0 0)
-		)
-		(scale
-			(xyz 1 1 1)
-		)
-		(rotate
-			(xyz 0 0 0)
-		)
-	)
+ (version 20241229) (generator "rm27") (layer "F.Cu")
+ (descr "Panasonic EEH-ZK D8 6.3x7.7mm (C454360) exact datasheet land pattern: 5.0mm pitch, 3.2x1.6mm pads (T15)")
+ (property "Reference" "C20" (at 0 -4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
+ (property "Value" "100u/35V" (at 0 4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
+ (attr smd)
+ (fp_rect (start -4.4 -3.6) (end 4.4 3.6) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
+(fp_line (start -3.3 -2.3) (end -2.3 -3.3) (stroke (width 0.1) (type solid)) (layer "F.Fab"))
+(fp_line (start -2.3 -3.3) (end 3.3 -3.3) (stroke (width 0.1) (type solid)) (layer "F.Fab"))
+(fp_line (start 3.3 -3.3) (end 3.3 3.3) (stroke (width 0.1) (type solid)) (layer "F.Fab"))
+(fp_line (start 3.3 3.3) (end -2.3 3.3) (stroke (width 0.1) (type solid)) (layer "F.Fab"))
+(fp_line (start -2.3 3.3) (end -3.3 2.3) (stroke (width 0.1) (type solid)) (layer "F.Fab"))
+(fp_line (start -3.3 2.3) (end -3.3 -2.3) (stroke (width 0.1) (type solid)) (layer "F.Fab"))
+(fp_line (start -2.3 -3.45) (end 3.45 -3.45) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))
+(fp_line (start -2.3 3.45) (end 3.45 3.45) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))
+(fp_circle (center -3.8 -2.8) (end -3.5999999999999996 -2.8) (stroke (width 0.12) (type solid)) (fill solid) (layer "F.SilkS"))
+(pad "1" smd roundrect (at -2.5 0) (size 3.2 1.6) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.15) (net 106 "VB"))
+(pad "2" smd roundrect (at 2.5 0) (size 3.2 1.6) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.15) (net 51 "GND"))
+
 
 )
 (footprint "RM27:C_1206_3216Metric" (layer "F.Cu") (uuid "95baf701-c1be-5576-a3ee-183c10828407") (at 13.55 42.40 0.0)
@@ -1758,7 +1418,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "bc5db3e2-3542-5584-8b6f-d2a54275420f") (at 69.45 43.23 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "bc5db3e2-3542-5584-8b6f-d2a54275420f") (at 56.45 43.23 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -1912,7 +1572,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "81fcca23-9590-50f3-b30c-3ffa4fd77071") (at 73.45 43.23 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "81fcca23-9590-50f3-b30c-3ffa4fd77071") (at 60.45 43.23 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -2528,7 +2188,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "334fee94-a030-51d2-a2c6-a867c3a2219d") (at 2.95 43.73 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "334fee94-a030-51d2-a2c6-a867c3a2219d") (at 69.45 43.23 0.0)
   (property "LCSC" "C1731" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -2682,7 +2342,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "5cc0d8d2-e1ac-5fd9-8c76-4a1aea466b1c") (at 45.45 43.73 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "5cc0d8d2-e1ac-5fd9-8c76-4a1aea466b1c") (at 73.45 43.23 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -2836,7 +2496,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "3e8d2315-679e-529e-9eb6-0b618a225cff") (at 49.45 43.73 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "3e8d2315-679e-529e-9eb6-0b618a225cff") (at 2.95 43.73 0.0)
   (property "LCSC" "C15850" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -2990,7 +2650,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "6bc21149-5dab-5139-bc99-4b9352fd3ad1") (at 53.45 43.73 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "6bc21149-5dab-5139-bc99-4b9352fd3ad1") (at 45.45 43.73 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -3144,7 +2804,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "d672d7cf-433a-570b-ba27-5f22a7f2554e") (at 57.45 43.73 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "d672d7cf-433a-570b-ba27-5f22a7f2554e") (at 49.45 43.73 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -3298,7 +2958,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "b609624e-eaec-5e81-b487-40a13bfcaea9") (at 61.45 43.73 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "b609624e-eaec-5e81-b487-40a13bfcaea9") (at 64.45 43.73 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -3452,7 +3112,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "4651f07d-5b00-5dcc-9a4e-ef4c35ae936a") (at 65.45 43.73 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "4651f07d-5b00-5dcc-9a4e-ef4c35ae936a") (at 6.95 45.23 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -3606,7 +3266,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "326e400a-204a-5c2e-908d-313520c1d2e0") (at 6.95 45.23 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "326e400a-204a-5c2e-908d-313520c1d2e0") (at 10.95 45.23 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -3760,7 +3420,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "ca8c4760-161d-57b3-a3c3-369b1078e90f") (at 10.95 45.23 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "ca8c4760-161d-57b3-a3c3-369b1078e90f") (at 14.95 45.23 0.0)
   (property "LCSC" "C28323" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -3914,7 +3574,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "7be4bd55-79cf-58fc-b145-5995e63104cf") (at 14.95 45.23 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "7be4bd55-79cf-58fc-b145-5995e63104cf") (at 27.95 45.23 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -4068,7 +3728,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "e8ca93b4-83ce-5a10-88a8-7c266c519902") (at 27.95 45.23 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "e8ca93b4-83ce-5a10-88a8-7c266c519902") (at 31.95 45.23 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -4222,7 +3882,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "24fbded1-1825-5f4a-8bfe-2fc35877141d") (at 31.95 45.23 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "24fbded1-1825-5f4a-8bfe-2fc35877141d") (at 35.95 45.23 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -4376,369 +4036,29 @@
 	)
 
 )
-(footprint "RM27:CP_Elec_6.3x7.7" (layer "F.Cu") (uuid "b8e0b3a7-6375-5781-86fd-a3d2a270c9df") (at 51.95 23.80 0.0)
+(footprint "RM27:RM_CP_D8_6p3x7p7" (layer "F.Cu") (uuid "b8e0b3a7-6375-5781-86fd-a3d2a270c9df") (at 61.15 25.85 0.0)
   (property "LCSC" "C454360" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
-	(version 20241229)
-	(generator "kicad-footprint-generator")
-	(layer "F.Cu")
-	(descr "SMD capacitor, aluminum electrolytic, Nichicon, 6.3x7.7mm")
-	(tags "capacitor electrolytic")
-	(property "Reference" "C50"
-		(at 0 -4.35 0)
-		(layer "F.Fab")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Value" "100u/35V"
-		(at 0 4.35 0)
-		(layer "F.Fab")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(attr smd)
-	(fp_line
-		(start -4.4375 -1.8475)
-		(end -3.65 -1.8475)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start -4.04375 -2.24125)
-		(end -4.04375 -1.45375)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start -3.41 -2.345563)
-		(end -3.41 -1.06)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start -3.41 -2.345563)
-		(end -2.345563 -3.41)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start -3.41 2.345563)
-		(end -3.41 1.06)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start -3.41 2.345563)
-		(end -2.345563 3.41)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start -2.345563 -3.41)
-		(end 3.41 -3.41)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start -2.345563 3.41)
-		(end 3.41 3.41)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start 3.41 -3.41)
-		(end 3.41 -1.06)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start 3.41 3.41)
-		(end 3.41 1.06)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(layer "F.SilkS")
-	)
-	(fp_line
-		(start -4.7 -1.05)
-		(end -4.7 1.05)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start -4.7 1.05)
-		(end -3.55 1.05)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start -3.55 -2.4)
-		(end -3.55 -1.05)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start -3.55 -2.4)
-		(end -2.4 -3.55)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start -3.55 -1.05)
-		(end -4.7 -1.05)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start -3.55 1.05)
-		(end -3.55 2.4)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start -3.55 2.4)
-		(end -2.4 3.55)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start -2.4 -3.55)
-		(end 3.55 -3.55)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start -2.4 3.55)
-		(end 3.55 3.55)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start 3.55 -3.55)
-		(end 3.55 -1.05)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start 3.55 -1.05)
-		(end 4.7 -1.05)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start 3.55 1.05)
-		(end 3.55 3.55)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start 4.7 -1.05)
-		(end 4.7 1.05)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start 4.7 1.05)
-		(end 3.55 1.05)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-	)
-	(fp_line
-		(start -3.3 -2.3)
-		(end -3.3 2.3)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.Fab")
-	)
-	(fp_line
-		(start -3.3 -2.3)
-		(end -2.3 -3.3)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.Fab")
-	)
-	(fp_line
-		(start -3.3 2.3)
-		(end -2.3 3.3)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.Fab")
-	)
-	(fp_line
-		(start -2.704838 -1.33)
-		(end -2.074838 -1.33)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.Fab")
-	)
-	(fp_line
-		(start -2.389838 -1.645)
-		(end -2.389838 -1.015)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.Fab")
-	)
-	(fp_line
-		(start -2.3 -3.3)
-		(end 3.3 -3.3)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.Fab")
-	)
-	(fp_line
-		(start -2.3 3.3)
-		(end 3.3 3.3)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.Fab")
-	)
-	(fp_line
-		(start 3.3 -3.3)
-		(end 3.3 3.3)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.Fab")
-	)
-	(fp_circle
-		(center 0 0)
-		(end 3.15 0)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill no)
-		(layer "F.Fab")
-	)
-	(fp_text user "${REFERENCE}"
-		(at 0 0 0)
-		(layer "F.Fab")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(pad "1" smd roundrect
-		(at -2.7 0)
-		(size 3.5 1.6)
-		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.15625)
-	 (net 105 "V5M"))
-	(pad "2" smd roundrect
-		(at 2.7 0)
-		(size 3.5 1.6)
-		(layers "F.Cu" "F.Mask" "F.Paste")
-		(roundrect_rratio 0.15625)
-	 (net 51 "GND"))
-	(embedded_fonts no)
-	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_6.3x7.7.step"
-		(offset
-			(xyz 0 0 0)
-		)
-		(scale
-			(xyz 1 1 1)
-		)
-		(rotate
-			(xyz 0 0 0)
-		)
-	)
+ (version 20241229) (generator "rm27") (layer "F.Cu")
+ (descr "Panasonic EEH-ZK D8 6.3x7.7mm (C454360) exact datasheet land pattern: 5.0mm pitch, 3.2x1.6mm pads (T15)")
+ (property "Reference" "C50" (at 0 -4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
+ (property "Value" "100u/35V" (at 0 4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
+ (attr smd)
+ (fp_rect (start -4.4 -3.6) (end 4.4 3.6) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
+(fp_line (start -3.3 -2.3) (end -2.3 -3.3) (stroke (width 0.1) (type solid)) (layer "F.Fab"))
+(fp_line (start -2.3 -3.3) (end 3.3 -3.3) (stroke (width 0.1) (type solid)) (layer "F.Fab"))
+(fp_line (start 3.3 -3.3) (end 3.3 3.3) (stroke (width 0.1) (type solid)) (layer "F.Fab"))
+(fp_line (start 3.3 3.3) (end -2.3 3.3) (stroke (width 0.1) (type solid)) (layer "F.Fab"))
+(fp_line (start -2.3 3.3) (end -3.3 2.3) (stroke (width 0.1) (type solid)) (layer "F.Fab"))
+(fp_line (start -3.3 2.3) (end -3.3 -2.3) (stroke (width 0.1) (type solid)) (layer "F.Fab"))
+(fp_line (start -2.3 -3.45) (end 3.45 -3.45) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))
+(fp_line (start -2.3 3.45) (end 3.45 3.45) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))
+(fp_circle (center -3.8 -2.8) (end -3.5999999999999996 -2.8) (stroke (width 0.12) (type solid)) (fill solid) (layer "F.SilkS"))
+(pad "1" smd roundrect (at -2.5 0) (size 3.2 1.6) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.15) (net 105 "V5M"))
+(pad "2" smd roundrect (at 2.5 0) (size 3.2 1.6) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.15) (net 51 "GND"))
+
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "70afbfe3-619a-5699-aa21-e9d64318198b") (at 35.95 45.23 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "70afbfe3-619a-5699-aa21-e9d64318198b") (at 39.95 45.23 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -4892,7 +4212,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "c3ff2f76-06e5-5cf5-8c5c-4a8ce88c8bfc") (at 39.95 45.23 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "c3ff2f76-06e5-5cf5-8c5c-4a8ce88c8bfc") (at 53.45 45.73 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -5046,7 +4366,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "073bc40d-0455-5bf0-8bad-ac04e6f8ee9b") (at 69.45 45.73 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "073bc40d-0455-5bf0-8bad-ac04e6f8ee9b") (at 68.45 45.73 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -5200,7 +4520,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "f13436c7-e01d-5026-9b37-c58e2324ce67") (at 73.45 45.73 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "f13436c7-e01d-5026-9b37-c58e2324ce67") (at 72.45 45.73 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -5354,7 +4674,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "71c45d44-9da8-5d07-b4b4-f9c229615d5a") (at 2.95 46.23 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "71c45d44-9da8-5d07-b4b4-f9c229615d5a") (at 76.45 45.73 0.0)
   (property "LCSC" "C15850" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -5508,7 +4828,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "b3a59275-a679-58f1-b71d-ac0b4298fac1") (at 43.95 46.23 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "b3a59275-a679-58f1-b71d-ac0b4298fac1") (at 2.95 46.23 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -5662,7 +4982,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "61c455c6-dbfb-5e37-ba4f-26dfd1f0e78f") (at 47.95 46.23 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "61c455c6-dbfb-5e37-ba4f-26dfd1f0e78f") (at 43.95 46.23 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -5816,7 +5136,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "3491a052-a25f-566a-8fdd-139bdc7d261a") (at 51.95 46.23 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "3491a052-a25f-566a-8fdd-139bdc7d261a") (at 47.95 46.23 0.0)
   (property "LCSC" "C15850" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -5970,7 +5290,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "27f2e1c7-4818-583e-8175-af457321c753") (at 64.95 46.23 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "27f2e1c7-4818-583e-8175-af457321c753") (at 6.95 47.73 0.0)
   (property "LCSC" "C28323" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -6124,7 +5444,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "a1c97f30-4372-55dc-a3d7-330a693a067b") (at 6.95 47.73 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "a1c97f30-4372-55dc-a3d7-330a693a067b") (at 10.95 47.73 0.0)
   (property "LCSC" "C1808" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -6278,7 +5598,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "f3254516-766a-5cd8-bd8b-bd04ac891826") (at 10.95 47.73 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "f3254516-766a-5cd8-bd8b-bd04ac891826") (at 25.95 47.73 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -6432,7 +5752,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "4e8dcbc0-1407-553b-97cb-ebbaa31edc90") (at 25.95 47.73 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "4e8dcbc0-1407-553b-97cb-ebbaa31edc90") (at 29.95 47.73 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -6586,7 +5906,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "fe535e42-6aea-58bb-ae11-ef8deee1c17d") (at 29.95 47.73 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "fe535e42-6aea-58bb-ae11-ef8deee1c17d") (at 33.95 47.73 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -6740,7 +6060,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "294ecf3b-6059-54c0-a5bc-b0f6a54e7eea") (at 33.95 47.73 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "294ecf3b-6059-54c0-a5bc-b0f6a54e7eea") (at 37.95 47.73 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -6894,7 +6214,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "2429a51d-b235-514d-8dae-1663c6ede057") (at 37.95 47.73 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "2429a51d-b235-514d-8dae-1663c6ede057") (at 51.95 48.23 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -7048,7 +6368,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "042c11ef-408a-5d67-ac1a-3f80f06de48d") (at 68.95 48.23 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "042c11ef-408a-5d67-ac1a-3f80f06de48d") (at 65.95 48.23 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -7202,7 +6522,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "4abbed37-21f7-55bf-9b42-b005aadf050e") (at 72.95 48.23 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "4abbed37-21f7-55bf-9b42-b005aadf050e") (at 69.95 48.23 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -7356,7 +6676,7 @@
 	)
 
 )
-(footprint "RM27:LED_0805_2012Metric" (layer "F.Cu") (uuid "86a356df-a2b0-5020-aca3-24c193a81e6e") (at 76.93 48.20 0.0)
+(footprint "RM27:LED_0805_2012Metric" (layer "F.Cu") (uuid "86a356df-a2b0-5020-aca3-24c193a81e6e") (at 73.93 48.20 0.0)
   (property "LCSC" "C84256" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -7794,7 +7114,7 @@
 	)
 
 )
-(footprint "RM27:D_SMB" (layer "F.Cu") (uuid "272baeb6-7e72-570b-9bfb-fa14b6b9bbcb") (at 58.90 32.50 0.0)
+(footprint "RM27:D_SMB" (layer "F.Cu") (uuid "272baeb6-7e72-570b-9bfb-fa14b6b9bbcb") (at 58.90 32.00 0.0)
   (property "LCSC" "C135042" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "pcbnew")
@@ -13560,7 +12880,7 @@
 	)
 
 )
-(footprint "RM27:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical" (layer "F.Cu") (uuid "e8a04121-8974-5f1c-89af-9bead3e9f60a") (at 69.20 24.45 0.0)
+(footprint "RM27:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical" (layer "F.Cu") (uuid "e8a04121-8974-5f1c-89af-9bead3e9f60a") (at 68.70 24.45 0.0)
   (property "LCSC" "C131334" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -14028,7 +13348,7 @@
 	)
 
 )
-(footprint "RM27:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical" (layer "F.Cu") (uuid "541d8eac-495b-52dd-a834-9ee81c2ad5ae") (at 13.70 25.95 0.0)
+(footprint "RM27:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical" (layer "F.Cu") (uuid "541d8eac-495b-52dd-a834-9ee81c2ad5ae") (at 13.20 25.95 0.0)
   (property "LCSC" "C131334" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -14496,7 +13816,7 @@
 	)
 
 )
-(footprint "RM27:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical" (layer "F.Cu") (uuid "4cf53b61-4312-5992-8e9e-4273ddc020fa") (at 69.20 30.45 0.0)
+(footprint "RM27:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical" (layer "F.Cu") (uuid "4cf53b61-4312-5992-8e9e-4273ddc020fa") (at 68.70 30.45 0.0)
   (property "LCSC" "C131334" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -16477,7 +15797,7 @@
 	)
 
 )
-(footprint "RM27:RM_MHCI06030" (layer "F.Cu") (uuid "b49742c7-cd04-5321-98a5-a5a4bf654ace") (at 61.75 25.90 0.0)
+(footprint "RM27:RM_MHCI06030" (layer "F.Cu") (uuid "b49742c7-cd04-5321-98a5-a5a4bf654ace") (at 5.75 23.90 0.0)
   (property "LCSC" "C108296" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
  (version 20241229) (generator "rm27") (layer "F.Cu")
  (descr "C108296 MHCI06030-6R8M-R8. LCSC symbol pads, 6.00 centers. Check physical samples before fab.")
@@ -17444,7 +16764,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "be85efd2-de84-5898-b12d-e3776dd0abfe") (at 49.93 48.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "be85efd2-de84-5898-b12d-e3776dd0abfe") (at 6.93 50.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -17598,7 +16918,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "a8b70550-9649-5154-9b7f-16079e8f82e0") (at 53.93 48.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "a8b70550-9649-5154-9b7f-16079e8f82e0") (at 10.93 50.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -17752,7 +17072,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "64dbc229-5539-564b-bcb6-6ad7d8b80652") (at 6.93 50.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "64dbc229-5539-564b-bcb6-6ad7d8b80652") (at 25.93 50.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -17906,7 +17226,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "24e1f16f-658a-551d-8817-9fab1f457834") (at 10.93 50.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "24e1f16f-658a-551d-8817-9fab1f457834") (at 29.93 50.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -18060,7 +17380,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "a2e349c2-2177-54e2-9799-97abd6c35525") (at 25.93 50.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "a2e349c2-2177-54e2-9799-97abd6c35525") (at 33.93 50.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -18214,7 +17534,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "ea0f6cbb-02d9-5817-922c-6a1a8a4bbd80") (at 29.93 50.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "ea0f6cbb-02d9-5817-922c-6a1a8a4bbd80") (at 37.93 50.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -18368,7 +17688,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "8a24f198-f596-5eac-a1c1-e22f65f4f952") (at 33.93 50.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "8a24f198-f596-5eac-a1c1-e22f65f4f952") (at 49.93 50.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -18522,7 +17842,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "a755bafa-6fcd-56d1-926c-a92d744bbfe0") (at 37.93 50.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "a755bafa-6fcd-56d1-926c-a92d744bbfe0") (at 53.93 50.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -19600,7 +18920,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "14688c52-77cb-5b21-b371-6f8827849ea4") (at 49.93 51.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "14688c52-77cb-5b21-b371-6f8827849ea4") (at 6.93 52.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -19754,7 +19074,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "38402e0c-c21d-56d6-a072-1d774bc94dc7") (at 53.93 51.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "38402e0c-c21d-56d6-a072-1d774bc94dc7") (at 10.93 52.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -19908,7 +19228,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "25e1552a-760c-5466-958a-54256a2bfb67") (at 6.93 52.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "25e1552a-760c-5466-958a-54256a2bfb67") (at 25.93 52.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -20062,7 +19382,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "151dc2d6-0d7d-5e6a-a314-f50266fd054b") (at 10.93 52.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "151dc2d6-0d7d-5e6a-a314-f50266fd054b") (at 29.93 52.70 0.0)
   (property "LCSC" "C17604" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -20216,7 +19536,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "42ecf0f9-cb55-5003-8a7c-b0b6f7f6d0ee") (at 25.93 52.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "42ecf0f9-cb55-5003-8a7c-b0b6f7f6d0ee") (at 33.93 52.70 0.0)
   (property "LCSC" "C17604" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -20370,7 +19690,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "8ca201b2-5d77-5d71-bfd1-88f400cd5926") (at 29.93 52.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "8ca201b2-5d77-5d71-bfd1-88f400cd5926") (at 37.93 52.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -20524,7 +19844,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "3086300c-0fba-5add-8cef-fd20b53d29b2") (at 33.93 52.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "3086300c-0fba-5add-8cef-fd20b53d29b2") (at 49.93 53.20 0.0)
   (property "LCSC" "C17819" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -20832,8 +20152,8 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "74aedd61-3599-594c-bca1-24a0b4a8fd9d") (at 37.93 52.70 0.0)
-  (property "LCSC" "C149504" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "74aedd61-3599-594c-bca1-24a0b4a8fd9d") (at 53.93 53.20 0.0)
+  (property "LCSC" "C17819" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
 	(layer "F.Cu")
@@ -20849,7 +20169,7 @@
 			)
 		)
 	)
-	(property "Value" "100k"
+	(property "Value" "75k"
 		(at 0 1.65 0)
 		(layer "F.Fab")
 		(effects
@@ -21756,7 +21076,161 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "1d09b92b-d037-5a99-9272-6fb25d3cdb37") (at 41.93 53.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "32cb2ba6-5630-55e2-a212-bccea17eab17") (at 41.93 53.70 0.0)
+  (property "LCSC" "C17560" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(version 20241229)
+	(generator "kicad-footprint-generator")
+	(layer "F.Cu")
+	(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
+	(tags "resistor")
+	(property "Reference" "R28"
+		(at 0 -1.65 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "22k"
+		(at 0 1.65 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -0.227064 -0.735)
+		(end 0.227064 -0.735)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -0.227064 0.735)
+		(end 0.227064 0.735)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -1.68 -0.95)
+		(end 1.68 -0.95)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -1.68 0.95)
+		(end -1.68 -0.95)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 1.68 -0.95)
+		(end 1.68 0.95)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 1.68 0.95)
+		(end -1.68 0.95)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -1 -0.625)
+		(end 1 -0.625)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -1 0.625)
+		(end -1 -0.625)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 1 -0.625)
+		(end 1 0.625)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 1 0.625)
+		(end -1 0.625)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.08)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -0.9125 0)
+		(size 1.025 1.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.243902)
+	 (net 33 "EN"))
+	(pad "2" smd roundrect
+		(at 0.9125 0)
+		(size 1.025 1.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.243902)
+	 (net 51 "GND"))
+	(embedded_fonts no)
+	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+
+)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "1d09b92b-d037-5a99-9272-6fb25d3cdb37") (at 45.93 53.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -21910,7 +21384,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "0e294048-294c-5d10-9dbf-da855fb296ce") (at 45.93 53.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "0e294048-294c-5d10-9dbf-da855fb296ce") (at 6.93 55.20 0.0)
   (property "LCSC" "C17713" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -22064,7 +21538,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "bf7fcf65-c294-55b4-98d7-9cde9c91b4be") (at 49.93 53.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "bf7fcf65-c294-55b4-98d7-9cde9c91b4be") (at 10.93 55.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -22218,7 +21692,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "6e45c533-3c22-5349-b6f7-6f92541bb862") (at 53.93 53.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "6e45c533-3c22-5349-b6f7-6f92541bb862") (at 18.93 55.20 0.0)
   (property "LCSC" "C17713" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -22372,7 +21846,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "4acb0883-1b5f-5eb7-8e21-b8ca570c820b") (at 6.93 55.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "4acb0883-1b5f-5eb7-8e21-b8ca570c820b") (at 22.93 55.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -22526,7 +22000,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "a2035e0d-6b1a-5c0a-9c5f-64866c47bccd") (at 10.93 55.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "a2035e0d-6b1a-5c0a-9c5f-64866c47bccd") (at 26.93 55.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -22680,7 +22154,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "1d71963e-7a68-5048-937d-2dc2bdc59043") (at 18.93 55.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "1d71963e-7a68-5048-937d-2dc2bdc59043") (at 30.93 55.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -22834,7 +22308,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "67207d85-4226-5f9a-b00a-8ffbd8be3158") (at 22.93 55.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "67207d85-4226-5f9a-b00a-8ffbd8be3158") (at 34.93 55.20 0.0)
   (property "LCSC" "C17513" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -22988,7 +22462,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "dd0875ed-f410-5e16-956f-49c0947ddcb6") (at 26.93 55.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "dd0875ed-f410-5e16-956f-49c0947ddcb6") (at 57.93 55.20 0.0)
   (property "LCSC" "C17630" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -23142,7 +22616,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "5be5690c-97bb-582f-b2a0-b3b69855ed8a") (at 30.93 55.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "5be5690c-97bb-582f-b2a0-b3b69855ed8a") (at 49.93 55.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -23296,7 +22770,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "6dcb9a77-f02c-5a02-848e-53ae14fa400d") (at 34.93 55.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "6dcb9a77-f02c-5a02-848e-53ae14fa400d") (at 53.93 55.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -23450,7 +22924,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "4fb5b7fa-0130-5bba-baf9-1073b210345d") (at 57.93 55.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "4fb5b7fa-0130-5bba-baf9-1073b210345d") (at 61.93 55.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -23604,7 +23078,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "8262bcad-98a8-562e-bb3c-b73677fbae8d") (at 61.93 55.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "8262bcad-98a8-562e-bb3c-b73677fbae8d") (at 65.93 55.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -23758,7 +23232,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "1d132f2e-c53b-5ec5-a5bd-6a920988ca3d") (at 65.93 55.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "1d132f2e-c53b-5ec5-a5bd-6a920988ca3d") (at 69.93 55.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -23912,7 +23386,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "8706d47a-13d4-53ab-bf2a-f02d0242bf45") (at 69.93 55.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "8706d47a-13d4-53ab-bf2a-f02d0242bf45") (at 73.93 55.70 0.0)
   (property "LCSC" "C149504" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -24066,7 +23540,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "bdc2c8ff-cc94-557e-8b63-9b46731639a4") (at 73.93 55.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "bdc2c8ff-cc94-557e-8b63-9b46731639a4") (at 2.93 56.20 0.0)
   (property "LCSC" "C17408" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -24220,7 +23694,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "3b8448c2-3cae-579a-a573-59efe7ae043c") (at 2.93 56.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "3b8448c2-3cae-579a-a573-59efe7ae043c") (at 14.93 56.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -24374,7 +23848,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "97115d05-bc92-5454-adbb-49a176601c63") (at 14.93 56.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "97115d05-bc92-5454-adbb-49a176601c63") (at 38.93 56.20 0.0)
   (property "LCSC" "C17513" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -24528,7 +24002,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "4f71e0bf-ac1b-5bbd-9c61-5f18466489bf") (at 38.93 56.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "4f71e0bf-ac1b-5bbd-9c61-5f18466489bf") (at 42.93 56.20 0.0)
   (property "LCSC" "C17604" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -24682,7 +24156,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "ae9c3178-3ff3-550c-9d93-44416ef24a88") (at 42.93 56.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "ae9c3178-3ff3-550c-9d93-44416ef24a88") (at 6.93 57.70 0.0)
   (property "LCSC" "C17520" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -24836,7 +24310,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "e3972a31-ea89-5f22-a95d-60b0273434af") (at 46.93 56.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "e3972a31-ea89-5f22-a95d-60b0273434af") (at 10.93 57.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -24990,7 +24464,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "85b52bb8-a0bd-52a9-8305-ef90648d6f54") (at 50.93 56.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "85b52bb8-a0bd-52a9-8305-ef90648d6f54") (at 18.93 57.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -25144,7 +24618,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "8fa30215-f3a2-51e1-b4a2-b02093e985e2") (at 6.93 57.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "8fa30215-f3a2-51e1-b4a2-b02093e985e2") (at 22.93 57.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -25298,7 +24772,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "b71cf714-ed86-588a-aca2-5641a8b30e76") (at 10.93 57.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "b71cf714-ed86-588a-aca2-5641a8b30e76") (at 26.93 57.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -25452,7 +24926,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "18e89ba5-211c-5d3d-b363-2a7bcb6bfd0b") (at 18.93 57.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "18e89ba5-211c-5d3d-b363-2a7bcb6bfd0b") (at 30.93 57.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -25606,7 +25080,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "c8f400e3-ccd0-5c76-b944-8dbb4250e5a0") (at 22.93 57.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "c8f400e3-ccd0-5c76-b944-8dbb4250e5a0") (at 34.93 57.70 0.0)
   (property "LCSC" "C17557" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -25760,7 +25234,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "e3e6ec58-e4af-509f-bf2c-d1d517e5fc5b") (at 26.93 57.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "e3e6ec58-e4af-509f-bf2c-d1d517e5fc5b") (at 57.93 57.70 0.0)
   (property "LCSC" "C17557" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -25914,7 +25388,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "6b228691-e7b8-507d-9848-4a3781cdf213") (at 30.93 57.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "6b228691-e7b8-507d-9848-4a3781cdf213") (at 62.20 2.93 90.0)
   (property "LCSC" "C17557" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -26068,7 +25542,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "b91b9dd4-85c8-5ec3-ad1e-2b074d9fda35") (at 34.93 57.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "b91b9dd4-85c8-5ec3-ad1e-2b074d9fda35") (at 54.70 8.43 90.0)
   (property "LCSC" "C17557" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -26222,7 +25696,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "d809a859-4833-5478-b851-e6fce0e8aae4") (at 54.93 57.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "d809a859-4833-5478-b851-e6fce0e8aae4") (at 76.70 10.43 90.0)
   (property "LCSC" "C17604" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -26376,7 +25850,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "b5665daf-db2a-5fe8-9a1f-b4a97f47c29e") (at 62.20 2.93 90.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "b5665daf-db2a-5fe8-9a1f-b4a97f47c29e") (at 38.70 17.43 90.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -26530,7 +26004,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "eb5d7806-6a86-5430-9a6b-1149847c1108") (at 54.70 8.43 90.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "eb5d7806-6a86-5430-9a6b-1149847c1108") (at 31.20 23.93 90.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -26684,7 +26158,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "f580eebf-0e7c-5846-b636-106b689fcd69") (at 76.70 10.43 90.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "f580eebf-0e7c-5846-b636-106b689fcd69") (at 64.20 31.43 90.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -26838,7 +26312,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "a3b2773d-4f5b-5ce7-903e-8063e02bfa32") (at 38.70 17.43 90.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "a3b2773d-4f5b-5ce7-903e-8063e02bfa32") (at 76.70 39.93 90.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -27300,7 +26774,7 @@
 	)
 
 )
-(footprint "RM27:R_2512_6332Metric" (layer "F.Cu") (uuid "85059dc9-3e0e-51b7-9cd2-75e1d22d79da") (at 59.08 37.18 0.0)
+(footprint "RM27:R_2512_6332Metric" (layer "F.Cu") (uuid "85059dc9-3e0e-51b7-9cd2-75e1d22d79da") (at 59.08 36.68 0.0)
   (property "LCSC" "C35218" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -27454,7 +26928,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "df1ab7c6-3460-548c-acae-190618423047") (at 31.70 23.93 90.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "df1ab7c6-3460-548c-acae-190618423047") (at 14.20 48.43 90.0)
   (property "LCSC" "C17713" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -27608,7 +27082,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "555f9282-662e-543f-969f-c1122f54d87e") (at 64.20 31.93 90.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "555f9282-662e-543f-969f-c1122f54d87e") (at 77.20 48.93 90.0)
   (property "LCSC" "C17673" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -27762,7 +27236,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "96000a4b-22e6-5c8d-aec3-44f086b6d9a8") (at 76.70 39.93 90.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "96000a4b-22e6-5c8d-aec3-44f086b6d9a8") (at 77.20 52.93 90.0)
   (property "LCSC" "C17673" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -27916,7 +27390,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "8aa7494f-72eb-5699-a389-93c3b84990a0") (at 76.70 43.93 90.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "8aa7494f-72eb-5699-a389-93c3b84990a0") (at 46.20 56.93 90.0)
   (property "LCSC" "C17673" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -28070,7 +27544,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "2beacec9-5781-5c67-8bde-de892c398e7b") (at 14.20 48.43 90.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "2beacec9-5781-5c67-8bde-de892c398e7b") (at 77.20 56.93 90.0)
   (property "LCSC" "C17673" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -28224,32 +27698,32 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "cc432d7f-249b-510f-b23f-b5e890c6aba7") (at 77.20 51.43 90.0)
+(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "cc432d7f-249b-510f-b23f-b5e890c6aba7") (at 16.93 2.20 0.0)
   (property "LCSC" "C17673" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
-	(layer "F.Cu")
+	(layer "B.Cu")
 	(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 	(tags "resistor")
 	(property "Reference" "R74"
 		(at 0 -1.65 0)
-		(layer "F.Fab")
+		(layer "B.Fab")
 		(effects
 			(font
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Value" "4k7"
 		(at 0 1.65 0)
-		(layer "F.Fab")
+		(layer "B.Fab")
 		(effects
 			(font
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(attr smd)
 	(fp_line
@@ -28259,7 +27733,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "B.SilkS")
 	)
 	(fp_line
 		(start -0.227064 0.735)
@@ -28268,7 +27742,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "B.SilkS")
 	)
 	(fp_line
 		(start -1.68 -0.95)
@@ -28277,7 +27751,7 @@
 			(width 0.05)
 			(type solid)
 		)
-		(layer "F.CrtYd")
+		(layer "B.CrtYd")
 	)
 	(fp_line
 		(start -1.68 0.95)
@@ -28286,7 +27760,7 @@
 			(width 0.05)
 			(type solid)
 		)
-		(layer "F.CrtYd")
+		(layer "B.CrtYd")
 	)
 	(fp_line
 		(start 1.68 -0.95)
@@ -28295,7 +27769,7 @@
 			(width 0.05)
 			(type solid)
 		)
-		(layer "F.CrtYd")
+		(layer "B.CrtYd")
 	)
 	(fp_line
 		(start 1.68 0.95)
@@ -28304,7 +27778,7 @@
 			(width 0.05)
 			(type solid)
 		)
-		(layer "F.CrtYd")
+		(layer "B.CrtYd")
 	)
 	(fp_line
 		(start -1 -0.625)
@@ -28313,7 +27787,7 @@
 			(width 0.1)
 			(type solid)
 		)
-		(layer "F.Fab")
+		(layer "B.Fab")
 	)
 	(fp_line
 		(start -1 0.625)
@@ -28322,7 +27796,7 @@
 			(width 0.1)
 			(type solid)
 		)
-		(layer "F.Fab")
+		(layer "B.Fab")
 	)
 	(fp_line
 		(start 1 -0.625)
@@ -28331,7 +27805,7 @@
 			(width 0.1)
 			(type solid)
 		)
-		(layer "F.Fab")
+		(layer "B.Fab")
 	)
 	(fp_line
 		(start 1 0.625)
@@ -28340,28 +27814,28 @@
 			(width 0.1)
 			(type solid)
 		)
-		(layer "F.Fab")
+		(layer "B.Fab")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
-		(layer "F.Fab")
+		(layer "B.Fab")
 		(effects
 			(font
 				(size 0.5 0.5)
 				(thickness 0.08)
 			)
-		)
+		 (justify mirror))
 	)
 	(pad "1" smd roundrect
 		(at -0.9125 0)
 		(size 1.025 1.4)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.243902)
 	 (net 104 "V5L"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.243902)
 	 (net 80 "RL_AI"))
 	(embedded_fonts no)
@@ -28378,32 +27852,32 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "01163eb6-2865-5b1b-915d-4d6ee5815772") (at 77.20 55.43 90.0)
+(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "01163eb6-2865-5b1b-915d-4d6ee5815772") (at 20.93 2.20 0.0)
   (property "LCSC" "C17673" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
-	(layer "F.Cu")
+	(layer "B.Cu")
 	(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 	(tags "resistor")
 	(property "Reference" "R75"
 		(at 0 -1.65 0)
-		(layer "F.Fab")
+		(layer "B.Fab")
 		(effects
 			(font
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Value" "4k7"
 		(at 0 1.65 0)
-		(layer "F.Fab")
+		(layer "B.Fab")
 		(effects
 			(font
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(attr smd)
 	(fp_line
@@ -28413,7 +27887,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "B.SilkS")
 	)
 	(fp_line
 		(start -0.227064 0.735)
@@ -28422,7 +27896,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "B.SilkS")
 	)
 	(fp_line
 		(start -1.68 -0.95)
@@ -28431,7 +27905,7 @@
 			(width 0.05)
 			(type solid)
 		)
-		(layer "F.CrtYd")
+		(layer "B.CrtYd")
 	)
 	(fp_line
 		(start -1.68 0.95)
@@ -28440,7 +27914,7 @@
 			(width 0.05)
 			(type solid)
 		)
-		(layer "F.CrtYd")
+		(layer "B.CrtYd")
 	)
 	(fp_line
 		(start 1.68 -0.95)
@@ -28449,7 +27923,7 @@
 			(width 0.05)
 			(type solid)
 		)
-		(layer "F.CrtYd")
+		(layer "B.CrtYd")
 	)
 	(fp_line
 		(start 1.68 0.95)
@@ -28458,7 +27932,7 @@
 			(width 0.05)
 			(type solid)
 		)
-		(layer "F.CrtYd")
+		(layer "B.CrtYd")
 	)
 	(fp_line
 		(start -1 -0.625)
@@ -28467,7 +27941,7 @@
 			(width 0.1)
 			(type solid)
 		)
-		(layer "F.Fab")
+		(layer "B.Fab")
 	)
 	(fp_line
 		(start -1 0.625)
@@ -28476,7 +27950,7 @@
 			(width 0.1)
 			(type solid)
 		)
-		(layer "F.Fab")
+		(layer "B.Fab")
 	)
 	(fp_line
 		(start 1 -0.625)
@@ -28485,7 +27959,7 @@
 			(width 0.1)
 			(type solid)
 		)
-		(layer "F.Fab")
+		(layer "B.Fab")
 	)
 	(fp_line
 		(start 1 0.625)
@@ -28494,28 +27968,28 @@
 			(width 0.1)
 			(type solid)
 		)
-		(layer "F.Fab")
+		(layer "B.Fab")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
-		(layer "F.Fab")
+		(layer "B.Fab")
 		(effects
 			(font
 				(size 0.5 0.5)
 				(thickness 0.08)
 			)
-		)
+		 (justify mirror))
 	)
 	(pad "1" smd roundrect
 		(at -0.9125 0)
 		(size 1.025 1.4)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.243902)
 	 (net 104 "V5L"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "B.Cu" "B.Mask" "B.Paste")
 		(roundrect_rratio 0.243902)
 	 (net 82 "RL_BI"))
 	(embedded_fonts no)
@@ -28532,7 +28006,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "040bf8ef-b21f-5945-b911-00c6d5dbc88e") (at 16.93 2.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "040bf8ef-b21f-5945-b911-00c6d5dbc88e") (at 76.93 2.20 0.0)
   (property "LCSC" "C17673" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -28686,7 +28160,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "62b49bab-f29c-523e-87ee-f55fcd7b20e8") (at 20.93 2.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "62b49bab-f29c-523e-87ee-f55fcd7b20e8") (at 16.93 4.70 0.0)
   (property "LCSC" "C17673" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -28840,7 +28314,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "4c79536d-be47-54ff-81cc-0dc025d8b560") (at 76.93 2.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "4c79536d-be47-54ff-81cc-0dc025d8b560") (at 20.93 4.70 0.0)
   (property "LCSC" "C17673" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -28994,7 +28468,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "d7991a8f-ebd0-5066-9c24-55068393beb8") (at 16.93 4.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "d7991a8f-ebd0-5066-9c24-55068393beb8") (at 76.93 4.70 0.0)
   (property "LCSC" "C17673" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -29148,7 +28622,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "07a8a3bc-e1e3-599f-8f04-974ec4b86519") (at 20.93 4.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "07a8a3bc-e1e3-599f-8f04-974ec4b86519") (at 55.43 5.20 0.0)
   (property "LCSC" "C17604" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -29302,7 +28776,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "72ac8395-d3e0-546c-92e8-95edd8b2e9a4") (at 76.93 4.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "72ac8395-d3e0-546c-92e8-95edd8b2e9a4") (at 76.93 7.20 0.0)
   (property "LCSC" "C17604" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -29456,7 +28930,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "96376716-1522-52eb-9221-5ef4053858aa") (at 55.43 5.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "96376716-1522-52eb-9221-5ef4053858aa") (at 2.93 9.20 0.0)
   (property "LCSC" "C17604" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -29610,7 +29084,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "1a137963-7db7-5bd9-99ab-f77d3fbcd2a2") (at 76.93 7.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "1a137963-7db7-5bd9-99ab-f77d3fbcd2a2") (at 6.93 9.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -29764,7 +29238,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "caf76292-0d9c-566a-920e-667e1671e304") (at 2.93 9.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "caf76292-0d9c-566a-920e-667e1671e304") (at 10.93 9.20 0.0)
   (property "LCSC" "C17798" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -29918,7 +29392,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "0d5e8d29-7ac1-5d65-a2f9-3810b7b3e6d2") (at 6.93 9.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "0d5e8d29-7ac1-5d65-a2f9-3810b7b3e6d2") (at 42.43 9.20 0.0)
   (property "LCSC" "C17798" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -30072,7 +29546,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "133bdb0d-48cd-5e9c-991f-960247ff5d12") (at 10.93 9.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "133bdb0d-48cd-5e9c-991f-960247ff5d12") (at 2.93 11.70 0.0)
   (property "LCSC" "C17673" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -30226,7 +29700,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "28598a65-7c50-5a49-bec4-3d56480f925a") (at 42.43 9.20 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "28598a65-7c50-5a49-bec4-3d56480f925a") (at 6.93 11.70 0.0)
   (property "LCSC" "C17630" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -30380,7 +29854,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "4cc88523-7e7a-5464-9deb-a6df6c7e034b") (at 2.93 11.70 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "B.Cu") (uuid "4cc88523-7e7a-5464-9deb-a6df6c7e034b") (at 10.93 11.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -30730,7 +30204,7 @@
 	(embedded_fonts no)
 
 )
-(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "F.Cu") (uuid "49727966-2e2e-54cf-be63-5324d2b09c83") (at 17.25 21.25 0.0)
+(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "F.Cu") (uuid "49727966-2e2e-54cf-be63-5324d2b09c83") (at 16.75 21.25 0.0)
 	(version 20241229)
 	(generator "pcbnew")
 	(generator_version "9.0")
@@ -30828,7 +30302,7 @@
 	(embedded_fonts no)
 
 )
-(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "F.Cu") (uuid "5ab90833-9059-5038-8b68-86067bb06a1e") (at 31.75 27.25 0.0)
+(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "F.Cu") (uuid "5ab90833-9059-5038-8b68-86067bb06a1e") (at 31.25 27.25 0.0)
 	(version 20241229)
 	(generator "pcbnew")
 	(generator_version "9.0")
@@ -31024,7 +30498,7 @@
 	(embedded_fonts no)
 
 )
-(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "F.Cu") (uuid "dff685c6-55ae-5eaf-8953-a6757e286c57") (at 60.75 40.75 0.0)
+(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "F.Cu") (uuid "dff685c6-55ae-5eaf-8953-a6757e286c57") (at 60.75 40.25 0.0)
 	(version 20241229)
 	(generator "pcbnew")
 	(generator_version "9.0")
@@ -31122,7 +30596,7 @@
 	(embedded_fonts no)
 
 )
-(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "F.Cu") (uuid "c8b7039d-0357-5ade-903c-04194629f03c") (at 55.25 46.25 0.0)
+(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "F.Cu") (uuid "c8b7039d-0357-5ade-903c-04194629f03c") (at 76.75 43.25 0.0)
 	(version 20241229)
 	(generator "pcbnew")
 	(generator_version "9.0")
@@ -31220,39 +30694,39 @@
 	(embedded_fonts no)
 
 )
-(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "F.Cu") (uuid "7086e9be-347b-5c26-a36f-163148fc01de") (at 58.25 57.75 0.0)
+(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "B.Cu") (uuid "7086e9be-347b-5c26-a36f-163148fc01de") (at 62.25 2.25 0.0)
 	(version 20241229)
 	(generator "pcbnew")
 	(generator_version "9.0")
-	(layer "F.Cu")
+	(layer "B.Cu")
 	(descr "SMD pad as test Point, diameter 1.0mm")
 	(tags "test point SMD pad")
 	(property "Reference" "TP5"
 		(at 0 -1.448 0)
-		(layer "F.Fab")
+		(layer "B.Fab")
 		(uuid "ed08342a-eaee-43e9-b96e-1dd00b47763e")
 		(effects
 			(font
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Value" "TP"
 		(at 0 1.55 0)
-		(layer "F.Fab")
+		(layer "B.Fab")
 		(uuid "a41410ba-6764-40d3-8271-3889cd1f68dc")
 		(effects
 			(font
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Datasheet" ""
 		(at 0 0 0)
 		(unlocked yes)
-		(layer "F.Fab")
+		(layer "B.Fab")
 		(hide yes)
 		(uuid "bbd00a64-0ad7-4134-9e20-451eedc76ac1")
 		(effects
@@ -31260,12 +30734,12 @@
 				(size 1.27 1.27)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(property "Description" ""
 		(at 0 0 0)
 		(unlocked yes)
-		(layer "F.Fab")
+		(layer "B.Fab")
 		(hide yes)
 		(uuid "a133e317-3bd7-4ca7-93e3-03b03f97dc95")
 		(effects
@@ -31273,7 +30747,7 @@
 				(size 1.27 1.27)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(attr exclude_from_pos_files exclude_from_bom)
 	(fp_circle
@@ -31284,7 +30758,7 @@
 			(type solid)
 		)
 		(fill no)
-		(layer "F.SilkS")
+		(layer "B.SilkS")
 		(uuid "232e49b3-175c-43f1-906b-a67d81adeac2")
 	)
 	(fp_circle
@@ -31295,30 +30769,30 @@
 			(type solid)
 		)
 		(fill no)
-		(layer "F.CrtYd")
+		(layer "B.CrtYd")
 		(uuid "f02f025d-d308-4e0d-bc6c-e230724bf915")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 -1.45 0)
-		(layer "F.Fab")
+		(layer "B.Fab")
 		(uuid "ecb9d95d-c3e5-4a80-b7be-d742b8cad331")
 		(effects
 			(font
 				(size 1 1)
 				(thickness 0.15)
 			)
-		)
+		 (justify mirror))
 	)
 	(pad "1" smd circle
 		(at 0 0)
 		(size 1 1)
-		(layers "F.Cu" "F.Mask")
+		(layers "B.Cu" "B.Mask")
 		(uuid "bab732e9-e79a-410d-8a2b-e7d9e8d299bb")
 	 (net 9 "BAT_ADC"))
 	(embedded_fonts no)
 
 )
-(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "B.Cu") (uuid "a7c10fc4-0076-57e6-8015-83c8d245b557") (at 62.25 2.25 0.0)
+(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "B.Cu") (uuid "a7c10fc4-0076-57e6-8015-83c8d245b557") (at 62.25 4.75 0.0)
 	(version 20241229)
 	(generator "pcbnew")
 	(generator_version "9.0")
@@ -31416,7 +30890,7 @@
 	(embedded_fonts no)
 
 )
-(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "B.Cu") (uuid "7ffaa356-62b3-5b17-92f4-bf36d9d5cf24") (at 62.25 4.75 0.0)
+(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "B.Cu") (uuid "7ffaa356-62b3-5b17-92f4-bf36d9d5cf24") (at 54.75 7.75 0.0)
 	(version 20241229)
 	(generator "pcbnew")
 	(generator_version "9.0")
@@ -31514,7 +30988,7 @@
 	(embedded_fonts no)
 
 )
-(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "B.Cu") (uuid "75e908e0-361d-5e2a-80f5-820f20e38b7a") (at 54.75 7.75 0.0)
+(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "B.Cu") (uuid "75e908e0-361d-5e2a-80f5-820f20e38b7a") (at 14.25 9.25 0.0)
 	(version 20241229)
 	(generator "pcbnew")
 	(generator_version "9.0")
@@ -31612,7 +31086,7 @@
 	(embedded_fonts no)
 
 )
-(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "B.Cu") (uuid "eef64d76-df55-5640-b1b6-9fbdfa6ee6dc") (at 14.25 9.25 0.0)
+(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "B.Cu") (uuid "eef64d76-df55-5640-b1b6-9fbdfa6ee6dc") (at 76.75 9.75 0.0)
 	(version 20241229)
 	(generator "pcbnew")
 	(generator_version "9.0")
@@ -32456,7 +31930,7 @@
 	)
 
 )
-(footprint "RM27:VSSOP-8_2.3x2mm_P0.5mm" (layer "F.Cu") (uuid "e4fe8c5a-93f1-5762-b476-41737e302f49") (at 13.53 21.50 0.0)
+(footprint "RM27:VSSOP-8_2.3x2mm_P0.5mm" (layer "F.Cu") (uuid "e4fe8c5a-93f1-5762-b476-41737e302f49") (at 13.03 21.50 0.0)
   (property "LCSC" "C70285" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -34250,7 +33724,7 @@
 	)
 
 )
-(footprint "RM27:VSSOP-8_2.3x2mm_P0.5mm" (layer "F.Cu") (uuid "d3ce27ee-88e0-5d87-ba37-e3668fc07103") (at 3.53 41.00 0.0)
+(footprint "RM27:VSSOP-8_2.3x2mm_P0.5mm" (layer "F.Cu") (uuid "d3ce27ee-88e0-5d87-ba37-e3668fc07103") (at 57.03 40.50 0.0)
   (property "LCSC" "C68245" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -34902,7 +34376,7 @@
 	)
 
 )
-(footprint "RM27:TSSOP-16_4.4x5mm_P0.65mm" (layer "F.Cu") (uuid "dc7fd520-270b-59c7-8b48-2ed5eb989a1d") (at 26.60 26.50 0.0)
+(footprint "RM27:TSSOP-16_4.4x5mm_P0.65mm" (layer "F.Cu") (uuid "dc7fd520-270b-59c7-8b48-2ed5eb989a1d") (at 26.10 26.50 0.0)
   (property "LCSC" "C5648" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -36774,7 +36248,7 @@
 	)
 
 )
-(footprint "RM27:VSSOP-8_2.3x2mm_P0.5mm" (layer "F.Cu") (uuid "a8fec6e4-6894-58dc-a2a2-9de2b8a00267") (at 57.03 41.00 0.0)
+(footprint "RM27:VSSOP-8_2.3x2mm_P0.5mm" (layer "F.Cu") (uuid "a8fec6e4-6894-58dc-a2a2-9de2b8a00267") (at 3.53 41.00 0.0)
   (property "LCSC" "C68245" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")

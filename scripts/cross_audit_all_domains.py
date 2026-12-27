@@ -70,6 +70,8 @@ def check_gate_a_and_b():
         if bid in ("B1", "B3"):
             if fitted["Q1"]["code"] != "C37130" or "AO3422" not in fitted["Q1"]["mpn"]:
                 fail(f"{bid} Q1 must be AO3422 (C37130), got {fitted['Q1']}")
+            if fitted["R22"]["part"] != "R75k" or fitted["R28"]["part"] != "R22k":
+                fail(f"{bid} MP2315 EN divider (JE03) must be R22=75k / R28=22k, got {fitted['R22']} / {fitted['R28']}")
             esc_refs = ("R65", "R68") if bid == "B1" else ("R65", "R66", "R67", "R68")
             for rr in esc_refs:
                 if fitted[rr]["code"] != "C35218":
@@ -85,8 +87,8 @@ def check_gate_a_and_b():
             if fitted["U8"]["nets"][2] is not None:
                 fail(f"B2 U8.3 (EN) must float per TI SBVS186H §7.4 (JS02), got {fitted['U8']['nets'][2]}")
             for c in ("C13", "C23", "C33", "C43"):
-                if fitted[c]["code"] != "C454360":
-                    fail(f"B2 bulk cap {c} must be SMD EEHZK1V101XP (C454360), got {fitted[c]}")
+                if fitted[c]["code"] != "C454360" or fitted[c]["pattern"] != "RM_CP_D8_6p3x7p7":
+                    fail(f"B2 bulk cap {c} must be SMD EEHZK1V101XP (C454360) on Panasonic D8 RM_CP_D8_6p3x7p7 (T15), got {fitted[c]}")
 
     # Enforce Single ECAD SSOT: zero parallel .eprj3 / .esch2 / .epcb2 trees committed in repo!
     dual_cad = [p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*")
@@ -142,6 +144,7 @@ def check_gate_c():
         ("RM_LINK_MS", sj["timing"]["link_ms"]),
         ("RM_MOTION_MS", sj["timing"]["motion_ms"]),
         ("RM_FRAME_AGE_MS", sj["timing"]["frame_age_ms"]),
+        ("RM_RTT_MAX_MS", sj["timing"]["rtt_max_ms"]),
         ("RM_FEED_FALL_MS", sj["timing"]["feed_fall_ms"]),
         ("RM_FEED_RISE_MS", sj["timing"]["feed_rise_ms"]),
         ("RM_ECHO_GUARD_MS", sj["timing"]["echo_guard_ms"]),

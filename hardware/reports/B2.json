@@ -817,7 +817,7 @@
     "C13": {
       "part": "C100u",
       "value": "100u/35V",
-      "pattern": "CP_Elec_6.3x7.7",
+      "pattern": "RM_CP_D8_6p3x7p7",
       "code": "C454360",
       "mpn": "EEHZK1V101XP",
       "group": "FL bridge",
@@ -1001,7 +1001,7 @@
     "C23": {
       "part": "C100u",
       "value": "100u/35V",
-      "pattern": "CP_Elec_6.3x7.7",
+      "pattern": "RM_CP_D8_6p3x7p7",
       "code": "C454360",
       "mpn": "EEHZK1V101XP",
       "group": "FR bridge",
@@ -1185,7 +1185,7 @@
     "C33": {
       "part": "C100u",
       "value": "100u/35V",
-      "pattern": "CP_Elec_6.3x7.7",
+      "pattern": "RM_CP_D8_6p3x7p7",
       "code": "C454360",
       "mpn": "EEHZK1V101XP",
       "group": "RL bridge",
@@ -1369,7 +1369,7 @@
     "C43": {
       "part": "C100u",
       "value": "100u/35V",
-      "pattern": "CP_Elec_6.3x7.7",
+      "pattern": "RM_CP_D8_6p3x7p7",
       "code": "C454360",
       "mpn": "EEHZK1V101XP",
       "group": "RR bridge",

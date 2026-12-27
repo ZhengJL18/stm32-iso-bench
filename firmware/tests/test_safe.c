@@ -181,7 +181,7 @@ static void test_age(void){
             rm_cmd c=msg(&q,RM_CONTROL,true);
             c.echo_mcu_ms=t;c.age_ms=age;c.demand[0]=750;
             cycle(&q,&c);
-            const bool ok=(uint32_t)age+delay+3U<=50U;
+            const bool ok=(delay+2U<=RM_RTT_MAX_MS) && ((uint32_t)age+delay+3U<=50U);
             CK(q.o.accepted==ok && q.o.actuator_enable);
             CK(q.s.last_link==(ok?q.n:t) && q.o.demand[0]==(ok?750:0));
         }
@@ -223,10 +223,14 @@ static void test_age(void){
     for(unsigned j=0;j<250U;j++){
         sense(&r,1);u=msg(&r,RM_RESET,false);cycle(&r,&u);CK(!r.o.accepted && r.o.phase==RM_LOCKED);
     }
+    /* JF02: premature RM_RESET burst sent before qualification must stay blocked even after qualification;
+       a fresh post-qualification RM_RESET with a new press session must clear lockout cleanly. */
     for(unsigned j=0;j<=200U;j++){
         sense(&r,1);r.i.permit=false;u=msg(&r,RM_RESET,false);cycle(&r,&u);
-        CK(r.o.accepted==(j==200U));
+        CK(!r.o.accepted && r.o.phase==RM_LOCKED);
     }
+    sense(&r,1);r.i.permit=false;u=msg(&r,RM_RESET,false);u.session++;cycle(&r,&u);
+    CK(r.o.accepted);
     CK(r.o.phase==RM_OFF && !r.s.qualified && r.s.session==0U);
     for(unsigned j=0;j<216U;j++){sense(&r,1);r.i.permit=j>201U;cycle(&r,NULL);}
     sense(&r,1);u=msg(&r,RM_SYNC,false);cycle(&r,&u);CK(!r.o.accepted);
@@ -274,6 +278,19 @@ static void test_feedback(void){
             CK(r.o.actuator_enable==(failure==3U||j<max[failure]));
         }
         if(failure!=3U)locked(&r,RM_F_ENCODER);
+    }
+    /* JF03: alternating -3 / 0 encoder ticks every 10 ms under +500/-500 PWM must not reset stall & reverse timers indefinitely! */
+    for(unsigned i=0;i<4U;i++)for(int direction=-1;direction<=1;direction+=2){
+        rig r=p;
+        for(unsigned j=1;j<=191U;j++){
+            sense(&r,1);
+            r.i.applied[i]=(int16_t)(direction*500);
+            r.i.ticks[i]=(int16_t)(((j/10U)%2U==0U)?(-direction*3):0);
+            rm_cmd c=msg(&r,RM_CONTROL,true);
+            cycle(&r,&c);
+            CK(r.o.actuator_enable==(j<191U));
+        }
+        locked(&r,RM_F_ENCODER);
     }
     base=running(RM_STATION);
     INJECT(tac_valid,false,RM_F_SENSE);INJECT(exit_valid,false,RM_F_SENSE);
@@ -465,7 +482,7 @@ static void pair(enum scenario mode,uint8_t role,uint32_t total,unsigned up,unsi
         const rm_outputs o=rm_step(&s,&in,have_cmd?&incoming:NULL);
         if(have_cmd&&o.accepted&&(incoming.op==RM_CONTROL||incoming.op==RM_ARM)){
             const uint32_t age=n-incoming.echo_mcu_ms;
-            CK(age<=47U && age+incoming.age_ms+3U<=50U);
+            CK(age+2U<=RM_RTT_MAX_MS && age+incoming.age_ms+3U<=50U);
         }
         have_cmd=false;
         invariants(&s,&o,&in);
@@ -642,9 +659,33 @@ int main(void){
         pair(CLEAN,i%2U?RM_PICKUP:RM_STATION,424000,6,6,drift,i,5);
     }
     pair(DIRTY,RM_PICKUP,424000,5,7,-200,1,3);
-    for(unsigned up=1U;up<=16U;up++)for(unsigned down=1U;down<=16U;down++)
+    for(unsigned up=1U;up<=14U;up++)for(unsigned down=1U;down<=14U;down++)
         pair(CLEAN,RM_PICKUP,4000,up,down,0,1,5);
-    printf("PASS 18 x 424 s drifts +/-200 or 0 ppm, 1..6 ms gaps; 1 x 424 s corruption and loss; 256 asymmetries\n");
+    /* T16/JS04-06 negative check: 40+ ms radio RTT (20 up + 20 down) must NOT sustain RUN even with 0 sample age! */
+    {
+        rm_safe s;rm_bridge b;rm_outputs prev={0};
+        rm_init(&s,RM_PICKUP,0);rm_bridge_init(&b,RM_PICKUP,0x55aa1122U,0);
+        uint32_t last_acc=0;bool any_run=false;
+        rm_beacon bc_q[64]={0};bool bc_v[64]={0};
+        rm_cmd cmd_q[64]={0};bool cmd_v[64]={0};
+        for(uint32_t t=0;t<3500U;t++){
+            if(bc_v[t%64U]){(void)rm_bridge_feed(&b,&bc_q[t%64U],t);bc_v[t%64U]=false;}
+            rm_remote rr={.now_ms=t,.sample_ms=t,.healthy=true,.arm=t>=2300U};
+            if(t>=2600U){rr.ch[0]=200;}
+            rm_cmd tx;
+            if(rm_bridge_step(&b,&rr,&tx)){cmd_q[(t+20U)%64U]=tx;cmd_v[(t+20U)%64U]=true;}
+            rm_inputs in=fixture(&s,&prev,t);in.permit=t>=2250U;
+            const rm_cmd *rx=cmd_v[t%64U]?&cmd_q[t%64U]:NULL;
+            const rm_outputs o=rm_step(&s,&in,rx);cmd_v[t%64U]=false;
+            if(o.accepted && rx && rx->op==RM_CONTROL)last_acc=t;
+            if(o.actuator_enable)any_run=true;
+            rm_beacon bc;
+            if(rm_make_beacon(&s,&bc)){bc_q[(t+20U)%64U]=bc;bc_v[(t+20U)%64U]=true;}
+            prev=o;
+        }
+        CK(!any_run && last_acc==0U);
+    }
+    printf("PASS 18 x 424 s drifts +/-200 or 0 ppm, 1..6 ms gaps; 1 x 424 s corruption and loss; 196 asymmetries + 40ms RTT rejection\n");
 #endif
     printf("PASS ticks=%llu checks=%llu up=%llu down=%llu\n",(unsigned long long)ticks,
        (unsigned long long)checks,(unsigned long long)wire_up,(unsigned long long)wire_down);

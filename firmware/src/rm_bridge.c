@@ -71,6 +71,7 @@ bool rm_bridge_step(rm_bridge *b,const rm_remote *r,rm_cmd *out){
        (b->state!=RM_DOWN&&(!clean||gap)))halt(b);
     else if(edge && clean && !r->arm && centered(r) && !gap && !engaged(b)){
         discard(b);b->state=RM_RESETTING;b->stage_at=n;
+        b->session++;if(!b->session)b->session=1U;
         b->reset_ack=false;b->have_tx=false;
     }else if(b->state==RM_RESETTING){
         if(r->arm||!centered(r))halt(b);

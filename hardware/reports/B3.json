@@ -882,7 +882,7 @@
     "C20": {
       "part": "C100u",
       "value": "100u/35V",
-      "pattern": "CP_Elec_6.3x7.7",
+      "pattern": "RM_CP_D8_6p3x7p7",
       "code": "C454360",
       "mpn": "EEHZK1V101XP",
       "group": "Logic power",
@@ -994,16 +994,33 @@
       ]
     },
     "R22": {
-      "part": "R100k",
-      "value": "100k",
+      "part": "R75k",
+      "value": "75k",
       "pattern": "R_0805_2012Metric",
-      "code": "C149504",
-      "mpn": "0805W8F1003T5E",
+      "code": "C17819",
+      "mpn": "0805W8F7502T5E",
       "group": "Logic power",
       "note": "",
       "nets": [
         "VB",
         "EN"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R28": {
+      "part": "R22k",
+      "value": "22k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17560",
+      "mpn": "0805W8F2202T5E",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "EN",
+        "GND"
       ],
       "pins": [
         "1",
@@ -2395,7 +2412,7 @@
     "C50": {
       "part": "C100u",
       "value": "100u/35V",
-      "pattern": "CP_Elec_6.3x7.7",
+      "pattern": "RM_CP_D8_6p3x7p7",
       "code": "C454360",
       "mpn": "EEHZK1V101XP",
       "group": "Actuator PWM",
