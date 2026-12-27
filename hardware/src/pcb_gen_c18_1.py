@@ -28,14 +28,15 @@ def uid(k: str) -> str:
     return str(uuid.uuid5(uuid.NAMESPACE_URL, "https://example.invalid/rm27/c18_1/pcb/" + k))
 
 def iter_top_blocks(txt: str, head: str):
-    """Yield (start_idx, end_idx, block_str) for every balanced S-expression starting with `(<head> `."""
-    needle = f"({head} "
+    """Yield (start_idx, end_idx, block_str) for every balanced S-expression starting with `(<head>` followed by whitespace."""
+    pat = re.compile(rf"\({re.escape(head)}(?=[\s)])")
     i = 0
     n = len(txt)
     while True:
-        pos = txt.find(needle, i)
-        if pos < 0:
+        m = pat.search(txt, i)
+        if not m:
             break
+        pos = m.start()
         depth = 0
         in_str = False
         esc = False
@@ -71,13 +72,21 @@ def parse_fp_geom(mod_path: Path):
     pads = []
     is_tht = "(attr through_hole)" in txt or " thru_hole " in txt
 
-    # 1. All F.CrtYd primitives (multi-line safe!)
+    # 1. All F.CrtYd primitives (multi-line whitespace-safe, including circle radii!)
     for kind in ("fp_line", "fp_rect", "fp_poly", "fp_circle", "fp_arc"):
         for _, _, blk in iter_top_blocks(txt, kind):
             if '"F.CrtYd"' not in blk:
                 continue
-            for m in re.finditer(r"\((?:start|end|mid|xy|center)\s+([-0-9.]+)\s+([-0-9.]+)", blk):
-                xs.append(float(m.group(1))); ys.append(float(m.group(2)))
+            if kind == "fp_circle":
+                mc = re.search(r"\(center\s+([-0-9.]+)\s+([-0-9.]+)\)", blk)
+                me = re.search(r"\(end\s+([-0-9.]+)\s+([-0-9.]+)\)", blk)
+                if mc and me:
+                    ccx, ccy = float(mc.group(1)), float(mc.group(2))
+                    rr = math.hypot(float(me.group(1)) - ccx, float(me.group(2)) - ccy)
+                    xs.extend([ccx - rr, ccx + rr]); ys.extend([ccy - rr, ccy + rr])
+            else:
+                for m in re.finditer(r"\((?:start|end|mid|xy|center)\s+([-0-9.]+)\s+([-0-9.]+)", blk):
+                    xs.append(float(m.group(1))); ys.append(float(m.group(2)))
 
     # 2. All pads (multi-line safe!) with rotation-aware extents + 0.25mm clearance margin
     for _, _, blk in iter_top_blocks(txt, "pad"):
@@ -218,11 +227,11 @@ def zone_str(net_id, net_name, layer, pts, board_id, tag):
     (polygon (pts {pstr}))
   )'''
 
-def keepout_zone_str(pts, board_id, tag, layers='"F.Cu" "In1.Cu" "In2.Cu" "B.Cu"', footprints="not_allowed"):
+def keepout_zone_str(pts, board_id, tag, layers='"F.Cu" "In1.Cu" "In2.Cu" "B.Cu"', pads="allowed", footprints="allowed"):
     pstr = " ".join(f"(xy {x:.2f} {y:.2f})" for x, y in pts)
     return f'''  (zone (net 0) (net_name "") (layers {layers}) (uuid "{uid(board_id + "/ko/" + tag)}")
     (hatch edge 0.5)
-    (keepout (tracks not_allowed) (vias not_allowed) (pads not_allowed) (copperpour not_allowed) (footprints {footprints}))
+    (keepout (tracks not_allowed) (vias not_allowed) (pads {pads}) (copperpour not_allowed) (footprints {footprints}))
     (polygon (pts {pstr}))
   )'''
 
