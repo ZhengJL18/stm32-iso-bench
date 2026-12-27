@@ -75,7 +75,7 @@ new('SHUNT','50mR/1W',127698,'Resistor_SMD:R_2512_6332Metric',expect='25121WF500
 for k,c,rating in [('27p',1808,'50V'),('100n',1711,'50V'),('1u',28323,'50V'),('2u2',1731,'16V'),('10u',15850,'25V')]:
     new('C'+k,k+'/'+rating,c,'Capacitor_SMD:C_0805_2012Metric')
 new('C22u','22u/25V',12891,'Capacitor_SMD:C_1206_3216Metric',expect='CL31A226KAHNNNE')
-new('C100u','100u/35V',454360,'Capacitor_SMD:CP_Elec_6.3x7.7','+ -','pp',expect='EEHZK1V101XP')
+new('C100u','100u/35V',454360,'RM_CP_D8_6p3x7p7','+ -','pp',expect='EEHZK1V101XP')
 new('L68','6u8/4.5A',108296,'RM_MHCI06030',expect='MHCI06030-6R8M-R8')
 new('XTAL','8MHz/20p',115962,'Crystal:Crystal_SMD_5032-2Pin_5.0x3.2mm',expect='X50328MSB2GI')
 new('RED','LED-R',84256,'LED_SMD:LED_0805_2012Metric','K A',expect='NCD0805R1')

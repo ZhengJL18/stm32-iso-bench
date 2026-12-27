@@ -1,8 +1,4 @@
 {
-  "CP_Elec_6.3x7.7": {
-    "original": "Capacitor_SMD:CP_Elec_6.3x7.7",
-    "sha256": "81b72303abbe9d8b2d736276a64002df29937b29faf6959e3a627f2d7c253ce2"
-  },
   "C_0805_2012Metric": {
     "original": "Capacitor_SMD:C_0805_2012Metric",
     "sha256": "4f88d912a06c5e2e3b8151311be72f6ac49eea68d52b4e1beaeaa067916555cc"
@@ -138,6 +134,10 @@
   "RM_AT8236_ESOP8": {
     "original": "RM_AT8236_ESOP8",
     "sha256": "210a32808b27d77fa4a48f11a35dd63fc3f9a2a5288e2aa656e30e5cbe808530"
+  },
+  "RM_CP_D8_6p3x7p7": {
+    "original": "RM_CP_D8_6p3x7p7",
+    "sha256": "29ef6eb4804729f7d7c96ad08ff09b2420bc79be8795ba551f0c2e7449c997a2"
   },
   "RM_DCT0008": {
     "original": "RM_DCT0008",

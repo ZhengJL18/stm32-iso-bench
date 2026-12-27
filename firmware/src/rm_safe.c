@@ -59,7 +59,7 @@ static const rm_echo *proved(const rm_safe *s,const rm_cmd *m){
     const uint32_t age=s->last_tick-m->echo_mcu_ms;
     /* Age at sampling + upper bound on both radio legs + quantization.
        Never add an unchecked uint32 time delta. Do not subtract remote clocks. */
-    if(age>RM_FRAME_AGE_MS || age+m->age_ms+RM_ECHO_GUARD_MS>RM_FRAME_AGE_MS)return NULL;
+    if(age>RM_FRAME_AGE_MS || age+2U>RM_RTT_MAX_MS || age+m->age_ms+RM_ECHO_GUARD_MS>RM_FRAME_AGE_MS)return NULL;
     for(unsigned i=0;i<s->echo_count;i++)
         if(s->echo[i].stamp==m->echo_mcu_ms && s->echo[i].phase==s->phase)return &s->echo[i];
     return NULL;
@@ -88,9 +88,10 @@ static bool wheel_checks(rm_safe *s,const rm_inputs *in) {
         const bool drive=mag(pwm)>=(int)RM_WHEEL_MIN_CMD;
         rm_wheel_guard *w=&s->wheel[i];
         const bool stopped=held(&w->released,pwm==0,n,RM_ENCODER_COAST_MS);
+        const bool forward=drive && moving && ((ticks<0)==(pwm<0));
         const bool backwards=drive && moving && ((ticks<0)!=(pwm<0));
         const bool reverse=held(&w->reverse,backwards,n,RM_ENCODER_REVERSE_MS);
-        const bool stall=held(&w->stall,drive&&!moving,n,RM_ENCODER_STALL_MS);
+        const bool stall=held(&w->stall,drive&&!forward,n,RM_ENCODER_STALL_MS);
         const bool creep=held(&w->creep,stopped&&moving,n,RM_ENCODER_CREEP_MS);
         if(moving || pwm!=0)rest=false;
         if(live(s) && (mag(pwm)>1000 || (pwm!=0&&!drive) || reverse || stall || creep ||
@@ -234,8 +235,12 @@ static bool receive(rm_safe *s,const rm_inputs *in,const rm_cmd *m,bool *taken){
         trip(s,RM_F_STOP);s->accepted++;return true;
     }
     if(m->op==RM_RESET){
-        if(s->phase!=RM_LOCKED || !s->qualified || in->permit ||
-           (s->faults&RM_F_CONFIG)!=0U)return false;
+        if(s->phase!=RM_LOCKED || (s->faults&RM_F_CONFIG)!=0U)return false;
+        if(!s->qualified || in->permit){
+            s->reset_blocked=true;s->reset_block_session=m->session;
+            return false;
+        }
+        if(s->reset_blocked && m->session==s->reset_block_session)return false;
         const uint32_t old=s->session!=0U?s->session:s->prior_session;
         const uint32_t a=s->accepted,r=s->rejected,t=s->actions;
         /* Key low and all off-state conditions already proven. Keep physical

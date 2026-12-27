@@ -11,6 +11,7 @@
     "link_ms": 100,
     "motion_ms": 80,
     "frame_age_ms": 50,
+    "rtt_max_ms": 40,
     "permit_reset_ms": 200,
     "power_rise_ms": 120,
     "power_fall_ms": 140,

@@ -24,7 +24,7 @@
               (instances (project "RM27_B1" (path "/07955b41-9849-5bf3-8132-79c9d1662d1f" (page "3")))))
 (text "Fused 3S in. MPS MP2315 in AAM mode. Remove R21 before injecting current-limited 5 V into the isolated logic rail." (exclude_from_sim no) (at 217.17 52.07 0) (effects (font (size 1.36 1.36)) (justify left)) (uuid "9de5c31a-fe64-5b7e-b813-97960bbd0445"))
 (text "Interfaces     J10 Fused logic in   /   J12 5V test" (exclude_from_sim no) (at 217.17 66.04 0) (effects (font (size 1.21 1.21) (bold yes)) (justify left)) (uuid "b66982f5-ec78-5879-abce-424474a388af"))
-(text "27 fitted items    +    4 test or mechanical features" (exclude_from_sim no) (at 217.17 73.66 0) (effects (font (size 1.16 1.16)) (justify left)) (uuid "7b9b0d86-7809-5dac-841f-7d1882b0ea4a"))
+(text "28 fitted items    +    4 test or mechanical features" (exclude_from_sim no) (at 217.17 73.66 0) (effects (font (size 1.16 1.16)) (justify left)) (uuid "7b9b0d86-7809-5dac-841f-7d1882b0ea4a"))
 (sheet (at 21.59 93.98) (size 184.15 35.56) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
               (stroke (width 0.26) (type default)) (fill (color 0 0 0 0.0000)) (uuid "a8a0a619-bf75-5b29-a7a9-03b7d8353d5a")
               (property "Sheetname" "03   -   Interlock and contactor" (at 21.59 91.44 0) (effects (font (size 1.55 1.55) (bold yes)) (justify left)))

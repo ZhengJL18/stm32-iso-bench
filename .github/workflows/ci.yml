@@ -37,7 +37,7 @@ jobs:
       - name: Run full hardware + ngspice + firmware + ARM + mechanics audit
         run: python3 scripts/run_full_audit.py --ci
 
-      - name: Run T12 return-path proof & C10.3.1 Makefile (sense, check, ASan/UBSan, -fanalyzer, 74/74 mutants)
+      - name: Run T12 return-path proof & C10.3.1 Makefile (sense, check, ASan/UBSan, -fanalyzer, 77/77 mutants)
         run: |
           python3 hardware/scripts/return_path.py
           make -f firmware/Makefile check sanitize analyze mutants

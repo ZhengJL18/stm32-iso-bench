@@ -194,7 +194,7 @@ def validate(d):
         require(sum(x['nets'].count('WD_C') for x in a.values())==2,id,'Cext floats')
         for i,n in [(41,'KEY_OK'),(42,'ESTOP_OK'),(43,'K_OPEN'),(44,'ARM_REQ'),(45,'WDI'),(48,'COIL_G'),(51,'RUN_LOCAL')]:
             between('R'+str(i),n,'GND','R10k')
-        for r,k,n in [(21,'LINK','REG5 V5L'),(20,'R75k','AAM GND'),(22,'R100k','VB EN'),
+        for r,k,n in [(21,'LINK','REG5 V5L'),(20,'R75k','AAM GND'),(22,'R75k','VB EN'),(28,'R22k','EN GND'),
                       (23,'R20','BST BOOT_C'),(24,'R40k2','REG5 DIV'),(25,'R7k5','DIV GND'),
                       (26,'R20k','DIV FB'),(30,'R47k','VB BAT_ADC'),(31,'R10k','BAT_ADC GND'),
                       (32,'R47k','BUS BUS_ADC'),(33,'R10k','BUS_ADC GND'),(34,'R10k','V5M M5_ADC'),
@@ -256,7 +256,7 @@ MUTANTS=[
  ('B3','U11',3,'V33'),('B1','D17',1,'GND'),('B1','D15',2,'COIL_N'),('B3','J13',2,'TEST_SRC'),
  ('B3','R88',1,'V5M'),('B3','R79',1,'GND'),('B3','C66',1,'GND'),('B1','R64',1,'V5L'),
  ('B1','R15',1,'V33'),('B3','R87',2,'V33'),('B3','U13',1,'V33'),('B1','U13',6,'ESTOP_OK'),('B1','U16',5,'RR_A'),
- ('B1','U14',2,'GND'),('B2','U7',3,'V33_CTRL'),('B2','U8',3,'VM_FILT'),('B1','R90',1,'ESTOP_OK'),('B1','R98',1,'V33'),('B3','R75',1,'V5M'),('B3','C69',2,'GND')]
+ ('B1','U14',2,'GND'),('B2','U7',3,'V33_CTRL'),('B2','U8',3,'VM_FILT'),('B1','R28',2,'VB'),('B3','R28',2,'VB'),('B1','R90',1,'ESTOP_OK'),('B1','R98',1,'V33'),('B3','R75',1,'V5M'),('B3','C69',2,'GND')]
 BAD_CODES=[('B1','C21','C5674'),('B1','C20','C134738'),('B1','U4','C104218'),('B1','U5','C7828'),
            ('B2','U1','C91964'),('B2','R15','C25387'),('B3','U7','C189677'),('B3','R70','C25457'),
            ('B3','R32','C17471'),('B3','R33','C17622'),('B1','C9','C1804'),

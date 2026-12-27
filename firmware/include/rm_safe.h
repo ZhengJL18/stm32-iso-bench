@@ -50,6 +50,7 @@ typedef struct { rm_timer reverse, stall, creep, released; } rm_wheel_guard;
 typedef struct {
     uint32_t last_tick, last_link, last_off, start, last_edge, first_stb, sync_at;
     uint32_t last_remote, session, prior_session, first_fault_ms, first_fault;
+    uint32_t reset_block_session;
     uint32_t stroke_start, feed_cut, exit_before, ended_at;
     uint32_t faults, accepted, rejected, actions;
     uint32_t last_beacon;
@@ -57,7 +58,7 @@ typedef struct {
     uint8_t role, phase, stroke, echo_pos, echo_count;
     bool synced, qualified, wd, wd_started, wd_seen, strobe_sent, run_seen;
     bool neutral, run, trigger_released, departed, has_event, cooldown;
-    bool home_valid, home, home_stable, feed_seen, beacon_sent;
+    bool home_valid, home, home_stable, feed_seen, beacon_sent, reset_blocked;
     int16_t demand[4];
     rm_timer low, high, wd_proof, contact, ready, stable_home, moving_home;
     rm_timer invalid_home, over, idle_draw, coast, still;

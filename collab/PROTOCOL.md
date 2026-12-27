@@ -45,9 +45,9 @@ Migrated from the Google Drive `03_共享留言板` / `01_实时状态` / `02_�
 ## 3. Mandatory Verification Gates (Enforced by CI)
 
 Every PR touching engineering files MUST pass:
-- `python3 scripts/run_full_audit.py --ci` (Hardware C18.1 compiler + 69/69 mutants + PCB geometric DRC + `ngspice` 11/11 + Firmware C10.3.1 host/ARM/Renode HIL + Mechanics V2.2/C09_v3.1 + SVG previews + 5-gate cross-domain/hygiene auditor)
+- `python3 scripts/run_full_audit.py --ci` (Hardware C18.1 compiler + 71/71 mutants + PCB geometric DRC + `ngspice` 11/11 + Firmware C10.3.1 host/ARM/Renode HIL + Mechanics V2.2/C09_v3.1 + SVG previews + 5-gate cross-domain/hygiene auditor)
 - `python3 hardware/scripts/return_path.py` (Frozen `T12` return-path cross-check)
-- `make -f firmware/Makefile check sanitize analyze mutants` (4.77M ticks, ASan/UBSan, `-fanalyzer`, 74/74 mutants)
+- `make -f firmware/Makefile check sanitize analyze mutants` (4.54M ticks, ASan/UBSan, `-fanalyzer`, 77/77 mutants)
 - `sh firmware/target/arm.sh` (`PT_GNU_STACK RW`, zero `RWE`)
 - `python3 collab/tools/sync_bulletin.py --check` (`collab/BULLETIN.md` synchronized with append-only `collab/bulletin/*.md`)
 

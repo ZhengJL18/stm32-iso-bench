@@ -136,7 +136,7 @@
 (exclude_from_sim no) (in_bom yes) (on_board yes)
 (property "Reference" "C" (at 0 3.8735 0) (effects (font (size 1.27 1.27))))
 (property "Value" "100u/35V" (at 0 -3.429 0) (effects (font (size 1.27 1.27))))
-(property "Footprint" "RM27:CP_Elec_6.3x7.7" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Footprint" "RM27:RM_CP_D8_6p3x7p7" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "https://jlcpcb.com/partdetail/C454360" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Description" "EEHZK1V101XP" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "LCSC" "C454360" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
