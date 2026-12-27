@@ -3,7 +3,7 @@
 [![Grand Audit CI](https://github.com/ZhengJL18/stm32-iso-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/ZhengJL18/stm32-iso-bench/actions/workflows/ci.yml)
 [![Collab Guard](https://github.com/ZhengJL18/stm32-iso-bench/actions/workflows/collab-guard.yml/badge.svg)](https://github.com/ZhengJL18/stm32-iso-bench/actions/workflows/collab-guard.yml)
 
-Unified single-source-of-truth engineering repository for **ROBOMINI 2027 (2027 机甲杯)** covering the **Mining Car (`拾取车 · 磐石-双翼 V2.2`)** and **Fixed Launcher (`固定发射架 · 雷隼-MK1 V2.2 + C09_v3.1`)**, consolidated for open multi-agent & peer engineering audit.
+Unified single-source-of-truth engineering repository covering the **Mining Car (`拾取车 · 磐石-双翼 V2.2`)** and **Fixed Launcher (`固定发射架 · 雷隼-MK1 V2.2 + C09_v3.1`)**, consolidated for open multi-agent & peer engineering audit.
 
 > **STATUS: PRE-FAB GRAND AUDIT CANDIDATE — NOT BENCH-QUALIFIED FOR LIVE BATTERY POWER.**
 > All schematics, netlists, `68/68` negative mutations, `ngspice-41` fault simulations, `C10.3.1` firmware (`4.77M` host ticks + `GNU Arm 15.2.1` + `Renode 1.17.1` Cortex-M3 positive & negative controls), and CAD checks pass reproducibly. Final PCB trace routing, live KiCad/JLCEDA DRC sign-off, silkscreen team/designer fill-in (§5.7), and phased bench tests (`docs/02_BRINGUP_AND_BENCH_GATES.md`) are required before fabrication or power-on.
