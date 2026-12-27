@@ -1,0 +1,5 @@
+# Preserve exact frozen evidence byte hashes across Windows, macOS, and Linux
+reference/peer/c18_frozen/*.csv -text
+
+# Keep shell scripts LF so POSIX runners execute cleanly
+*.sh text eol=lf
