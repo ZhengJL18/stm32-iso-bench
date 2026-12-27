@@ -21,6 +21,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y gcc gcc-arm-none-eabi binutils-arm-none-eabi ngspice
 
+      - name: Install Renode 1.17.1 (Linux portable with embedded .NET runtime)
+        run: |
+          sudo mkdir -p /opt/renode
+          curl -fsSL https://github.com/renode/renode/releases/download/v1.17.1/renode-1.17.1.linux-portable.tar.gz \
+            | sudo tar -xz -C /opt/renode --strip-components=1
+          echo "/opt/renode" >> "$GITHUB_PATH"
+          /opt/renode/renode --version
+
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:

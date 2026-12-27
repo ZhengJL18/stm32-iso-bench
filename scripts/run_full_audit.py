@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 ROBOMINI 2027 — Unified One-Command Grand Audit Runner (`scripts/run_full_audit.py`).
-Verifies EVERY engineering layer from scratch (skipping optional local-only tools gracefully in CI if absent):
-  1. Hardware C18.1: draw.py -> reports.py (68/68 negative mutations + BFS galvanic isolation) -> c18_checks.py -> pcb_gen_c18_1.py (0 overlap/keepout/moat violations)
+Verifies EVERY engineering layer from scratch (hard-fails if any required toolchain is missing):
+  1. Hardware C18.1: draw.py -> reports.py (69/69 negative mutations + BFS galvanic isolation) -> c18_checks.py -> pcb_gen_c18_1.py (0 overlap/keepout/moat violations)
   2. Hardware SPICE: ngspice-41 C18.1 11-case suite (B2 isolation, R97 short, B3 ESC 100R return guard, K-open V33_ISO collapse, FEED5 90ms)
   3. Firmware C10.3.1 Host (GCC -Werror): selftest (44k), test_safe (4.77M ticks / 43.2M assertions), test_wire.py (45k), test_c10_3_1_modules (100k fuzz + ESP32 wrapper)
   4. Firmware C10.3.1 Cortex-M3 (GNU Arm + Renode):
@@ -34,8 +34,11 @@ def run(cmd, cwd=ROOT, timeout=240, env=None, label=""):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ci", action="store_true", help="Allow skipping local-only Renode if absent in GitHub runner")
+    ap.add_argument("--ci", action="store_true", help="Strict CI mode (all toolchains including ngspice, GNU Arm, and Renode are mandatory)")
+    ap.add_argument("--allow-skip-renode", action="store_true", help="Local-only escape hatch to skip Renode HIL (forbidden with --ci)")
     args = ap.parse_args()
+    if args.ci and args.allow_skip_renode:
+        ap.error("--allow-skip-renode cannot be combined with --ci")
 
     py = Path(sys.executable)
     gcc = find_tool(["gcc"], "w64devkit/bin/gcc.exe")
@@ -50,7 +53,7 @@ def main():
     summary = {"hardware": {}, "spice": {}, "firmware_host": {}, "firmware_arm_renode": {}, "mechanics": {}}
 
     # === 1. HARDWARE C18.1 ===
-    print(">>> [1/5] Hardware C18.1 schematics, BOM, ERC, 68 mutants, 4-layer PCBs & geometric DRC...")
+    print(">>> [1/6] Hardware C18.1 schematics, BOM, ERC, 69 mutants, 4-layer PCBs & geometric DRC...")
     run([py, ROOT / "hardware/src/draw.py"], label="draw.py")
     out_rep = run([py, ROOT / "hardware/src/reports.py"], label="reports.py")
     assert "69 of 69 negative mutations rejected" in out_rep
@@ -61,17 +64,15 @@ def main():
 
     # === 2. SPICE C18.1 ===
     if ngspice:
-        print(">>> [2/5] Hardware C18.1 ngspice-41 verification suite...")
+        print(">>> [2/6] Hardware C18.1 ngspice-41 verification suite...")
         run([py, ROOT / "hardware/spice/run_c18_1_spice_suite.py"], label="ngspice_suite")
         summary["spice"] = {"status": "PASS", "tool": str(ngspice.name)}
         print("  [PASS] ngspice-41 11/11 C18.1 scenarios!")
-    elif args.ci:
-        summary["spice"] = {"status": "SKIPPED_NO_NGSPICE"}
     else:
-        raise RuntimeError("ngspice required for local full audit")
+        raise RuntimeError("ngspice required for full audit")
 
     # === 3. FIRMWARE C10.3.1 HOST ===
-    print(">>> [3/5] Firmware C10.3.1 host suite (GCC -Werror: selftest, 4.77M test_safe, 45k test_wire, 100k modules)...")
+    print(">>> [3/6] Firmware C10.3.1 host suite (GCC -Werror: selftest, 4.77M test_safe, 45k test_wire, 100k modules)...")
     bld = ROOT / "build" / "fw"
     bld.mkdir(parents=True, exist_ok=True)
     ext = ".exe" if os.name == "nt" else ""
@@ -102,7 +103,7 @@ def main():
 
     # === 4. FIRMWARE ARM CORTEX-M3 + RENODE HIL + NEGATIVE CONTROL + B1/B3 BSP ===
     if arm_cc:
-        print(">>> [4/5] Cortex-M3 GNU Arm build (GNU_STACK RW) + Renode HIL (PASS, NegCtrl, B1/B3 BSP)...")
+        print(">>> [4/6] Cortex-M3 GNU Arm build (GNU_STACK RW) + Renode HIL (PASS, NegCtrl, B1/B3 BSP)...")
         arm_rd = arm_cc.parent / ("arm-none-eabi-readelf" + (".exe" if os.name == "nt" else ""))
         arm_bld = ROOT / "build" / "arm"
         arm_bld.mkdir(parents=True, exist_ok=True)
@@ -171,12 +172,13 @@ def main():
                 "pos": f"{hex(w0)}/{hex(w1)}", "neg_ctrl": f"{hex(nw0)}/{hex(nw1)}", "bsp_hil": bsp_res,
             }
             print(f"  [PASS] Renode Cortex-M3 HIL: pos={hex(w0)}/0, neg={hex(nw0)}/{nw1}, BSP={bsp_res}, GNU_STACK=RW!")
-        else:
+        elif args.allow_skip_renode:
             summary["firmware_arm_renode"] = {"status": "ARM_BUILD_PASS_RENODE_SKIPPED", "gnu_stack_rw": True}
-    elif args.ci:
-        summary["firmware_arm_renode"] = {"status": "SKIPPED_NO_ARM_GCC"}
+            print("  [WARN] Renode not found; skipped HIL only because --allow-skip-renode was passed.")
+        else:
+            raise RuntimeError("Renode is required for full audit (install Renode 1.17.1 or pass --allow-skip-renode locally)")
     else:
-        raise RuntimeError("arm-none-eabi-gcc required for local full audit")
+        raise RuntimeError("arm-none-eabi-gcc required for full audit")
 
     # === 5. MECHANICS & 3-WAY CROSS-DOMAIN CONSISTENCY ===
     print(">>> [5/6] Mechanics V2.2 + C09_v3.1 + C18.1 PCB M3 mounting alignment...")
@@ -193,7 +195,10 @@ def main():
 
     (ROOT / "build" / "full_audit_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print("\n============================================================")
-    print("ALL ROBOMINI 2027 GRAND AUDIT GATES PASSED!")
+    if summary["firmware_arm_renode"].get("status") != "PASS":
+        print("LOCAL AUDIT PASSED WITH --allow-skip-renode (RENODE HIL NOT RUN)!")
+    else:
+        print("ALL ROBOMINI 2027 GRAND AUDIT GATES PASSED!")
     print("============================================================")
 
 if __name__ == "__main__":

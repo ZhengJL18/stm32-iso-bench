@@ -1,3 +1,6 @@
+# Enforce LF line endings on text files across Windows, macOS, and Linux so SHA256SUMS matches on checkout
+* text=auto eol=lf
+
 # Preserve exact frozen evidence byte hashes across Windows, macOS, and Linux
 reference/peer/c18_frozen/*.csv -text
 

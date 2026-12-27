@@ -9,7 +9,7 @@
 - Negative-control check (confirming defect is caught if reverted):
 
 ## Mandatory Grand Audit Checklist
-- [ ] `python3 scripts/run_full_audit.py --ci` passes (includes 68/68 HW mutants, `ngspice`, FW host/ARM, mechanics, SVG previews, 5-gate cross-domain & hygiene audit)
+- [ ] `python3 scripts/run_full_audit.py --ci` passes (includes 69/69 HW mutants, `ngspice`, FW host/ARM/Renode HIL, mechanics, SVG previews, 5-gate cross-domain & hygiene audit)
 - [ ] `python3 hardware/scripts/return_path.py` passes
 - [ ] `make -f firmware/Makefile check sanitize analyze mutants` passes (`74/74` mutants)
 - [ ] `sh firmware/target/arm.sh` passes with `PT_GNU_STACK RW` (zero `RWE`)
