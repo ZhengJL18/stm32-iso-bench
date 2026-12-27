@@ -1,0 +1,80 @@
+{
+  "id": "C8592",
+  "source": "https://www.lcsc.com/product-detail/C8592.html",
+  "accessed": "2026-12-27T03:46:54.600453+00:00",
+  "sha256_raw": "afa115f1e1d890d95399df790bf0cf99cb6b11aa4724531742d61d23c6fe6dbb",
+  "mpn": "BAT54S KL4",
+  "brand": "JSCJ",
+  "description": "Diode 30V 200mA Surface Mount SOT-23",
+  "specs": {
+    "Package": "SOT-23",
+    "Diode Configuration": "1 Pair Series Connection",
+    "Voltage - DC Reverse (Vr) (Max)": "30V",
+    "Voltage - Forward(Vf@If)": "1V@100mA",
+    "Reverse Leakage Current (Ir)": "2uA@25V",
+    "Non-Repetitive Peak Forward Surge Current": "600mA",
+    "Current - Rectified": "200mA"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0127,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 217840
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/fb7376bd7345ea09227b7e1147da4bc3.pdf?productCode=C8592"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C8592/components?version=6.4.19.5",
+    "sha256_raw": "e995231b29ecc070b188be593edf813800f85ec7b611610d936369dffacf817f",
+    "accessed": "2026-12-27T03:46:55.178478+00:00",
+    "title": "BAT54S KL4",
+    "package": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+    "pins": [
+      [
+        "1",
+        "A1"
+      ],
+      [
+        "3",
+        "A"
+      ],
+      [
+        "2",
+        "K2"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "4004.863",
+        "y": "3003.74",
+        "w": "4.2126",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "4004.863",
+        "y": "2996.26",
+        "w": "4.2126",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "3",
+        "x": "3995.138",
+        "y": "3000",
+        "w": "4.2126",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

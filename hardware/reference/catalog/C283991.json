@@ -1,0 +1,71 @@
+{
+  "id": "C283991",
+  "source": "https://www.lcsc.com/product-detail/C283991.html",
+  "accessed": "2026-12-27T03:57:48.883788+00:00",
+  "sha256_raw": "155c90d330f3f99a46a72b6288f3f6d1aa871e3c0373ae5ba8626376624d73e8",
+  "mpn": "SMBJ13A",
+  "brand": "DOWO",
+  "description": "21.5VC Clamp 27.91A Ipp TVS DIODE SMB(DO-214AA)",
+  "specs": {
+    "Package": "SMB(DO-214AA)",
+    "Clamping Voltage": "21.5V",
+    "Operating Temperature": "-55℃~+150℃",
+    "Peak Pulse Current (Ipp)": "27.91A@10/1000us",
+    "Peak Pulse Power Dissipation (Ppp)": "600W@10/1000us",
+    "Number of Channels": "Single-channel",
+    "Voltage - Breakdown": "14.4V",
+    "type": "TVS",
+    "Polarity": "Unidirectional",
+    "Reverse Leakage Current (Ir)": "1uA",
+    "Reverse Stand-Off Voltage (Vrwm)": "13V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": "0.00",
+    "availability": "http://schema.org/OutOfStock",
+    "inventoryLevel": 0
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/2459a58947adc1597b4c1dcdf9422ca7.pdf?productCode=C283991"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C283991/components?version=6.4.19.5",
+    "sha256_raw": "2b41f05e62025f498d7eddf0640175cb3646492b0feecf555ec3b8aee9fbf9ff",
+    "accessed": "2026-12-27T03:57:49.288229+00:00",
+    "title": "SMBJ13A_C283991",
+    "package": "SMB_L4.6-W3.6-LS5.3-RD",
+    "pins": [
+      [
+        "2",
+        "2"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4009.294",
+        "y": "3000",
+        "w": "8.061",
+        "h": "8.6315",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3990.706",
+        "y": "3000",
+        "w": "8.061",
+        "h": "8.6315",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

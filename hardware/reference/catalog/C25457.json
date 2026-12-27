@@ -1,0 +1,68 @@
+{
+  "id": "C25457",
+  "source": "https://www.lcsc.com/product-detail/C25457.html",
+  "accessed": "2026-12-27T03:35:41.611876+00:00",
+  "sha256_raw": "d0507325c0e3ef8776e4d9c3024e897315e6ce0040c4dd098000926469fc5d7b",
+  "mpn": "1812W2J068JT4E",
+  "brand": "UNI-ROYAL",
+  "description": "6.8Ω ±5% 500mW 1812 Thick Film Resistor",
+  "specs": {
+    "Package": "1812",
+    "Power(Watts)": "500mW",
+    "Resistance": "6.8Ω",
+    "Voltage Rating": "200V",
+    "Type": "Thick Film Resistor",
+    "Tolerance": "±5%",
+    "Temperature Coefficient": "±400ppm/℃",
+    "Operating Temperature": "-55℃~+155℃"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": "0.00",
+    "availability": "http://schema.org/OutOfStock",
+    "inventoryLevel": 0
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25457"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C25457/components?version=6.4.19.5",
+    "sha256_raw": "87da47679cc4473f62b11f8196bae9f7b8c26811e951e5204ab855dbaf91c3fa",
+    "accessed": "2026-12-27T03:35:42.517851+00:00",
+    "title": "1812W2J068JT4E",
+    "package": "R1812",
+    "pins": [
+      [
+        "2",
+        "2"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4008.43",
+        "y": "3000",
+        "w": "5.0493",
+        "h": "13.6063",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3991.57",
+        "y": "3000",
+        "w": "5.0493",
+        "h": "13.6063",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

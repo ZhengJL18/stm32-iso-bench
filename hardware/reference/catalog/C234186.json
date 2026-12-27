@@ -1,0 +1,39 @@
+{
+  "id": "C234186",
+  "source": "https://www.lcsc.com/product-detail/C234186.html",
+  "accessed": "2026-12-27T08:39:15.125935+00:00",
+  "sha256_raw": "dc17e6568759b119ae906c7c9e804a3cd89d461f105312ae5b7169b7c01cf707",
+  "mpn": "39281023",
+  "brand": "MOLEX",
+  "description": "Connector Header 2 position 4.2mm Pitch Through Hole",
+  "specs": {
+    "Package": "Through Hole,P=4.2mm",
+    "Connector Type": "Through Hole",
+    "Reference Series": "-",
+    "Voltage Rating (Max)": "600V",
+    "Contact Material": "Brass",
+    "Number of PINs Per Row": "1",
+    "Number of Rows": "2",
+    "Pitch": "4.2mm",
+    "Flame Retardant Rating": "UL94V-2",
+    "Current Rating": "9A",
+    "Number of PINs": "2P",
+    "Contact Plating": "Tin",
+    "Operating Temperature": "-40℃~+105℃",
+    "Plastic Material": "PA",
+    "Color": "White",
+    "Pin Structure": "2x1P",
+    "Row Spacing": "4.2mm"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0758,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 14345
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/556/5566/039281023_sd.pdf?inline\\"
+  }
+}

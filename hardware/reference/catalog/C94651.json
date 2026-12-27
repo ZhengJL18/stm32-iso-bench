@@ -1,0 +1,103 @@
+{
+  "id": "C94651",
+  "source": "https://www.lcsc.com/product-detail/C94651.html",
+  "accessed": "2026-12-27T08:37:24.579784+00:00",
+  "sha256_raw": "2fb224e76e52d4cb86b236efd2ea0d037567bbb526d80734e5e54a807296cceb",
+  "mpn": "LTV-356T-D",
+  "brand": "LITEON",
+  "description": "Phototransistor Output 3.75kVrms 1 Channel SOP-4-2.54mm",
+  "specs": {
+    "Package": "SOP-4-2.54mm",
+    "Rise time": "4us@2mA,100Ω",
+    "Output Current": "50mA",
+    "Fall time": "3us",
+    "Vce Saturation(VCE(sat))": "200mV@1mA,20mA",
+    "Operating Temperature": "-55℃~+110℃",
+    "Load Voltage": "80V",
+    "Reverse Voltage": "6V",
+    "Current transfer ratio": "600%;50%",
+    "Voltage - Forward(Vf)": "1.2V",
+    "Forward Current(If)": "50mA",
+    "Number of Channels": "1",
+    "Total Power Dissipation(Pd)": "170mW",
+    "Output Type": "Phototransistor",
+    "Input type": "DC",
+    "Isolation Voltage(Vrms)": "3.75kV",
+    "Features": "-"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0429,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 34175
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/0d2441afe2c24ef79942e48e6efa818c.pdf?productCode=C94651"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C94651/components?version=6.4.19.5",
+    "sha256_raw": "ece90cc26b6212052e7a70926b13a42b9c8da97c02535d6afbe1be7687bbac18",
+    "accessed": "2026-12-27T08:37:25.237967+00:00",
+    "title": "LTV-356T-D",
+    "package": "SOP-4_L3.9-W4.4-P2.54-LS7.0-TL",
+    "pins": [
+      [
+        "1",
+        "AN"
+      ],
+      [
+        "2",
+        "CAT"
+      ],
+      [
+        "3",
+        "EM"
+      ],
+      [
+        "4",
+        "COL"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "3987.874",
+        "y": "2995",
+        "w": "6.1417",
+        "h": "3.1496",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "3987.874",
+        "y": "3005",
+        "w": "6.1417",
+        "h": "3.1496",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "4",
+        "x": "4012.126",
+        "y": "2995",
+        "w": "6.1417",
+        "h": "3.1496",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "3",
+        "x": "4012.126",
+        "y": "3005",
+        "w": "6.1417",
+        "h": "3.1496",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

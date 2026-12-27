@@ -1,0 +1,57 @@
+{
+  "release": "C18.1",
+  "state": "PRE_FAB_GRAND_AUDIT_CANDIDATE",
+  "local_design_date": "2026-12-27",
+  "silk_team": "TEAM TBC",
+  "silk_designer": "DRAWN TBC",
+  "architecture": {
+    "battery": "3S",
+    "battery_max_V": 12.6,
+    "logic_limit_A": 1.0,
+    "coil_max_A": 0.25,
+    "v33_limit_A": 0.12,
+    "motor_bec_V": 5.0,
+    "level_shift_max_V": 5.25,
+    "servo_power": "external 6V BEC per DS3225, 5V switched BEC for MG90S",
+    "controller_stack": [
+      "F.Cu",
+      "GND",
+      "V33",
+      "B.Cu"
+    ],
+    "driver_stack": [
+      "F.Cu",
+      "PGND (split moat)",
+      "VM (split moat)",
+      "B.Cu"
+    ],
+    "b2_isolation": "Galvanic barrier (2.0mm 4-layer moat): B1-side 74HC4053 -> 2x ISO7740FDBQR (C544482, default-LOW, EN2) + 1x LTV-356T-B (C10804 -> EN2) + TPS70933DBVR (C89347, 30V->3.3V from switched VM)",
+    "q1_upgrade": "B1/B3 Q1 upgraded from AO3400A (30V) to AO3422 (C37130, 55V/2.1A, Rds<=200mOhm@2.5V)",
+    "b2_bulk_cap": "EEHZK1V101XP (C454360, Panasonic SMD D6.3x7.7mm 100uF/35V; C2938773 rejected as THT)",
+    "external_esc_servo_gnd_guard": "100 Ohm / 1W (C35218) fault-current limiters on 2-pin external ESC/big-servo signal returns (B1 J15/J18, B3 J15-J18)"
+  },
+  "safety_contract": {
+    "status": "acceptance requirements, no hardware measurements yet",
+    "frame_to_use_ms": 50,
+    "last_fresh_to_inhibit_ms": 100,
+    "motion_stale_ms": 80,
+    "max_control_gap_ms": 6,
+    "watchdog_toggle_ms": 15,
+    "watchdog_min_ms": 60,
+    "watchdog_max_ms": 140,
+    "coil_plus_discharge_ms": 140,
+    "coast_proven_ms": 2000,
+    "stroke_absolute_ms": 1100,
+    "max_unpowered_bus_mV": 1000,
+    "esc_no_load_test_only": true,
+    "new_arm_pulse": true,
+    "arm_pulse_ms": 2,
+    "home_invalid_ms": 15,
+    "feed_unpowered_deadline_ms": 90,
+    "feed_rise_deadline_ms": 40,
+    "feed_off_mV": 950,
+    "feed_on_mV": 4100,
+    "landing_current_limit_A": 1.2
+  },
+  "stack_note": "Nominal four-layer stack. Confirm copper weights and dielectric in DFM."
+}

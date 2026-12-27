@@ -1,0 +1,3966 @@
+{
+  "board": "B3",
+  "mount": {
+    "assembly": "launcher",
+    "name": "固定架控制与安全接口",
+    "model": "S11",
+    "plate": "W01",
+    "post_indices": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "legacy_index": 11,
+    "wh": [
+      80,
+      60
+    ],
+    "world": [
+      -85,
+      5,
+      18
+    ],
+    "hole_u": [
+      9,
+      61
+    ],
+    "hole_v": [
+      23,
+      51
+    ],
+    "top_from_bottom": 24,
+    "under": 3
+  },
+  "blocks": {
+    "Controller": "8 MHz HSE. SWD stays enabled. Disable JTAG before using PA15 or PB3. Strap BOOT0 and BOOT1 low.",
+    "Ports": "3.3 V logic only. Only radio connector pin 1 supplies 5 V. Use debug connectors on the bench.",
+    "Logic power": "3S only. Fuse upstream. Remove R21 before bench injection at J12. Never power loads through the logic rail.",
+    "Measurements": "VB is sensed after D10. BUS is the switched 3S bus at the contactor. All thresholds require calibration.",
+    "Hard inhibit": "Manual break in series with coil. NC auxiliary contacts close to TEST_SRC. K_OPEN must be high at rest.",
+    "Restart latch": "ARM_STB clocks a deliberate start. All unsafe states clear the latch without software. Contact recovery alone cannot set Q.",
+    "Actuator PWM": "Separate switched 5 V BEC. Output disabled when RUN_LOCAL is low. Power high torque servos off-board.",
+    "Feeder": "50 mOhm high-side shunt. Nominal 1 V/A. Local power requires RUN_LOCAL and FEED_REQ. Signal pull-up follows switched feed rail.",
+    "Sensing": "RPM and exit inputs require 3.3 V open drain sensors. SPDT at home uses 3k3 to GND, away uses 10k.",
+    "Mounting": "Top left datum. Keep an unobstructed 4 mm radius about each fastener."
+  },
+  "devices": {
+    "U1": {
+      "part": "MCU",
+      "value": "STM32F103RCT6",
+      "pattern": "LQFP-64_10x10mm_P0.5mm",
+      "code": "C8323",
+      "mpn": "STM32F103RCT6",
+      "group": "Controller",
+      "note": "",
+      "nets": [
+        "V33",
+        null,
+        null,
+        null,
+        "HSE_IN",
+        "HSE_OUT",
+        "NRST",
+        "ESTOP_IN",
+        "STATUS",
+        "WD_OK",
+        "ARM_REQ",
+        "GND",
+        "V33",
+        "I_ADC",
+        "BAT_ADC",
+        "TACH_L",
+        "TACH_R",
+        "GND",
+        "V33",
+        "M5_ADC",
+        "FEED_ADC",
+        "ESC_L",
+        "ESC_R",
+        "WDI",
+        "BUS_ADC",
+        "HOME_FILT",
+        "EXIT_N",
+        "BOOT1",
+        "SCL",
+        "SDA",
+        "GND",
+        "V33",
+        "IMU_CS",
+        "IMU_CLK",
+        "IMU_IN",
+        "IMU_OUT",
+        "ARM_STB",
+        "RUN_LOCAL",
+        "KEY_IN",
+        "K_IN",
+        "COIL_OK",
+        "CAM_TX",
+        "CAM_RX",
+        null,
+        null,
+        "SWDIO",
+        "GND",
+        "V33",
+        "SWCLK",
+        null,
+        "RF_TX",
+        "RF_RX",
+        "DBG_TX_M",
+        "DBG_RX_M",
+        null,
+        "DRDY",
+        null,
+        "YAW",
+        "PITCH",
+        "BOOT0",
+        "FEED_PWM",
+        "FEED_REQ",
+        "GND",
+        "V33"
+      ],
+      "pins": [
+        "VBAT",
+        "PC13",
+        "PC14",
+        "PC15",
+        "PD0",
+        "PD1",
+        "NRST",
+        "PC0",
+        "PC1",
+        "PC2",
+        "PC3",
+        "VSSA",
+        "VDDA",
+        "PA0",
+        "PA1",
+        "PA2",
+        "PA3",
+        "VSS4",
+        "VDD4",
+        "PA4",
+        "PA5",
+        "PA6",
+        "PA7",
+        "PC4",
+        "PC5",
+        "PB0",
+        "PB1",
+        "PB2",
+        "PB10",
+        "PB11",
+        "VSS1",
+        "VDD1",
+        "PB12",
+        "PB13",
+        "PB14",
+        "PB15",
+        "PC6",
+        "PC7",
+        "PC8",
+        "PC9",
+        "PA8",
+        "PA9",
+        "PA10",
+        "PA11",
+        "PA12",
+        "PA13",
+        "VSS2",
+        "VDD2",
+        "PA14",
+        "PA15",
+        "PC10",
+        "PC11",
+        "PC12",
+        "PD2",
+        "PB3",
+        "PB4",
+        "PB5",
+        "PB6",
+        "PB7",
+        "BOOT0",
+        "PB8",
+        "PB9",
+        "VSS3",
+        "VDD3"
+      ]
+    },
+    "C1": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Controller",
+      "note": "U1.19",
+      "nets": [
+        "V33",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C2": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Controller",
+      "note": "U1.32",
+      "nets": [
+        "V33",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C3": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Controller",
+      "note": "U1.48",
+      "nets": [
+        "V33",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C4": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Controller",
+      "note": "U1.64",
+      "nets": [
+        "V33",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C5": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Controller",
+      "note": "U1.1",
+      "nets": [
+        "V33",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C6": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Controller",
+      "note": "U1.13",
+      "nets": [
+        "V33",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C7": {
+      "part": "C10u",
+      "value": "10u/25V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "group": "Controller",
+      "note": "MCU bulk",
+      "nets": [
+        "V33",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C8": {
+      "part": "C1u",
+      "value": "1u/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C28323",
+      "mpn": "CL21B105KBFNNNE",
+      "group": "Controller",
+      "note": "VDDA",
+      "nets": [
+        "V33",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "Y1": {
+      "part": "XTAL",
+      "value": "8MHz/20p",
+      "pattern": "Crystal_SMD_5032-2Pin_5.0x3.2mm",
+      "code": "C115962",
+      "mpn": "X50328MSB2GI",
+      "group": "Controller",
+      "note": "",
+      "nets": [
+        "HSE_IN",
+        "HSE_OUT"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C9": {
+      "part": "C27p",
+      "value": "27p/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1808",
+      "mpn": "0805CG270J500NT",
+      "group": "Controller",
+      "note": "",
+      "nets": [
+        "HSE_IN",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C10": {
+      "part": "C27p",
+      "value": "27p/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1808",
+      "mpn": "0805CG270J500NT",
+      "group": "Controller",
+      "note": "",
+      "nets": [
+        "HSE_OUT",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R1": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Controller",
+      "note": "",
+      "nets": [
+        "BOOT0",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R2": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Controller",
+      "note": "",
+      "nets": [
+        "BOOT1",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R3": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Controller",
+      "note": "",
+      "nets": [
+        "V33",
+        "NRST"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C11": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Controller",
+      "note": "",
+      "nets": [
+        "NRST",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R4": {
+      "part": "R1k",
+      "value": "1k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17513",
+      "mpn": "0805W8F1001T5E",
+      "group": "Controller",
+      "note": "",
+      "nets": [
+        "STATUS",
+        "STAT_A"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "D1": {
+      "part": "RED",
+      "value": "LED-R",
+      "pattern": "LED_0805_2012Metric",
+      "code": "C84256",
+      "mpn": "NCD0805R1",
+      "group": "Controller",
+      "note": "",
+      "nets": [
+        "GND",
+        "STAT_A"
+      ],
+      "pins": [
+        "K",
+        "A"
+      ]
+    },
+    "J1": {
+      "part": "PH5",
+      "value": "PH-05",
+      "pattern": "JST_PH_B5B-PH-K_1x05_P2.00mm_Vertical",
+      "code": "C157993",
+      "mpn": "B5B-PH-K-S(LF)(SN)",
+      "group": "Controller",
+      "note": "SWD / VTref only",
+      "nets": [
+        "V33",
+        "SWDIO",
+        "GND",
+        "SWCLK",
+        "NRST"
+      ],
+      "pins": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    "J2": {
+      "part": "XH5",
+      "value": "XH-05",
+      "pattern": "JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical",
+      "code": "C157991",
+      "mpn": "B5B-XH-A(LF)(SN)",
+      "group": "Ports",
+      "note": "Wireless bridge",
+      "nets": [
+        "V5L",
+        "GND",
+        "RF_T",
+        "RF_R",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    "R5": {
+      "part": "R2k",
+      "value": "2k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17604",
+      "mpn": "0805W8F2001T5E",
+      "group": "Ports",
+      "note": "",
+      "nets": [
+        "RF_TX",
+        "RF_T"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R6": {
+      "part": "R2k",
+      "value": "2k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17604",
+      "mpn": "0805W8F2001T5E",
+      "group": "Ports",
+      "note": "",
+      "nets": [
+        "RF_R",
+        "RF_RX"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R7": {
+      "part": "R47k",
+      "value": "47k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17713",
+      "mpn": "0805W8F4702T5E",
+      "group": "Ports",
+      "note": "",
+      "nets": [
+        "V33",
+        "RF_RX"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R14": {
+      "part": "R2k",
+      "value": "2k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17604",
+      "mpn": "0805W8F2001T5E",
+      "group": "Ports",
+      "note": "",
+      "nets": [
+        "DBG_TX_M",
+        "DBG_TX"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R15": {
+      "part": "R2k",
+      "value": "2k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17604",
+      "mpn": "0805W8F2001T5E",
+      "group": "Ports",
+      "note": "",
+      "nets": [
+        "DBG_RX",
+        "DBG_RX_M"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C12": {
+      "part": "C22u",
+      "value": "22u/25V",
+      "pattern": "C_1206_3216Metric",
+      "code": "C12891",
+      "mpn": "CL31A226KAHNNNE",
+      "group": "Ports",
+      "note": "Radio burst",
+      "nets": [
+        "V5L",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "J3": {
+      "part": "PH4",
+      "value": "PH-04",
+      "pattern": "JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical",
+      "code": "C131334",
+      "mpn": "B4B-PH-K-S(LF)(SN)",
+      "group": "Ports",
+      "note": "I2C2",
+      "nets": [
+        "V33",
+        "SCL",
+        "SDA",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    "R8": {
+      "part": "R4k7",
+      "value": "4k7",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17673",
+      "mpn": "0805W8F4701T5E",
+      "group": "Ports",
+      "note": "",
+      "nets": [
+        "V33",
+        "SCL"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R9": {
+      "part": "R4k7",
+      "value": "4k7",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17673",
+      "mpn": "0805W8F4701T5E",
+      "group": "Ports",
+      "note": "",
+      "nets": [
+        "V33",
+        "SDA"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "J4": {
+      "part": "PH3",
+      "value": "PH-03",
+      "pattern": "JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+      "code": "C131339",
+      "mpn": "B3B-PH-K-S(LF)(SN)",
+      "group": "Ports",
+      "note": "Bench UART",
+      "nets": [
+        "DBG_TX",
+        "DBG_RX",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "J5": {
+      "part": "PH3",
+      "value": "PH-03",
+      "pattern": "JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+      "code": "C131339",
+      "mpn": "B3B-PH-K-S(LF)(SN)",
+      "group": "Ports",
+      "note": "Onboard vision",
+      "nets": [
+        "CAM_T",
+        "CAM_R",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "R10": {
+      "part": "R2k",
+      "value": "2k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17604",
+      "mpn": "0805W8F2001T5E",
+      "group": "Ports",
+      "note": "",
+      "nets": [
+        "CAM_TX",
+        "CAM_T"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R11": {
+      "part": "R2k",
+      "value": "2k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17604",
+      "mpn": "0805W8F2001T5E",
+      "group": "Ports",
+      "note": "",
+      "nets": [
+        "CAM_R",
+        "CAM_RX"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R12": {
+      "part": "R47k",
+      "value": "47k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17713",
+      "mpn": "0805W8F4702T5E",
+      "group": "Ports",
+      "note": "",
+      "nets": [
+        "V33",
+        "CAM_RX"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "J6": {
+      "part": "PH7",
+      "value": "PH-07",
+      "pattern": "JST_PH_B7B-PH-K_1x07_P2.00mm_Vertical",
+      "code": "C157981",
+      "mpn": "B7B-PH-K-S(LF)(SN)",
+      "group": "Ports",
+      "note": "SPI2 / IMU",
+      "nets": [
+        "V33",
+        "GND",
+        "IMU_CS",
+        "IMU_CLK",
+        "IMU_OUT",
+        "IMU_IN",
+        "DRDY"
+      ],
+      "pins": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    "R13": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Ports",
+      "note": "",
+      "nets": [
+        "V33",
+        "IMU_CS"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C13": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Ports",
+      "note": "",
+      "nets": [
+        "V33",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "J10": {
+      "part": "MFV2",
+      "value": "MF 2x1",
+      "pattern": "Molex_Micro-Fit_3.0_43045-0212_2x01_P3.00mm_Vertical",
+      "code": "C293362",
+      "mpn": "430450212",
+      "group": "Logic power",
+      "note": "Fused logic in",
+      "nets": [
+        "BATT_F",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "D10": {
+      "part": "SS34",
+      "value": "SS34",
+      "pattern": "D_SMA",
+      "code": "C8678",
+      "mpn": "SS34",
+      "group": "Logic power",
+      "note": "Reverse blocking",
+      "nets": [
+        "VB",
+        "BATT_F"
+      ],
+      "pins": [
+        "K",
+        "A"
+      ]
+    },
+    "D11": {
+      "part": "TVS",
+      "value": "SMBJ13A",
+      "pattern": "D_SMB",
+      "code": "C135042",
+      "mpn": "SMBJ13A-13-F",
+      "group": "Logic power",
+      "note": "Transient clamp",
+      "nets": [
+        "VB",
+        "GND"
+      ],
+      "pins": [
+        "K",
+        "A"
+      ]
+    },
+    "C20": {
+      "part": "C100u",
+      "value": "100u/35V",
+      "pattern": "CP_Elec_6.3x7.7",
+      "code": "C454360",
+      "mpn": "EEHZK1V101XP",
+      "group": "Logic power",
+      "note": "Logic entry",
+      "nets": [
+        "VB",
+        "GND"
+      ],
+      "pins": [
+        "+",
+        "-"
+      ]
+    },
+    "C21": {
+      "part": "C22u",
+      "value": "22u/25V",
+      "pattern": "C_1206_3216Metric",
+      "code": "C12891",
+      "mpn": "CL31A226KAHNNNE",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "VB",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C22": {
+      "part": "C22u",
+      "value": "22u/25V",
+      "pattern": "C_1206_3216Metric",
+      "code": "C12891",
+      "mpn": "CL31A226KAHNNNE",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "VB",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C23": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "VB",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "U2": {
+      "part": "BUCK",
+      "value": "MP2315GJ-Z",
+      "pattern": "TSOT-23-8",
+      "code": "C45889",
+      "mpn": "MP2315GJ-Z",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "AAM",
+        "VB",
+        "SW",
+        "GND",
+        "BST",
+        "EN",
+        "VCC_MP",
+        "FB"
+      ],
+      "pins": [
+        "AAM",
+        "IN",
+        "SW",
+        "GND",
+        "BST",
+        "EN",
+        "VCC",
+        "FB"
+      ]
+    },
+    "R20": {
+      "part": "R75k",
+      "value": "75k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17819",
+      "mpn": "0805W8F7502T5E",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "AAM",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R22": {
+      "part": "R100k",
+      "value": "100k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C149504",
+      "mpn": "0805W8F1003T5E",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "VB",
+        "EN"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C24": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "VCC_MP",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R23": {
+      "part": "R20",
+      "value": "20",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17544",
+      "mpn": "0805W8F200JT5E",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "BST",
+        "BOOT_C"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C25": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "BOOT_C",
+        "SW"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "L1": {
+      "part": "L68",
+      "value": "6u8/4.5A",
+      "pattern": "RM_MHCI06030",
+      "code": "C108296",
+      "mpn": "MHCI06030-6R8M-R8",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "SW",
+        "REG5"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C26": {
+      "part": "C22u",
+      "value": "22u/25V",
+      "pattern": "C_1206_3216Metric",
+      "code": "C12891",
+      "mpn": "CL31A226KAHNNNE",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "REG5",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C27": {
+      "part": "C22u",
+      "value": "22u/25V",
+      "pattern": "C_1206_3216Metric",
+      "code": "C12891",
+      "mpn": "CL31A226KAHNNNE",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "REG5",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C28": {
+      "part": "C22u",
+      "value": "22u/25V",
+      "pattern": "C_1206_3216Metric",
+      "code": "C12891",
+      "mpn": "CL31A226KAHNNNE",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "REG5",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R24": {
+      "part": "R40k2",
+      "value": "40k2",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17678",
+      "mpn": "0805W8F4022T5E",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "REG5",
+        "DIV"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R25": {
+      "part": "R7k5",
+      "value": "7k5",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17807",
+      "mpn": "0805W8F7501T5E",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "DIV",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R26": {
+      "part": "R20k",
+      "value": "20k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C4328",
+      "mpn": "0805W8F2002T5E",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "DIV",
+        "FB"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R21": {
+      "part": "LINK",
+      "value": "0R/1206",
+      "pattern": "R_1206_3216Metric",
+      "code": "C17888",
+      "mpn": "1206W4F0000T5E",
+      "group": "Logic power",
+      "note": "Remove to isolate",
+      "nets": [
+        "REG5",
+        "V5L"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "U3": {
+      "part": "LDO",
+      "value": "TLV75533PDBVR",
+      "pattern": "SOT-23-5",
+      "code": "C404027",
+      "mpn": "TLV75533PDBVR",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "V5L",
+        "GND",
+        "V5L",
+        null,
+        "V33"
+      ],
+      "pins": [
+        "IN",
+        "GND",
+        "EN",
+        "NC",
+        "OUT"
+      ]
+    },
+    "C29": {
+      "part": "C2u2",
+      "value": "2u2/16V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1731",
+      "mpn": "CL21A225KOFNNNE",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "V5L",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C30": {
+      "part": "C10u",
+      "value": "10u/25V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "V33",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C31": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "V33",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "D12": {
+      "part": "RED",
+      "value": "LED-R",
+      "pattern": "LED_0805_2012Metric",
+      "code": "C84256",
+      "mpn": "NCD0805R1",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "GND",
+        "PWR_A"
+      ],
+      "pins": [
+        "K",
+        "A"
+      ]
+    },
+    "R27": {
+      "part": "R1k",
+      "value": "1k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17513",
+      "mpn": "0805W8F1001T5E",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "V33",
+        "PWR_A"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "J12": {
+      "part": "WIRE2",
+      "value": "INJECT",
+      "pattern": "SolderWire-0.15sqmm_1x02_P4mm_D0.5mm_OD1.5mm",
+      "code": "",
+      "mpn": "",
+      "group": "Logic power",
+      "note": "5V test / R21 open",
+      "nets": [
+        "V5L",
+        "GND"
+      ],
+      "pins": [
+        "+",
+        "-"
+      ]
+    },
+    "TP1": {
+      "part": "TEST",
+      "value": "TP",
+      "pattern": "TestPoint_Pad_D1.0mm",
+      "code": "",
+      "mpn": "",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "REG5"
+      ],
+      "pins": [
+        "TP"
+      ]
+    },
+    "TP2": {
+      "part": "TEST",
+      "value": "TP",
+      "pattern": "TestPoint_Pad_D1.0mm",
+      "code": "",
+      "mpn": "",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "V33"
+      ],
+      "pins": [
+        "TP"
+      ]
+    },
+    "TP3": {
+      "part": "TEST",
+      "value": "TP",
+      "pattern": "TestPoint_Pad_D1.0mm",
+      "code": "",
+      "mpn": "",
+      "group": "Logic power",
+      "note": "",
+      "nets": [
+        "GND"
+      ],
+      "pins": [
+        "TP"
+      ]
+    },
+    "R30": {
+      "part": "R47k",
+      "value": "47k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17713",
+      "mpn": "0805W8F4702T5E",
+      "group": "Measurements",
+      "note": "",
+      "nets": [
+        "VB",
+        "BAT_ADC"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R31": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Measurements",
+      "note": "",
+      "nets": [
+        "BAT_ADC",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C32": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Measurements",
+      "note": "",
+      "nets": [
+        "BAT_ADC",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R32": {
+      "part": "R47k",
+      "value": "47k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17713",
+      "mpn": "0805W8F4702T5E",
+      "group": "Measurements",
+      "note": "",
+      "nets": [
+        "BUS",
+        "BUS_ADC"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R33": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Measurements",
+      "note": "",
+      "nets": [
+        "BUS_ADC",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C33": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Measurements",
+      "note": "",
+      "nets": [
+        "BUS_ADC",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R34": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Measurements",
+      "note": "",
+      "nets": [
+        "V5M",
+        "M5_ADC"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R35": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Measurements",
+      "note": "",
+      "nets": [
+        "M5_ADC",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C34": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Measurements",
+      "note": "",
+      "nets": [
+        "M5_ADC",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "TP4": {
+      "part": "TEST",
+      "value": "TP",
+      "pattern": "TestPoint_Pad_D1.0mm",
+      "code": "",
+      "mpn": "",
+      "group": "Measurements",
+      "note": "",
+      "nets": [
+        "BUS_ADC"
+      ],
+      "pins": [
+        "TP"
+      ]
+    },
+    "TP5": {
+      "part": "TEST",
+      "value": "TP",
+      "pattern": "TestPoint_Pad_D1.0mm",
+      "code": "",
+      "mpn": "",
+      "group": "Measurements",
+      "note": "",
+      "nets": [
+        "BAT_ADC"
+      ],
+      "pins": [
+        "TP"
+      ]
+    },
+    "TP6": {
+      "part": "TEST",
+      "value": "TP",
+      "pattern": "TestPoint_Pad_D1.0mm",
+      "code": "",
+      "mpn": "",
+      "group": "Measurements",
+      "note": "",
+      "nets": [
+        "M5_ADC"
+      ],
+      "pins": [
+        "TP"
+      ]
+    },
+    "J11": {
+      "part": "XH4",
+      "value": "XH-04",
+      "pattern": "JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+      "code": "C144395",
+      "mpn": "B4B-XH-A(LF)(SN)",
+      "group": "Hard inhibit",
+      "note": "NC loop, coil, sense",
+      "nets": [
+        "VB",
+        "COIL_P",
+        "COIL_N",
+        "BUS"
+      ],
+      "pins": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    "J13": {
+      "part": "XH7",
+      "value": "XH-07",
+      "pattern": "JST_XH_B7B-XH-A_1x07_P2.50mm_Vertical",
+      "code": "C144398",
+      "mpn": "B7B-XH-A(LF)(SN)",
+      "group": "Hard inhibit",
+      "note": "Dry contacts",
+      "nets": [
+        "TEST_SRC",
+        "GND",
+        "ESTOP_OK",
+        "GND",
+        "KEY_OK",
+        "GND",
+        "K_OPEN"
+      ],
+      "pins": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    "R40": {
+      "part": "R330",
+      "value": "330",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17630",
+      "mpn": "0805W8F3300T5E",
+      "group": "Hard inhibit",
+      "note": "",
+      "nets": [
+        "V33",
+        "TEST_SRC"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R90": {
+      "part": "R2k",
+      "value": "2k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17604",
+      "mpn": "0805W8F2001T5E",
+      "group": "Hard inhibit",
+      "note": "",
+      "nets": [
+        "STOP_BUF",
+        "ESTOP_IN"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R91": {
+      "part": "R2k",
+      "value": "2k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17604",
+      "mpn": "0805W8F2001T5E",
+      "group": "Hard inhibit",
+      "note": "",
+      "nets": [
+        "KEY_BUF",
+        "KEY_IN"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R92": {
+      "part": "R2k",
+      "value": "2k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17604",
+      "mpn": "0805W8F2001T5E",
+      "group": "Hard inhibit",
+      "note": "",
+      "nets": [
+        "K_OPEN",
+        "K_IN"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R41": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Hard inhibit",
+      "note": "",
+      "nets": [
+        "KEY_OK",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R42": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Hard inhibit",
+      "note": "",
+      "nets": [
+        "ESTOP_OK",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R43": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Hard inhibit",
+      "note": "",
+      "nets": [
+        "K_OPEN",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R44": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Hard inhibit",
+      "note": "",
+      "nets": [
+        "ARM_REQ",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R45": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Hard inhibit",
+      "note": "",
+      "nets": [
+        "WDI",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "U4": {
+      "part": "WD",
+      "value": "SN74LVC1G123DCTR",
+      "pattern": "RM_DCT0008",
+      "code": "C123302",
+      "mpn": "SN74LVC1G123DCTR",
+      "group": "Hard inhibit",
+      "note": "",
+      "nets": [
+        "GND",
+        "WDI",
+        "ARM_REQ",
+        "GND",
+        "WD_OK",
+        "WD_C",
+        "WD_RC",
+        "V33"
+      ],
+      "pins": [
+        "A_N",
+        "B",
+        "CLR_N",
+        "GND",
+        "Q",
+        "CEXT",
+        "RC",
+        "VCC"
+      ]
+    },
+    "R46": {
+      "part": "R100k",
+      "value": "100k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C149504",
+      "mpn": "0805W8F1003T5E",
+      "group": "Hard inhibit",
+      "note": "",
+      "nets": [
+        "V33",
+        "WD_RC"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C40": {
+      "part": "C1u",
+      "value": "1u/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C28323",
+      "mpn": "CL21B105KBFNNNE",
+      "group": "Hard inhibit",
+      "note": "Timing, Cext floats",
+      "nets": [
+        "WD_RC",
+        "WD_C"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C41": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Hard inhibit",
+      "note": "",
+      "nets": [
+        "V33",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "U5": {
+      "part": "AND3",
+      "value": "SN74LVC1G11DBVR",
+      "pattern": "SOT-23-6",
+      "code": "C22046",
+      "mpn": "SN74LVC1G11DBVR",
+      "group": "Hard inhibit",
+      "note": "",
+      "nets": [
+        "WD_OK",
+        "GND",
+        "KEY_BUF",
+        "PATH_OK",
+        "V33",
+        "STOP_BUF"
+      ],
+      "pins": [
+        "A",
+        "GND",
+        "B",
+        "Y",
+        "VCC",
+        "C"
+      ]
+    },
+    "C42": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Hard inhibit",
+      "note": "",
+      "nets": [
+        "V33",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R47": {
+      "part": "R100",
+      "value": "100",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17408",
+      "mpn": "0805W8F1000T5E",
+      "group": "Hard inhibit",
+      "note": "",
+      "nets": [
+        "RUN_LOCAL",
+        "COIL_G"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R48": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Hard inhibit",
+      "note": "",
+      "nets": [
+        "COIL_G",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "Q1": {
+      "part": "AO3422",
+      "value": "AO3422",
+      "pattern": "SOT-23",
+      "code": "C37130",
+      "mpn": "AO3422",
+      "group": "Hard inhibit",
+      "note": "55V T14/A22 upgrade",
+      "nets": [
+        "COIL_G",
+        "GND",
+        "COIL_N"
+      ],
+      "pins": [
+        "G",
+        "S",
+        "D"
+      ]
+    },
+    "D13": {
+      "part": "SS14",
+      "value": "SS14",
+      "pattern": "D_SMA",
+      "code": "C2848119",
+      "mpn": "SS14",
+      "group": "Hard inhibit",
+      "note": "Flyback series diode",
+      "nets": [
+        "FLY",
+        "COIL_N"
+      ],
+      "pins": [
+        "K",
+        "A"
+      ]
+    },
+    "D15": {
+      "part": "COIL_TVS",
+      "value": "SMAJ7.0A",
+      "pattern": "D_SMA",
+      "code": "C138782",
+      "mpn": "SMAJ7.0A",
+      "group": "Hard inhibit",
+      "note": "Fast release clamp",
+      "nets": [
+        "FLY",
+        "COIL_P"
+      ],
+      "pins": [
+        "K",
+        "A"
+      ]
+    },
+    "D16": {
+      "part": "BUS_TVS",
+      "value": "SMBJ15A",
+      "pattern": "D_SMB",
+      "code": "C78409",
+      "mpn": "SMBJ15A/TR13",
+      "group": "Hard inhibit",
+      "note": "Q1 backup clamp",
+      "nets": [
+        "COIL_N",
+        "GND"
+      ],
+      "pins": [
+        "K",
+        "A"
+      ]
+    },
+    "R49": {
+      "part": "R1k",
+      "value": "1k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17513",
+      "mpn": "0805W8F1001T5E",
+      "group": "Hard inhibit",
+      "note": "",
+      "nets": [
+        "RUN_LOCAL",
+        "RUN_A"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "D14": {
+      "part": "RED",
+      "value": "LED-R",
+      "pattern": "LED_0805_2012Metric",
+      "code": "C84256",
+      "mpn": "NCD0805R1",
+      "group": "Hard inhibit",
+      "note": "",
+      "nets": [
+        "GND",
+        "RUN_A"
+      ],
+      "pins": [
+        "K",
+        "A"
+      ]
+    },
+    "TP7": {
+      "part": "TEST",
+      "value": "TP",
+      "pattern": "TestPoint_Pad_D1.0mm",
+      "code": "",
+      "mpn": "",
+      "group": "Hard inhibit",
+      "note": "",
+      "nets": [
+        "RUN_LOCAL"
+      ],
+      "pins": [
+        "TP"
+      ]
+    },
+    "TP8": {
+      "part": "TEST",
+      "value": "TP",
+      "pattern": "TestPoint_Pad_D1.0mm",
+      "code": "",
+      "mpn": "",
+      "group": "Hard inhibit",
+      "note": "",
+      "nets": [
+        "WD_OK"
+      ],
+      "pins": [
+        "TP"
+      ]
+    },
+    "TP9": {
+      "part": "TEST",
+      "value": "TP",
+      "pattern": "TestPoint_Pad_D1.0mm",
+      "code": "",
+      "mpn": "",
+      "group": "Hard inhibit",
+      "note": "",
+      "nets": [
+        "WDI"
+      ],
+      "pins": [
+        "TP"
+      ]
+    },
+    "TP10": {
+      "part": "TEST",
+      "value": "TP",
+      "pattern": "TestPoint_Pad_D1.0mm",
+      "code": "",
+      "mpn": "",
+      "group": "Hard inhibit",
+      "note": "",
+      "nets": [
+        "ARM_REQ"
+      ],
+      "pins": [
+        "TP"
+      ]
+    },
+    "U10": {
+      "part": "DF",
+      "value": "SN74LVC1G74DCUR",
+      "pattern": "VSSOP-8_2.3x2mm_P0.5mm",
+      "code": "C70285",
+      "mpn": "SN74LVC1G74DCUR",
+      "group": "Restart latch",
+      "note": "",
+      "nets": [
+        "ARM_STB",
+        "V33",
+        null,
+        "GND",
+        "RUN_LOCAL",
+        "CLEAR_N",
+        "V33",
+        "V33"
+      ],
+      "pins": [
+        "CLK",
+        "D",
+        "Q_N",
+        "GND",
+        "Q",
+        "CLR_N",
+        "PRE_N",
+        "VCC"
+      ]
+    },
+    "U11": {
+      "part": "AND3",
+      "value": "SN74LVC1G11DBVR",
+      "pattern": "SOT-23-6",
+      "code": "C22046",
+      "mpn": "SN74LVC1G11DBVR",
+      "group": "Restart latch",
+      "note": "",
+      "nets": [
+        "PATH_OK",
+        "GND",
+        "COIL_OK",
+        "CLEAR_N",
+        "V33",
+        "ARM_REQ"
+      ],
+      "pins": [
+        "A",
+        "GND",
+        "B",
+        "Y",
+        "VCC",
+        "C"
+      ]
+    },
+    "C90": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Restart latch",
+      "note": "",
+      "nets": [
+        "V33",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C91": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Restart latch",
+      "note": "",
+      "nets": [
+        "V33",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R93": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Restart latch",
+      "note": "",
+      "nets": [
+        "ARM_STB",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "U12": {
+      "part": "OP",
+      "value": "LTV-356T-B",
+      "pattern": "SO-4_4.4x3.9mm_P2.54mm",
+      "code": "C10804",
+      "mpn": "LTV-356T-B",
+      "group": "Restart latch",
+      "note": "J11.2 presence",
+      "nets": [
+        "COIL_LED",
+        "GND",
+        "COIL_RAW",
+        "V33"
+      ],
+      "pins": [
+        "AN",
+        "CAT",
+        "EM",
+        "COL"
+      ]
+    },
+    "R94": {
+      "part": "R680",
+      "value": "680",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17798",
+      "mpn": "0805W8F6800T5E",
+      "group": "Restart latch",
+      "note": "",
+      "nets": [
+        "COIL_P",
+        "OPT_R"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R95": {
+      "part": "R680",
+      "value": "680",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17798",
+      "mpn": "0805W8F6800T5E",
+      "group": "Restart latch",
+      "note": "",
+      "nets": [
+        "OPT_R",
+        "COIL_LED"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "D17": {
+      "part": "SS14",
+      "value": "SS14",
+      "pattern": "D_SMA",
+      "code": "C2848119",
+      "mpn": "SS14",
+      "group": "Restart latch",
+      "note": "Reverse LED clamp",
+      "nets": [
+        "COIL_LED",
+        "GND"
+      ],
+      "pins": [
+        "K",
+        "A"
+      ]
+    },
+    "R96": {
+      "part": "R4k7",
+      "value": "4k7",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17673",
+      "mpn": "0805W8F4701T5E",
+      "group": "Restart latch",
+      "note": "",
+      "nets": [
+        "COIL_RAW",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "U13": {
+      "part": "ST3",
+      "value": "SN74LVC3G17DCUR",
+      "pattern": "VSSOP-8_2.3x2mm_P0.5mm",
+      "code": "C68245",
+      "mpn": "SN74LVC3G17DCUR",
+      "group": "Restart latch",
+      "note": "Schmitt thresholds for all slow contacts",
+      "nets": [
+        "COIL_RAW",
+        "KEY_BUF",
+        "ESTOP_OK",
+        "GND",
+        "STOP_BUF",
+        "KEY_OK",
+        "COIL_OK",
+        "V33"
+      ],
+      "pins": [
+        "1A",
+        "3Y",
+        "2A",
+        "GND",
+        "2Y",
+        "3A",
+        "1Y",
+        "VCC"
+      ]
+    },
+    "C92": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Restart latch",
+      "note": "",
+      "nets": [
+        "V33",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "TP14": {
+      "part": "TEST",
+      "value": "TP",
+      "pattern": "TestPoint_Pad_D1.0mm",
+      "code": "",
+      "mpn": "",
+      "group": "Restart latch",
+      "note": "",
+      "nets": [
+        "CLEAR_N"
+      ],
+      "pins": [
+        "TP"
+      ]
+    },
+    "TP15": {
+      "part": "TEST",
+      "value": "TP",
+      "pattern": "TestPoint_Pad_D1.0mm",
+      "code": "",
+      "mpn": "",
+      "group": "Restart latch",
+      "note": "",
+      "nets": [
+        "COIL_OK"
+      ],
+      "pins": [
+        "TP"
+      ]
+    },
+    "J14": {
+      "part": "MFH2",
+      "value": "MF 1x2",
+      "pattern": "Molex_Micro-Fit_3.0_43650-0215_1x02_P3.00mm_Vertical",
+      "code": "C293740",
+      "mpn": "436500215",
+      "group": "Actuator PWM",
+      "note": "Switched 5V BEC",
+      "nets": [
+        "BEC_F",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "Q2": {
+      "part": "RP",
+      "value": "AOD4185",
+      "pattern": "TO-252-2",
+      "code": "C400894",
+      "mpn": "AOD4185",
+      "group": "Actuator PWM",
+      "note": "Reverse protection",
+      "nets": [
+        "GND",
+        "BEC_F",
+        "V5M"
+      ],
+      "pins": [
+        "G",
+        "D",
+        "S"
+      ]
+    },
+    "C50": {
+      "part": "C100u",
+      "value": "100u/35V",
+      "pattern": "CP_Elec_6.3x7.7",
+      "code": "C454360",
+      "mpn": "EEHZK1V101XP",
+      "group": "Actuator PWM",
+      "note": "",
+      "nets": [
+        "V5M",
+        "GND"
+      ],
+      "pins": [
+        "+",
+        "-"
+      ]
+    },
+    "C51": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Actuator PWM",
+      "note": "",
+      "nets": [
+        "V5M",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "Q3": {
+      "part": "AO3400A",
+      "value": "AO3400A",
+      "pattern": "SOT-23",
+      "code": "C20917",
+      "mpn": "AO3400A",
+      "group": "Actuator PWM",
+      "note": "",
+      "nets": [
+        "RUN_LOCAL",
+        "GND",
+        "EN_RAW"
+      ],
+      "pins": [
+        "G",
+        "S",
+        "D"
+      ]
+    },
+    "R50": {
+      "part": "R2k2",
+      "value": "2k2",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17520",
+      "mpn": "0805W8F2201T5E",
+      "group": "Actuator PWM",
+      "note": "",
+      "nets": [
+        "V5M",
+        "EN_RAW"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "U14": {
+      "part": "ST1",
+      "value": "SN74LVC1G17DBVR",
+      "pattern": "SOT-23-5",
+      "code": "C7836",
+      "mpn": "SN74LVC1G17DBVR",
+      "group": "Actuator PWM",
+      "note": "Restore fast edge after open drain",
+      "nets": [
+        null,
+        "EN_RAW",
+        "GND",
+        "PWM_OE_N",
+        "V5M"
+      ],
+      "pins": [
+        "NC",
+        "A",
+        "GND",
+        "Y",
+        "VCC"
+      ]
+    },
+    "C93": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Actuator PWM",
+      "note": "",
+      "nets": [
+        "V5M",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R98": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Actuator PWM",
+      "note": "",
+      "nets": [
+        "V5M",
+        "PWM_OE_N"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C52": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Actuator PWM",
+      "note": "",
+      "nets": [
+        "V5M",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R51": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Actuator PWM",
+      "note": "",
+      "nets": [
+        "RUN_LOCAL",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R64": {
+      "part": "BLEED",
+      "value": "100R/1W",
+      "pattern": "R_2512_6332Metric",
+      "code": "C35218",
+      "mpn": "25121WF1000T4E",
+      "group": "Actuator PWM",
+      "note": "Passive discharge tail",
+      "nets": [
+        "V5M",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "U6": {
+      "part": "LEVEL",
+      "value": "SN74LV4T125PWR",
+      "pattern": "TSSOP-14_4.4x5mm_P0.65mm",
+      "code": "C90755",
+      "mpn": "SN74LV4T125PWR",
+      "group": "Actuator PWM",
+      "note": "",
+      "nets": [
+        "PWM_OE_N",
+        "YAW",
+        "YAW_5",
+        "PWM_OE_N",
+        "PITCH",
+        "PITCH_5",
+        "GND",
+        "ESC_L_5",
+        "ESC_L",
+        "PWM_OE_N",
+        "ESC_R_5",
+        "ESC_R",
+        "PWM_OE_N",
+        "V5M"
+      ],
+      "pins": [
+        "1OE_N",
+        "1A",
+        "1Y",
+        "2OE_N",
+        "2A",
+        "2Y",
+        "GND",
+        "3Y",
+        "3A",
+        "3OE_N",
+        "4Y",
+        "4A",
+        "4OE_N",
+        "VCC"
+      ]
+    },
+    "R52": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Actuator PWM",
+      "note": "",
+      "nets": [
+        "YAW",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R56": {
+      "part": "R220",
+      "value": "220",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17557",
+      "mpn": "0805W8F2200T5E",
+      "group": "Actuator PWM",
+      "note": "",
+      "nets": [
+        "YAW_5",
+        "YAW_S"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R60": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Actuator PWM",
+      "note": "",
+      "nets": [
+        "YAW_S",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R65": {
+      "part": "BLEED",
+      "value": "100R/1W",
+      "pattern": "R_2512_6332Metric",
+      "code": "C35218",
+      "mpn": "25121WF1000T4E",
+      "group": "Actuator PWM",
+      "note": "External return fault limiter",
+      "nets": [
+        "YAW_RTN",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "J15": {
+      "part": "PH2",
+      "value": "PH-02",
+      "pattern": "JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",
+      "code": "C131337",
+      "mpn": "B2B-PH-K-S(LF)(SN)",
+      "group": "Actuator PWM",
+      "note": "YAW / SIG+RTN",
+      "nets": [
+        "YAW_S",
+        "YAW_RTN"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R53": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Actuator PWM",
+      "note": "",
+      "nets": [
+        "PITCH",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R57": {
+      "part": "R220",
+      "value": "220",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17557",
+      "mpn": "0805W8F2200T5E",
+      "group": "Actuator PWM",
+      "note": "",
+      "nets": [
+        "PITCH_5",
+        "PITCH_S"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R61": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Actuator PWM",
+      "note": "",
+      "nets": [
+        "PITCH_S",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R66": {
+      "part": "BLEED",
+      "value": "100R/1W",
+      "pattern": "R_2512_6332Metric",
+      "code": "C35218",
+      "mpn": "25121WF1000T4E",
+      "group": "Actuator PWM",
+      "note": "External return fault limiter",
+      "nets": [
+        "PITCH_RTN",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "J16": {
+      "part": "PH2",
+      "value": "PH-02",
+      "pattern": "JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",
+      "code": "C131337",
+      "mpn": "B2B-PH-K-S(LF)(SN)",
+      "group": "Actuator PWM",
+      "note": "PITCH / SIG+RTN",
+      "nets": [
+        "PITCH_S",
+        "PITCH_RTN"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R54": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Actuator PWM",
+      "note": "",
+      "nets": [
+        "ESC_L",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R58": {
+      "part": "R220",
+      "value": "220",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17557",
+      "mpn": "0805W8F2200T5E",
+      "group": "Actuator PWM",
+      "note": "",
+      "nets": [
+        "ESC_L_5",
+        "ESC_L_S"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R62": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Actuator PWM",
+      "note": "",
+      "nets": [
+        "ESC_L_S",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R67": {
+      "part": "BLEED",
+      "value": "100R/1W",
+      "pattern": "R_2512_6332Metric",
+      "code": "C35218",
+      "mpn": "25121WF1000T4E",
+      "group": "Actuator PWM",
+      "note": "External return fault limiter",
+      "nets": [
+        "ESC_L_RTN",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "J17": {
+      "part": "ZH2",
+      "value": "ZH-02",
+      "pattern": "JST_ZH_B2B-ZR_1x02_P1.50mm_Vertical",
+      "code": "C158011",
+      "mpn": "B2B-ZR(LF)(SN)",
+      "group": "Actuator PWM",
+      "note": "ESC_L / SIG+RTN",
+      "nets": [
+        "ESC_L_S",
+        "ESC_L_RTN"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R55": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Actuator PWM",
+      "note": "",
+      "nets": [
+        "ESC_R",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R59": {
+      "part": "R220",
+      "value": "220",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17557",
+      "mpn": "0805W8F2200T5E",
+      "group": "Actuator PWM",
+      "note": "",
+      "nets": [
+        "ESC_R_5",
+        "ESC_R_S"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R63": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Actuator PWM",
+      "note": "",
+      "nets": [
+        "ESC_R_S",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R68": {
+      "part": "BLEED",
+      "value": "100R/1W",
+      "pattern": "R_2512_6332Metric",
+      "code": "C35218",
+      "mpn": "25121WF1000T4E",
+      "group": "Actuator PWM",
+      "note": "External return fault limiter",
+      "nets": [
+        "ESC_R_RTN",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "J18": {
+      "part": "ZH2",
+      "value": "ZH-02",
+      "pattern": "JST_ZH_B2B-ZR_1x02_P1.50mm_Vertical",
+      "code": "C158011",
+      "mpn": "B2B-ZR(LF)(SN)",
+      "group": "Actuator PWM",
+      "note": "ESC_R / SIG+RTN",
+      "nets": [
+        "ESC_R_S",
+        "ESC_R_RTN"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R70": {
+      "part": "SHUNT",
+      "value": "50mR/1W",
+      "pattern": "R_2512_6332Metric",
+      "code": "C127698",
+      "mpn": "25121WF500MT4E",
+      "group": "Feeder",
+      "note": "Kelvin sense",
+      "nets": [
+        "V5M",
+        "SH_LOW"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "U7": {
+      "part": "INA",
+      "value": "INA180A1IDBVR",
+      "pattern": "SOT-23-5",
+      "code": "C122228",
+      "mpn": "INA180A1IDBVR",
+      "group": "Feeder",
+      "note": "",
+      "nets": [
+        "I_OUT",
+        "GND",
+        "V5M",
+        "SH_LOW",
+        "V33"
+      ],
+      "pins": [
+        "OUT",
+        "GND",
+        "IN+",
+        "IN-",
+        "VS"
+      ]
+    },
+    "C60": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Feeder",
+      "note": "",
+      "nets": [
+        "V33",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R71": {
+      "part": "R100",
+      "value": "100",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17408",
+      "mpn": "0805W8F1000T5E",
+      "group": "Feeder",
+      "note": "",
+      "nets": [
+        "I_OUT",
+        "I_ADC"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C61": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Feeder",
+      "note": "",
+      "nets": [
+        "I_ADC",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R72": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Feeder",
+      "note": "",
+      "nets": [
+        "FEED_REQ",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "U8": {
+      "part": "AND2",
+      "value": "SN74LVC1G08DBVR",
+      "pattern": "SOT-23-5",
+      "code": "C7666",
+      "mpn": "SN74LVC1G08DBVR",
+      "group": "Feeder",
+      "note": "",
+      "nets": [
+        "RUN_LOCAL",
+        "FEED_REQ",
+        "GND",
+        "FEED_GATE",
+        "V33"
+      ],
+      "pins": [
+        "A",
+        "B",
+        "GND",
+        "Y",
+        "VCC"
+      ]
+    },
+    "C62": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Feeder",
+      "note": "",
+      "nets": [
+        "V33",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "Q4": {
+      "part": "AO3400A",
+      "value": "AO3400A",
+      "pattern": "SOT-23",
+      "code": "C20917",
+      "mpn": "AO3400A",
+      "group": "Feeder",
+      "note": "",
+      "nets": [
+        "FEED_GATE",
+        "GND",
+        "FET_LOW"
+      ],
+      "pins": [
+        "G",
+        "S",
+        "D"
+      ]
+    },
+    "R79": {
+      "part": "R2k2",
+      "value": "2k2",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17520",
+      "mpn": "0805W8F2201T5E",
+      "group": "Feeder",
+      "note": "",
+      "nets": [
+        "FET_LOW",
+        "FEED_G"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C65": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Feeder",
+      "note": "Slew feedback",
+      "nets": [
+        "FEED_G",
+        "FEED5"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C66": {
+      "part": "C2u2",
+      "value": "2u2/16V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1731",
+      "mpn": "CL21A225KOFNNNE",
+      "group": "Feeder",
+      "note": "Gate follows supply at startup",
+      "nets": [
+        "SH_LOW",
+        "FEED_G"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R73": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Feeder",
+      "note": "",
+      "nets": [
+        "FEED_GATE",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R74": {
+      "part": "R4k7",
+      "value": "4k7",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17673",
+      "mpn": "0805W8F4701T5E",
+      "group": "Feeder",
+      "note": "",
+      "nets": [
+        "SH_LOW",
+        "FEED_G"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "Q5": {
+      "part": "AO3401A",
+      "value": "AO3401A",
+      "pattern": "SOT-23",
+      "code": "C15127",
+      "mpn": "AO3401A",
+      "group": "Feeder",
+      "note": "",
+      "nets": [
+        "FEED_G",
+        "SH_LOW",
+        "FEED5"
+      ],
+      "pins": [
+        "G",
+        "S",
+        "D"
+      ]
+    },
+    "R75": {
+      "part": "BLEED",
+      "value": "100R/1W",
+      "pattern": "R_2512_6332Metric",
+      "code": "C35218",
+      "mpn": "25121WF1000T4E",
+      "group": "Feeder",
+      "note": "Passive discharge tail",
+      "nets": [
+        "FEED5",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C69": {
+      "part": "C1u",
+      "value": "1u/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C28323",
+      "mpn": "CL21B105KBFNNNE",
+      "group": "Feeder",
+      "note": "Power-up tracking reserve",
+      "nets": [
+        "SH_LOW",
+        "FEED_G"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C63": {
+      "part": "C2u2",
+      "value": "2u2/16V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1731",
+      "mpn": "CL21A225KOFNNNE",
+      "group": "Feeder",
+      "note": "",
+      "nets": [
+        "FEED5",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "U9": {
+      "part": "OD",
+      "value": "SN74LVC1G07DBVR",
+      "pattern": "SOT-23-5",
+      "code": "C7829",
+      "mpn": "SN74LVC1G07DBVR",
+      "group": "Feeder",
+      "note": "",
+      "nets": [
+        null,
+        "FEED_PWM",
+        "GND",
+        "FEED_OD",
+        "V33"
+      ],
+      "pins": [
+        "NC",
+        "A",
+        "GND",
+        "Y",
+        "VCC"
+      ]
+    },
+    "C64": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Feeder",
+      "note": "",
+      "nets": [
+        "V33",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R76": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Feeder",
+      "note": "",
+      "nets": [
+        "FEED_PWM",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R77": {
+      "part": "R2k",
+      "value": "2k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17604",
+      "mpn": "0805W8F2001T5E",
+      "group": "Feeder",
+      "note": "",
+      "nets": [
+        "FEED5",
+        "FEED_OD"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R78": {
+      "part": "R220",
+      "value": "220",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17557",
+      "mpn": "0805W8F2200T5E",
+      "group": "Feeder",
+      "note": "",
+      "nets": [
+        "FEED_OD",
+        "FEED_S"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "J19": {
+      "part": "XH3",
+      "value": "XH-03",
+      "pattern": "JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
+      "code": "C144394",
+      "mpn": "B3B-XH-A(LF)(SN)",
+      "group": "Feeder",
+      "note": "Feeder / MG90S",
+      "nets": [
+        "FEED_S",
+        "FEED5",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "TP11": {
+      "part": "TEST",
+      "value": "TP",
+      "pattern": "TestPoint_Pad_D1.0mm",
+      "code": "",
+      "mpn": "",
+      "group": "Feeder",
+      "note": "",
+      "nets": [
+        "I_ADC"
+      ],
+      "pins": [
+        "TP"
+      ]
+    },
+    "TP12": {
+      "part": "TEST",
+      "value": "TP",
+      "pattern": "TestPoint_Pad_D1.0mm",
+      "code": "",
+      "mpn": "",
+      "group": "Feeder",
+      "note": "",
+      "nets": [
+        "FEED5"
+      ],
+      "pins": [
+        "TP"
+      ]
+    },
+    "J20": {
+      "part": "PH8",
+      "value": "PH-08",
+      "pattern": "JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical",
+      "code": "C157974",
+      "mpn": "B8B-PH-K-S(LF)(SN)",
+      "group": "Sensing",
+      "note": "Tach, exit, home",
+      "nets": [
+        "V33",
+        "TACH_L_C",
+        "GND",
+        "TACH_R_C",
+        "GND",
+        "EXIT_N_C",
+        "GND",
+        "HOME_ADC"
+      ],
+      "pins": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ]
+    },
+    "R80": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Sensing",
+      "note": "",
+      "nets": [
+        "V33",
+        "HOME_ADC"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C70": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Sensing",
+      "note": "",
+      "nets": [
+        "HOME_FILT",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R87": {
+      "part": "R2k",
+      "value": "2k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17604",
+      "mpn": "0805W8F2001T5E",
+      "group": "Sensing",
+      "note": "",
+      "nets": [
+        "HOME_ADC",
+        "HOME_FILT"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R88": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Sensing",
+      "note": "",
+      "nets": [
+        "FEED5",
+        "FEED_ADC"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R89": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Sensing",
+      "note": "",
+      "nets": [
+        "FEED_ADC",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C71": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Sensing",
+      "note": "",
+      "nets": [
+        "FEED_ADC",
+        "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "TP13": {
+      "part": "TEST",
+      "value": "TP",
+      "pattern": "TestPoint_Pad_D1.0mm",
+      "code": "",
+      "mpn": "",
+      "group": "Sensing",
+      "note": "",
+      "nets": [
+        "HOME_ADC"
+      ],
+      "pins": [
+        "TP"
+      ]
+    },
+    "R81": {
+      "part": "R4k7",
+      "value": "4k7",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17673",
+      "mpn": "0805W8F4701T5E",
+      "group": "Sensing",
+      "note": "",
+      "nets": [
+        "V33",
+        "TACH_L_C"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R82": {
+      "part": "R2k",
+      "value": "2k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17604",
+      "mpn": "0805W8F2001T5E",
+      "group": "Sensing",
+      "note": "",
+      "nets": [
+        "TACH_L_C",
+        "TACH_L"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R83": {
+      "part": "R4k7",
+      "value": "4k7",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17673",
+      "mpn": "0805W8F4701T5E",
+      "group": "Sensing",
+      "note": "",
+      "nets": [
+        "V33",
+        "TACH_R_C"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R84": {
+      "part": "R2k",
+      "value": "2k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17604",
+      "mpn": "0805W8F2001T5E",
+      "group": "Sensing",
+      "note": "",
+      "nets": [
+        "TACH_R_C",
+        "TACH_R"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R85": {
+      "part": "R4k7",
+      "value": "4k7",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17673",
+      "mpn": "0805W8F4701T5E",
+      "group": "Sensing",
+      "note": "",
+      "nets": [
+        "V33",
+        "EXIT_N_C"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R86": {
+      "part": "R2k",
+      "value": "2k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17604",
+      "mpn": "0805W8F2001T5E",
+      "group": "Sensing",
+      "note": "",
+      "nets": [
+        "EXIT_N_C",
+        "EXIT_N"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "H1": {
+      "part": "PHOLE",
+      "value": "M3-NPTH-3.4",
+      "pattern": "RM_M3_3p4",
+      "code": "",
+      "mpn": "",
+      "group": "Mounting",
+      "note": "",
+      "nets": [],
+      "pins": []
+    },
+    "H2": {
+      "part": "PHOLE",
+      "value": "M3-NPTH-3.4",
+      "pattern": "RM_M3_3p4",
+      "code": "",
+      "mpn": "",
+      "group": "Mounting",
+      "note": "",
+      "nets": [],
+      "pins": []
+    },
+    "H3": {
+      "part": "PHOLE",
+      "value": "M3-NPTH-3.4",
+      "pattern": "RM_M3_3p4",
+      "code": "",
+      "mpn": "",
+      "group": "Mounting",
+      "note": "",
+      "nets": [],
+      "pins": []
+    },
+    "H4": {
+      "part": "PHOLE",
+      "value": "M3-NPTH-3.4",
+      "pattern": "RM_M3_3p4",
+      "code": "",
+      "mpn": "",
+      "group": "Mounting",
+      "note": "",
+      "nets": [],
+      "pins": []
+    }
+  },
+  "ports": {
+    "J1": "SWD / VTref only",
+    "J2": "Wireless bridge",
+    "J3": "I2C2",
+    "J4": "Bench UART",
+    "J5": "Onboard vision",
+    "J6": "SPI2 / IMU",
+    "J10": "Fused logic in",
+    "J12": "5V test / R21 open",
+    "J11": "NC loop, coil, sense",
+    "J13": "Dry contacts",
+    "J14": "Switched 5V BEC",
+    "J15": "YAW / SIG+RTN",
+    "J16": "PITCH / SIG+RTN",
+    "J17": "ESC_L / SIG+RTN",
+    "J18": "ESC_R / SIG+RTN",
+    "J19": "Feeder / MG90S",
+    "J20": "Tach, exit, home"
+  },
+  "io": {
+    "PD0": {
+      "pin": 5,
+      "net": "HSE_IN",
+      "function": "OSC_IN"
+    },
+    "PD1": {
+      "pin": 6,
+      "net": "HSE_OUT",
+      "function": "OSC_OUT"
+    },
+    "NRST": {
+      "pin": 7,
+      "net": "NRST",
+      "function": "RESET"
+    },
+    "PB2": {
+      "pin": 28,
+      "net": "BOOT1",
+      "function": "STRAP"
+    },
+    "BOOT0": {
+      "pin": 60,
+      "net": "BOOT0",
+      "function": "STRAP"
+    },
+    "PA13": {
+      "pin": 46,
+      "net": "SWDIO",
+      "function": "SWD"
+    },
+    "PA14": {
+      "pin": 49,
+      "net": "SWCLK",
+      "function": "SWD"
+    },
+    "PC10": {
+      "pin": 51,
+      "net": "RF_TX",
+      "function": "USART3_TX_PARTIAL"
+    },
+    "PC11": {
+      "pin": 52,
+      "net": "RF_RX",
+      "function": "USART3_RX_PARTIAL"
+    },
+    "PB10": {
+      "pin": 29,
+      "net": "SCL",
+      "function": "I2C2_SCL"
+    },
+    "PB11": {
+      "pin": 30,
+      "net": "SDA",
+      "function": "I2C2_SDA"
+    },
+    "PC0": {
+      "pin": 8,
+      "net": "ESTOP_IN",
+      "function": "IN"
+    },
+    "PC1": {
+      "pin": 9,
+      "net": "STATUS",
+      "function": "OUT"
+    },
+    "PC3": {
+      "pin": 11,
+      "net": "ARM_REQ",
+      "function": "OUT"
+    },
+    "PC4": {
+      "pin": 24,
+      "net": "WDI",
+      "function": "OUT"
+    },
+    "PC5": {
+      "pin": 25,
+      "net": "BUS_ADC",
+      "function": "ADC1_IN15"
+    },
+    "PC8": {
+      "pin": 39,
+      "net": "KEY_IN",
+      "function": "IN"
+    },
+    "PC9": {
+      "pin": 40,
+      "net": "K_IN",
+      "function": "IN"
+    },
+    "PC2": {
+      "pin": 10,
+      "net": "WD_OK",
+      "function": "IN"
+    },
+    "PC6": {
+      "pin": 37,
+      "net": "ARM_STB",
+      "function": "OUT"
+    },
+    "PC7": {
+      "pin": 38,
+      "net": "RUN_LOCAL",
+      "function": "IN_PD"
+    },
+    "PA8": {
+      "pin": 41,
+      "net": "COIL_OK",
+      "function": "IN"
+    },
+    "PA5": {
+      "pin": 21,
+      "net": "FEED_ADC",
+      "function": "ADC1_IN5"
+    },
+    "PA0": {
+      "pin": 14,
+      "net": "I_ADC",
+      "function": "ADC1_IN0"
+    },
+    "PA1": {
+      "pin": 15,
+      "net": "BAT_ADC",
+      "function": "ADC1_IN1"
+    },
+    "PA2": {
+      "pin": 16,
+      "net": "TACH_L",
+      "function": "TIM2_CH3_IC"
+    },
+    "PA3": {
+      "pin": 17,
+      "net": "TACH_R",
+      "function": "TIM2_CH4_IC"
+    },
+    "PA4": {
+      "pin": 20,
+      "net": "M5_ADC",
+      "function": "ADC1_IN4"
+    },
+    "PA6": {
+      "pin": 22,
+      "net": "ESC_L",
+      "function": "TIM3_CH1"
+    },
+    "PA7": {
+      "pin": 23,
+      "net": "ESC_R",
+      "function": "TIM3_CH2"
+    },
+    "PB6": {
+      "pin": 58,
+      "net": "YAW",
+      "function": "TIM4_CH1"
+    },
+    "PB7": {
+      "pin": 59,
+      "net": "PITCH",
+      "function": "TIM4_CH2"
+    },
+    "PB8": {
+      "pin": 61,
+      "net": "FEED_PWM",
+      "function": "TIM4_CH3"
+    },
+    "PB9": {
+      "pin": 62,
+      "net": "FEED_REQ",
+      "function": "OUT"
+    },
+    "PB0": {
+      "pin": 26,
+      "net": "HOME_FILT",
+      "function": "ADC1_IN8"
+    },
+    "PB1": {
+      "pin": 27,
+      "net": "EXIT_N",
+      "function": "EXTI1"
+    },
+    "PA9": {
+      "pin": 42,
+      "net": "CAM_TX",
+      "function": "USART1_TX"
+    },
+    "PA10": {
+      "pin": 43,
+      "net": "CAM_RX",
+      "function": "USART1_RX"
+    },
+    "PC12": {
+      "pin": 53,
+      "net": "DBG_TX_M",
+      "function": "UART5_TX"
+    },
+    "PD2": {
+      "pin": 54,
+      "net": "DBG_RX_M",
+      "function": "UART5_RX"
+    },
+    "PB12": {
+      "pin": 33,
+      "net": "IMU_CS",
+      "function": "OUT"
+    },
+    "PB13": {
+      "pin": 34,
+      "net": "IMU_CLK",
+      "function": "SPI2_SCK"
+    },
+    "PB14": {
+      "pin": 35,
+      "net": "IMU_IN",
+      "function": "SPI2_MISO"
+    },
+    "PB15": {
+      "pin": 36,
+      "net": "IMU_OUT",
+      "function": "SPI2_MOSI"
+    },
+    "PB4": {
+      "pin": 56,
+      "net": "DRDY",
+      "function": "EXTI4"
+    }
+  },
+  "external": {
+    "logic": "3S LiPo -> battery fuse -> mechanical disconnect -> logic fuse -> J10.1. Return J10.2 to star ground.",
+    "injection": "Disconnect battery, coil, actuator and USB supplies. Open R21. J12.1 = current-limited 5.0 V. J12.2 = GND.",
+    "coil": "J11.1 -> hard latching E-stop NC -> J11.2 / coil positive. Coil negative to J11.3. J11.4 fused sample from K load bus only. D13 and D15 remain across the coil when NC opens. D16 backs up Q1.",
+    "contacts": "J13.1 is the common excitation for three dry contacts. Returns to J13.3 E-stop NC, .5 local key, .7 K mirror NC (main open). Pins 2/4/6 are GND guards. Never connect an external voltage.",
+    "load": "Separate fused 3S branch through hard disconnect and K normally-open rated DC power path. Discharge on mechanically linked NC branch with sized pulse resistor. High current never passes J11.",
+    "guard": "With ARM_REQ and ARM_STB initially low, verify contacts and fresh link. Issue ARM_REQ then first WDI edge. Pulse ARM_STB once only after WD_OK, COIL_OK and all preconditions. A low asynchronous clear forces Q off. A recovered contact cannot generate a clock. Read back RUN_LOCAL before proceeding.",
+    "motion": "WING and FEED sockets supply switched power. All other actuator connectors signal and return only. Do not tie ESC red wires or 6 V rails to controller.",
+    "home": "Remote resistors on the switch, not on the PCB. J20.8 common, J20.7 return. 3.3 k at home, 10 k away. Treat open, short and persistent transition codes as faults.",
+    "rpm": "3.3 V rated open-drain, checked pulse count per revolution and cable shielding. Powered from logic so coast-down stays visible."
+  }
+}

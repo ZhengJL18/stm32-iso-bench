@@ -1,0 +1,75 @@
+{
+  "id": "C8465",
+  "source": "https://www.lcsc.com/product-detail/C8465.html",
+  "accessed": "2026-12-27T03:35:54.598514+00:00",
+  "sha256_raw": "58e256440aa26789777c02d847df5510d42a271d460b849f5a3cbfe46ba2e287",
+  "mpn": "WJ500V-5.08-2P",
+  "brand": "KANGNEX",
+  "description": "2 Position Wire to Board Terminal Block Through Hole 5.08mm",
+  "specs": {
+    "Package": "Through Hole,P=5.08mm",
+    "Wire Gauge - mm2": "2.5",
+    "Number of Positions or Pins": "1x2P",
+    "Number of Pins": "2P",
+    "Screw Specification": "M2.5",
+    "Pitch": "5.08mm",
+    "Current Rating": "18A",
+    "Operating Temperature": "-40℃~+105℃",
+    "Voltage Rating (Max)": "250V",
+    "Height Above Board": "14.07mm",
+    "Color": "Green",
+    "Wire Gauge - AWG": "14~30",
+    "Mounting Type": "Through Hole",
+    "Number of PINs Per Row": "2",
+    "Number of Rows": "1"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0704,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 242835
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/5a3d038c44f6e3872ef57456c5bdf975.pdf?productCode=C8465"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C8465/components?version=6.4.19.5",
+    "sha256_raw": "528e88681e61e34a80c7977f8310d543a1b005bdcf05d49f8f1827761c865e0f",
+    "accessed": "2026-12-27T03:35:54.927375+00:00",
+    "title": "WJ500V-5.08-2P-14-00A",
+    "package": "CONN-TH_2P-P5.00_WJ500V-5.08-2P",
+    "pins": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "2"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "400",
+        "y": "300",
+        "w": "7.874",
+        "h": "7.874",
+        "shape": "ELLIPSE",
+        "rotation": "180"
+      },
+      {
+        "num": "1",
+        "x": "380",
+        "y": "300",
+        "w": "7.874",
+        "h": "7.874",
+        "shape": "ELLIPSE",
+        "rotation": "180"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

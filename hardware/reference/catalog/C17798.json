@@ -1,0 +1,30 @@
+{
+  "id": "C17798",
+  "source": "https://www.lcsc.com/product-detail/C17798.html",
+  "accessed": "2026-12-27T03:48:28.845653+00:00",
+  "sha256_raw": "fb6977fce694b947f4dca901f91b868c8cc03d187d7c087e737bb1d27bcae8a0",
+  "mpn": "0805W8F6800T5E",
+  "brand": "UNI-ROYAL",
+  "description": "680Ω ±1% 125mW 0805 Thick Film Resistor",
+  "specs": {
+    "Package": "0805",
+    "Power(Watts)": "125mW",
+    "Resistance": "680Ω",
+    "Voltage Rating": "150V",
+    "Type": "Thick Film Resistor",
+    "Temperature Coefficient": "±100ppm/℃",
+    "Tolerance": "±1%",
+    "Operating Temperature": "-55℃~+155℃"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0022,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 498900
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17798"
+  }
+}

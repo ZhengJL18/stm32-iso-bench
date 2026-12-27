@@ -1,0 +1,33 @@
+{
+  "id": "C138782",
+  "source": "https://www.lcsc.com/product-detail/C138782.html",
+  "accessed": "2026-12-27T08:37:58.767157+00:00",
+  "sha256_raw": "6dcef8df1472350df3c18af1b474c3a9e5352049fdbb01ed0cd181e2243f8d42",
+  "mpn": "SMAJ7.0A",
+  "brand": "MDD(Microdiode Semiconductor)",
+  "description": "12VC Clamp 33.3A@10/1000us Ipp TVS DIODE DO-214AC(SMA)",
+  "specs": {
+    "Package": "DO-214AC(SMA)",
+    "Clamping Voltage": "12V",
+    "Operating Temperature": "-65℃~+150℃",
+    "Peak Pulse Current (Ipp)": "33.3A@10/1000us",
+    "Peak Pulse Power Dissipation (Ppp)": "400W@10/1000us",
+    "Number of Channels": "Single-channel",
+    "Voltage - Breakdown": "8.6V",
+    "type": "TVS",
+    "Polarity": "Unidirectional",
+    "Reverse Leakage Current (Ir)": "200uA",
+    "Reverse Stand-Off Voltage (Vrwm)": "7V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0211,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 3180
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/57d80c866df506764ddd60be335ccdff.pdf?productCode=C138782"
+  }
+}

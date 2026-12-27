@@ -1,0 +1,41 @@
+{
+  "id": "C157974",
+  "source": "https://www.lcsc.com/product-detail/C157974.html",
+  "accessed": "2026-12-27T03:47:47.047352+00:00",
+  "sha256_raw": "dce93b412887d97928d448fe3f876956495edbc2c4d8bedc7a95712aba17d61e",
+  "mpn": "B8B-PH-K-S(LF)(SN)",
+  "brand": "JST",
+  "description": "Connector Header 8 position 2mm Pitch 2A Through Hole -25℃~+85℃",
+  "specs": {
+    "Package": "Through Hole,P=2mm",
+    "Connector Type": "Through Hole",
+    "Reference Series": "PH",
+    "Voltage Rating (Max)": "100V",
+    "Contact Material": "Brass",
+    "Number of PINs Per Row": "8",
+    "Number of Rows": "1",
+    "Pitch": "2mm",
+    "Flame Retardant Rating": "UL94V-0",
+    "Current Rating": "2A",
+    "Supplementary Features": "Kinked Pin",
+    "Operating Temperature": "-25℃~+85℃",
+    "Contact Plating": "Tin",
+    "Number of PINs": "8P",
+    "Plastic Material": "PA66",
+    "Color": "White",
+    "X-Length of Bottom Edge on Board (Spacing Line)": "17.9mm",
+    "Row Spacing": "-",
+    "Pin Structure": "1x8P"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0512,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 39885
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/6c6fce4367275d84ec6a99bf09f1250f.pdf?productCode=C157974"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "C20917",
+  "source": "https://www.lcsc.com/product-detail/C20917.html",
+  "accessed": "2026-12-27T03:35:51.676399+00:00",
+  "sha256_raw": "17840c721a939ab9947d92b6fab4cd75b6f2bc0d279e85c4cc37ce9c4e745ac5",
+  "mpn": "AO3400A",
+  "brand": "AOS",
+  "description": "N-Channel 30V Surface Mount SOT-23-3L",
+  "specs": {
+    "Package": "SOT-23",
+    "Output Capacitance(Coss)": "75pF",
+    "Ciss-Input Capacitance": "630pF",
+    "Pd - Power Dissipation": "1.4W",
+    "Configuration": "-",
+    "Operating Temperature": "-55℃~+150℃",
+    "Drain to Source Voltage": "30V",
+    "Current - Continuous Drain(Id)": "5.7A",
+    "Reverse Transfer Capacitance (Crss)": "50pF",
+    "RDS(on)": "48mΩ@2.5V",
+    "Number": "1 N-channel",
+    "Gate Charge(Qg)": "7nC@10V",
+    "Vgs": "±12V",
+    "Gate Threshold Voltage (Vgs(th))": "1.45V",
+    "Type": "N-Channel"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0426,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 536460
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/130876b936da464599428c58fd8de8f6.pdf?productCode=C20917"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C20917/components?version=6.4.19.5",
+    "sha256_raw": "42a53060be4962bc8bd416d74e66664797f1e998d28841625e894678e90a36a7",
+    "accessed": "2026-12-27T03:35:52.605098+00:00",
+    "title": "AO3400A",
+    "package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+    "pins": [
+      [
+        "3",
+        "D"
+      ],
+      [
+        "1",
+        "G"
+      ],
+      [
+        "2",
+        "S"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "4003.937",
+        "y": "3003.74",
+        "w": "3.937",
+        "h": "2.5591",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "4003.937",
+        "y": "2996.26",
+        "w": "3.937",
+        "h": "2.5591",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "3",
+        "x": "3996.063",
+        "y": "3000",
+        "w": "3.937",
+        "h": "2.5591",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "id": "C144397",
+  "source": "https://www.lcsc.com/product-detail/C144397.html",
+  "accessed": "2026-12-27T03:55:57.090650+00:00",
+  "sha256_raw": "2c555f6fd21f408814e78042acba1bca5f07a27b48a20c0c98b84f67ab099cf0",
+  "mpn": "B6B-XH-A(LF)(SN)",
+  "brand": "JST",
+  "description": "Connector Header 6 position 2.5mm Pitch 3A Through Hole -25℃~+85℃",
+  "specs": {
+    "Package": "Through Hole,P=2.5mm",
+    "Connector Type": "Through Hole",
+    "Reference Series": "XH",
+    "Voltage Rating (Max)": "250V",
+    "Contact Material": "Brass",
+    "Number of PINs Per Row": "6",
+    "Number of Rows": "1",
+    "Pitch": "2.5mm",
+    "Flame Retardant Rating": "UL94V-0",
+    "Current Rating": "3A",
+    "Supplementary Features": "Kinked Pin",
+    "Operating Temperature": "-25℃~+85℃",
+    "Contact Plating": "Tin",
+    "Number of PINs": "6P",
+    "Plastic Material": "PA66",
+    "Color": "White",
+    "X-Length of Bottom Edge on Board (Spacing Line)": "17.4mm",
+    "Row Spacing": "-",
+    "Pin Structure": "1x6P"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0526,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 42550
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/51bbcb0476af7caf7f697437212da775.pdf?productCode=C144397"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C144397/components?version=6.4.19.5",
+    "sha256_raw": "ae3c14e06d4b8189cb7d667b3f628dabefa5395035ab2686559e6e059107e726",
+    "accessed": "2026-12-27T03:55:58.087723+00:00",
+    "title": "B6B-XH-A(LF)(SN)",
+    "package": "CONN-TH_6P-P2.50_B6B-XH-A-LF-SN",
+    "pins": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "2"
+      ],
+      [
+        "3",
+        "3"
+      ],
+      [
+        "4",
+        "4"
+      ],
+      [
+        "5",
+        "5"
+      ],
+      [
+        "6",
+        "6"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "3963.882",
+        "y": "2998.936",
+        "w": "7.0866",
+        "h": "7.0866",
+        "shape": "RECT",
+        "rotation": "180"
+      },
+      {
+        "num": "2",
+        "x": "3973.733",
+        "y": "2998.942",
+        "w": "7.0866",
+        "h": "7.0866",
+        "shape": "ELLIPSE",
+        "rotation": "180"
+      },
+      {
+        "num": "3",
+        "x": "3983.575",
+        "y": "2998.942",
+        "w": "7.0866",
+        "h": "7.0866",
+        "shape": "ELLIPSE",
+        "rotation": "180"
+      },
+      {
+        "num": "4",
+        "x": "3993.418",
+        "y": "2998.942",
+        "w": "7.0866",
+        "h": "7.0866",
+        "shape": "ELLIPSE",
+        "rotation": "180"
+      },
+      {
+        "num": "5",
+        "x": "4003.26",
+        "y": "2998.942",
+        "w": "7.0866",
+        "h": "7.0866",
+        "shape": "ELLIPSE",
+        "rotation": "180"
+      },
+      {
+        "num": "6",
+        "x": "4013.103",
+        "y": "2998.942",
+        "w": "7.0866",
+        "h": "7.0866",
+        "shape": "ELLIPSE",
+        "rotation": "180"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

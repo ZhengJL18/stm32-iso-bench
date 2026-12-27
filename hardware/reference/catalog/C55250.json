@@ -1,0 +1,115 @@
+{
+  "id": "C55250",
+  "source": "https://www.lcsc.com/product-detail/C55250.html",
+  "accessed": "2026-12-27T08:51:21.431599+00:00",
+  "sha256_raw": "105841dee9028935491bd80d2043841d3fa4ab49e5417255523e8880b7789138",
+  "mpn": "SN74AHCT1G14DBVR",
+  "brand": "TI",
+  "description": "Schmitt trigger 4.5V~5.5V 8ns@5V,50pF 1uA 1 SOT-23-5 Gates and Inverters RoHS",
+  "specs": {
+    "Package": "SOT-23-5",
+    "output type": "Push-pull",
+    "Logic Family": "74AHCT",
+    "Input Type": "Schmitt trigger",
+    "Voltage - Supply": "4.5V~5.5V",
+    "Output Logic Level - Low": "550mV",
+    "Propagation Delay": "8ns@5V,50pF",
+    "Features": "Noise suppression function",
+    "Operating Temperature": "-40℃~+125℃",
+    "Input Logic Level - High": "2V",
+    "Input Logic Level - Low": "500mV~600mV",
+    "Output Logic Level - High": "3.7V",
+    "Quiescent Current(Iq)": "1uA",
+    "Number of Channels": "1",
+    "Current - Output High(IOH)": "8mA",
+    "Current - Output Low(IOL)": "8mA"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.1439,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 17930
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/d0edb6c1fb464bd1aef733a66733eefd.pdf?productCode=C55250"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C55250/components?version=6.4.19.5",
+    "sha256_raw": "acc2f7bc9a51df25b14d46621d6ce47aaaadc7b3e3d8182f348e2d064b87cb5a",
+    "accessed": "2026-12-27T08:51:22.289105+00:00",
+    "title": "SN74AHCT1G14DBVR",
+    "package": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+    "pins": [
+      [
+        "1",
+        "NC"
+      ],
+      [
+        "2",
+        "A"
+      ],
+      [
+        "3",
+        "GND"
+      ],
+      [
+        "4",
+        "Y"
+      ],
+      [
+        "5",
+        "VCC"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "5",
+        "x": "3973.133",
+        "y": "2997.491",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "4",
+        "x": "3973.133",
+        "y": "2990.011",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "3",
+        "x": "3983.37",
+        "y": "2990.011",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "3983.37",
+        "y": "2993.751",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3983.37",
+        "y": "2997.491",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

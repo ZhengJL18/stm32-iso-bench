@@ -1,0 +1,31 @@
+{
+  "id": "C2680345",
+  "source": "https://www.lcsc.com/product-detail/C2680345.html",
+  "accessed": "2026-12-27T08:40:05.436186+00:00",
+  "sha256_raw": "57a3ebba2da5fae50e3ead7d49cf94497a8306c042c2d17563731c333c48f6bd",
+  "mpn": "TPS22918DBVT",
+  "brand": "TI",
+  "description": "Load Switch 1 Channel 2A SOT-23-6",
+  "specs": {
+    "Package": "SOT-23-6",
+    "Operating Temperature": "-40℃~+105℃",
+    "Features": "Output discharge function;Soft-start;Integrated charge pump",
+    "number of channels": "1",
+    "Control Input Logic": "Active High",
+    "Maximum Continuous Current": "2A",
+    "Operating Voltage": "1V~5.5V",
+    "RDS(on)": "53mΩ",
+    "Type": "Load Switch"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.4505,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 152
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/a6e81dbcd7e3513b1038fbe37550c0c2.pdf?productCode=C2680345"
+  }
+}

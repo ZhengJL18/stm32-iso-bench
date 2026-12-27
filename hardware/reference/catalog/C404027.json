@@ -1,0 +1,109 @@
+{
+  "id": "C404027",
+  "source": "https://www.lcsc.com/product-detail/C404027.html",
+  "accessed": "2026-12-27T03:41:50.987501+00:00",
+  "sha256_raw": "11d5528b115a77f147a9f258cb67fcdb702317e7c9eb616066589107034a5162",
+  "mpn": "TLV75533PDBVR",
+  "brand": "TI",
+  "description": "3.3V Positive Fixed SOT-23-5 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators RoHS",
+  "specs": {
+    "Package": "SOT-23-5",
+    "Output Voltage": "3.3V",
+    "Number of Outputs": "1",
+    "Operating Temperature": "-40℃~+125℃@(Tj)",
+    "Supply Current (Iq)": "25uA",
+    "Output Configuration": "Positive",
+    "Operating Voltage": "5.5V",
+    "Output Current": "500mA",
+    "Features": "Enable control;Built-in soft-start;Output discharge;Input under-voltage protection;Short Circuit Protection;Over Current Protection;Thermal shutdown",
+    "Output Type": "Fixed"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0655,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 3410
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/107eeb995f1c91f292b91a59221db472.pdf?productCode=C404027"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C404027/components?version=6.4.19.5",
+    "sha256_raw": "eee00725eadaef47780cb9d6b8561e0d8e9a52a2e867df411b07d2cdbea408fa",
+    "accessed": "2026-12-27T03:41:51.217847+00:00",
+    "title": "TLV75533PDBVR",
+    "package": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+    "pins": [
+      [
+        "1",
+        "IN"
+      ],
+      [
+        "2",
+        "GND"
+      ],
+      [
+        "3",
+        "EN"
+      ],
+      [
+        "4",
+        "NC"
+      ],
+      [
+        "5",
+        "OUT"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "5",
+        "x": "3973.133",
+        "y": "2997.491",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "4",
+        "x": "3973.133",
+        "y": "2990.011",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "3",
+        "x": "3983.37",
+        "y": "2990.011",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "3983.37",
+        "y": "2993.751",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3983.37",
+        "y": "2997.491",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

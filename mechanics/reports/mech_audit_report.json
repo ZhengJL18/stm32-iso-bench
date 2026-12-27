@@ -1,0 +1,107 @@
+{
+  "v2_2_cad_present": true,
+  "laser_dxf_count": 16,
+  "c09_v3_1_feeder_summary": {
+    "pass": true,
+    "max_interference_mm3": 0.0
+  },
+  "gantry_15p13deg_clearance_mm": {
+    "+0deg": {
+      "fwd_mm": 59.46,
+      "rev_mm": 70.46
+    },
+    "+4deg": {
+      "fwd_mm": 41.83,
+      "rev_mm": 59.98
+    },
+    "+8deg": {
+      "fwd_mm": 24.32,
+      "rev_mm": 43.04
+    },
+    "+12deg": {
+      "fwd_mm": 6.93,
+      "rev_mm": 26.27
+    },
+    "+16deg": {
+      "fwd_mm": -10.11,
+      "rev_mm": 9.74
+    }
+  },
+  "c18_1_pcb_mount_alignment": {
+    "B1": {
+      "wh_mm": [
+        80,
+        60
+      ],
+      "holes_verified": [
+        [
+          20.0,
+          10.0
+        ],
+        [
+          60.0,
+          10.0
+        ],
+        [
+          20.0,
+          50.0
+        ],
+        [
+          60.0,
+          50.0
+        ]
+      ],
+      "pass": true
+    },
+    "B2": {
+      "wh_mm": [
+        70,
+        50
+      ],
+      "holes_verified": [
+        [
+          8.0,
+          5.0
+        ],
+        [
+          62.0,
+          5.0
+        ],
+        [
+          8.0,
+          45.0
+        ],
+        [
+          62.0,
+          45.0
+        ]
+      ],
+      "pass": true
+    },
+    "B3": {
+      "wh_mm": [
+        80,
+        60
+      ],
+      "holes_verified": [
+        [
+          9.0,
+          23.0
+        ],
+        [
+          61.0,
+          23.0
+        ],
+        [
+          9.0,
+          51.0
+        ],
+        [
+          61.0,
+          51.0
+        ]
+      ],
+      "pass": true
+    }
+  }
+}

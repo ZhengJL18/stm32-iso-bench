@@ -1,0 +1,70 @@
+{
+  "id": "C72038",
+  "source": "https://www.lcsc.com/product-detail/C72038.html",
+  "accessed": "2026-12-27T03:47:04.475659+00:00",
+  "sha256_raw": "76f1712e8931a97ac6a0b5c9a84fe2c7ef019c341408283c051c21746a670dd8",
+  "mpn": "19-213/Y2C-CQ2R2L/3T(CY)",
+  "brand": "EVERLIGHT",
+  "description": "Yellow 591nm LED Indication - Discrete 0603",
+  "specs": {
+    "Package": "0603",
+    "Installation method": "-",
+    "Color Temperature": "-",
+    "Peak Wavelength": "591nm",
+    "Lens Color": "Water Clear",
+    "Luminous Intensity": "90mcd~180mcd",
+    "Viewing Angle": "120°",
+    "Forward Current": "20mA",
+    "Illumination Color": "Yellow",
+    "Voltage - Forward(Vf)": "1.7V~2.3V",
+    "Lamp Holder Type": "-",
+    "Operating Temperature": "-40℃~+85℃",
+    "Wavelength": "585.5nm~591.5nm",
+    "Diode Configuration": "-"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0108,
+    "availability": "http://schema.org/OutOfStock",
+    "inventoryLevel": 0
+  },
+  "docs": null,
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C72038/components?version=6.4.19.5",
+    "sha256_raw": "40b1808a6f49ab0cd33af37c5c65501635eef356d8bedea6c62ec6ee1111197c",
+    "accessed": "2026-12-27T03:47:05.209610+00:00",
+    "title": "19-213/Y2C-CQ2R2L/3T(CY)",
+    "package": "LED0603-RD-YELLOW",
+    "pins": [
+      [
+        "2",
+        "A"
+      ],
+      [
+        "1",
+        "C"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "3997",
+        "y": "3009",
+        "w": "3.1496",
+        "h": "3.1496",
+        "shape": "RECT",
+        "rotation": "90"
+      },
+      {
+        "num": "2",
+        "x": "4003.295",
+        "y": "3008.973",
+        "w": "3.1496",
+        "h": "3.1496",
+        "shape": "RECT",
+        "rotation": "90"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

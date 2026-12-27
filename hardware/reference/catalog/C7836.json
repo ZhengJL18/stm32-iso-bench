@@ -1,0 +1,113 @@
+{
+  "id": "C7836",
+  "source": "https://www.lcsc.com/product-detail/C7836.html",
+  "accessed": "2026-12-27T03:41:50.922110+00:00",
+  "sha256_raw": "3199880d0eedd3ceeda238bf5b99e9196e06d324d7b4600e71dbbdafc14312a5",
+  "mpn": "SN74LVC1G17DBVR",
+  "brand": "TI",
+  "description": "Schmitt trigger 1.65V~5.5V 1 1 4.6ns@3.3V,15pF SOT-23-5 Buffers, Drivers, Receivers, Transceivers RoHS",
+  "specs": {
+    "Package": "SOT-23-5",
+    "Input type": "Schmitt trigger",
+    "Voltage - Supply": "1.65V~5.5V",
+    "Output Type": "Push-pull",
+    "Operating Temperature": "-40℃~+125℃",
+    "Quiescent Supply Current": "10uA",
+    "Function": "Power-off isolation;Level shifting",
+    "Current - Output High(IOH)": "32mA",
+    "Series": "74LVC",
+    "Current - Output Low(IOL)": "32mA",
+    "Number of Bits per Element": "1",
+    "Channel Type": "Unidirectional",
+    "Number of Elements": "1",
+    "Propagation Delay": "4.6ns@3.3V,15pF"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0936,
+    "availability": "http://schema.org/OutOfStock",
+    "inventoryLevel": 0
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/04639bf0e5ff412faadcab7a205f61b5.pdf?productCode=C7836"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C7836/components?version=6.4.19.5",
+    "sha256_raw": "f8410c890115de8fc25e57fedaf988dc6e56a07ed4dafeaa6d3599b7445eee16",
+    "accessed": "2026-12-27T03:41:51.120031+00:00",
+    "title": "SN74LVC1G17DBVR",
+    "package": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+    "pins": [
+      [
+        "1",
+        "N.C"
+      ],
+      [
+        "2",
+        "A"
+      ],
+      [
+        "3",
+        "GND"
+      ],
+      [
+        "4",
+        "Y"
+      ],
+      [
+        "5",
+        "VCC"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "5",
+        "x": "3973.133",
+        "y": "2997.491",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "4",
+        "x": "3973.133",
+        "y": "2990.011",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "3",
+        "x": "3983.37",
+        "y": "2990.011",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "3983.37",
+        "y": "2993.751",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3983.37",
+        "y": "2997.491",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "C476811",
+  "source": "https://www.lcsc.com/product-detail/C476811.html",
+  "accessed": "2026-12-27T08:39:15.718841+00:00",
+  "sha256_raw": "656058a29c2cba2fdfe4521bbb1812566f6f195f66d3d3d7bf0370d831b38edb",
+  "mpn": "430450218",
+  "brand": "MOLEX",
+  "description": "Connector Header 2 position 3mm Pitch 8.5A Surface Mount,Vertical -40℃~+105℃",
+  "specs": {
+    "Package": "SMD,P=3mm",
+    "Connector Type": "Surface Mount,Vertical",
+    "Reference Series": "Micro-Fit(MX 3.0)",
+    "Voltage Rating (Max)": "600V",
+    "Contact Material": "Brass",
+    "Number of PINs Per Row": "1",
+    "Number of Rows": "2",
+    "Pitch": "3mm",
+    "Flame Retardant Rating": "UL94V-0",
+    "Current Rating": "8.5A",
+    "Supplementary Features": "Auxiliary Solder Pin",
+    "Contact Plating": "Tin",
+    "Number of PINs": "2P",
+    "Operating Temperature": "-40℃~+105℃",
+    "Color": "Black",
+    "X-Length of Bottom Edge on Board (Spacing Line)": "6.65mm",
+    "Pin Structure": "2x1P",
+    "Row Spacing": "3mm"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.5622,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 582
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/430/43045/430450218_sd.pdf?inline\\"
+  }
+}

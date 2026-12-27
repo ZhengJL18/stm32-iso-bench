@@ -1,0 +1,67 @@
+{
+  "id": "C22452",
+  "source": "https://www.lcsc.com/product-detail/C22452.html",
+  "accessed": "2026-12-27T03:47:00.267657+00:00",
+  "sha256_raw": "d397238ee0c5197944fd811bdb4506dc738dab8fc51b3833b6bfdbb9a0737856",
+  "mpn": "SS54",
+  "brand": "MDD(Microdiode Semiconductor)",
+  "description": "Diode Independent 40V 5A Surface Mount SMA(DO-214AC)",
+  "specs": {
+    "Package": "SMA(DO-214AC)",
+    "Operating Junction Temperature Range": "-55℃~+125℃",
+    "Diode Configuration": "Standalone",
+    "Voltage - DC Reverse (Vr) (Max)": "40V",
+    "Voltage - Forward(Vf@If)": "550mV@5A",
+    "Reverse Leakage Current (Ir)": "1mA@40V",
+    "Current - Rectified": "5A"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0228,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 1118910
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/3d29bdcdc3c46ec127d6db22edd72e83.pdf?productCode=C22452"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C22452/components?version=6.4.19.5",
+    "sha256_raw": "a6d93e23f95e3f0d1e03cda100b2870c73cf1e09193ad68d7709ea04de8aaa2f",
+    "accessed": "2026-12-27T03:47:00.840319+00:00",
+    "title": "SS54_C22452",
+    "package": "SMA_L4.4-W2.8-LS5.4-R-RD",
+    "pins": [
+      [
+        "1",
+        "A"
+      ],
+      [
+        "2",
+        "K"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "4009.857",
+        "y": "3000",
+        "w": "8.1201",
+        "h": "6.0591",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "3990.143",
+        "y": "3000",
+        "w": "8.1201",
+        "h": "6.0591",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

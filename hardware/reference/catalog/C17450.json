@@ -1,0 +1,30 @@
+{
+  "id": "C17450",
+  "source": "https://www.lcsc.com/product-detail/C17450.html",
+  "accessed": "2026-12-27T03:47:54.937591+00:00",
+  "sha256_raw": "f5f813bdac41b1050e03dc13c9b98c6d125520df7dff5152eb9bf84f41e00d30",
+  "mpn": "0805W8F1303T5E",
+  "brand": "UNI-ROYAL",
+  "description": "130kΩ ±1% 125mW 0805 Thick Film Resistor",
+  "specs": {
+    "Package": "0805",
+    "Power(Watts)": "125mW",
+    "Resistance": "130kΩ",
+    "Voltage Rating": "150V",
+    "Type": "Thick Film Resistor",
+    "Temperature Coefficient": "±100ppm/℃",
+    "Tolerance": "±1%",
+    "Operating Temperature": "-55℃~+155℃"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0014,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 53100
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17450"
+  }
+}

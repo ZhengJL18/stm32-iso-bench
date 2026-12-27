@@ -1,0 +1,174 @@
+{
+  "CP_Elec_6.3x7.7": {
+    "original": "Capacitor_SMD:CP_Elec_6.3x7.7",
+    "sha256": "81b72303abbe9d8b2d736276a64002df29937b29faf6959e3a627f2d7c253ce2"
+  },
+  "C_0805_2012Metric": {
+    "original": "Capacitor_SMD:C_0805_2012Metric",
+    "sha256": "4f88d912a06c5e2e3b8151311be72f6ac49eea68d52b4e1beaeaa067916555cc"
+  },
+  "C_1206_3216Metric": {
+    "original": "Capacitor_SMD:C_1206_3216Metric",
+    "sha256": "9343c2f817fd00cce4d60eb82049bd305d87ee6a856d04895b6c546aceac317b"
+  },
+  "JST_PHD_B14B-PHDSS_2x07_P2.00mm_Vertical": {
+    "original": "Connector_JST:JST_PHD_B14B-PHDSS_2x07_P2.00mm_Vertical",
+    "sha256": "478ec57f4f4e130ac80c8496582bf4d152537ce605943d018543ca28ef862af2"
+  },
+  "JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical": {
+    "original": "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",
+    "sha256": "6a16d42958957c0513b0cd75b39288ba41298cd6a0842f3012f13ff075e36506"
+  },
+  "JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical": {
+    "original": "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+    "sha256": "10842ba7718bb33b02a6c832ad4a00708b35328578b262d9b19f36c4f0254926"
+  },
+  "JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical": {
+    "original": "Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical",
+    "sha256": "409c59b67768268c9c7ff0134d3e1eaa1bd3862d8b3349c9b1abdee234b2c5aa"
+  },
+  "JST_PH_B5B-PH-K_1x05_P2.00mm_Vertical": {
+    "original": "Connector_JST:JST_PH_B5B-PH-K_1x05_P2.00mm_Vertical",
+    "sha256": "218da74fa899cfe9924d0d3bcbc79f8809e37995ef7f04f1f4db52579ed96aa1"
+  },
+  "JST_PH_B7B-PH-K_1x07_P2.00mm_Vertical": {
+    "original": "Connector_JST:JST_PH_B7B-PH-K_1x07_P2.00mm_Vertical",
+    "sha256": "778fede20f95dbfb0b1e1e730df57f054f77828d17df2473e38b8d75c549bbf2"
+  },
+  "JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical": {
+    "original": "Connector_JST:JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical",
+    "sha256": "d2af4880a288b687515a4fef73ca85b38827239b1431d9aeb213a730e35b9a45"
+  },
+  "JST_VH_B2P-VH_1x02_P3.96mm_Vertical": {
+    "original": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+    "sha256": "773ae5a024e2908ed90022138426878063befc1b1078f5ba78c445d5f881face"
+  },
+  "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical": {
+    "original": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+    "sha256": "138396b2b921227a5e0e58060d1eae2b0c6dd0bd5fb947b62a0d019d4502054f"
+  },
+  "JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical": {
+    "original": "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
+    "sha256": "74f34f70c9747ad34341861b35f823430c2c6102761283adaf15591459c0c9cf"
+  },
+  "JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical": {
+    "original": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+    "sha256": "922cdd864c148b07849fb579839c7904dea7b4f897ade781303851f8ce68a23c"
+  },
+  "JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical": {
+    "original": "Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical",
+    "sha256": "0bba5a3905a46b590bf1041aa9a8a75befd51f1e8da901b5bdaa8e96593870aa"
+  },
+  "JST_XH_B7B-XH-A_1x07_P2.50mm_Vertical": {
+    "original": "Connector_JST:JST_XH_B7B-XH-A_1x07_P2.50mm_Vertical",
+    "sha256": "345e99398209d2225c836555473b64550fda359408ae3cccbcfa2dc547d28c82"
+  },
+  "JST_ZH_B2B-ZR_1x02_P1.50mm_Vertical": {
+    "original": "Connector_JST:JST_ZH_B2B-ZR_1x02_P1.50mm_Vertical",
+    "sha256": "4b4f00c901b11ad4cc780a60de86fda8935244d75a1603bb9f57bdd195b43c5d"
+  },
+  "Molex_Micro-Fit_3.0_43045-0212_2x01_P3.00mm_Vertical": {
+    "original": "Connector_Molex:Molex_Micro-Fit_3.0_43045-0212_2x01_P3.00mm_Vertical",
+    "sha256": "43f57f14f3e7b990ef98a86bb12f319614b8e02a9ed2838767e6af19b8b5a3c3"
+  },
+  "Molex_Micro-Fit_3.0_43650-0215_1x02_P3.00mm_Vertical": {
+    "original": "Connector_Molex:Molex_Micro-Fit_3.0_43650-0215_1x02_P3.00mm_Vertical",
+    "sha256": "d0d5ea8f8cb2205c75f8315ac01e4d90a21a06f3c7ac653e3568d4b664aac95b"
+  },
+  "SolderWire-0.15sqmm_1x02_P4mm_D0.5mm_OD1.5mm": {
+    "original": "Connector_Wire:SolderWire-0.15sqmm_1x02_P4mm_D0.5mm_OD1.5mm",
+    "sha256": "e37bfef17b134b853d3cb0e36cfe2449047440b36961f62d953842edcfc7e904"
+  },
+  "Crystal_SMD_5032-2Pin_5.0x3.2mm": {
+    "original": "Crystal:Crystal_SMD_5032-2Pin_5.0x3.2mm",
+    "sha256": "a5749a3a02f19eebc9d092c9a5b598d787338f29d49f9065547bd42b6e65091f"
+  },
+  "D_SMA": {
+    "original": "Diode_SMD:D_SMA",
+    "sha256": "b3365739de128e75186439cbdda353beab3ccfd08fa7a6fe407b6d779d922129"
+  },
+  "D_SMB": {
+    "original": "Diode_SMD:D_SMB",
+    "sha256": "fcfd409e5167499f325224f41c3e556c23e3de23eeeea48137ea55075e4630d8"
+  },
+  "LED_0805_2012Metric": {
+    "original": "LED_SMD:LED_0805_2012Metric",
+    "sha256": "9886763499664dcbcbd9438893af4b1ab5143faf39ff147ed51da0388b300652"
+  },
+  "LQFP-64_10x10mm_P0.5mm": {
+    "original": "Package_QFP:LQFP-64_10x10mm_P0.5mm",
+    "sha256": "f2469b4012f9335d58475824e59f428e42ddb568f735dee88f75503fd9c4af99"
+  },
+  "SO-4_4.4x3.9mm_P2.54mm": {
+    "original": "Package_SO:SO-4_4.4x3.9mm_P2.54mm",
+    "sha256": "4d699faa97019f82a49b3ab0a561b8623de8da2cf4546f0ed7934a77cb34f031"
+  },
+  "TSSOP-14_4.4x5mm_P0.65mm": {
+    "original": "Package_SO:TSSOP-14_4.4x5mm_P0.65mm",
+    "sha256": "dd7633e00477604dfe54dc06f452d0d754ab89d6e086a61c3e7f52f12fae6ca3"
+  },
+  "TSSOP-16_4.4x5mm_P0.65mm": {
+    "original": "Package_SO:TSSOP-16_4.4x5mm_P0.65mm",
+    "sha256": "4a008eaa3e0cf9d51d9fd221d09219f9559db859a64afb1210f09deb534db58a"
+  },
+  "VSSOP-8_2.3x2mm_P0.5mm": {
+    "original": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+    "sha256": "0e67462a7835a7da5e8e49ff627eda67e23ea3da6eb086a4144e2affa4a51733"
+  },
+  "SOT-23": {
+    "original": "Package_TO_SOT_SMD:SOT-23",
+    "sha256": "a047eb42e071414312e7f0d76149c378c6f390c6b852d3be21e1331d96b16bf8"
+  },
+  "SOT-23-5": {
+    "original": "Package_TO_SOT_SMD:SOT-23-5",
+    "sha256": "e063acf8bcf318f5ebebddb6eeb493da6614b1f2cee19dd7dd8df0d5943f241a"
+  },
+  "SOT-23-6": {
+    "original": "Package_TO_SOT_SMD:SOT-23-6",
+    "sha256": "8fbeae4cbe35225cd21b2fe5fa412713c620e3d28acd9c73669e308bd295ff66"
+  },
+  "TO-252-2": {
+    "original": "Package_TO_SOT_SMD:TO-252-2",
+    "sha256": "7ebf9c684b2184a195a4d62d8b8ae81f93633d30aaf2ff2c3abd73e59a5c1640"
+  },
+  "TSOT-23-8": {
+    "original": "Package_TO_SOT_SMD:TSOT-23-8",
+    "sha256": "ffb6894c5cf8097a9b29472b51bacb5ce4ba9ad50e0c962bda3bd0adc3405ba4"
+  },
+  "RM_AT8236_ESOP8": {
+    "original": "RM_AT8236_ESOP8",
+    "sha256": "210a32808b27d77fa4a48f11a35dd63fc3f9a2a5288e2aa656e30e5cbe808530"
+  },
+  "RM_DCT0008": {
+    "original": "RM_DCT0008",
+    "sha256": "0d2c4eee1529bb8eb055ccf8822c1eedd11c5811a20553770d3fdcaa5f261531"
+  },
+  "RM_M3_3p4": {
+    "original": "RM_M3_3p4",
+    "sha256": "941d3ded4a3d7e0917b5c570ef2724cbfae330ece877aad8535098a78dc8f820"
+  },
+  "RM_MHCI06030": {
+    "original": "RM_MHCI06030",
+    "sha256": "9277051fb14d02a07ea214916a2d44a3e7a6a87e8a5b252c4aa175ad0abc6ab2"
+  },
+  "RM_SSOP16_DBQ": {
+    "original": "RM_SSOP16_DBQ",
+    "sha256": "728417aacc3f355bf689da4bc3be230b32bc90dac7757a3458b591fd769d5331"
+  },
+  "R_0805_2012Metric": {
+    "original": "Resistor_SMD:R_0805_2012Metric",
+    "sha256": "54fd6e17158e15e5a591053f905fbd5bd9a1aa7008c73cccd391b192a3b1a09d"
+  },
+  "R_1206_3216Metric": {
+    "original": "Resistor_SMD:R_1206_3216Metric",
+    "sha256": "3671ca6038d43f4aa571edc854129ee383e8ae11a7ba61c67a44707b29eb7e3b"
+  },
+  "R_2512_6332Metric": {
+    "original": "Resistor_SMD:R_2512_6332Metric",
+    "sha256": "e6c8e0ff63a631cbc022921a9d7f63a78c54176ad7aca6dae41ab9f5b4f95138"
+  },
+  "TestPoint_Pad_D1.0mm": {
+    "original": "TestPoint:TestPoint_Pad_D1.0mm",
+    "sha256": "b0b2255392e3f4f8f34b86f2fe20075aac7922bf3317c8ed416f29b4e47d0225"
+  }
+}

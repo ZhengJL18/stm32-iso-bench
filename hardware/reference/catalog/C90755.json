@@ -1,0 +1,36 @@
+{
+  "id": "C90755",
+  "source": "https://www.lcsc.com/product-detail/C90755.html",
+  "accessed": "2026-12-27T03:49:35.371723+00:00",
+  "sha256_raw": "54df60d1298531d0b297c2401a95b04085539cb481b8da046b9237383aa2f751",
+  "mpn": "SN74LV4T125PWR",
+  "brand": "TI",
+  "description": "1.6V~5.5V 1 4 3.2ns@5V,15pF TSSOP-14 Buffers, Drivers, Receivers, Transceivers RoHS",
+  "specs": {
+    "Package": "TSSOP-14",
+    "Input type": "-",
+    "Voltage - Supply": "1.6V~5.5V",
+    "Output Type": "Tri-State",
+    "Operating Temperature": "-40℃~+125℃",
+    "Quiescent Supply Current": "20uA",
+    "Function": "Level shifting;Output enable",
+    "Current - Output High(IOH)": "16mA",
+    "Series": "74LV",
+    "Current - Output Low(IOL)": "16mA",
+    "Number of Bits per Element": "1",
+    "Channel Type": "Unidirectional",
+    "Number of Elements": "4",
+    "Propagation Delay": "3.2ns@5V,15pF"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.3334,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 6516
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/aa9290bd5e8f8745888d3d97e8a9194c.pdf?productCode=C90755"
+  }
+}

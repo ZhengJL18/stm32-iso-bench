@@ -1,0 +1,67 @@
+{
+  "id": "C115962",
+  "source": "https://www.lcsc.com/product-detail/C115962.html",
+  "accessed": "2026-12-27T03:35:43.221147+00:00",
+  "sha256_raw": "855f336de36b7d369bc7a7a4e3c8137bcdcf58962211efb3c632122dc4f58bc7",
+  "mpn": "X50328MSB2GI",
+  "brand": "YXC Crystal Oscillators",
+  "description": "Crystal 8MHz ±10ppm 20pF SMD5032-2P",
+  "specs": {
+    "Package": "SMD5032-2P",
+    "Normal temperature Frequency Tolerance": "±10ppm",
+    "Frequency Stability": "±20ppm",
+    "Operating Temperature": "-40℃~+85℃",
+    "Load Capacitance": "20pF",
+    "Equivalent Series Resistance(ESR)": "80Ω",
+    "Frequency": "8MHz"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.1288,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 463710
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/ebcc38d6e2fe9beef0d4f07c78c8d1d4.pdf?productCode=C115962"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C115962/components?version=6.4.19.5",
+    "sha256_raw": "8228764942621566301356a713730436979c68f0e1bb74f66e1ae7f1f8935e81",
+    "accessed": "2026-12-27T03:35:45.474457+00:00",
+    "title": "X50328MSB2GI",
+    "package": "CRYSTAL-SMD_L5.0-W3.2",
+    "pins": [
+      [
+        "1",
+        "OSC1"
+      ],
+      [
+        "2",
+        "OSC2"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "3974.25",
+        "y": "2997.226",
+        "w": "7.4803",
+        "h": "9.4488",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3958.108",
+        "y": "2997.226",
+        "w": "7.4803",
+        "h": "9.4488",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

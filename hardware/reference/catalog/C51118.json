@@ -1,0 +1,109 @@
+{
+  "id": "C51118",
+  "source": "https://www.lcsc.com/product-detail/C51118.html",
+  "accessed": "2026-12-27T03:41:38.169708+00:00",
+  "sha256_raw": "1fd6ce517545fbbd234e8e9988840b77c49030ba64d4f0ed69872683d9f42cce",
+  "mpn": "AP2112K-3.3TRG1",
+  "brand": "DIODES",
+  "description": "3.3V Positive Fixed SOT-25-5 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators RoHS",
+  "specs": {
+    "Package": "SOT-25-5",
+    "Output Voltage": "3.3V",
+    "Number of Outputs": "1",
+    "Operating Temperature": "-40℃~+85℃@(Ta)",
+    "Supply Current (Iq)": "55uA",
+    "Output Configuration": "Positive",
+    "Operating Voltage": "6V",
+    "Output Current": "600mA",
+    "Features": "Enable control;Output discharge;Short Circuit Protection;Thermal shutdown;Over Current Protection",
+    "Output Type": "Fixed"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.082,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 46965
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/5b29baebdc4332b382a530ff21092301.pdf?productCode=C51118"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C51118/components?version=6.4.19.5",
+    "sha256_raw": "ceabd3de200d531240407f87d769f58b6d68a0a0df3ff6a264611154be066701",
+    "accessed": "2026-12-27T03:41:39.212786+00:00",
+    "title": "AP2112K-3.3TRG1",
+    "package": "SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL",
+    "pins": [
+      [
+        "1",
+        "VIN"
+      ],
+      [
+        "2",
+        "GND"
+      ],
+      [
+        "3",
+        "EN"
+      ],
+      [
+        "4",
+        "NC"
+      ],
+      [
+        "5",
+        "VOUT"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "4",
+        "x": "4003.24",
+        "y": "2992.882",
+        "w": "2.45",
+        "h": "4.35",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "5",
+        "x": "3995.762",
+        "y": "2992.882",
+        "w": "2.45",
+        "h": "4.35",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3995.762",
+        "y": "3003.118",
+        "w": "2.45",
+        "h": "4.35",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "3999.499",
+        "y": "3003.118",
+        "w": "2.45",
+        "h": "4.35",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "3",
+        "x": "4003.24",
+        "y": "3003.118",
+        "w": "2.45",
+        "h": "4.35",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

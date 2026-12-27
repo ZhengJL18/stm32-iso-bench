@@ -1,0 +1,128 @@
+{
+  "latch": {
+    "all_transitions": 256,
+    "clear_and_restore_cases": 496,
+    "recoveries_without_new_edge": 372,
+    "restarts_without_edge": 0,
+    "old_combinational_counterexamples": 336,
+    "assumptions": "Ideal logic, valid rail, specified pulse widths, independent WD_OK. No proof for metastability, startup ramps or an unwanted clock during recovery."
+  },
+  "j13_adjacent": 96,
+  "harness": {
+    "ports": 40,
+    "manual_pairs": 18,
+    "cmp": "Here only listed manufacturer order codes per machine, including both ends of the PHD link. No test of mechanical interchange, across machines, off-board parts or third-party plugs."
+  },
+  "bounds": {
+    "contacts_min_high": {
+      "value": 2.93733,
+      "unit": "V",
+      "assumptions": "All 3 contacts closed. 1% resistors, 2% rail, no external loading, oxidation or line drop. Verify minimum switching current on dry contacts."
+    },
+    "excitation_fault": {
+      "value": 10.30303,
+      "unit": "mA",
+      "assumptions": "J13.1 short to GND. R40 fitted, no external source."
+    },
+    "opto_if_min": {
+      "value": 4.732091,
+      "unit": "mA",
+      "assumptions": "8 V minimum after NC, LED Vf high 1.5 V. Need CTR, temperature and response tests."
+    },
+    "opto_if_max": {
+      "value": 8.615567,
+      "unit": "mA",
+      "assumptions": "3S max, Vf low 1.0 V. Excludes transient."
+    },
+    "R94_or_R95_peak": {
+      "value": 50.979792,
+      "unit": "mW",
+      "assumptions": "Steady DC only. Verify ratings under continuous supply and coil transients."
+    },
+    "Q1_drain_clamp": {
+      "value": 24.4,
+      "unit": "V",
+      "assumptions": "Catalog single pulse data only, D16 backs up D13+D15. No transient layout inductance margin included. Measure VDS with short ground spring. Absolute max 30 V."
+    },
+    "coil_decay_example": {
+      "value": 20.802684,
+      "unit": "ms",
+      "assumptions": "Example L=1 H, R=48 ohm, I0=0.25 A, effective clamp=7 V. Parallel clamp and opto can change actual decay. No mechanical release time."
+    },
+    "coil_energy_example": {
+      "value": 31.25,
+      "unit": "mJ",
+      "assumptions": "Same example. Verify pulse SOA and repetition with actual coil."
+    },
+    "on_link_min": {
+      "value": 2.495417,
+      "unit": "V",
+      "assumptions": "3 V source high relative to B1 GND, B2 GND 250 mV high. Verify ST input VIH across V33. Does not bound cable noise."
+    },
+    "R97_source_fault": {
+      "value": 160.363636,
+      "unit": "mW",
+      "assumptions": "Full fault voltage across R97. This does NOT qualify U10, U7 or powered-off injection against a 3S wiring error."
+    },
+    "R64_power": {
+      "value": 278.409091,
+      "unit": "mW",
+      "assumptions": "Continuous at high end. Confirm thermal derating."
+    },
+    "V5M_decay": {
+      "value": 20.164717,
+      "unit": "ms",
+      "assumptions": "After BEC truly stops sourcing. C50 +20% and up to 0.4 uF onboard bypass. Excludes BEC, signal feedback, servos and wiring."
+    },
+    "V5M_source_stop_latest": {
+      "value": 119.835283,
+      "unit": "ms",
+      "assumptions": "From inhibit for this example. A bus-only measurement is insufficient."
+    },
+    "V5M_slow_example": {
+      "value": 218.134797,
+      "unit": "ms",
+      "assumptions": "Rejected 330 ohm candidate. 30 ms release, extra 220 uF, no other load. Fails 140 ms."
+    },
+    "V5M_revised_example": {
+      "value": 87.010545,
+      "unit": "ms",
+      "assumptions": "Same model with C35218, including 220 uF, no additional source hold-up. Check actual BEC and regeneration."
+    },
+    "V5M_extra_capacity": {
+      "value": 357.266021,
+      "unit": "uF",
+      "assumptions": "Assume BEC stops sourcing at 60 ms after inhibit. Includes any bias-dependent actual capacitance. No backfeed."
+    },
+    "feed_gate_powerup_step": {
+      "value": 0.366279,
+      "unit": "V",
+      "assumptions": "Instantaneous |VGS| at V5M step if C65=120 nF, C66+C69 retain 1.6 uF and FEED5 held at zero. Not a guaranteed bias or minimum threshold."
+    },
+    "feed_on_vgs_min": {
+      "value": 3.11328,
+      "unit": "V",
+      "assumptions": "|VGS| after settling, 4.6 V shunt output, Q4 ideal, no dynamic losses."
+    },
+    "feed_off_cap_limit": {
+      "value": 231.666951,
+      "unit": "uF",
+      "assumptions": "50 ms reserved for gate, ADC, firmware and uncertainty, 100 ohm bleed. Includes C63, cable and servo input. Assumes no other source."
+    },
+    "feed_bleeder_current": {
+      "value": 53.030303,
+      "unit": "mA",
+      "assumptions": "Inside INA shunt measurement. Do not subtract in safety thresholds."
+    },
+    "feed_gate_off_example": {
+      "value": 34.583733,
+      "unit": "ms",
+      "assumptions": "Fixed source and output, no Miller plateau. Falling output may extend time. Gate below 0.5 V is not proof of cut-off, verify at TP12."
+    },
+    "one_pin_fault": {
+      "value": 2.651515,
+      "unit": "mA",
+      "assumptions": "Upper current through one 2k series part only. Does not qualify injection or SWD, I2C, V33 and SPI expansion ports."
+    }
+  }
+}

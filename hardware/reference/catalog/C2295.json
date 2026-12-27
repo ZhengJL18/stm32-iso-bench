@@ -1,0 +1,74 @@
+{
+  "id": "C2295",
+  "source": "https://www.lcsc.com/product-detail/C2295.html",
+  "accessed": "2026-12-27T03:57:45.760091+00:00",
+  "sha256_raw": "3f353d0c057e22072f5b1e4a5f68ca946d607b4d2cf59ba2781dd28ebd50fcc2",
+  "mpn": "KT-0805R",
+  "brand": "Hubei KENTO Elec",
+  "description": "Red 645nm LED Indication - Discrete 2.4V 0805",
+  "specs": {
+    "Package": "0805",
+    "Installation method": "-",
+    "Color Temperature": "-",
+    "Peak Wavelength": "645nm",
+    "Lens Color": "Water Clear",
+    "Viewing Angle": "120°",
+    "Luminous Intensity": "210mcd",
+    "Forward Current": "-",
+    "Illumination Color": "Red",
+    "Lamp Holder Type": "2mm x 1.25mm square LED",
+    "Operating Temperature": "-40℃~+85℃",
+    "Voltage - Forward(Vf)": "2.4V",
+    "Diode Configuration": "Discrete Diode",
+    "Wavelength": "615nm~630nm"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0052,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 110900
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/bc8c4840b3965494e9042779f7f06610.pdf?productCode=C2295"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C2295/components?version=6.4.19.5",
+    "sha256_raw": "6aa5f307d0f8f7860833c5810518e18c848ba9f6f956595de206338720fcc3d0",
+    "accessed": "2026-12-27T03:57:46.735415+00:00",
+    "title": "E6C0805UR",
+    "package": "LED0805-R-RD",
+    "pins": [
+      [
+        "2",
+        "K"
+      ],
+      [
+        "1",
+        "A"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "395.8",
+        "y": "299.995",
+        "w": "3.937",
+        "h": "5.51",
+        "shape": "RECT",
+        "rotation": "180"
+      },
+      {
+        "num": "1",
+        "x": "404.07",
+        "y": "299.995",
+        "w": "3.937",
+        "h": "5.51",
+        "shape": "RECT",
+        "rotation": "180"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

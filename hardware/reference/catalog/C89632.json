@@ -1,0 +1,27 @@
+{
+  "id": "C89632",
+  "source": "https://www.lcsc.com/product-detail/C89632.html",
+  "accessed": "2026-12-27T08:40:38.202051+00:00",
+  "sha256_raw": "6a4eb7e28ee3229c6c7d649dbbc86820e628a3f33adc1fe24b64072ddf547345",
+  "mpn": "CL31B106KBHNNNE",
+  "brand": "Samsung Electro-Mechanics",
+  "description": "10uF ±10% 50V Ceramic Capacitor X7R 1206",
+  "specs": {
+    "Package": "1206",
+    "Capacitance": "10uF",
+    "Temperature Coefficient": "X7R",
+    "Tolerance": "±10%",
+    "Voltage Rating": "50V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.049,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 141435
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/a1390a51092e4f3c84866ab492516a00.pdf?productCode=C89632"
+  }
+}

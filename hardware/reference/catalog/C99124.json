@@ -1,0 +1,88 @@
+{
+  "id": "C99124",
+  "source": "https://www.lcsc.com/product-detail/C99124.html",
+  "accessed": "2026-12-27T03:46:54.663108+00:00",
+  "sha256_raw": "64bdf3b9d623c2616ccf6c0d540c175321797819f7a8f499959d28c8ca184aae",
+  "mpn": "AOD4184A",
+  "brand": "AOS",
+  "description": "N-Channel 40V 13A 50A 2.3W 50W Surface Mount TO-252",
+  "specs": {
+    "Package": "TO-252",
+    "Output Capacitance(Coss)": "215pF",
+    "Ciss-Input Capacitance": "1.8nF",
+    "Pd - Power Dissipation": "2.3W;50W",
+    "Configuration": "-",
+    "Operating Temperature": "-55℃~+175℃",
+    "Drain to Source Voltage": "40V",
+    "Current - Continuous Drain(Id)": "13A;50A",
+    "Reverse Transfer Capacitance (Crss)": "135pF",
+    "RDS(on)": "7mΩ@10V",
+    "Number": "1 N-channel",
+    "Gate Charge(Qg)": "33nC@10V",
+    "Vgs": "±20V",
+    "Gate Threshold Voltage (Vgs(th))": "2.6V",
+    "Type": "N-Channel"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.1628,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 31125
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/aa63494b6787486e939a1047d40ec8d6.pdf?productCode=C99124"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C99124/components?version=6.4.19.5",
+    "sha256_raw": "9ea0f7921d7eefcb6a5a073630dc498b443a5a4bce01a1a5b3b13d531edc57cd",
+    "accessed": "2026-12-27T03:46:55.303285+00:00",
+    "title": "AOD4184A",
+    "package": "TO-252-2_L6.6-W6.1-P4.57-LS9.9-TL-CW",
+    "pins": [
+      [
+        "2",
+        "D"
+      ],
+      [
+        "1",
+        "G"
+      ],
+      [
+        "3",
+        "S"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "1099.766",
+        "y": "-720.014",
+        "w": "25.5906",
+        "h": "23.622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "1073.845",
+        "y": "-728.962",
+        "w": "11.0236",
+        "h": "5.1181",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "3",
+        "x": "1073.845",
+        "y": "-711.066",
+        "w": "11.0236",
+        "h": "5.1181",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

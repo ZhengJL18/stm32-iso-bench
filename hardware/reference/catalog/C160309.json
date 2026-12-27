@@ -1,0 +1,41 @@
+{
+  "id": "C160309",
+  "source": "https://www.lcsc.com/product-detail/C160309.html",
+  "accessed": "2026-12-27T08:38:00.037258+00:00",
+  "sha256_raw": "b9d4dc03d6369b89380ef68b69ca7281dc3aa5c872ad4fd28fe953dc21756919",
+  "mpn": "B11B-XASK-1(LF)(SN)",
+  "brand": "JST",
+  "description": "Connector Header 11 position 2.5mm Pitch 3A Through Hole -25℃~+85℃",
+  "specs": {
+    "Package": "Through Hole,P=2.5mm",
+    "Connector Type": "Through Hole",
+    "Reference Series": "XA",
+    "Voltage Rating (Max)": "250V",
+    "Contact Material": "Copper Alloy",
+    "Number of PINs Per Row": "11",
+    "Number of Rows": "1",
+    "Pitch": "2.5mm",
+    "Flame Retardant Rating": "UL94V-0",
+    "Current Rating": "3A",
+    "Supplementary Features": "Kinked Pin",
+    "Operating Temperature": "-25℃~+85℃",
+    "Contact Plating": "Tin",
+    "Number of PINs": "11P",
+    "Plastic Material": "Glass fiber reinforced PA66",
+    "Color": "White",
+    "X-Length of Bottom Edge on Board (Spacing Line)": "30mm",
+    "Row Spacing": "-",
+    "Pin Structure": "1x11P"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.1476,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 3275
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/649832889e9e37b58649f11d6b7b06bd.pdf?productCode=C160309"
+  }
+}

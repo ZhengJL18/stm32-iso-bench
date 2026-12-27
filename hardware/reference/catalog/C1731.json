@@ -1,0 +1,65 @@
+{
+  "id": "C1731",
+  "source": "https://www.lcsc.com/product-detail/C1731.html",
+  "accessed": "2026-12-27T03:41:49.188702+00:00",
+  "sha256_raw": "b4fb6b92f56eb6b3a12c0272e95f07451d778296b436844d21ee6138e13f3d48",
+  "mpn": "CL21A225KOFNNNE",
+  "brand": "Samsung Electro-Mechanics",
+  "description": "2.2uF ±10% 16V Ceramic Capacitor X5R 0805",
+  "specs": {
+    "Package": "0805",
+    "Capacitance": "2.2uF",
+    "Temperature Coefficient": "X5R",
+    "Tolerance": "±10%",
+    "Voltage Rating": "16V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0194,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 21200
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1731"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C1731/components?version=6.4.19.5",
+    "sha256_raw": "771f5f16c4a03b3ab1df70b67c7a2ccd5e146d052e8c7857c9d249697411791a",
+    "accessed": "2026-12-27T03:41:49.758347+00:00",
+    "title": "CL21A225KOFNNNE",
+    "package": "C0805",
+    "pins": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "2"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4003.937",
+        "y": "3000",
+        "w": "5.5512",
+        "h": "5.315",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3996.063",
+        "y": "3000",
+        "w": "5.5512",
+        "h": "5.315",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "C152108",
+  "source": "https://www.lcsc.com/product-detail/C152108.html",
+  "accessed": "2026-12-27T03:57:48.407558+00:00",
+  "sha256_raw": "57246e6c59384026cc25ed2cdc563e05280c2b89eecc452a14e4afd701d37ada",
+  "mpn": "SMBJ13A",
+  "brand": "BORN",
+  "description": "21.5VC Clamp 27.9A@10/1000us Ipp TVS DIODE DO-214AA(SMB)",
+  "specs": {
+    "Package": "DO-214AA(SMB)",
+    "Clamping Voltage": "21.5V",
+    "Operating Temperature": "-55℃~+150℃",
+    "Peak Pulse Current (Ipp)": "28A",
+    "Peak Pulse Power Dissipation (Ppp)": "600W@10/1000us",
+    "Number of Channels": "Single-channel",
+    "Voltage - Breakdown": "15.9V",
+    "type": "TVS",
+    "Polarity": "Unidirectional",
+    "Reverse Leakage Current (Ir)": "1uA",
+    "Reverse Stand-Off Voltage (Vrwm)": "13V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0315,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 5280
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/e4acf0486a70b499d9d23d8260a3186f.pdf?productCode=C152108"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C152108/components?version=6.4.19.5",
+    "sha256_raw": "52d51e960372a9d560e40be5a2fd78c45ef31b4c4079e38e763913af7612cd55",
+    "accessed": "2026-12-27T03:57:49.110800+00:00",
+    "title": "SMBJ13A_C152108",
+    "package": "SMB_L4.6-W3.6-LS5.3-RD",
+    "pins": [
+      [
+        "2",
+        "A"
+      ],
+      [
+        "1",
+        "K"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4009.294",
+        "y": "3000",
+        "w": "8.061",
+        "h": "8.6315",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3990.706",
+        "y": "3000",
+        "w": "8.061",
+        "h": "8.6315",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

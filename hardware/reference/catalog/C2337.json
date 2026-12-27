@@ -1,0 +1,572 @@
+{
+  "id": "C2337",
+  "source": "https://www.lcsc.com/product-detail/C2337.html",
+  "accessed": "2026-12-27T03:35:40.234877+00:00",
+  "sha256_raw": "a4f4e50f9e49ccadc78bc751028a42471ca58601a7638b09ccd378458ef24ded",
+  "mpn": "2.54-1*40P",
+  "brand": "BOOMELE(Boom Precision Elec)",
+  "description": "Pin Header 40 Position 2.54mm Pitch Single Row Through Hole -25℃~+85℃",
+  "specs": {
+    "Package": "Through Hole,P=2.54mm",
+    "Connector Type": "Through Hole",
+    "Voltage Rating (Max)": "-",
+    "Contact Material": "Brass",
+    "Number of Rows": "1",
+    "Pitch": "2.54mm",
+    "Circluar Pins/Square Pins": "Square pin",
+    "Current Rating": "3A",
+    "Supplementary Features": "-",
+    "Insulation Height": "2.5mm",
+    "Length of Mating Pin": "6mm",
+    "Length of End Connection Pin": "3mm",
+    "Number of PINs": "40P",
+    "Operating Temperature": "-55℃~+105℃",
+    "Contact Plating": "Gold",
+    "Color": "Black",
+    "Pin Structure": "1x40P",
+    "Row Spacing": "-"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0881,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 42655
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/d52c83a07830c4e9e9a614accc55f5cd.pdf?productCode=C2337"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C2337/components?version=6.4.19.5",
+    "sha256_raw": "632284a316c3fbcd06b66b73d75b89b79502719d46e885815b9762feb807c5d2",
+    "accessed": "2026-12-27T03:35:40.910268+00:00",
+    "title": "Header-Male-2.54_1x40",
+    "package": "HDR-TH_40P-P2.54-V-M-1",
+    "pins": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "2"
+      ],
+      [
+        "3",
+        "3"
+      ],
+      [
+        "4",
+        "4"
+      ],
+      [
+        "5",
+        "5"
+      ],
+      [
+        "6",
+        "6"
+      ],
+      [
+        "7",
+        "7"
+      ],
+      [
+        "8",
+        "8"
+      ],
+      [
+        "9",
+        "9"
+      ],
+      [
+        "10",
+        "10"
+      ],
+      [
+        "11",
+        "11"
+      ],
+      [
+        "12",
+        "12"
+      ],
+      [
+        "13",
+        "13"
+      ],
+      [
+        "14",
+        "14"
+      ],
+      [
+        "15",
+        "15"
+      ],
+      [
+        "16",
+        "16"
+      ],
+      [
+        "17",
+        "17"
+      ],
+      [
+        "18",
+        "18"
+      ],
+      [
+        "19",
+        "19"
+      ],
+      [
+        "20",
+        "20"
+      ],
+      [
+        "21",
+        "21"
+      ],
+      [
+        "22",
+        "22"
+      ],
+      [
+        "23",
+        "23"
+      ],
+      [
+        "24",
+        "24"
+      ],
+      [
+        "25",
+        "25"
+      ],
+      [
+        "26",
+        "26"
+      ],
+      [
+        "27",
+        "27"
+      ],
+      [
+        "28",
+        "28"
+      ],
+      [
+        "29",
+        "29"
+      ],
+      [
+        "30",
+        "30"
+      ],
+      [
+        "31",
+        "31"
+      ],
+      [
+        "32",
+        "32"
+      ],
+      [
+        "33",
+        "33"
+      ],
+      [
+        "34",
+        "34"
+      ],
+      [
+        "35",
+        "35"
+      ],
+      [
+        "36",
+        "36"
+      ],
+      [
+        "37",
+        "37"
+      ],
+      [
+        "38",
+        "38"
+      ],
+      [
+        "39",
+        "39"
+      ],
+      [
+        "40",
+        "40"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "190",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "200",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "3",
+        "x": "210",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "4",
+        "x": "220",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "5",
+        "x": "230",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "6",
+        "x": "240",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "7",
+        "x": "250",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "8",
+        "x": "260",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "9",
+        "x": "270",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "10",
+        "x": "280",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "11",
+        "x": "290",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "12",
+        "x": "300",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "13",
+        "x": "310",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "14",
+        "x": "320",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "15",
+        "x": "330",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "16",
+        "x": "340",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "17",
+        "x": "350",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "18",
+        "x": "360",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "19",
+        "x": "370",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "20",
+        "x": "380",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "21",
+        "x": "390",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "22",
+        "x": "400",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "23",
+        "x": "410",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "24",
+        "x": "420",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "25",
+        "x": "430",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "26",
+        "x": "440",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "27",
+        "x": "450",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "28",
+        "x": "460",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "29",
+        "x": "470",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "30",
+        "x": "480",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "31",
+        "x": "490",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "32",
+        "x": "500",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "33",
+        "x": "510",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "34",
+        "x": "520",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "35",
+        "x": "530",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "36",
+        "x": "540",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "37",
+        "x": "550",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "38",
+        "x": "560",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "39",
+        "x": "570",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "40",
+        "x": "580",
+        "y": "300",
+        "w": "6.6929",
+        "h": "6.6929",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

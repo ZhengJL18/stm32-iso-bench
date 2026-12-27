@@ -1,0 +1,72 @@
+{
+  "id": "C165519",
+  "source": "https://www.lcsc.com/product-detail/C165519.html",
+  "accessed": "2026-12-26T18:32:12.082247+00:00",
+  "sha256_raw": "c65731ab5995437367428d428dd26098f761115b87ef61ad6e49bdb60dfd693e",
+  "mpn": "NXA 25V470 10*16",
+  "brand": "SAMYOUNG",
+  "description": "470uF 25V Aluminum Electrolytic Capacitors Through Hole,D10xL16mm 7000hrs@105℃",
+  "specs": {
+    "Package": "Through Hole,D10xL16mm",
+    "Tolerance": "±20%",
+    "Voltage Rating": "25V",
+    "Lifetime": "7000hrs@105℃",
+    "Capacitance": "470uF",
+    "Ripple Current": "1.21A@100kHz",
+    "Pin Spacing": "5mm",
+    "Polarity type": "Polarized",
+    "Operating Temperature": "-40℃~+105℃",
+    "Equivalent Series Resistance(ESR)": "60mΩ@100kHz",
+    "Height - Seated (Max)": "16mm",
+    "Diameter": "10mm"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0997,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 2840
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/4ddb6cb01a6c187fbabbdfb3f1448885.pdf?productCode=C165519"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C165519/components?version=6.4.19.5",
+    "sha256_raw": "4a417824db6faf82f20910896f319433494847a84a8b3dbf09f8f187445ed2c4",
+    "accessed": "2026-12-26T18:32:12.450187+00:00",
+    "title": "NXA 25V470 10*16",
+    "package": "CAP-TH_BD10.0-P5.00-D1.0-FD",
+    "pins": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "2"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "390",
+        "y": "300",
+        "w": "6.2992",
+        "h": "6.2992",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "410",
+        "y": "300",
+        "w": "6.2992",
+        "h": "6.2992",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

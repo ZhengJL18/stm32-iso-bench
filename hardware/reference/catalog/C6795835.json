@@ -1,0 +1,74 @@
+{
+  "id": "C6795835",
+  "source": "https://www.lcsc.com/product-detail/C6795835.html",
+  "accessed": "2026-12-27T03:57:45.760091+00:00",
+  "sha256_raw": "a08a89fd1776438f8a2a54e18de187b8ec488c67eccb02351723e30d495bbd5d",
+  "mpn": "HSMS-C170",
+  "brand": "Broadcom",
+  "description": "Red 630nm LED Indication - Discrete 2.1V 0805",
+  "specs": {
+    "Package": "0805",
+    "Installation method": "Top-mount",
+    "Color Temperature": "-",
+    "Peak Wavelength": "630nm",
+    "Lens Color": "-",
+    "Luminous Intensity": "10mcd",
+    "Viewing Angle": "170°",
+    "Forward Current": "20mA",
+    "Illumination Color": "Red",
+    "Lamp Holder Type": "1.4mm x 1.25mm square LED",
+    "Operating Temperature": "-40℃~+85℃",
+    "Voltage - Forward(Vf)": "2.1V",
+    "Diode Configuration": "Discrete Diode",
+    "Wavelength": "626nm"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0876,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 6245
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/8e99e752c99d7eee52fed93ab752fbb8.pdf?productCode=C6795835"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C6795835/components?version=6.4.19.5",
+    "sha256_raw": "b6c1b5c7d8e4280ece5b756f4e23d9c2e80eeee955a82a1bb26279486917946f",
+    "accessed": "2026-12-27T03:57:46.413862+00:00",
+    "title": "HSMS-C170",
+    "package": "LED-SMD_L2.0-W1.3-FD_GREEN_BL-HG835A-AV-TRB-",
+    "pins": [
+      [
+        "1",
+        "A"
+      ],
+      [
+        "2",
+        "C"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "3955.3661",
+        "y": "2971",
+        "w": "4.7244",
+        "h": "4.9213",
+        "shape": "RECT",
+        "rotation": "180"
+      },
+      {
+        "num": "2",
+        "x": "3963.6338",
+        "y": "2971",
+        "w": "4.7244",
+        "h": "4.9213",
+        "shape": "RECT",
+        "rotation": "180"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

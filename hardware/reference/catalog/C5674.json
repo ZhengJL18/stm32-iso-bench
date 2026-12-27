@@ -1,0 +1,65 @@
+{
+  "id": "C5674",
+  "source": "https://www.lcsc.com/product-detail/C5674.html",
+  "accessed": "2026-12-27T03:35:53.766915+00:00",
+  "sha256_raw": "6611f992c2c6105d3fbc31dcebfb1592afef06fead6ee30f25bfcfe663292de4",
+  "mpn": "CL21A226MQQNNNE",
+  "brand": "Samsung Electro-Mechanics",
+  "description": "22uF ±20% 6.3V Ceramic Capacitor X5R 0805",
+  "specs": {
+    "Package": "0805",
+    "Capacitance": "22uF",
+    "Temperature Coefficient": "X5R",
+    "Tolerance": "±20%",
+    "Voltage Rating": "6.3V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0099,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 5152820
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C5674"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C5674/components?version=6.4.19.5",
+    "sha256_raw": "dfce719dbc90eaea7329910f7952b1a09fd5fa64742692fc7fd0e02e482425db",
+    "accessed": "2026-12-27T03:35:54.358827+00:00",
+    "title": "CL21A226MQQNNNE",
+    "package": "C0805",
+    "pins": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "2"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4003.937",
+        "y": "3000",
+        "w": "5.5512",
+        "h": "5.315",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3996.063",
+        "y": "3000",
+        "w": "5.5512",
+        "h": "5.315",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

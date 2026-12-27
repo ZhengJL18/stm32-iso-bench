@@ -1,0 +1,27 @@
+{
+  "id": "C62774",
+  "source": "https://www.lcsc.com/product-detail/C62774.html",
+  "accessed": "2026-12-27T08:40:40.275641+00:00",
+  "sha256_raw": "3a4da2e2c9ff20c3b609ff9ec5fb49fc54fbba58a0963e7e171329f360c4c243",
+  "mpn": "CC0805JRNPO9BN102",
+  "brand": "YAGEO",
+  "description": "1nF ±5% 50V Ceramic Capacitor NP0 0805",
+  "specs": {
+    "Package": "0805",
+    "Capacitance": "1nF",
+    "Temperature Coefficient": "NP0",
+    "Tolerance": "±5%",
+    "Voltage Rating": "50V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0045,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 483550
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/4eca2bb4b507f1633db47e922d632b95.pdf?productCode=C62774"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "C78409",
+  "source": "https://www.lcsc.com/product-detail/C78409.html",
+  "accessed": "2026-12-26T18:32:08.286109+00:00",
+  "sha256_raw": "f35f6dba6e1c0b814ab3070edc7665fda07bd215c5d09e87f939401a88ef3e0e",
+  "mpn": "SMBJ15A/TR13",
+  "brand": "Brightking",
+  "description": "24.4VC Clamp 24.6A Ipp TVS DIODE SMB(DO-214AA)",
+  "specs": {
+    "Package": "SMB(DO-214AA)",
+    "Clamping Voltage": "24.4V",
+    "Operating Temperature": "-65℃~+150℃",
+    "Peak Pulse Current (Ipp)": "24.6A@10/1000us",
+    "Peak Pulse Power Dissipation (Ppp)": "600W@10/1000us",
+    "Number of Channels": "Single-channel",
+    "Voltage - Breakdown": "18.5V",
+    "type": "TVS",
+    "Polarity": "Unidirectional",
+    "Reverse Leakage Current (Ir)": "1uA",
+    "Reverse Stand-Off Voltage (Vrwm)": "15V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0279,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 30290
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/abb775cce9b13df73394173970d8a261.pdf?productCode=C78409"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C78409/components?version=6.4.19.5",
+    "sha256_raw": "64317a2c71f1efec4691f055c1027c8c6eeb2d9c3edff8e96235969ebbeb70b8",
+    "accessed": "2026-12-26T18:32:09.135355+00:00",
+    "title": "SMBJ15A-C78409",
+    "package": "SMB_L4.6-W3.6-LS5.3-RD",
+    "pins": [
+      [
+        "1",
+        "C"
+      ],
+      [
+        "2",
+        "A"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4009.294",
+        "y": "3000",
+        "w": "8.061",
+        "h": "8.6315",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3990.706",
+        "y": "3000",
+        "w": "8.061",
+        "h": "8.6315",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

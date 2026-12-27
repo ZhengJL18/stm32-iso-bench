@@ -1,0 +1,71 @@
+{
+  "id": "C148210",
+  "source": "https://www.lcsc.com/product-detail/C148210.html",
+  "accessed": "2026-12-27T08:37:28.722508+00:00",
+  "sha256_raw": "56ed08d948414ca1c5dee9cdca2b6d2bd114f9a2a735bef1d54d5706518fa9de",
+  "mpn": "SMAJ10A",
+  "brand": "Littelfuse",
+  "description": "17VC Clamp 23.5A@10/1000us Ipp TVS DIODE DO-214AC(SMA)",
+  "specs": {
+    "Package": "DO-214AC(SMA)",
+    "Clamping Voltage": "17V",
+    "Operating Temperature": "-65℃~+150℃",
+    "Peak Pulse Current (Ipp)": "23.5A@10/1000us",
+    "Peak Pulse Power Dissipation (Ppp)": "400W@10/1000us",
+    "Number of Channels": "Single-channel",
+    "Voltage - Breakdown": "12.3V",
+    "type": "TVS",
+    "Polarity": "Unidirectional",
+    "Reverse Leakage Current (Ir)": "10uA",
+    "Reverse Stand-Off Voltage (Vrwm)": "10V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0751,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 5740
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/bf298e2c0542e0172af23908598fa548.pdf?productCode=C148210"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C148210/components?version=6.4.19.5",
+    "sha256_raw": "f908ea79ecad0463d1e11edd35435b596e4bff142f29afb2579579efb73ba6dc",
+    "accessed": "2026-12-27T08:37:29.595393+00:00",
+    "title": "SMAJ10A_C148210",
+    "package": "SMA_L4.4-W2.8-LS5.4-RD",
+    "pins": [
+      [
+        "2",
+        "2"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4010.1",
+        "y": "3000",
+        "w": "8.0566",
+        "h": "6.378",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3989.9",
+        "y": "3000",
+        "w": "8.0566",
+        "h": "6.378",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

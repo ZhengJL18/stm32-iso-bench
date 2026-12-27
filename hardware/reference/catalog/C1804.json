@@ -1,0 +1,65 @@
+{
+  "id": "C1804",
+  "source": "https://www.lcsc.com/product-detail/C1804.html",
+  "accessed": "2026-12-27T03:35:51.923831+00:00",
+  "sha256_raw": "e2398b4c430be2ff8a0364948f068f35b794c9a07c3d61a4bac239b8a4a28b1b",
+  "mpn": "CL21C220JBANNNC",
+  "brand": "Samsung Electro-Mechanics",
+  "description": "22pF ±5% 50V Ceramic Capacitor C0G 0805",
+  "specs": {
+    "Package": "0805",
+    "Capacitance": "22pF",
+    "Temperature Coefficient": "C0G",
+    "Tolerance": "±5%",
+    "Voltage Rating": "50V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0036,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 133300
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1804"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C1804/components?version=6.4.19.5",
+    "sha256_raw": "492d78e5f8ea6674f8df12b6f1c14219110ee71a284a1b92b181960ef5f40cf6",
+    "accessed": "2026-12-27T03:35:52.114524+00:00",
+    "title": "CL21C220JBANNNC",
+    "package": "C0805",
+    "pins": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "2"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4003.937",
+        "y": "3000",
+        "w": "5.5512",
+        "h": "5.315",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3996.063",
+        "y": "3000",
+        "w": "5.5512",
+        "h": "5.315",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

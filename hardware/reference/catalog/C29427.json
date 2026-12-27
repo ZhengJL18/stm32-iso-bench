@@ -1,0 +1,35 @@
+{
+  "id": "C29427",
+  "source": "https://www.lcsc.com/product-detail/C29427.html",
+  "accessed": "2026-12-27T03:47:53.138445+00:00",
+  "sha256_raw": "5025ccc7016d0a256dc05701532b4b27c506a2550723be057791b0ae82767b9d",
+  "mpn": "2.0-2*7P",
+  "brand": "BOOMELE(Boom Precision Elec)",
+  "description": "Connector IDC Connectorector 2-Piece (Connectorector + Crimp Terminal) 14 position 2mm",
+  "specs": {
+    "Package": "P=2mm",
+    "Number of Positions or Pins": "2x7P",
+    "Voltage Rating": "250V",
+    "Number of Rows": "2",
+    "working temperature": "-40℃~+105℃",
+    "Row spacing": "2mm",
+    "Connector Type": "Pressure fitting head",
+    "Pitch": "2mm",
+    "Number of PINs Per Row": "7",
+    "Contact Plating": "Gold",
+    "Current Rating": "1A",
+    "Mounting Type": "Free Hanging",
+    "Contact Material": "-"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0765,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 130
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/8af3142f91354493a7b3f58a75a60033.pdf?productCode=C29427"
+  }
+}

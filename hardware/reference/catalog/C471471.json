@@ -1,0 +1,40 @@
+{
+  "id": "C471471",
+  "source": "https://www.lcsc.com/product-detail/C471471.html",
+  "accessed": "2026-12-27T03:48:26.195307+00:00",
+  "sha256_raw": "f252ee064cbaa2d2ad54a208d2a6b4984c370a3844ae97b474f5d8507cbc5ade",
+  "mpn": "B14B-PHDSS(LF)(SN)",
+  "brand": "JST",
+  "description": "Connector Header 14 position 2mm Pitch 3A Through Hole -25℃~+85℃",
+  "specs": {
+    "Package": "Through Hole,P=2mm",
+    "Connector Type": "Through Hole",
+    "Reference Series": "PHD",
+    "Voltage Rating (Max)": "250V",
+    "Contact Material": "Copper Alloy",
+    "Number of PINs Per Row": "7",
+    "Number of Rows": "2",
+    "Pitch": "2mm",
+    "Flame Retardant Rating": "UL94V-0",
+    "Current Rating": "3A",
+    "Contact Plating": "Tin",
+    "Number of PINs": "14P",
+    "Operating Temperature": "-25℃~+85℃",
+    "Plastic Material": "Glass fiber reinforced PA66",
+    "Color": "White",
+    "X-Length of Bottom Edge on Board (Spacing Line)": "15.9mm",
+    "Row Spacing": "2mm",
+    "Pin Structure": "2x7P"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.2806,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 21580
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/88bb9ed142c80fad44998f23ecbe461a.pdf?productCode=C471471"
+  }
+}

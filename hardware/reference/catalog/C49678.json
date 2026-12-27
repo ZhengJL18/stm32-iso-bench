@@ -1,0 +1,65 @@
+{
+  "id": "C49678",
+  "source": "https://www.lcsc.com/product-detail/C49678.html",
+  "accessed": "2026-12-27T03:35:53.515759+00:00",
+  "sha256_raw": "c465992e1166db9f8ad546addd1d6f28e02bd7fce13cb9ba605eec625448674d",
+  "mpn": "CC0805KRX7R9BB104",
+  "brand": "YAGEO",
+  "description": "100nF ±10% 50V Ceramic Capacitor X7R 0805",
+  "specs": {
+    "Package": "0805",
+    "Capacitance": "100nF",
+    "Temperature Coefficient": "X7R",
+    "Tolerance": "±10%",
+    "Voltage Rating": "50V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0039,
+    "availability": "http://schema.org/OutOfStock",
+    "inventoryLevel": 0
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C49678/components?version=6.4.19.5",
+    "sha256_raw": "d3b10531dcc48201a2ba6e67a39fd2b8c24fbb91fd161105b62c9492146d95d5",
+    "accessed": "2026-12-27T03:35:55.188719+00:00",
+    "title": "CC0805KRX7R9BB104",
+    "package": "C0805",
+    "pins": [
+      [
+        "2",
+        "2"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4003.937",
+        "y": "3000",
+        "w": "5.5512",
+        "h": "5.315",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3996.063",
+        "y": "3000",
+        "w": "5.5512",
+        "h": "5.315",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

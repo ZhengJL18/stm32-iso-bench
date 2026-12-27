@@ -1,0 +1,41 @@
+{
+  "id": "C131342",
+  "source": "https://www.lcsc.com/product-detail/C131342.html",
+  "accessed": "2026-12-27T03:47:46.854285+00:00",
+  "sha256_raw": "329be9d8920dd7e7f1ea36757f284c02682a4e5eb8484c6541ff00fbe7608b0c",
+  "mpn": "B6B-PH-K-S(LF)(SN)",
+  "brand": "JST",
+  "description": "Connector Header 6 position 2mm Pitch 2A Through Hole -25℃~+85℃",
+  "specs": {
+    "Package": "Through Hole,P=2mm",
+    "Connector Type": "Through Hole",
+    "Reference Series": "PH",
+    "Voltage Rating (Max)": "100V",
+    "Contact Material": "Brass",
+    "Number of PINs Per Row": "6",
+    "Number of Rows": "1",
+    "Pitch": "2mm",
+    "Flame Retardant Rating": "UL94V-0",
+    "Current Rating": "2A",
+    "Supplementary Features": "Kinked Pin",
+    "Operating Temperature": "-25℃~+85℃",
+    "Contact Plating": "Tin",
+    "Number of PINs": "6P",
+    "Plastic Material": "PA66",
+    "Color": "White",
+    "X-Length of Bottom Edge on Board (Spacing Line)": "13.9mm",
+    "Row Spacing": "-",
+    "Pin Structure": "1x6P"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.042,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 26010
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/6324c8615b21464c92f0a46fe6f6545c.pdf?productCode=C131342"
+  }
+}

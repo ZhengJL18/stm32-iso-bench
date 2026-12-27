@@ -1,0 +1,71 @@
+{
+  "id": "C320229",
+  "source": "https://www.lcsc.com/product-detail/C320229.html",
+  "accessed": "2026-12-27T03:57:50.689259+00:00",
+  "sha256_raw": "cf3ae2320d560e3c3ee5add9c0d6e65f603cfcfa92f2728be94be069bd535b33",
+  "mpn": "SMBJ13A",
+  "brand": "LGE",
+  "description": "21.5VC Clamp 27.91A Ipp TVS DIODE SMB(DO-214AA)",
+  "specs": {
+    "Package": "SMB(DO-214AA)",
+    "Clamping Voltage": "21.5V",
+    "Operating Temperature": "-55℃~+150℃",
+    "Peak Pulse Current (Ipp)": "27.91A",
+    "Peak Pulse Power Dissipation (Ppp)": "600W@10/1000us",
+    "Number of Channels": "Single-channel",
+    "Voltage - Breakdown": "14.4V",
+    "type": "TVS",
+    "Polarity": "Unidirectional",
+    "Reverse Leakage Current (Ir)": "1uA",
+    "Reverse Stand-Off Voltage (Vrwm)": "13V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0368,
+    "availability": "http://schema.org/OutOfStock",
+    "inventoryLevel": 0
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/7291596a24f0c91c9159e60f95ee6362.pdf?productCode=C320229"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C320229/components?version=6.4.19.5",
+    "sha256_raw": "edf59b7abb2463f943e9ca868db32123e176da9070cd875e55175abb593f717d",
+    "accessed": "2026-12-27T03:57:50.958623+00:00",
+    "title": "SMBJ13A_C320229",
+    "package": "SMB_L4.6-W3.6-LS5.3-R-RD",
+    "pins": [
+      [
+        "2",
+        "2"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "4008.976",
+        "y": "2999.5",
+        "w": "7.0866",
+        "h": "10",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "3990.079",
+        "y": "2999.5",
+        "w": "7.0866",
+        "h": "10",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "id": "C6079",
+  "source": "https://www.lcsc.com/product-detail/C6079.html",
+  "accessed": "2026-12-27T08:51:21.204503+00:00",
+  "sha256_raw": "ad26276b83632bc9bd48a0dc9b38578294aaaadb05ace6c1ad7e8d0e33e50190",
+  "mpn": "74LVC244APW,118",
+  "brand": "Nexperia",
+  "description": "Schmitt trigger 1.2V~3.6V 4 2 2.9ns@3.3V,50pF TSSOP-20 Buffers, Drivers, Receivers, Transceivers RoHS",
+  "specs": {
+    "Package": "TSSOP-20",
+    "Input type": "Schmitt trigger",
+    "Voltage - Supply": "1.2V~3.6V",
+    "Output Type": "Tri-State",
+    "Operating Temperature": "-40℃~+125℃",
+    "Quiescent Supply Current": "40uA",
+    "Function": "Power-off isolation;Output enable;Level shifting",
+    "Current - Output High(IOH)": "24mA",
+    "Series": "74LVC",
+    "Current - Output Low(IOL)": "24mA",
+    "Number of Bits per Element": "4",
+    "Channel Type": "Unidirectional",
+    "Number of Elements": "2",
+    "Propagation Delay": "2.9ns@3.3V,50pF"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0728,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 53170
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/9123d19272219df1aab77cd53fbd76ad.pdf?productCode=C6079"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C6079/components?version=6.4.19.5",
+    "sha256_raw": "a5261a85c911d0e90d7479afde9b6d8c511053d9686b855fd5aa2035311861e3",
+    "accessed": "2026-12-27T08:51:21.760779+00:00",
+    "title": "74LVC244APW,118",
+    "package": "TSSOP-20_L6.5-W4.4-P0.65-LS6.4-BL",
+    "pins": [
+      [
+        "1",
+        "1OE#"
+      ],
+      [
+        "2",
+        "1A0"
+      ],
+      [
+        "3",
+        "2Y0"
+      ],
+      [
+        "4",
+        "1A1"
+      ],
+      [
+        "5",
+        "2Y1"
+      ],
+      [
+        "6",
+        "1A2"
+      ],
+      [
+        "7",
+        "2Y2"
+      ],
+      [
+        "8",
+        "1A3"
+      ],
+      [
+        "9",
+        "2Y3"
+      ],
+      [
+        "10",
+        "GND"
+      ],
+      [
+        "11",
+        "2A3"
+      ],
+      [
+        "12",
+        "1Y3"
+      ],
+      [
+        "13",
+        "2A2"
+      ],
+      [
+        "14",
+        "1Y2"
+      ],
+      [
+        "15",
+        "2A1"
+      ],
+      [
+        "16",
+        "1Y1"
+      ],
+      [
+        "17",
+        "2A0"
+      ],
+      [
+        "18",
+        "1Y0"
+      ],
+      [
+        "19",
+        "2OE#"
+      ],
+      [
+        "20",
+        "VCC"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "3988.484",
+        "y": "3011.303",
+        "w": "1.4331",
+        "h": "6.8583",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "3991.043",
+        "y": "3011.303",
+        "w": "1.4331",
+        "h": "6.8583",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "3",
+        "x": "3993.602",
+        "y": "3011.303",
+        "w": "1.4331",
+        "h": "6.8583",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "4",
+        "x": "3996.161",
+        "y": "3011.303",
+        "w": "1.4331",
+        "h": "6.8583",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "5",
+        "x": "3998.721",
+        "y": "3011.303",
+        "w": "1.4331",
+        "h": "6.8583",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "6",
+        "x": "4001.28",
+        "y": "3011.303",
+        "w": "1.4331",
+        "h": "6.8583",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "7",
+        "x": "4003.839",
+        "y": "3011.303",
+        "w": "1.4331",
+        "h": "6.8583",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "8",
+        "x": "4006.398",
+        "y": "3011.303",
+        "w": "1.4331",
+        "h": "6.8583",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "9",
+        "x": "4008.957",
+        "y": "3011.303",
+        "w": "1.4331",
+        "h": "6.8583",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "10",
+        "x": "4011.516",
+        "y": "3011.303",
+        "w": "1.4331",
+        "h": "6.8583",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "20",
+        "x": "3988.484",
+        "y": "2988.697",
+        "w": "1.4331",
+        "h": "6.8583",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "19",
+        "x": "3991.043",
+        "y": "2988.697",
+        "w": "1.4331",
+        "h": "6.8583",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "18",
+        "x": "3993.602",
+        "y": "2988.697",
+        "w": "1.4331",
+        "h": "6.8583",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "17",
+        "x": "3996.161",
+        "y": "2988.697",
+        "w": "1.4331",
+        "h": "6.8583",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "16",
+        "x": "3998.721",
+        "y": "2988.697",
+        "w": "1.4331",
+        "h": "6.8583",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "15",
+        "x": "4001.28",
+        "y": "2988.697",
+        "w": "1.4331",
+        "h": "6.8583",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "14",
+        "x": "4003.839",
+        "y": "2988.697",
+        "w": "1.4331",
+        "h": "6.8583",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "13",
+        "x": "4006.398",
+        "y": "2988.697",
+        "w": "1.4331",
+        "h": "6.8583",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "12",
+        "x": "4008.957",
+        "y": "2988.697",
+        "w": "1.4331",
+        "h": "6.8583",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "11",
+        "x": "4011.516",
+        "y": "2988.697",
+        "w": "1.4331",
+        "h": "6.8583",
+        "shape": "OVAL",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

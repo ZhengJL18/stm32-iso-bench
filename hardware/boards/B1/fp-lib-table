@@ -1,0 +1,4 @@
+(fp_lib_table
+ (version 7)
+ (lib (name "RM27")(type "KiCad")(uri "${KIPRJMOD}/../RM27.pretty")(options "")(descr "RM27 locked local library"))
+)

@@ -1,0 +1,15 @@
+{
+  "version": "C09_v3.1",
+  "pinion_phase_deg": 90.0,
+  "mesh_41step_min_clearance_mm": 0.198,
+  "mesh_41step_max_overlap_mm3": 0.0,
+  "guide_interference_0_to_43p4mm_mm3": 0.0,
+  "rack_full_stroke_44p5mm_x_range": [
+    -45.5,
+    32.5
+  ],
+  "guide_wall_retention_at_44p5mm_mm": 7.0,
+  "rack_behind_pinion_at_44p5mm_mm": 24.0,
+  "p26_pitch_45deg_clearance_to_turntable_mm": 13.8,
+  "all_gates_pass": true
+}

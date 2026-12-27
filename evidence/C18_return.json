@@ -1,0 +1,143 @@
+{
+  "release": "HOLD: C18 09/10. Isolated column is a hypothetical open circuit.",
+  "frozen_inputs": {
+    "B1_KiCad引脚导出.csv": "b0dea8663d85fcc8e5c0c46e4c22dfaa211c3b0df6c93a6974a9fd93bdc82ce6",
+    "B2_KiCad引脚导出.csv": "245e9224562286b888e8bb56f648a1014c56d9c752a0c70e94a0169f1023b11d",
+    "T12_cases.csv": "ba20c09b8b77991d677d0c23f07cd898dc57f89497ba309c69f72ee70ecd7265",
+    "线束逐针表.csv": "941fbe07e70263b0737c9077cd8c4cdefcb6eb2cfd5d9480681e457ca2dbad16"
+  },
+  "B2_J1_to_B1_J24_ground_pins": [
+    2,
+    5,
+    8,
+    12
+  ],
+  "returns": [
+    "B1.J10.2",
+    "B1.J14.2 if common ground"
+  ],
+  "cases": 72,
+  "worst_difference_A_or_V": 4.982680934517703e-13,
+  "open_J2_2": 24,
+  "over_3A_screen": 7,
+  "case35_shared_ground": {
+    "motor_A": 7.731613,
+    "J2neg_A": 0.0,
+    "J1sum_A": 7.731613,
+    "ground_diff_V": 0.077316,
+    "J10neg_A": 8.131613,
+    "J14neg_A": 0.0,
+    "leg2_A": 3.865806,
+    "leg5_A": 1.288602,
+    "leg8_A": 1.288602,
+    "leg12_A": 1.288602,
+    "bypass_A": 0.0
+  },
+  "case35_ideal_open_link": {
+    "motor_A": 0.0,
+    "J2neg_A": 0.0,
+    "J1sum_A": 0.0,
+    "ground_diff_V": 11.984,
+    "J10neg_A": 0.4,
+    "J14neg_A": 0.0,
+    "leg2_A": 0.0,
+    "leg5_A": 0.0,
+    "leg8_A": 0.0,
+    "leg12_A": 0.0,
+    "bypass_A": 0.0
+  },
+  "case35_external_bridge_ohm": {
+    "0.01": {
+      "motor_A": 7.731613,
+      "J2neg_A": 0.0,
+      "J1sum_A": 0.0,
+      "ground_diff_V": 0.077316,
+      "J10neg_A": 8.131613,
+      "J14neg_A": 0.0,
+      "leg2_A": 0.0,
+      "leg5_A": 0.0,
+      "leg8_A": 0.0,
+      "leg12_A": 0.0,
+      "bypass_A": 7.731613
+    },
+    "0.1": {
+      "motor_A": 7.307317,
+      "J2neg_A": 0.0,
+      "J1sum_A": 0.0,
+      "ground_diff_V": 0.730732,
+      "J10neg_A": 7.707317,
+      "J14neg_A": 0.0,
+      "leg2_A": 0.0,
+      "leg5_A": 0.0,
+      "leg8_A": 0.0,
+      "leg12_A": 0.0,
+      "bypass_A": 7.307317
+    },
+    "1.0": {
+      "motor_A": 4.71811,
+      "J2neg_A": 0.0,
+      "J1sum_A": 0.0,
+      "ground_diff_V": 4.71811,
+      "J10neg_A": 5.11811,
+      "J14neg_A": 0.0,
+      "leg2_A": 0.0,
+      "leg5_A": 0.0,
+      "leg8_A": 0.0,
+      "leg12_A": 0.0,
+      "bypass_A": 4.71811
+    },
+    "10.0": {
+      "motor_A": 1.038475,
+      "J2neg_A": 0.0,
+      "J1sum_A": 0.0,
+      "ground_diff_V": 10.384749,
+      "J10neg_A": 1.438475,
+      "J14neg_A": 0.0,
+      "leg2_A": 0.0,
+      "leg5_A": 0.0,
+      "leg8_A": 0.0,
+      "leg12_A": 0.0,
+      "bypass_A": 1.038475
+    },
+    "100.0": {
+      "motor_A": 0.118022,
+      "J2neg_A": 0.0,
+      "J1sum_A": 0.0,
+      "ground_diff_V": 11.802245,
+      "J10neg_A": 0.518022,
+      "J14neg_A": 0.0,
+      "leg2_A": 0.0,
+      "leg5_A": 0.0,
+      "leg8_A": 0.0,
+      "leg12_A": 0.0,
+      "bypass_A": 0.118022
+    },
+    "1000.0": {
+      "motor_A": 0.011966,
+      "J2neg_A": 0.0,
+      "J1sum_A": 0.0,
+      "ground_diff_V": 11.965573,
+      "J10neg_A": 0.411966,
+      "J14neg_A": 0.0,
+      "leg2_A": 0.0,
+      "leg5_A": 0.0,
+      "leg8_A": 0.0,
+      "leg12_A": 0.0,
+      "bypass_A": 0.011966
+    },
+    "10000.0": {
+      "motor_A": 0.001198,
+      "J2neg_A": 0.0,
+      "J1sum_A": 0.0,
+      "ground_diff_V": 11.982155,
+      "J10neg_A": 0.401198,
+      "J14neg_A": 0.0,
+      "leg2_A": 0.0,
+      "leg5_A": 0.0,
+      "leg8_A": 0.0,
+      "leg12_A": 0.0,
+      "bypass_A": 0.001198
+    }
+  },
+  "scope": "DC resistance examples only. Excludes PWM, protection action, capacitance and physical assembly."
+}

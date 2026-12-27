@@ -1,0 +1,35 @@
+{
+  "id": "C293523",
+  "source": "https://www.lcsc.com/product-detail/C293523.html",
+  "accessed": "2026-12-27T08:39:12.299939+00:00",
+  "sha256_raw": "7debfbbd973ddd5fcd2ef5ab5f833d935e79be00cf0b84833502b3cfc0c3e270",
+  "mpn": "430250200",
+  "brand": "MOLEX",
+  "description": "Connector Housing 2 Position 3mm Pitch Dual Row Micro-Fit(MX 3.0) Series -40℃~+105℃",
+  "specs": {
+    "Package": "P=3mm",
+    "Pitch": "3mm",
+    "Row Spacing": "3mm",
+    "Flame Retardant Rating": "UL94V-0",
+    "Number of Rows": "2",
+    "With Wings": "Without Fins",
+    "Operating Temperature": "-40℃~+105℃",
+    "Reference Series": "Micro-Fit(MX 3.0)",
+    "Holes Structure": "2x1P",
+    "Color": "Black",
+    "Plastic Material": "PA",
+    "Number of PINs Per Row": "1",
+    "With Locker": "Locking"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0571,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 26110
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/cd4848d57f8a68763cf9d59ac249c4f1.pdf?productCode=C293523"
+  }
+}

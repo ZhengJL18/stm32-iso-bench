@@ -1,0 +1,41 @@
+{
+  "id": "C131339",
+  "source": "https://www.lcsc.com/product-detail/C131339.html",
+  "accessed": "2026-12-27T03:47:45.002841+00:00",
+  "sha256_raw": "992454695928ad92101053ac9f6cb0d94dc655c5cf61326a7324525eee4eb827",
+  "mpn": "B3B-PH-K-S(LF)(SN)",
+  "brand": "JST",
+  "description": "Connector Header 3 position 2mm Pitch 2A Through Hole -25℃~+85℃",
+  "specs": {
+    "Package": "Through Hole,P=2mm",
+    "Connector Type": "Through Hole",
+    "Reference Series": "PH",
+    "Voltage Rating (Max)": "100V",
+    "Contact Material": "Brass",
+    "Number of PINs Per Row": "3",
+    "Number of Rows": "1",
+    "Pitch": "2mm",
+    "Flame Retardant Rating": "UL94V-0",
+    "Current Rating": "2A",
+    "Supplementary Features": "Kinked Pin",
+    "Operating Temperature": "-25℃~+85℃",
+    "Contact Plating": "Tin",
+    "Number of PINs": "3P",
+    "Plastic Material": "PA66",
+    "Color": "White",
+    "X-Length of Bottom Edge on Board (Spacing Line)": "7.9mm",
+    "Row Spacing": "-",
+    "Pin Structure": "1x3P"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0204,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 268830
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/6324c8615b21464c92f0a46fe6f6545c.pdf?productCode=C131339"
+  }
+}

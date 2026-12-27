@@ -1,0 +1,270 @@
+{
+  "id": "C189677",
+  "source": "https://www.lcsc.com/product-detail/C189677.html",
+  "accessed": "2026-12-27T03:35:40.183661+00:00",
+  "sha256_raw": "2b4154dfbb5da4f1a3796c1f45e9ff0df8d4a7935f12a91a3fa1d481f65a75d2",
+  "mpn": "HR981190C",
+  "brand": "HANRUN(Zhongshan HanRun Elec)",
+  "description": "Shielded Through Hole Modular/Ethernet Connector (RJ45) Jacks With Magnetics RoHS",
+  "specs": {
+    "Package": "Through Hole",
+    "Shielding": "Shielded"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 1.4602,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 59
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/d1154d311c0f2074637da3c207641739.pdf?productCode=C189677"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C189677/components?version=6.4.19.5",
+    "sha256_raw": "cbedecbc3b8a25183ca8e2d544b1fd9eb27fe8580583a97779b26ad369fad798",
+    "accessed": "2026-12-27T03:35:40.950554+00:00",
+    "title": "HR981190C",
+    "package": "RJ45-TH_HR981190C",
+    "pins": [
+      [
+        "1",
+        "TD+"
+      ],
+      [
+        "2",
+        "TD-"
+      ],
+      [
+        "3",
+        "TCT"
+      ],
+      [
+        "4",
+        "RD+"
+      ],
+      [
+        "5",
+        "RD-"
+      ],
+      [
+        "6",
+        "RCT"
+      ],
+      [
+        "7",
+        "EH"
+      ],
+      [
+        "8",
+        "EH"
+      ],
+      [
+        "9",
+        "EH"
+      ],
+      [
+        "10",
+        "EH"
+      ],
+      [
+        "13",
+        "LED1+"
+      ],
+      [
+        "14",
+        "LED1-"
+      ],
+      [
+        "15",
+        "LED2-"
+      ],
+      [
+        "16",
+        "LED2+"
+      ],
+      [
+        "U1",
+        "VCC"
+      ],
+      [
+        "U2",
+        "D-"
+      ],
+      [
+        "U3",
+        "D+"
+      ],
+      [
+        "U4",
+        "GND"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "4039.9604",
+        "y": "3000",
+        "w": "5.9055",
+        "h": "5.9055",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "4031.9684",
+        "y": "3000",
+        "w": "5.9055",
+        "h": "5.9055",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "3",
+        "x": "4023.9764",
+        "y": "3000",
+        "w": "5.9055",
+        "h": "5.9055",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "4",
+        "x": "4015.9844",
+        "y": "3000",
+        "w": "5.9055",
+        "h": "5.9055",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "5",
+        "x": "4007.9914",
+        "y": "3000",
+        "w": "5.9055",
+        "h": "5.9055",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "6",
+        "x": "3999.9994",
+        "y": "3000",
+        "w": "5.9055",
+        "h": "5.9055",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "7",
+        "x": "4051.7323",
+        "y": "3056.496",
+        "w": "8.6614",
+        "h": "8.6614",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "8",
+        "x": "3988.2283",
+        "y": "3056.496",
+        "w": "8.6614",
+        "h": "8.6614",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "9",
+        "x": "4051.6924",
+        "y": "3014.685",
+        "w": "8.6614",
+        "h": "8.6614",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "10",
+        "x": "3988.2674",
+        "y": "3014.685",
+        "w": "8.6614",
+        "h": "8.6614",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "U4",
+        "x": "4033.7594",
+        "y": "3035.984",
+        "w": "6.2992",
+        "h": "6.2992",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "U3",
+        "x": "4023.9174",
+        "y": "3035.984",
+        "w": "6.2992",
+        "h": "6.2992",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "U2",
+        "x": "4016.0434",
+        "y": "3035.984",
+        "w": "6.2992",
+        "h": "6.2992",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "U1",
+        "x": "4006.2004",
+        "y": "3035.984",
+        "w": "6.2992",
+        "h": "6.2992",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "13",
+        "x": "4043.9764",
+        "y": "2978.976",
+        "w": "6.2992",
+        "h": "6.2992",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "14",
+        "x": "4033.9764",
+        "y": "2978.976",
+        "w": "6.2992",
+        "h": "6.2992",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "15",
+        "x": "4005.9844",
+        "y": "2978.976",
+        "w": "6.2992",
+        "h": "6.2992",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "16",
+        "x": "3995.9844",
+        "y": "2978.976",
+        "w": "6.2992",
+        "h": "6.2992",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

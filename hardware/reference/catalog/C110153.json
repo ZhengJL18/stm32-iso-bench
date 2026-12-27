@@ -1,0 +1,99 @@
+{
+  "id": "C110153",
+  "source": "https://www.lcsc.com/product-detail/C110153.html",
+  "accessed": "2026-12-27T03:47:04.083374+00:00",
+  "sha256_raw": "15b588d3cea99d0cd5090c27512c634269dd178039ba544041d75eb10eb29a7a",
+  "mpn": "K2-1102DP-C4SW-04",
+  "brand": "Korean Hroparts Elec",
+  "description": "Tactile Switch SPST 250gf 5mm 6mm x 6mm Through Hole",
+  "specs": {
+    "Package": "Through Hole-4P,6x6mm",
+    "Voltage Rating": "12V",
+    "Switching Life": "100,000 cycles",
+    "Operating Temperature": "-25℃~+85℃",
+    "Width": "6mm",
+    "Actuator Style": "Round Button",
+    "With Lamp": "-",
+    "Mounting Type": "Through Hole",
+    "Length": "6mm",
+    "Circuit": "SPST",
+    "Operating Force": "2.5N",
+    "Height": "5mm",
+    "Contact Current": "50mA"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0314,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 39850
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/cba7e973dea59ba592ee1d81fd516f49.pdf?productCode=C110153"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C110153/components?version=6.4.19.5",
+    "sha256_raw": "0cc02d4902fdafde32d92dd1d174c81456c1b9408aa9f542d953d2788a23ae99",
+    "accessed": "2026-12-27T03:47:04.731301+00:00",
+    "title": "K2-1102DP-C4SW-04",
+    "package": "KEY-TH_4P-L6.0-W6.0-P4.50-LS6.50",
+    "pins": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "2"
+      ],
+      [
+        "3",
+        "3"
+      ],
+      [
+        "4",
+        "4"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "4",
+        "x": "4012.795",
+        "y": "3008.858",
+        "w": "7.874",
+        "h": "7.874",
+        "shape": "ELLIPSE",
+        "rotation": "180"
+      },
+      {
+        "num": "2",
+        "x": "4012.795",
+        "y": "2991.142",
+        "w": "7.874",
+        "h": "7.874",
+        "shape": "ELLIPSE",
+        "rotation": "180"
+      },
+      {
+        "num": "1",
+        "x": "3987.205",
+        "y": "2991.142",
+        "w": "7.874",
+        "h": "7.874",
+        "shape": "ELLIPSE",
+        "rotation": "180"
+      },
+      {
+        "num": "3",
+        "x": "3987.205",
+        "y": "3008.858",
+        "w": "7.874",
+        "h": "7.874",
+        "shape": "ELLIPSE",
+        "rotation": "180"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

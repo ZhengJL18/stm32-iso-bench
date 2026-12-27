@@ -1,0 +1,30 @@
+{
+  "id": "C259772",
+  "source": "https://www.lcsc.com/product-detail/C259772.html",
+  "accessed": "2026-12-27T08:40:03.154252+00:00",
+  "sha256_raw": "9e2909cd0abbf1af6e4aaf29ee6d638bd4ac8f6e3ee68bc6ec385a0039b6f494",
+  "mpn": "430300038",
+  "brand": "MOLEX",
+  "description": "Connector Terminal Micro-Fit(MX 3.0) Tin 18 AWG Crimp",
+  "specs": {
+    "Package": "-",
+    "Gender": "Female",
+    "Wire Gauge - mm2": "0.75",
+    "Wire Gauge - AWG": "18",
+    "Contact Plating": "Tin",
+    "Contact Material": "Phosphor Bronze",
+    "Reference Series": "Micro-Fit(MX 3.0)",
+    "Insulation OD": "1.85mm"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0252,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 74400
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/430/43030/430300038_sd.pdf?inline\\"
+  }
+}

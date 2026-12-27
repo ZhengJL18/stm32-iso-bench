@@ -1,0 +1,142 @@
+{
+  "id": "C123302",
+  "source": "https://www.lcsc.com/product-detail/C123302.html",
+  "accessed": "2026-12-27T03:41:37.980917+00:00",
+  "sha256_raw": "406d0b8702ae5cce4adc331b762df09976a9e576404b701b9c74a0d5003cb682",
+  "mpn": "SN74LVC1G123DCTR",
+  "brand": "TI",
+  "description": "Schmitt trigger SSOP-8 Multivibrators RoHS",
+  "specs": {
+    "Package": "SSOP-8",
+    "Input Type": "Schmitt trigger",
+    "Logic Type": "Monostable",
+    "Number Of Channels": "1"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.9938,
+    "availability": "http://schema.org/OutOfStock",
+    "inventoryLevel": 0
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/88a979c474641330b6dc175f93646f37.pdf?productCode=C123302"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C123302/components?version=6.4.19.5",
+    "sha256_raw": "6e840b5f82aa932057131c1f4f45066c79dabc7c9f266ef839f5bd748f367630",
+    "accessed": "2026-12-27T03:41:38.461392+00:00",
+    "title": "SN74LVC1G123DCTR",
+    "package": "SM8_L3.2-W2.9-P0.65-LS4.3-BR",
+    "pins": [
+      [
+        "1",
+        "#A"
+      ],
+      [
+        "2",
+        "B"
+      ],
+      [
+        "3",
+        "#CLR"
+      ],
+      [
+        "4",
+        "GND"
+      ],
+      [
+        "5",
+        "Q"
+      ],
+      [
+        "6",
+        "CEXT"
+      ],
+      [
+        "7",
+        "REXT/CEXT"
+      ],
+      [
+        "8",
+        "VCC"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "4007.082",
+        "y": "3003.839",
+        "w": "1.2402",
+        "h": "4.7146",
+        "shape": "OVAL",
+        "rotation": "90"
+      },
+      {
+        "num": "2",
+        "x": "4007.082",
+        "y": "3001.28",
+        "w": "1.2402",
+        "h": "4.7146",
+        "shape": "OVAL",
+        "rotation": "90"
+      },
+      {
+        "num": "3",
+        "x": "4007.082",
+        "y": "2998.721",
+        "w": "1.2402",
+        "h": "4.7146",
+        "shape": "OVAL",
+        "rotation": "90"
+      },
+      {
+        "num": "4",
+        "x": "4007.082",
+        "y": "2996.161",
+        "w": "1.2402",
+        "h": "4.7146",
+        "shape": "OVAL",
+        "rotation": "90"
+      },
+      {
+        "num": "8",
+        "x": "3992.918",
+        "y": "3003.839",
+        "w": "1.2402",
+        "h": "4.7146",
+        "shape": "OVAL",
+        "rotation": "90"
+      },
+      {
+        "num": "7",
+        "x": "3992.918",
+        "y": "3001.28",
+        "w": "1.2402",
+        "h": "4.7146",
+        "shape": "OVAL",
+        "rotation": "90"
+      },
+      {
+        "num": "6",
+        "x": "3992.918",
+        "y": "2998.721",
+        "w": "1.2402",
+        "h": "4.7146",
+        "shape": "OVAL",
+        "rotation": "90"
+      },
+      {
+        "num": "5",
+        "x": "3992.918",
+        "y": "2996.161",
+        "w": "1.2402",
+        "h": "4.7146",
+        "shape": "OVAL",
+        "rotation": "90"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

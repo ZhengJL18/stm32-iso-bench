@@ -1,0 +1,126 @@
+{
+  "id": "C22046",
+  "source": "https://www.lcsc.com/product-detail/C22046.html",
+  "accessed": "2026-12-27T03:41:35.017315+00:00",
+  "sha256_raw": "9ad28824512ff6785840ab0f82bf926e93c5ac559e99750c1a2dcfe8bf6942db",
+  "mpn": "SN74LVC1G11DBVR",
+  "brand": "TI",
+  "description": "1.65V~5.5V 3.5ns@5V,50pF 10uA SOT-23-6 Gates and Inverters RoHS",
+  "specs": {
+    "Package": "SOT-23-6",
+    "Logic Family": "74LVC Series",
+    "Voltage - Supply": "1.65V~5.5V",
+    "Output Logic Level - Low": "450mV;300mV;550mV",
+    "Propagation Delay": "3.5ns@5V,50pF",
+    "Features": "Local shutdown mode",
+    "Input Logic Level - Low": "700mV~800mV",
+    "Input Logic Level - High": "1.7V~2V",
+    "Operating Temperature": "-40℃~+125℃",
+    "Output Logic Level - High": "1.2V;1.9V;2.3V;3.8V",
+    "Quiescent Current(Iq)": "10uA",
+    "Number of Channels": "1;3",
+    "Current - Output High(IOH)": "32mA",
+    "Current - Output Low(IOL)": "32mA"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0567,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 31035
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/f9fe4b60fb92429ca2433ed3303bc81b.pdf?productCode=C22046"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C22046/components?version=6.4.19.5",
+    "sha256_raw": "7a9e75952caf850806d5711153a5b31e6c68c7ac0ce3ede4529d1c07ad67cf21",
+    "accessed": "2026-12-27T03:41:36.136925+00:00",
+    "title": "SN74LVC1G11DBVR",
+    "package": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+    "pins": [
+      [
+        "1",
+        "A"
+      ],
+      [
+        "2",
+        "GND"
+      ],
+      [
+        "3",
+        "B"
+      ],
+      [
+        "4",
+        "Y"
+      ],
+      [
+        "5",
+        "VCC"
+      ],
+      [
+        "6",
+        "C"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "3",
+        "x": "4008.166",
+        "y": "2999.611",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "4008.166",
+        "y": "3003.351",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "4008.166",
+        "y": "3007.091",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "6",
+        "x": "3997.536",
+        "y": "3007.091",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "5",
+        "x": "3997.536",
+        "y": "3003.351",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "4",
+        "x": "3997.536",
+        "y": "2999.611",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "shunt": "C127698",
+  "amplifier": "C122228",
+  "trip_code": 1489,
+  "nominal_mA": 1200,
+  "corners": 32,
+  "low_A": 1.08233,
+  "high_A": 1.33108,
+  "nominal_power_mW": 72.0,
+  "worst_frame_age_ms": 49.0098,
+  "loss_with_clock_ms": 437.03141,
+  "misload20m_A": 2.99982,
+  "wd_rise_bound_ms": 42,
+  "thresholds": {
+    "RM_IDLE_CURRENT_ADC": 220,
+    "RM_FEED_ON_ADC": 2628,
+    "RM_FEED_OFF_ADC": 566,
+    "RM_M5_ON_ADC": 2756,
+    "RM_M5_OFF_ADC": 596,
+    "RM_BUS_ON_ADC": 1813,
+    "RM_BUS_OFF_ADC": 203,
+    "RM_LOGIC_MIN_ADC": 1847,
+    "RM_LOGIC_MAX_ADC": 2912,
+    "RM_M5_MAX_ADC": 3366
+  },
+  "link_and_drop_budget_ms": 386,
+  "input_to_drop_budget_ms": 436,
+  "feed_and_drop_budget_ms": 1386,
+  "rule_loss_ms": 500,
+  "rule_jam_ms": 2000,
+  "warning": "Electronic trip only. Nominal trigger is uncalibrated. 140 ms power decay is a design allocation, not a measurement."
+}

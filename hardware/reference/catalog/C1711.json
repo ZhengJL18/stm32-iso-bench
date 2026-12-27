@@ -1,0 +1,65 @@
+{
+  "id": "C1711",
+  "source": "https://www.lcsc.com/product-detail/C1711.html",
+  "accessed": "2026-12-27T03:41:49.174491+00:00",
+  "sha256_raw": "717a7763cf1c57432e7c91ab9b62edb3948f92185a84f7877511c89e15147878",
+  "mpn": "CL21B104KBCNNNC",
+  "brand": "Samsung Electro-Mechanics",
+  "description": "100nF ±10% 50V Ceramic Capacitor X7R 0805",
+  "specs": {
+    "Package": "0805",
+    "Capacitance": "100nF",
+    "Temperature Coefficient": "X7R",
+    "Tolerance": "±10%",
+    "Voltage Rating": "50V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0038,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 152960
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1711"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C1711/components?version=6.4.19.5",
+    "sha256_raw": "40bb7fbbf536a2822c626a3d652a07dc5cd0e71098198a0b1b58f6c3e695cb26",
+    "accessed": "2026-12-27T03:41:49.389996+00:00",
+    "title": "CL21B104KBCNNNC",
+    "package": "C0805",
+    "pins": [
+      [
+        "2",
+        "2"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4003.937",
+        "y": "3000",
+        "w": "5.5512",
+        "h": "5.315",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3996.063",
+        "y": "3000",
+        "w": "5.5512",
+        "h": "5.315",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

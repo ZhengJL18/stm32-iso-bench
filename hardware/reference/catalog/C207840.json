@@ -1,0 +1,67 @@
+{
+  "id": "C207840",
+  "source": "https://www.lcsc.com/product-detail/C207840.html",
+  "accessed": "2026-12-26T18:32:10.566246+00:00",
+  "sha256_raw": "b45ec1ab98b140eab58cad917ecfcf324cf55aadf9fbbbaf1ec00ddeb2ea48bc",
+  "mpn": "SLO0630H4R7MTT",
+  "brand": "Sunltech",
+  "description": "5.5A 4.7uH ±20% 9A 38mΩ SMD,7.1x6.6mm Fixed Inductors ",
+  "specs": {
+    "Package": "SMD,7.1x6.6mm",
+    "Current Rating": "5.5A",
+    "Inductance": "4.7uH",
+    "Tolerance": "±20%",
+    "Current - Saturation(Isat)": "9A",
+    "DC Resistance(DCR)": "38mΩ",
+    "Application Grade": "Consumer grade"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0604,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 8800
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/9ac97c60d27ef2c324581a611c9ca69b.pdf?productCode=C207840"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C207840/components?version=6.4.19.5",
+    "sha256_raw": "9c186136fb679bfe458535e7967e0a6377d266eeca8009cb538fa294266a7f1d",
+    "accessed": "2026-12-26T18:32:11.178314+00:00",
+    "title": "SLO0630H4R7MTT",
+    "package": "IND-SMD_L7.3-W6.6_MHCI06030",
+    "pins": [
+      [
+        "2",
+        "2"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4012.118",
+        "y": "3000",
+        "w": "9.937",
+        "h": "12.2835",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3987.882",
+        "y": "3000",
+        "w": "9.937",
+        "h": "12.2835",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

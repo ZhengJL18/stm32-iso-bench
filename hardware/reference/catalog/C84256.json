@@ -1,0 +1,76 @@
+{
+  "id": "C84256",
+  "source": "https://www.lcsc.com/product-detail/C84256.html",
+  "accessed": "2026-12-27T03:57:45.503802+00:00",
+  "sha256_raw": "0de4dfd2980f282a4c607ebe2884214c17e3185a83419ad60b572c4fb227aac8",
+  "mpn": "NCD0805R1",
+  "brand": "NATIONSTAR",
+  "description": "Red 630nm LED Indication - Discrete 1.6V~2.6V 0805",
+  "specs": {
+    "Package": "0805",
+    "Half wave width": "15nm",
+    "Forward Current": "25mA",
+    "Operating Temperature": "-30℃~+85℃",
+    "Voltage - Forward(Vf)": "1.6V~2.6V",
+    "Diode Configuration": "Discrete Diode",
+    "ESD Withstand Voltage": "-",
+    "Installation method": "Top-mount",
+    "Color Temperature": "-",
+    "Peak Wavelength": "630nm",
+    "Lens Color": "Water Clear",
+    "Viewing Angle": "130°",
+    "Luminous Intensity": "195mcd",
+    "Illumination Color": "Red",
+    "Lamp Holder Type": "1.2mm square LED",
+    "Wavelength": "615nm~630nm"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0072,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 3294900
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/e3e35db60c068efe42b02d21fe498cf3.pdf?productCode=C84256"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C84256/components?version=6.4.19.5",
+    "sha256_raw": "e4b073b4514fb4c5f1c4a12b94fa23b11b4d698e7cd0d2b32e993f604c2e1552",
+    "accessed": "2026-12-27T03:57:46.361702+00:00",
+    "title": "FC-2012HRK-620D",
+    "package": "LED0805-RD",
+    "pins": [
+      [
+        "2",
+        "+"
+      ],
+      [
+        "1",
+        "-"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "3984.744",
+        "y": "2989.85",
+        "w": "3.937",
+        "h": "4.9213",
+        "shape": "RECT",
+        "rotation": "180"
+      },
+      {
+        "num": "1",
+        "x": "3976.082",
+        "y": "2989.85",
+        "w": "3.937",
+        "h": "4.9213",
+        "shape": "RECT",
+        "rotation": "180"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

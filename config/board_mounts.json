@@ -1,0 +1,13 @@
+{
+  "version": "C08.1",
+  "unit": "mm",
+  "origin": "component side top-left, u right = +Y, v down = +X, Z up",
+  "hole_diameter": 3.4,
+  "keepout_radius": 4.0,
+  "nominal_thickness": 1.6,
+  "boards": {
+    "B1":{"assembly":"miner","name":"拾取车主控","model":"S10","plate":"W02","post_indices":[42,43,44,45],"legacy_index":46,"wh":[80,60],"world":[-78,0,80],"hole_u":[20,60],"hole_v":[10,50],"top_from_bottom":24,"under":3},
+    "B2":{"assembly":"miner","name":"四路驱动","model":"S09","plate":"W03","post_indices":[37,38,39,40],"legacy_index":41,"wh":[70,50],"world":[10,0,32],"hole_u":[8,62],"hole_v":[5,45],"top_from_bottom":24,"under":3},
+    "B3":{"assembly":"launcher","name":"固定架控制与安全接口","model":"S11","plate":"W01","post_indices":[7,8,9,10],"legacy_index":11,"wh":[80,60],"world":[-85,5,18],"hole_u":[9,61],"hole_v":[23,51],"top_from_bottom":24,"under":3}
+  }
+}

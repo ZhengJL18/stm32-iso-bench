@@ -1,0 +1,65 @@
+{
+  "id": "C28323",
+  "source": "https://www.lcsc.com/product-detail/C28323.html",
+  "accessed": "2026-12-27T03:35:52.285835+00:00",
+  "sha256_raw": "e8d6afef1cc83147071f981675332ffe12b3e1338c54d80f8b3cb74bbf2d3c52",
+  "mpn": "CL21B105KBFNNNE",
+  "brand": "Samsung Electro-Mechanics",
+  "description": "1uF ±10% 50V Ceramic Capacitor X7R 0805",
+  "specs": {
+    "Package": "0805",
+    "Capacitance": "1uF",
+    "Temperature Coefficient": "X7R",
+    "Tolerance": "±10%",
+    "Voltage Rating": "50V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0094,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 391470
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C28323"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C28323/components?version=6.4.19.5",
+    "sha256_raw": "7a72d96e6f09b3a5e75e0fbc6940e4922ea18e8dd78f9ad0c42613366c7f30e0",
+    "accessed": "2026-12-27T03:35:53.347444+00:00",
+    "title": "CL21B105KBFNNNE",
+    "package": "C0805",
+    "pins": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "2"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4003.937",
+        "y": "3000",
+        "w": "5.5512",
+        "h": "5.315",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3996.063",
+        "y": "3000",
+        "w": "5.5512",
+        "h": "5.315",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

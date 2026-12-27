@@ -1,0 +1,1478 @@
+{
+  "board": "B2",
+  "mount": {
+    "assembly": "miner",
+    "name": "四路驱动",
+    "model": "S09",
+    "plate": "W03",
+    "post_indices": [
+      37,
+      38,
+      39,
+      40
+    ],
+    "legacy_index": 41,
+    "wh": [
+      70,
+      50
+    ],
+    "world": [
+      10,
+      0,
+      32
+    ],
+    "hole_u": [
+      8,
+      62
+    ],
+    "hole_v": [
+      5,
+      45
+    ],
+    "top_from_bottom": 24,
+    "under": 3
+  },
+  "blocks": {
+    "Distribution": "C18.1 Galvanically Isolated B2: >=2.0mm 4-layer moat separates CTRL (J1) from PWR (J2/VM/PGND). Zero ohmic bridge between domains.",
+    "Isolation barrier": "2x ISO7740FDBQR (C544482, default-LOW F, active-HIGH EN2) + 1x LTV-356T-B (RUN_HW -> EN2). Any open wire or B1 loss forces 0V safe coast.",
+    "FL bridge": "AT8236 on isolated PWR domain (PGND). Reference 1.03 V nominal from V33_ISO. EEHZK1V101XP SMD bulk.",
+    "FR bridge": "AT8236 on isolated PWR domain (PGND). Reference 1.03 V nominal from V33_ISO. EEHZK1V101XP SMD bulk.",
+    "RL bridge": "AT8236 on isolated PWR domain (PGND). Reference 1.03 V nominal from V33_ISO. EEHZK1V101XP SMD bulk.",
+    "RR bridge": "AT8236 on isolated PWR domain (PGND). Reference 1.03 V nominal from V33_ISO. EEHZK1V101XP SMD bulk.",
+    "Mounting": "Top left datum. Keep an unobstructed 4 mm radius about each fastener."
+  },
+  "devices": {
+    "J1": {
+      "part": "PHD14",
+      "value": "PHD-14",
+      "pattern": "JST_PHD_B14B-PHDSS_2x07_P2.00mm_Vertical",
+      "code": "C471471",
+      "mpn": "B14B-PHDSS(LF)(SN)",
+      "group": "Distribution",
+      "note": "From B1 / J24 (CTRL domain only)",
+      "nets": [
+        "V33_CTRL",
+        "GND_CTRL",
+        "FL_IN1_C",
+        "FL_IN2_C",
+        "GND_CTRL",
+        "FR_IN1_C",
+        "FR_IN2_C",
+        "GND_CTRL",
+        "RUN_HW_C",
+        "RL_IN1_C",
+        "RL_IN2_C",
+        "GND_CTRL",
+        "RR_IN1_C",
+        "RR_IN2_C"
+      ],
+      "pins": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ]
+    },
+    "J2": {
+      "part": "VH2",
+      "value": "VH-02",
+      "pattern": "JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+      "code": "C160315",
+      "mpn": "B2P-VH(LF)(SN)",
+      "group": "Distribution",
+      "note": "Switched 3S (PWR domain only)",
+      "nets": [
+        "VM",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "D1": {
+      "part": "BUS_TVS",
+      "value": "SMBJ15A",
+      "pattern": "D_SMB",
+      "code": "C78409",
+      "mpn": "SMBJ15A/TR13",
+      "group": "Distribution",
+      "note": "",
+      "nets": [
+        "VM",
+        "PGND"
+      ],
+      "pins": [
+        "K",
+        "A"
+      ]
+    },
+    "C1": {
+      "part": "C10HV",
+      "value": "10u/50V",
+      "pattern": "C_1206_3216Metric",
+      "code": "C89632",
+      "mpn": "CL31B106KBHNNNE",
+      "group": "Distribution",
+      "note": "",
+      "nets": [
+        "VM",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C2": {
+      "part": "C10u",
+      "value": "10u/25V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "group": "Distribution",
+      "note": "CTRL bulk",
+      "nets": [
+        "V33_CTRL",
+        "GND_CTRL"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C3": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Distribution",
+      "note": "U5 side1",
+      "nets": [
+        "V33_CTRL",
+        "GND_CTRL"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C4": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Distribution",
+      "note": "U6 side1",
+      "nets": [
+        "V33_CTRL",
+        "GND_CTRL"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "TP1": {
+      "part": "TEST",
+      "value": "TP",
+      "pattern": "TestPoint_Pad_D1.0mm",
+      "code": "",
+      "mpn": "",
+      "group": "Distribution",
+      "note": "",
+      "nets": [
+        "VM"
+      ],
+      "pins": [
+        "TP"
+      ]
+    },
+    "TP2": {
+      "part": "TEST",
+      "value": "TP",
+      "pattern": "TestPoint_Pad_D1.0mm",
+      "code": "",
+      "mpn": "",
+      "group": "Distribution",
+      "note": "",
+      "nets": [
+        "V33_CTRL"
+      ],
+      "pins": [
+        "TP"
+      ]
+    },
+    "TP3": {
+      "part": "TEST",
+      "value": "TP",
+      "pattern": "TestPoint_Pad_D1.0mm",
+      "code": "",
+      "mpn": "",
+      "group": "Distribution",
+      "note": "",
+      "nets": [
+        "GND_CTRL"
+      ],
+      "pins": [
+        "TP"
+      ]
+    },
+    "TP5": {
+      "part": "TEST",
+      "value": "TP",
+      "pattern": "TestPoint_Pad_D1.0mm",
+      "code": "",
+      "mpn": "",
+      "group": "Distribution",
+      "note": "",
+      "nets": [
+        "PGND"
+      ],
+      "pins": [
+        "TP"
+      ]
+    },
+    "TP6": {
+      "part": "TEST",
+      "value": "TP",
+      "pattern": "TestPoint_Pad_D1.0mm",
+      "code": "",
+      "mpn": "",
+      "group": "Distribution",
+      "note": "",
+      "nets": [
+        "V33_ISO"
+      ],
+      "pins": [
+        "TP"
+      ]
+    },
+    "R60": {
+      "part": "R20",
+      "value": "20",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17544",
+      "mpn": "0805W8F200JT5E",
+      "group": "Distribution",
+      "note": "LDO RC pre-filter",
+      "nets": [
+        "VM",
+        "VM_FILT"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C6": {
+      "part": "C10HV",
+      "value": "10u/50V",
+      "pattern": "C_1206_3216Metric",
+      "code": "C89632",
+      "mpn": "CL31B106KBHNNNE",
+      "group": "Distribution",
+      "note": "LDO input bulk",
+      "nets": [
+        "VM_FILT",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "U8": {
+      "part": "LDO_ISO",
+      "value": "TPS70933DBVR",
+      "pattern": "SOT-23-5",
+      "code": "C89347",
+      "mpn": "TPS70933DBVR",
+      "group": "Distribution",
+      "note": "30V->3.3V isolated logic rail",
+      "nets": [
+        "VM_FILT",
+        "PGND",
+        "VM_FILT",
+        null,
+        "V33_ISO"
+      ],
+      "pins": [
+        "IN",
+        "GND",
+        "EN",
+        "NC",
+        "OUT"
+      ]
+    },
+    "C7": {
+      "part": "C10u",
+      "value": "10u/25V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "group": "Distribution",
+      "note": "V33_ISO bulk",
+      "nets": [
+        "V33_ISO",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C5": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Distribution",
+      "note": "U5 side2",
+      "nets": [
+        "V33_ISO",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C8": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Distribution",
+      "note": "U6 side2",
+      "nets": [
+        "V33_ISO",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R9": {
+      "part": "R150",
+      "value": "150",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17471",
+      "mpn": "0805W8F1500T5E",
+      "group": "Isolation barrier",
+      "note": "Opto LED ballast",
+      "nets": [
+        "RUN_HW_C",
+        "RUN_LED_C"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "U7": {
+      "part": "OP",
+      "value": "LTV-356T-B",
+      "pattern": "SO-4_4.4x3.9mm_P2.54mm",
+      "code": "C10804",
+      "mpn": "LTV-356T-B",
+      "group": "Isolation barrier",
+      "note": "Isolated RUN_HW emitter-follower -> EN2",
+      "nets": [
+        "RUN_LED_C",
+        "GND_CTRL",
+        "ISO_EN",
+        "V33_ISO"
+      ],
+      "pins": [
+        "AN",
+        "CAT",
+        "EM",
+        "COL"
+      ]
+    },
+    "R10": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Isolation barrier",
+      "note": "Fail-safe EN2 pulldown",
+      "nets": [
+        "ISO_EN",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C9": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Isolation barrier",
+      "note": "EN2 noise filter",
+      "nets": [
+        "ISO_EN",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "TP4": {
+      "part": "TEST",
+      "value": "TP",
+      "pattern": "TestPoint_Pad_D1.0mm",
+      "code": "",
+      "mpn": "",
+      "group": "Isolation barrier",
+      "note": "",
+      "nets": [
+        "ISO_EN"
+      ],
+      "pins": [
+        "TP"
+      ]
+    },
+    "U5": {
+      "part": "ISO4",
+      "value": "ISO7740FDBQR",
+      "pattern": "RM_SSOP16_DBQ",
+      "code": "C544482",
+      "mpn": "ISO7740FDBQR",
+      "group": "Isolation barrier",
+      "note": "FL/FR default-LOW isolator",
+      "nets": [
+        "V33_CTRL",
+        "GND_CTRL",
+        "FL_IN1_C",
+        "FL_IN2_C",
+        "FR_IN1_C",
+        "FR_IN2_C",
+        null,
+        "GND_CTRL",
+        "PGND",
+        "ISO_EN",
+        "FR_IN2",
+        "FR_IN1",
+        "FL_IN2",
+        "FL_IN1",
+        "PGND",
+        "V33_ISO"
+      ],
+      "pins": [
+        "VCC1",
+        "GND1",
+        "INA",
+        "INB",
+        "INC",
+        "IND",
+        "NC",
+        "GND1",
+        "GND2",
+        "EN2",
+        "OUTD",
+        "OUTC",
+        "OUTB",
+        "OUTA",
+        "GND2",
+        "VCC2"
+      ]
+    },
+    "U6": {
+      "part": "ISO4",
+      "value": "ISO7740FDBQR",
+      "pattern": "RM_SSOP16_DBQ",
+      "code": "C544482",
+      "mpn": "ISO7740FDBQR",
+      "group": "Isolation barrier",
+      "note": "RL/RR default-LOW isolator",
+      "nets": [
+        "V33_CTRL",
+        "GND_CTRL",
+        "RL_IN1_C",
+        "RL_IN2_C",
+        "RR_IN1_C",
+        "RR_IN2_C",
+        null,
+        "GND_CTRL",
+        "PGND",
+        "ISO_EN",
+        "RR_IN2",
+        "RR_IN1",
+        "RL_IN2",
+        "RL_IN1",
+        "PGND",
+        "V33_ISO"
+      ],
+      "pins": [
+        "VCC1",
+        "GND1",
+        "INA",
+        "INB",
+        "INC",
+        "IND",
+        "NC",
+        "GND1",
+        "GND2",
+        "EN2",
+        "OUTD",
+        "OUTC",
+        "OUTB",
+        "OUTA",
+        "GND2",
+        "VCC2"
+      ]
+    },
+    "R1": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Isolation barrier",
+      "note": "CTRL-side fail-low PD",
+      "nets": [
+        "FL_IN1_C",
+        "GND_CTRL"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R2": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Isolation barrier",
+      "note": "CTRL-side fail-low PD",
+      "nets": [
+        "FL_IN2_C",
+        "GND_CTRL"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R3": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Isolation barrier",
+      "note": "CTRL-side fail-low PD",
+      "nets": [
+        "FR_IN1_C",
+        "GND_CTRL"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R4": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Isolation barrier",
+      "note": "CTRL-side fail-low PD",
+      "nets": [
+        "FR_IN2_C",
+        "GND_CTRL"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R5": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Isolation barrier",
+      "note": "CTRL-side fail-low PD",
+      "nets": [
+        "RL_IN1_C",
+        "GND_CTRL"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R6": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Isolation barrier",
+      "note": "CTRL-side fail-low PD",
+      "nets": [
+        "RL_IN2_C",
+        "GND_CTRL"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R7": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Isolation barrier",
+      "note": "CTRL-side fail-low PD",
+      "nets": [
+        "RR_IN1_C",
+        "GND_CTRL"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R8": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Isolation barrier",
+      "note": "CTRL-side fail-low PD",
+      "nets": [
+        "RR_IN2_C",
+        "GND_CTRL"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "U1": {
+      "part": "AT",
+      "value": "AT8236",
+      "pattern": "RM_AT8236_ESOP8",
+      "code": "C2827823",
+      "mpn": "AT8236",
+      "group": "FL bridge",
+      "note": "",
+      "nets": [
+        "PGND",
+        "FL_IN2",
+        "FL_IN1",
+        "FL_REF",
+        "VM",
+        "FL_A",
+        "FL_IS",
+        "FL_B",
+        "PGND"
+      ],
+      "pins": [
+        "GND",
+        "IN2",
+        "IN1",
+        "VREF",
+        "VM",
+        "OUT1",
+        "ISEN",
+        "OUT2",
+        "EP"
+      ]
+    },
+    "R11": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "FL bridge",
+      "note": "",
+      "nets": [
+        "FL_IN1",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R12": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "FL bridge",
+      "note": "",
+      "nets": [
+        "FL_IN2",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R13": {
+      "part": "R22k",
+      "value": "22k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17560",
+      "mpn": "0805W8F2202T5E",
+      "group": "FL bridge",
+      "note": "",
+      "nets": [
+        "V33_ISO",
+        "FL_REF"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R14": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "FL bridge",
+      "note": "",
+      "nets": [
+        "FL_REF",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C11": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "FL bridge",
+      "note": "",
+      "nets": [
+        "FL_REF",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C12": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "FL bridge",
+      "note": "",
+      "nets": [
+        "VM",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C13": {
+      "part": "C100u",
+      "value": "100u/35V",
+      "pattern": "CP_Elec_6.3x7.7",
+      "code": "C454360",
+      "mpn": "EEHZK1V101XP",
+      "group": "FL bridge",
+      "note": "",
+      "nets": [
+        "VM",
+        "PGND"
+      ],
+      "pins": [
+        "+",
+        "-"
+      ]
+    },
+    "R15": {
+      "part": "SHUNT",
+      "value": "50mR/1W",
+      "pattern": "R_2512_6332Metric",
+      "code": "C127698",
+      "mpn": "25121WF500MT4E",
+      "group": "FL bridge",
+      "note": "",
+      "nets": [
+        "FL_IS",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "J3": {
+      "part": "XH2",
+      "value": "XH-02",
+      "pattern": "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+      "code": "C158012",
+      "mpn": "B2B-XH-A(LF)(SN)",
+      "group": "FL bridge",
+      "note": "FL motor",
+      "nets": [
+        "FL_A",
+        "FL_B"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "U2": {
+      "part": "AT",
+      "value": "AT8236",
+      "pattern": "RM_AT8236_ESOP8",
+      "code": "C2827823",
+      "mpn": "AT8236",
+      "group": "FR bridge",
+      "note": "",
+      "nets": [
+        "PGND",
+        "FR_IN2",
+        "FR_IN1",
+        "FR_REF",
+        "VM",
+        "FR_A",
+        "FR_IS",
+        "FR_B",
+        "PGND"
+      ],
+      "pins": [
+        "GND",
+        "IN2",
+        "IN1",
+        "VREF",
+        "VM",
+        "OUT1",
+        "ISEN",
+        "OUT2",
+        "EP"
+      ]
+    },
+    "R21": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "FR bridge",
+      "note": "",
+      "nets": [
+        "FR_IN1",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R22": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "FR bridge",
+      "note": "",
+      "nets": [
+        "FR_IN2",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R23": {
+      "part": "R22k",
+      "value": "22k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17560",
+      "mpn": "0805W8F2202T5E",
+      "group": "FR bridge",
+      "note": "",
+      "nets": [
+        "V33_ISO",
+        "FR_REF"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R24": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "FR bridge",
+      "note": "",
+      "nets": [
+        "FR_REF",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C21": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "FR bridge",
+      "note": "",
+      "nets": [
+        "FR_REF",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C22": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "FR bridge",
+      "note": "",
+      "nets": [
+        "VM",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C23": {
+      "part": "C100u",
+      "value": "100u/35V",
+      "pattern": "CP_Elec_6.3x7.7",
+      "code": "C454360",
+      "mpn": "EEHZK1V101XP",
+      "group": "FR bridge",
+      "note": "",
+      "nets": [
+        "VM",
+        "PGND"
+      ],
+      "pins": [
+        "+",
+        "-"
+      ]
+    },
+    "R25": {
+      "part": "SHUNT",
+      "value": "50mR/1W",
+      "pattern": "R_2512_6332Metric",
+      "code": "C127698",
+      "mpn": "25121WF500MT4E",
+      "group": "FR bridge",
+      "note": "",
+      "nets": [
+        "FR_IS",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "J4": {
+      "part": "XH2",
+      "value": "XH-02",
+      "pattern": "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+      "code": "C158012",
+      "mpn": "B2B-XH-A(LF)(SN)",
+      "group": "FR bridge",
+      "note": "FR motor",
+      "nets": [
+        "FR_A",
+        "FR_B"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "U3": {
+      "part": "AT",
+      "value": "AT8236",
+      "pattern": "RM_AT8236_ESOP8",
+      "code": "C2827823",
+      "mpn": "AT8236",
+      "group": "RL bridge",
+      "note": "",
+      "nets": [
+        "PGND",
+        "RL_IN2",
+        "RL_IN1",
+        "RL_REF",
+        "VM",
+        "RL_A",
+        "RL_IS",
+        "RL_B",
+        "PGND"
+      ],
+      "pins": [
+        "GND",
+        "IN2",
+        "IN1",
+        "VREF",
+        "VM",
+        "OUT1",
+        "ISEN",
+        "OUT2",
+        "EP"
+      ]
+    },
+    "R31": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "RL bridge",
+      "note": "",
+      "nets": [
+        "RL_IN1",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R32": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "RL bridge",
+      "note": "",
+      "nets": [
+        "RL_IN2",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R33": {
+      "part": "R22k",
+      "value": "22k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17560",
+      "mpn": "0805W8F2202T5E",
+      "group": "RL bridge",
+      "note": "",
+      "nets": [
+        "V33_ISO",
+        "RL_REF"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R34": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "RL bridge",
+      "note": "",
+      "nets": [
+        "RL_REF",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C31": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "RL bridge",
+      "note": "",
+      "nets": [
+        "RL_REF",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C32": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "RL bridge",
+      "note": "",
+      "nets": [
+        "VM",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C33": {
+      "part": "C100u",
+      "value": "100u/35V",
+      "pattern": "CP_Elec_6.3x7.7",
+      "code": "C454360",
+      "mpn": "EEHZK1V101XP",
+      "group": "RL bridge",
+      "note": "",
+      "nets": [
+        "VM",
+        "PGND"
+      ],
+      "pins": [
+        "+",
+        "-"
+      ]
+    },
+    "R35": {
+      "part": "SHUNT",
+      "value": "50mR/1W",
+      "pattern": "R_2512_6332Metric",
+      "code": "C127698",
+      "mpn": "25121WF500MT4E",
+      "group": "RL bridge",
+      "note": "",
+      "nets": [
+        "RL_IS",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "J5": {
+      "part": "XH2",
+      "value": "XH-02",
+      "pattern": "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+      "code": "C158012",
+      "mpn": "B2B-XH-A(LF)(SN)",
+      "group": "RL bridge",
+      "note": "RL motor",
+      "nets": [
+        "RL_A",
+        "RL_B"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "U4": {
+      "part": "AT",
+      "value": "AT8236",
+      "pattern": "RM_AT8236_ESOP8",
+      "code": "C2827823",
+      "mpn": "AT8236",
+      "group": "RR bridge",
+      "note": "",
+      "nets": [
+        "PGND",
+        "RR_IN2",
+        "RR_IN1",
+        "RR_REF",
+        "VM",
+        "RR_A",
+        "RR_IS",
+        "RR_B",
+        "PGND"
+      ],
+      "pins": [
+        "GND",
+        "IN2",
+        "IN1",
+        "VREF",
+        "VM",
+        "OUT1",
+        "ISEN",
+        "OUT2",
+        "EP"
+      ]
+    },
+    "R41": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "RR bridge",
+      "note": "",
+      "nets": [
+        "RR_IN1",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R42": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "RR bridge",
+      "note": "",
+      "nets": [
+        "RR_IN2",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R43": {
+      "part": "R22k",
+      "value": "22k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17560",
+      "mpn": "0805W8F2202T5E",
+      "group": "RR bridge",
+      "note": "",
+      "nets": [
+        "V33_ISO",
+        "RR_REF"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R44": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "RR bridge",
+      "note": "",
+      "nets": [
+        "RR_REF",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C41": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "RR bridge",
+      "note": "",
+      "nets": [
+        "RR_REF",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C42": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "RR bridge",
+      "note": "",
+      "nets": [
+        "VM",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "C43": {
+      "part": "C100u",
+      "value": "100u/35V",
+      "pattern": "CP_Elec_6.3x7.7",
+      "code": "C454360",
+      "mpn": "EEHZK1V101XP",
+      "group": "RR bridge",
+      "note": "",
+      "nets": [
+        "VM",
+        "PGND"
+      ],
+      "pins": [
+        "+",
+        "-"
+      ]
+    },
+    "R45": {
+      "part": "SHUNT",
+      "value": "50mR/1W",
+      "pattern": "R_2512_6332Metric",
+      "code": "C127698",
+      "mpn": "25121WF500MT4E",
+      "group": "RR bridge",
+      "note": "",
+      "nets": [
+        "RR_IS",
+        "PGND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "J6": {
+      "part": "XH2",
+      "value": "XH-02",
+      "pattern": "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+      "code": "C158012",
+      "mpn": "B2B-XH-A(LF)(SN)",
+      "group": "RR bridge",
+      "note": "RR motor",
+      "nets": [
+        "RR_A",
+        "RR_B"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "H1": {
+      "part": "PHOLE",
+      "value": "M3-NPTH-3.4",
+      "pattern": "RM_M3_3p4",
+      "code": "",
+      "mpn": "",
+      "group": "Mounting",
+      "note": "",
+      "nets": [],
+      "pins": []
+    },
+    "H2": {
+      "part": "PHOLE",
+      "value": "M3-NPTH-3.4",
+      "pattern": "RM_M3_3p4",
+      "code": "",
+      "mpn": "",
+      "group": "Mounting",
+      "note": "",
+      "nets": [],
+      "pins": []
+    },
+    "H3": {
+      "part": "PHOLE",
+      "value": "M3-NPTH-3.4",
+      "pattern": "RM_M3_3p4",
+      "code": "",
+      "mpn": "",
+      "group": "Mounting",
+      "note": "",
+      "nets": [],
+      "pins": []
+    },
+    "H4": {
+      "part": "PHOLE",
+      "value": "M3-NPTH-3.4",
+      "pattern": "RM_M3_3p4",
+      "code": "",
+      "mpn": "",
+      "group": "Mounting",
+      "note": "",
+      "nets": [],
+      "pins": []
+    }
+  },
+  "ports": {
+    "J1": "From B1 / J24 (CTRL domain only)",
+    "J2": "Switched 3S (PWR domain only)",
+    "J3": "FL motor",
+    "J4": "FR motor",
+    "J5": "RL motor",
+    "J6": "RR motor"
+  },
+  "io": {},
+  "external": {
+    "power": "3S switched feeder, keyed VH2, positive at 1, PGND at 2. Complete galvanic isolation from J1 CTRL domain.",
+    "link": "B1 J24 to B2 J1 pin for pin. 8 mutually-exclusive IN1/IN2 lines + RUN_HW. Open wire = 0V safe coast; open J2.2 = 0.000mA B1 detour."
+  }
+}

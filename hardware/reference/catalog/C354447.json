@@ -1,0 +1,26 @@
+{
+  "id": "C354447",
+  "source": "https://www.lcsc.com/product-detail/C354447.html",
+  "accessed": "2026-12-27T03:58:25.267725+00:00",
+  "sha256_raw": "3beece6399ae80c0857837c2098a8d1f03962c356c5e2197880b29d9e0325523",
+  "mpn": "SN74LVC1G123DCTT",
+  "brand": "TI",
+  "description": "Schmitt trigger SM-8 Multivibrators RoHS",
+  "specs": {
+    "Package": "SM-8",
+    "Input Type": "Schmitt trigger",
+    "Logic Type": "Monostable",
+    "Number Of Channels": "1"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.4191,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 3
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/8b1dfaae6f3818bff055e5e710820876.pdf?productCode=C354447"
+  }
+}

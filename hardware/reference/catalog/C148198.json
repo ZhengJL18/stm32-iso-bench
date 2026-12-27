@@ -1,0 +1,36 @@
+{
+  "id": "C148198",
+  "source": "https://www.lcsc.com/product-detail/C148198.html",
+  "accessed": "2026-12-27T03:49:39.639469+00:00",
+  "sha256_raw": "2d4dca1d4c0d11e5dfae25e0593811c481ff3e1a18d4514a6ad638f7e43a786f",
+  "mpn": "74AHCT125PW,118",
+  "brand": "Nexperia",
+  "description": "Schmitt trigger 4.5V~5.5V 1 4 4.3ns@4.5V,50pF TSSOP-14 Buffers, Drivers, Receivers, Transceivers RoHS",
+  "specs": {
+    "Package": "TSSOP-14",
+    "Input type": "Schmitt trigger",
+    "Voltage - Supply": "4.5V~5.5V",
+    "Output Type": "Tri-State",
+    "Operating Temperature": "-40℃~+125℃",
+    "Quiescent Supply Current": "40uA",
+    "Function": "Output enable;Level shifting",
+    "Current - Output High(IOH)": "8mA",
+    "Series": "74AHCT",
+    "Current - Output Low(IOL)": "8mA",
+    "Number of Bits per Element": "1",
+    "Channel Type": "Unidirectional",
+    "Number of Elements": "4",
+    "Propagation Delay": "4.3ns@4.5V,50pF"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.1311,
+    "availability": "http://schema.org/OutOfStock",
+    "inventoryLevel": 0
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/33455ddf1a2caad74dbc68b2f4560849.pdf?productCode=C148198"
+  }
+}

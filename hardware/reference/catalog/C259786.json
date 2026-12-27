@@ -1,0 +1,28 @@
+{
+  "id": "C259786",
+  "source": "https://www.lcsc.com/product-detail/C259786.html",
+  "accessed": "2026-12-27T08:40:01.306178+00:00",
+  "sha256_raw": "fa04a73f47c682e86db59b54fa9e3024627f9b7f1d6a1187ec1500061ba49ea0",
+  "mpn": "430300001",
+  "brand": "MOLEX",
+  "description": "Connector Terminal Micro-Fit(MX 3.0) Tin 20~24 AWG Crimp",
+  "specs": {
+    "Package": "-",
+    "Wire Gauge - AWG": "20~24",
+    "Contact Plating": "Tin",
+    "Contact Material": "Phosphor Bronze",
+    "Reference Series": "Micro-Fit(MX 3.0)",
+    "Insulation OD": "1.85mm"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0085,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 1812500
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/430/43030/430300001_sd.pdf?inline\\"
+  }
+}

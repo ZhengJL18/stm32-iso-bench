@@ -1,0 +1,96 @@
+{
+  "id": "C6186",
+  "source": "https://www.lcsc.com/product-detail/C6186.html",
+  "accessed": "2026-12-26T18:32:07.477453+00:00",
+  "sha256_raw": "bfaecf287fed287eea3f19caff8f3e75f81174b6ab8c48710d29d083fe3cfbd7",
+  "mpn": "AMS1117-3.3",
+  "brand": "Advanced Monolithic Systems",
+  "description": "3.3V Positive Fixed SOT-223 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators RoHS",
+  "specs": {
+    "Package": "SOT-223",
+    "Output Voltage": "3.3V",
+    "Number of Outputs": "1",
+    "Operating Temperature": "-40℃~+125℃",
+    "Supply Current (Iq)": "5mA",
+    "Output Configuration": "Positive",
+    "Operating Voltage": "15V",
+    "Output Current": "1A",
+    "Features": "Short Circuit Protection;Thermal shutdown;Over Current Protection",
+    "Output Type": "Fixed"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.1057,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 354880
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/e6935943fc6b1bbf350a1a0f3e90dc4a.pdf?productCode=C6186"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C6186/components?version=6.4.19.5",
+    "sha256_raw": "461fde7149c6fce4112ca6592abe07d2f83574355cc7538504a7dac45c35fddc",
+    "accessed": "2026-12-26T18:32:07.811610+00:00",
+    "title": "AMS1117-3.3",
+    "package": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+    "pins": [
+      [
+        "1",
+        "GND"
+      ],
+      [
+        "2",
+        "VOUT"
+      ],
+      [
+        "3",
+        "VIN"
+      ],
+      [
+        "4",
+        "VOUT"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "4012.0865",
+        "y": "3009.055",
+        "w": "9.8425",
+        "h": "4.3307",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "4012.0865",
+        "y": "3000",
+        "w": "9.8425",
+        "h": "4.3307",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "3",
+        "x": "4012.0865",
+        "y": "2990.945",
+        "w": "9.8425",
+        "h": "4.3307",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "4",
+        "x": "3988.701",
+        "y": "3000",
+        "w": "9.2126",
+        "h": "14.1732",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

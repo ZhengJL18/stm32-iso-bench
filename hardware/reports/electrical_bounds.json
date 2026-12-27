@@ -1,0 +1,92 @@
+{
+  "mp2315_setpoint": {
+    "low": 4.863452,
+    "high": 5.202594,
+    "unit": "V",
+    "qualification": "MPS MP2315 Rev1.01. 1% feedback network, signed 50 nA. No dynamic, line or temperature margin assumed."
+  },
+  "mp2315_inductor_peak_ccm": {
+    "low": 0,
+    "high": 1.668422,
+    "unit": "A",
+    "qualification": "Assumes 1 A logic load, 12.6 V, f minimum and L -20%. Does not bound saturation on a fault."
+  },
+  "tlv755_dbv_estimate": {
+    "low": 78.812115,
+    "high": 109.593054,
+    "unit": "degC",
+    "qualification": "55 C ambient, DBV EVM and JEDEC theta JA only. Measure case, PCB and rail. Not guaranteed bounds."
+  },
+  "at8236_chop_only": {
+    "low": 1.883419,
+    "high": 2.26295,
+    "unit": "A",
+    "qualification": "10 V/V assumed (typical). ±2% rail, ±1% resistors, 60 C shunt swing. No bound on gain, propagation or blanking."
+  },
+  "at8236_shunt_heat": {
+    "low": 0.177363,
+    "high": 0.256047,
+    "unit": "W",
+    "qualification": "50 mOhm nominal. Calculate true RMS and path loss on specimen."
+  },
+  "spdt_home": {
+    "low": 1000.850228,
+    "high": 1031.408978,
+    "unit": "ADC12",
+    "qualification": "Passive ±1%. Add ADC error, cable resistance and bounce before setting thresholds."
+  },
+  "spdt_away": {
+    "low": 2027.025,
+    "high": 2067.975,
+    "unit": "ADC12",
+    "qualification": "Passive ±1%. Add ADC error, cable resistance and bounce before setting thresholds."
+  },
+  "adc_3s": {
+    "low": 2645.213219,
+    "high": 2845.50431,
+    "unit": "ADC12",
+    "qualification": "±2% reference and ±1% divider. No transients. BAT_ADC reads after diode D10."
+  },
+  "adc_5m": {
+    "low": 3161.580882,
+    "high": 3357.102273,
+    "unit": "ADC12",
+    "qualification": "±2% reference and ±1% divider. No transients. BAT_ADC reads after diode D10."
+  },
+  "wd_rc_product": {
+    "low": 89.1,
+    "high": 111.1,
+    "unit": "ms",
+    "qualification": "R*C only. Not a timeout guarantee. MLCC bias and TI pulse factor require measurement at temperature."
+  },
+  "power_off_acceptance_budget": {
+    "low": 0,
+    "high": 436,
+    "unit": "ms",
+    "qualification": "A requirement, not a test. Includes packet age, deadline, stalled loop, watchdog and load bus decay. Old stack at same assumed watchdog max was 615 ms."
+  },
+  "feeder_acceptance_budget": {
+    "low": 0,
+    "high": 1386,
+    "unit": "ms",
+    "qualification": "Hard stroke deadline with a stalled loop. Confirm actual supply decay and stall cessation under deliberate jam."
+  },
+  "max_total_bus_capacitance": {
+    "low": 0,
+    "high": 2756.496731,
+    "unit": "uF",
+    "qualification": "15 ohm 5% external NC dump. 30 ms reserved for opening and contact transfer. No regeneration, no bus hold-up or wiring impedance."
+  },
+  "dump_peak": {
+    "low": 0,
+    "high": 11.141053,
+    "unit": "W",
+    "qualification": "Transient peak. Use rated external pulse resistor and verify repetitive energy, open failure and wiring."
+  },
+  "dump_energy": {
+    "low": 0,
+    "high": 0.218811,
+    "unit": "J",
+    "qualification": "At capacitance limit only. Does not include kinetic energy."
+  }
+}

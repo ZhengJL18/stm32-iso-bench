@@ -1,0 +1,36 @@
+{
+  "id": "C7829",
+  "source": "https://www.lcsc.com/product-detail/C7829.html",
+  "accessed": "2026-12-27T03:49:37.645793+00:00",
+  "sha256_raw": "e0de1b078a3d9afe806ac3e3321c7565216bcb2d6753348ca52aa6314b470572",
+  "mpn": "SN74LVC1G07DBVR",
+  "brand": "TI",
+  "description": "1.65V~5.5V 1 1 4.2ns@3.3V,50pF SOT-23-5 Buffers, Drivers, Receivers, Transceivers RoHS",
+  "specs": {
+    "Package": "SOT-23-5",
+    "Input type": "-",
+    "Voltage - Supply": "1.65V~5.5V",
+    "Output Type": "Open-drain",
+    "Operating Temperature": "-40℃~+125℃",
+    "Quiescent Supply Current": "10uA",
+    "Function": "Power-off isolation;Level shifting",
+    "Current - Output High(IOH)": "-",
+    "Series": "74LVC",
+    "Current - Output Low(IOL)": "32mA",
+    "Number of Bits per Element": "1",
+    "Channel Type": "Unidirectional",
+    "Number of Elements": "1",
+    "Propagation Delay": "4.2ns@3.3V,50pF"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0422,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 34670
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/6f896d1c1ffd4b57b0374722142f037c.pdf?productCode=C7829"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "C2826426",
+  "source": "https://www.lcsc.com/product-detail/C2826426.html",
+  "accessed": "2026-12-27T03:48:31.669137+00:00",
+  "sha256_raw": "be58736b472ad992058ee016aaf9dd9e78cd4e963c392c0888a24631b865f9d8",
+  "mpn": "ERR1VM101E07OT",
+  "brand": "AISHI",
+  "description": "100uF 35V Aluminum Electrolytic Capacitors Through Hole,D6.3xL7mm",
+  "specs": {
+    "Package": "Through Hole,D6.3xL7mm",
+    "Tolerance": "±20%",
+    "Voltage Rating": "35V",
+    "Lifetime": "2000hrs@105℃",
+    "Capacitance": "100uF",
+    "Ripple Current": "-",
+    "Pin Spacing": "2.5mm",
+    "Polarity type": "Polarized",
+    "Operating Temperature": "-40℃~+105℃",
+    "Equivalent Series Resistance(ESR)": "-",
+    "Height - Seated (Max)": "7mm",
+    "Diameter": "6.3mm"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0181,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 114060
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/28bed623a944b0915f7f42ab00b88f94.pdf?productCode=C2826426"
+  }
+}

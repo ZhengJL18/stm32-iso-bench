@@ -1,0 +1,71 @@
+{
+  "id": "C134738",
+  "source": "https://www.lcsc.com/product-detail/C134738.html",
+  "accessed": "2026-12-27T03:35:43.205753+00:00",
+  "sha256_raw": "919b8f415dd276712850dfecad2a24fc08954e2db0f19ae59e23d652e3c77a7d",
+  "mpn": "VE-471M0JTR-0607",
+  "brand": "Lelon",
+  "description": "470uF ±20% 6.3V Aluminum Electrolytic Capacitors 2000hrs@85℃",
+  "specs": {
+    "Package": "SMD,D6.3xL7.7mm",
+    "Tolerance": "±20%",
+    "Voltage Rating": "6.3V",
+    "Lifetime": "2000hrs@85℃",
+    "Capacitance": "470uF",
+    "Ripple Current": "-",
+    "Polarity type": "Polarized",
+    "Operating Temperature": "-40℃~+85℃",
+    "Equivalent Series Resistance(ESR)": "-",
+    "Height - Seated (Max)": "7.7mm",
+    "Diameter": "6.3mm"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0453,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 330
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/f10463604947a15eff505657fa4672ab.pdf?productCode=C134738"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C134738/components?version=6.4.19.5",
+    "sha256_raw": "246c76a2260dc07b07e93b9ab3feb681b224274f369cbe9cec26f99e666bb4bb",
+    "accessed": "2026-12-27T03:35:45.154271+00:00",
+    "title": "VE-471M0JTR-0607",
+    "package": "CAP-SMD_BD6.3-L6.6-W6.6-RD",
+    "pins": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "2"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "3988.441",
+        "y": "3002",
+        "w": "12.8346",
+        "h": "4.5276",
+        "shape": "RECT",
+        "rotation": "180"
+      },
+      {
+        "num": "1",
+        "x": "4008.559",
+        "y": "3002",
+        "w": "12.8346",
+        "h": "4.5276",
+        "shape": "RECT",
+        "rotation": "180"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

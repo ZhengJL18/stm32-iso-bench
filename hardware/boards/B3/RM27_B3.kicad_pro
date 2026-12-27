@@ -1,0 +1,67 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {},
+      "drc_exclusions": [],
+      "rules": {},
+      "track_widths": [],
+      "via_dimensions": []
+    }
+  },
+  "libraries": {
+    "pinned_footprint_libs": [
+      "RM27"
+    ],
+    "pinned_symbol_libs": [
+      "RM27"
+    ]
+  },
+  "meta": {
+    "filename": "RM27_B3.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [],
+    "meta": {
+      "version": 0
+    }
+  },
+  "pcbnew": {
+    "page_layout_descr_file": ""
+  },
+  "sheets": [
+    [
+      "170209a3-b826-5980-93ca-ec9df1b77d5a",
+      "Root"
+    ],
+    [
+      "75b5cfcc-bf59-59d7-a028-eddcb3868d78",
+      "Processor and supervision"
+    ],
+    [
+      "e22d7186-519d-575c-8557-5359acbe2932",
+      "Logic supply"
+    ],
+    [
+      "61106f0f-91cf-560a-a43d-7b394997c0a5",
+      "Interlock and contactor"
+    ],
+    [
+      "4e88449e-b272-55d8-8f11-dfa8a05a055b",
+      "Measurements and data links"
+    ],
+    [
+      "f62aca24-963f-5435-a861-b0ecccc9c128",
+      "Actuator signal conditioning"
+    ],
+    [
+      "d8a6a4fb-8948-5f57-abdf-d7ce94140bd3",
+      "Feeder and interlocked sensors"
+    ],
+    [
+      "b0c07fe0-ab3b-5d1d-982a-710629fe8dda",
+      "Restart lockout and diagnostics"
+    ]
+  ],
+  "text_variables": {}
+}

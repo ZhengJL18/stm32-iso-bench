@@ -1,0 +1,11 @@
+{
+  "id": "C37130",
+  "source": "https://jlcpcb.com/partdetail/C37130",
+  "accessed": "2026-12-27T14:45:40+00:00",
+  "mpn": "AO3422",
+  "brand": "Alpha & Omega Semicon",
+  "description": "AO3422 55V 2.1A N-Channel MOSFET SOT-23 Rds(on)<=200mOhm@2.5V (live-verified JLCEDA Pro 4.1.117 uuid=6f02f0b2d49a4bc7bf634687168d1158)",
+  "status": "https://schema.org/InStock",
+  "currency": "USD",
+  "verified_by": "JLCEDA Pro 4.1.117 live getByLcscIds"
+}

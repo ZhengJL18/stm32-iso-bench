@@ -1,0 +1,27 @@
+{
+  "id": "C94121",
+  "source": "https://www.lcsc.com/product-detail/C94121.html",
+  "accessed": "2026-12-27T08:40:42.218584+00:00",
+  "sha256_raw": "35d1066e245e1f60aa34c38270ce6d70d4b0b926d7cf124ac82a2c07bd0a9f46",
+  "mpn": "CC0805KRX7R9BB102",
+  "brand": "YAGEO",
+  "description": "1nF ±10% 50V Ceramic Capacitor X7R 0805",
+  "specs": {
+    "Package": "0805",
+    "Capacitance": "1nF",
+    "Temperature Coefficient": "X7R",
+    "Tolerance": "±10%",
+    "Voltage Rating": "50V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0029,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 876900
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C94121"
+  }
+}

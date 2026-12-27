@@ -1,0 +1,254 @@
+{
+  "id": "C5648",
+  "source": "https://www.lcsc.com/product-detail/C5648.html",
+  "accessed": "2026-12-27T03:41:35.064474+00:00",
+  "sha256_raw": "7bd1ff05ad941fe45cceac29db976d4ace46edbb8ca2808be772c98f82948c46",
+  "mpn": "74HC4053PW,118",
+  "brand": "Nexperia",
+  "description": "80Ω 3 2V~10V 2:1 TSSOP-16 Analog Switches, Multiplexers, Demultiplexers RoHS",
+  "specs": {
+    "Package": "TSSOP-16",
+    "Features": "Level shifting;Glitch-free switching",
+    "Turn-on time": "20ns",
+    "Turn-off time": "21ns",
+    "Ron": "80Ω",
+    "Number of Channels": "3",
+    "Voltage - Supply": "2V~10V",
+    "Switch Circuit": "2:1",
+    "Propagation Delay": "12ns",
+    "Operating Temperature": "-40℃~+125℃",
+    "Con": "-",
+    "Bandwidth": "170MHz"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0826,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 33140
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/176a996d087210c9e4d002f82a5fe329.pdf?productCode=C5648"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C5648/components?version=6.4.19.5",
+    "sha256_raw": "feed7381755a0cac94ec711fc78659f36017da2551dbb358f5bfc5d19533b41a",
+    "accessed": "2026-12-27T03:41:36.139837+00:00",
+    "title": "74HC4053PW",
+    "package": "TSSOP-16_L5.0-W4.4-P0.65-LS6.4-BL",
+    "pins": [
+      [
+        "1",
+        "2Y1"
+      ],
+      [
+        "2",
+        "2Y0"
+      ],
+      [
+        "3",
+        "3Y1"
+      ],
+      [
+        "4",
+        "3Z"
+      ],
+      [
+        "5",
+        "3Y0"
+      ],
+      [
+        "6",
+        "E#"
+      ],
+      [
+        "7",
+        "VEE"
+      ],
+      [
+        "8",
+        "GND"
+      ],
+      [
+        "9",
+        "S3"
+      ],
+      [
+        "10",
+        "S2"
+      ],
+      [
+        "11",
+        "S1"
+      ],
+      [
+        "12",
+        "1Y0"
+      ],
+      [
+        "13",
+        "1Y1"
+      ],
+      [
+        "14",
+        "1Z"
+      ],
+      [
+        "15",
+        "2Z"
+      ],
+      [
+        "16",
+        "VCC"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "3991.043",
+        "y": "3011.283",
+        "w": "1.3504",
+        "h": "6.8169",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "3993.602",
+        "y": "3011.283",
+        "w": "1.3504",
+        "h": "6.8169",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "3",
+        "x": "3996.161",
+        "y": "3011.283",
+        "w": "1.3504",
+        "h": "6.8169",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "4",
+        "x": "3998.721",
+        "y": "3011.283",
+        "w": "1.3504",
+        "h": "6.8169",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "5",
+        "x": "4001.28",
+        "y": "3011.283",
+        "w": "1.3504",
+        "h": "6.8169",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "6",
+        "x": "4003.839",
+        "y": "3011.283",
+        "w": "1.3504",
+        "h": "6.8169",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "7",
+        "x": "4006.398",
+        "y": "3011.283",
+        "w": "1.3504",
+        "h": "6.8169",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "8",
+        "x": "4008.957",
+        "y": "3011.283",
+        "w": "1.3504",
+        "h": "6.8169",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "16",
+        "x": "3991.043",
+        "y": "2988.718",
+        "w": "1.3504",
+        "h": "6.8169",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "15",
+        "x": "3993.602",
+        "y": "2988.718",
+        "w": "1.3504",
+        "h": "6.8169",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "14",
+        "x": "3996.161",
+        "y": "2988.718",
+        "w": "1.3504",
+        "h": "6.8169",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "13",
+        "x": "3998.721",
+        "y": "2988.718",
+        "w": "1.3504",
+        "h": "6.8169",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "12",
+        "x": "4001.28",
+        "y": "2988.718",
+        "w": "1.3504",
+        "h": "6.8169",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "11",
+        "x": "4003.839",
+        "y": "2988.718",
+        "w": "1.3504",
+        "h": "6.8169",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "10",
+        "x": "4006.398",
+        "y": "2988.718",
+        "w": "1.3504",
+        "h": "6.8169",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "9",
+        "x": "4008.957",
+        "y": "2988.718",
+        "w": "1.3504",
+        "h": "6.8169",
+        "shape": "OVAL",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

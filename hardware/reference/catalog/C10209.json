@@ -1,0 +1,33 @@
+{
+  "id": "C10209",
+  "source": "https://www.lcsc.com/product-detail/C10209.html",
+  "accessed": "2026-12-27T03:48:29.837083+00:00",
+  "sha256_raw": "abd3f9795933aaf8317f7361688c36907c732b619b4b4333b03d682aac139416",
+  "mpn": "SMBJ13A",
+  "brand": "RUILON",
+  "description": "21.5VC Clamp 27.9A@10/1000us Ipp TVS DIODE DO-214AA(SMB)",
+  "specs": {
+    "Package": "DO-214AA(SMB)",
+    "Clamping Voltage": "21.5V",
+    "Operating Temperature": "-55℃~+150℃",
+    "Peak Pulse Current (Ipp)": "27.9A",
+    "Peak Pulse Power Dissipation (Ppp)": "600W@10/1000us",
+    "Number of Channels": "Single-channel",
+    "Voltage - Breakdown": "14.4V",
+    "type": "TVS",
+    "Polarity": "Unidirectional",
+    "Reverse Leakage Current (Ir)": "1uA",
+    "Reverse Stand-Off Voltage (Vrwm)": "13V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0455,
+    "availability": "http://schema.org/OutOfStock",
+    "inventoryLevel": 0
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/f61754901b02e55cf2af5c2b5dd3c9d1.pdf?productCode=C10209"
+  }
+}

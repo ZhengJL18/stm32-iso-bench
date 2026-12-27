@@ -1,0 +1,162 @@
+{
+  "id": "C2827823",
+  "source": "https://www.lcsc.com/product-detail/C2827823.html",
+  "accessed": "2026-12-26T18:32:04.602608+00:00",
+  "sha256_raw": "e7050c850254526bc895fa10a245e4a4d5474adf625f1354f746e210701fbba2",
+  "mpn": "AT8236",
+  "brand": "ZHONGKEWEI",
+  "description": "5.5V~36V ESOP-8 Motor Drivers, Controllers RoHS",
+  "specs": {
+    "Package": "ESOP-8",
+    "Number of H-bridges": "1",
+    "Features": "Interleaved conduction protection;Current sensing/regulation function;Active braking function",
+    "Technology": "Yes",
+    "Voltage - Supply": "5.5V~36V",
+    "Interface": "PWM",
+    "Operating Temperature": "-40℃~+85℃",
+    "Supply Current (Iq)": "20uA",
+    "Output Current": "3A",
+    "Peak Current": "6A",
+    "RDS(on)": "200mΩ"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.2531,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 43931
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/d8c76808c9e9a8c1969b3dbfc127e078.pdf?productCode=C2827823"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C2827823/components?version=6.4.19.5",
+    "sha256_raw": "a5f2dc177cd4659da366b277c25ffc5a8406e34f68385f420032dade2628f0c4",
+    "accessed": "2026-12-26T18:32:05.186298+00:00",
+    "title": "AT8236",
+    "package": "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP",
+    "pins": [
+      [
+        "1",
+        "GND"
+      ],
+      [
+        "2",
+        "IN2"
+      ],
+      [
+        "3",
+        "IN1"
+      ],
+      [
+        "4",
+        "VREF"
+      ],
+      [
+        "5",
+        "VM"
+      ],
+      [
+        "6",
+        "OUT1"
+      ],
+      [
+        "7",
+        "ISEN"
+      ],
+      [
+        "8",
+        "OUT2"
+      ],
+      [
+        "9",
+        "EP"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "392.5",
+        "y": "311.45",
+        "w": "2.3622",
+        "h": "4.7244",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "397.5",
+        "y": "311.45",
+        "w": "2.3622",
+        "h": "4.7244",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "3",
+        "x": "402.5",
+        "y": "311.45",
+        "w": "2.3622",
+        "h": "4.7244",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "4",
+        "x": "407.5",
+        "y": "311.45",
+        "w": "2.3622",
+        "h": "4.7244",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "5",
+        "x": "407.5",
+        "y": "288.55",
+        "w": "2.3622",
+        "h": "4.7244",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "6",
+        "x": "402.5",
+        "y": "288.55",
+        "w": "2.3622",
+        "h": "4.7244",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "7",
+        "x": "397.5",
+        "y": "288.55",
+        "w": "2.3622",
+        "h": "4.7244",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "8",
+        "x": "392.5",
+        "y": "288.55",
+        "w": "2.3622",
+        "h": "4.7244",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "9",
+        "x": "400",
+        "y": "300",
+        "w": "12.9921",
+        "h": "9.4488",
+        "shape": "RECT",
+        "rotation": "180"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

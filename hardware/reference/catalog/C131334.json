@@ -1,0 +1,41 @@
+{
+  "id": "C131334",
+  "source": "https://www.lcsc.com/product-detail/C131334.html",
+  "accessed": "2026-12-27T03:47:44.990294+00:00",
+  "sha256_raw": "5d5d4e2085b7b41c4a024af124f144bcba4a4b8c8928e30e71cda168d388f105",
+  "mpn": "B4B-PH-K-S(LF)(SN)",
+  "brand": "JST",
+  "description": "Connector Header 4 position 2mm Pitch 2A Through Hole -25℃~+85℃",
+  "specs": {
+    "Package": "Through Hole,P=2mm",
+    "Connector Type": "Through Hole",
+    "Reference Series": "PH",
+    "Voltage Rating (Max)": "100V",
+    "Contact Material": "Brass",
+    "Number of PINs Per Row": "4",
+    "Number of Rows": "1",
+    "Pitch": "2mm",
+    "Flame Retardant Rating": "UL94V-0",
+    "Current Rating": "2A",
+    "Supplementary Features": "Kinked Pin",
+    "Operating Temperature": "-25℃~+85℃",
+    "Contact Plating": "Tin",
+    "Number of PINs": "4P",
+    "Plastic Material": "PA66",
+    "Color": "White",
+    "X-Length of Bottom Edge on Board (Spacing Line)": "9.9mm",
+    "Row Spacing": "-",
+    "Pin Structure": "1x4P"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0236,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 74970
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/6324c8615b21464c92f0a46fe6f6545c.pdf?productCode=C131334"
+  }
+}

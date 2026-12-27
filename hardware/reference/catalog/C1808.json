@@ -1,0 +1,65 @@
+{
+  "id": "C1808",
+  "source": "https://www.lcsc.com/product-detail/C1808.html",
+  "accessed": "2026-12-27T03:46:54.582923+00:00",
+  "sha256_raw": "bd65439d033acaf6a0b3696933ca36a3780e71d3460e7f72f7ee0f1c41d95a03",
+  "mpn": "0805CG270J500NT",
+  "brand": "FH",
+  "description": "27pF ±5% 50V Ceramic Capacitor C0G 0805",
+  "specs": {
+    "Package": "0805",
+    "Capacitance": "27pF",
+    "Temperature Coefficient": "C0G",
+    "Tolerance": "±5%",
+    "Voltage Rating": "50V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0055,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 21150
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf?productCode=C1808"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C1808/components?version=6.4.19.5",
+    "sha256_raw": "b204f90b59dc62030796074e87ea619debf9cd215e07e60812d1756c6114ef35",
+    "accessed": "2026-12-27T03:46:55.064902+00:00",
+    "title": "0805CG270J500NT",
+    "package": "C0805",
+    "pins": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "2"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4003.937",
+        "y": "3000",
+        "w": "5.5512",
+        "h": "5.315",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3996.063",
+        "y": "3000",
+        "w": "5.5512",
+        "h": "5.315",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

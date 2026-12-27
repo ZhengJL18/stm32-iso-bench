@@ -1,0 +1,152 @@
+{
+  "id": "C18213",
+  "source": "https://www.lcsc.com/product-detail/C18213.html",
+  "accessed": "2026-12-27T08:50:24.415660+00:00",
+  "sha256_raw": "77d6f92fefbff8f7cda4928a3c2bab1158b4dbe42333f65bfdfaf4f879304857",
+  "mpn": "SN74LVC3G17DCTR",
+  "brand": "TI",
+  "description": "Schmitt trigger 1.65V~5.5V 3 3 5.4ns@3.3V,50pF MSOP-8-2.8mm Buffers, Drivers, Receivers, Transceivers RoHS",
+  "specs": {
+    "Package": "MSOP-8-2.8mm",
+    "Function": "Power-off isolation",
+    "Current - Output High(IOH)": "32mA",
+    "Input type": "Schmitt trigger",
+    "Series": "74LVC",
+    "Voltage - Supply": "1.65V~5.5V",
+    "Current - Output Low(IOL)": "32mA",
+    "Output Type": "Push-pull",
+    "Number of Bits per Element": "3",
+    "Channel Type": "Unidirectional",
+    "Number of Elements": "3",
+    "Operating Temperature": "-40℃~+85℃",
+    "Quiescent Supply Current": "10uA",
+    "Propagation Delay": "5.4ns@3.3V,50pF"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.4561,
+    "availability": "http://schema.org/OutOfStock",
+    "inventoryLevel": 0
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/b02cb1948f864edc97952e6791d4c52a.pdf?productCode=C18213"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C18213/components?version=6.4.19.5",
+    "sha256_raw": "c188f71400130a187ca82aba9995be4ec110dddf4e1f54c67632c183302851dc",
+    "accessed": "2026-12-27T08:50:25.579873+00:00",
+    "title": "SN74LVC3G17DCTR",
+    "package": "MSOP-8_L2.9-W2.8-P0.65-LS4.0-BL",
+    "pins": [
+      [
+        "1",
+        "1A"
+      ],
+      [
+        "2",
+        "3Y"
+      ],
+      [
+        "3",
+        "2A"
+      ],
+      [
+        "4",
+        "GND"
+      ],
+      [
+        "5",
+        "2Y"
+      ],
+      [
+        "6",
+        "3A"
+      ],
+      [
+        "7",
+        "1Y"
+      ],
+      [
+        "8",
+        "VCC"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "549.222",
+        "y": "-134.47",
+        "w": "4.3307",
+        "h": "1.5748",
+        "shape": "OVAL",
+        "rotation": "270"
+      },
+      {
+        "num": "2",
+        "x": "551.781",
+        "y": "-134.47",
+        "w": "4.3307",
+        "h": "1.5748",
+        "shape": "OVAL",
+        "rotation": "270"
+      },
+      {
+        "num": "3",
+        "x": "554.34",
+        "y": "-134.47",
+        "w": "4.3307",
+        "h": "1.5748",
+        "shape": "OVAL",
+        "rotation": "270"
+      },
+      {
+        "num": "4",
+        "x": "556.899",
+        "y": "-134.47",
+        "w": "4.3307",
+        "h": "1.5748",
+        "shape": "OVAL",
+        "rotation": "270"
+      },
+      {
+        "num": "5",
+        "x": "556.9",
+        "y": "-149.43",
+        "w": "4.3307",
+        "h": "1.5748",
+        "shape": "OVAL",
+        "rotation": "270"
+      },
+      {
+        "num": "6",
+        "x": "554.34",
+        "y": "-149.43",
+        "w": "4.3307",
+        "h": "1.5748",
+        "shape": "OVAL",
+        "rotation": "270"
+      },
+      {
+        "num": "7",
+        "x": "551.78",
+        "y": "-149.43",
+        "w": "4.3307",
+        "h": "1.5748",
+        "shape": "OVAL",
+        "rotation": "270"
+      },
+      {
+        "num": "8",
+        "x": "549.22",
+        "y": "-149.43",
+        "w": "4.3307",
+        "h": "1.5748",
+        "shape": "OVAL",
+        "rotation": "270"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

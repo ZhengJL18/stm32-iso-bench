@@ -1,0 +1,70 @@
+{
+  "id": "C571379",
+  "source": "https://www.lcsc.com/product-detail/C571379.html",
+  "accessed": "2026-12-27T08:37:33.661669+00:00",
+  "sha256_raw": "12ada991db7b947b13490b08ffb93c5695fa75d328541d0fdef27cea86ccadc3",
+  "mpn": "BZT52C12",
+  "brand": "High Diode",
+  "description": "Zener Diode Independent 12V 500mW Surface Mount SOD-123",
+  "specs": {
+    "Package": "SOD-123",
+    "Diode Configuration": "1 Independent",
+    "Tolerance": "-",
+    "Operating Junction Temperature Range": "-55℃~+150℃",
+    "Pd - Power Dissipation": "500mW",
+    "Reverse Leakage Current (Ir)": "100nA",
+    "Impedance(Zzt)": "25Ω",
+    "Zener Voltage(Range)": "11.4V~12.7V",
+    "Zener Voltage(Nom)": "12V",
+    "Impedance(Zzk)": "150Ω"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0078,
+    "availability": "http://schema.org/OutOfStock",
+    "inventoryLevel": 0
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/a7840a81ad06abeb594bd40c48c7c5ab.pdf?productCode=C571379"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C571379/components?version=6.4.19.5",
+    "sha256_raw": "40bdc2f80850992bada80b90c99abdc000f4eae87f164e4cc50ea3f965ed3c92",
+    "accessed": "2026-12-27T08:37:34.213151+00:00",
+    "title": "BZT52C12_C571379",
+    "package": "SOD-123_L2.7-W1.6-LS3.7-RD-1",
+    "pins": [
+      [
+        "1",
+        "C"
+      ],
+      [
+        "2",
+        "A"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "406.693",
+        "y": "300",
+        "w": "4.7244",
+        "h": "3.7402",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "393.307",
+        "y": "300",
+        "w": "4.7244",
+        "h": "3.7402",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "C135006",
+  "source": "https://www.lcsc.com/product-detail/C135006.html",
+  "accessed": "2026-12-27T08:37:58.111749+00:00",
+  "sha256_raw": "e3a882e7d90785e1547672420bf45efe818d8d13d0f3b0fd668dbb241e2efc1c",
+  "mpn": "SMAJ7.0A-13-F",
+  "brand": "DIODES",
+  "description": "12VC Clamp 33.3A Ipp TVS DIODE SMA",
+  "specs": {
+    "Package": "SMA",
+    "Clamping Voltage": "12V",
+    "Operating Temperature": "-55℃~+150℃",
+    "Peak Pulse Current (Ipp)": "33.3A",
+    "Peak Pulse Power Dissipation (Ppp)": "400W",
+    "Number of Channels": "Single-channel",
+    "Voltage - Breakdown": "8.6V",
+    "type": "TVS",
+    "Polarity": "Unidirectional",
+    "Reverse Leakage Current (Ir)": "200uA",
+    "Reverse Stand-Off Voltage (Vrwm)": "7V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.117,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 15
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/3c9d77b4a0a6f95a3a2d0836916a6837.pdf?productCode=C135006"
+  }
+}

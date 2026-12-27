@@ -1,0 +1,14 @@
+# Build artifacts & caches
+build/
+__pycache__/
+*.pyc
+*.pyo
+*.o
+*.d
+*.exe
+*.dll
+*.so
+hardware/spice/runs/*.log
+*.tmp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,40 @@
+{
+  "id": "C293362",
+  "source": "https://www.lcsc.com/product-detail/C293362.html",
+  "accessed": "2026-12-27T08:39:10.662920+00:00",
+  "sha256_raw": "18974977c077c40a9b8cfc37c610c9956ce44fd309125f1864fc75958fe544ee",
+  "mpn": "430450212",
+  "brand": "MOLEX",
+  "description": "Connector Header 2 position 3mm Pitch 8.5A Through Hole -40℃~+105℃",
+  "specs": {
+    "Package": "Through Hole,P=3mm",
+    "Connector Type": "Through Hole",
+    "Reference Series": "Micro-Fit(MX 3.0)",
+    "Voltage Rating (Max)": "600V",
+    "Contact Material": "Brass",
+    "Number of PINs Per Row": "1",
+    "Number of Rows": "2",
+    "Pitch": "3mm",
+    "Flame Retardant Rating": "UL94V-0",
+    "Current Rating": "8.5A",
+    "Supplementary Features": "With column;Kinked Pin",
+    "Contact Plating": "Tin",
+    "Operating Temperature": "-40℃~+105℃",
+    "Number of PINs": "2P",
+    "Color": "Black",
+    "X-Length of Bottom Edge on Board (Spacing Line)": "6.65mm",
+    "Row Spacing": "3mm",
+    "Pin Structure": "2x1P"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.2274,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 2172
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/430/43045/430450212_sd.pdf?inline\\"
+  }
+}

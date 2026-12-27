@@ -1,0 +1,69 @@
+{
+  "id": "C8678",
+  "source": "https://www.lcsc.com/product-detail/C8678.html",
+  "accessed": "2026-12-27T03:47:03.286049+00:00",
+  "sha256_raw": "9f44f1319d6b0783225cdd79eb14273a1977ace86813ec0ea51f1d70f1e151b0",
+  "mpn": "SS34",
+  "brand": "MDD(Microdiode Semiconductor)",
+  "description": "Diode Independent 40V 3A Surface Mount SMA(DO-214AC)",
+  "specs": {
+    "Package": "SMA(DO-214AC)",
+    "Operating Junction Temperature Range": "-55℃~+125℃",
+    "Voltage - DC Reverse (Vr) (Max)": "40V",
+    "Diode Configuration": "Standalone",
+    "Pd - Power Dissipation": "-",
+    "Voltage - Forward(Vf@If)": "550mV@3A",
+    "Reverse Leakage Current (Ir)": "500uA@40V",
+    "Non-Repetitive Peak Forward Surge Current": "80A",
+    "Current - Rectified": "3A"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0149,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 2573540
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/dfa1ff67dea875d0135103ba9ada713a.pdf?productCode=C8678"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C8678/components?version=6.4.19.5",
+    "sha256_raw": "f4fe0d7b8518e5e82dc30dc4ccacc42d41928c50a3f7de43f454e36b3c23e06f",
+    "accessed": "2026-12-27T03:47:03.782810+00:00",
+    "title": "SS34_C8678",
+    "package": "SMA_L4.3-W2.6-LS5.2-RD",
+    "pins": [
+      [
+        "2",
+        "A"
+      ],
+      [
+        "1",
+        "K"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4008.661",
+        "y": "3000",
+        "w": "7.874",
+        "h": "7.874",
+        "shape": "RECT",
+        "rotation": "180"
+      },
+      {
+        "num": "1",
+        "x": "3991.339",
+        "y": "3000",
+        "w": "7.874",
+        "h": "7.874",
+        "shape": "RECT",
+        "rotation": "180"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

@@ -1,0 +1,15 @@
+* C18.1 B1 J24.9 short to V33 (3.6V) with U10=LOW (hot 25R)
+V33 v33 0 3.60
+Ru10 run_local 0 25
+R51 run_local 0 10k
+R47 run_local coil_g 100
+R48 coil_g 0 10k
+R97 run_local run_hw 330
+Vam_sh v33 sh_m 0
+Rshort sh_m run_hw 0.2
+.op
+.control
+run
+print v(run_local) v(coil_g) i(Vam_sh)
+.endc
+.end

@@ -1,0 +1,31 @@
+{
+  "id": "C2848119",
+  "source": "https://www.lcsc.com/product-detail/C2848119.html",
+  "accessed": "2026-12-27T03:48:33.816214+00:00",
+  "sha256_raw": "c6470b9d5617a142d7cf66b3f6211e2d7bb08bc9d840572194e13fcd61a756a5",
+  "mpn": "SS14",
+  "brand": "HORNBY ELECTRONIC",
+  "description": "Diode 40V 1A Surface Mount SMA",
+  "specs": {
+    "Package": "SMA",
+    "Operating Junction Temperature Range": "-55℃~+125℃",
+    "Voltage - DC Reverse (Vr) (Max)": "40V",
+    "Diode Configuration": "1 Independent",
+    "Pd - Power Dissipation": "-",
+    "Voltage - Forward(Vf@If)": "550mV@1A",
+    "Reverse Leakage Current (Ir)": "500uA@40V",
+    "Non-Repetitive Peak Forward Surge Current": "30A",
+    "Current - Rectified": "1A"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0207,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 300
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/bca2b685a85dd1a0dacb5c4b9913a27e.pdf?productCode=C2848119"
+  }
+}

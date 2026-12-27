@@ -1,0 +1,15 @@
+* B3 ESC signal-return ground detour audit (c18_1_100R_guard_open_main_gnd)
+Vbat vbat 0 12.6
+Resc_load vbat esc_gnd 0.875
+Rmain_gnd esc_gnd 0 100000000.0
+* Signal return J17.2 (ZH-02 1A max) -> R67 (100.0 Ohm) -> B3 GND -> 40mOhm J10.2 -> Bat-
+Vam esc_gnd j17_p2 0
+Rzh j17_p2 rtn_n 0.050
+R67 rtn_n b3_gnd 100.0
+Rj10 b3_gnd 0 0.040
+.op
+.control
+run
+print i(Vam) v(esc_gnd,b3_gnd)
+.endc
+.end

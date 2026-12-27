@@ -1,0 +1,86 @@
+{
+  "id": "C15127",
+  "source": "https://www.lcsc.com/product-detail/C15127.html",
+  "accessed": "2026-12-27T03:35:45.915603+00:00",
+  "sha256_raw": "440c181a2d0c376b673f35f1e5a3c5395f0d77d960d6256abef2b8b27fb63d00",
+  "mpn": "AO3401A",
+  "brand": "AOS",
+  "description": "30V 4A Surface Mount SOT-23",
+  "specs": {
+    "Package": "SOT-23",
+    "Operating Temperature": "-",
+    "Drain to Source Voltage": "30V",
+    "Output Capacitance(Coss)": "80pF",
+    "Current - Continuous Drain(Id)": "4A",
+    "Ciss-Input Capacitance": "645pF",
+    "Pd - Power Dissipation": "-",
+    "Reverse Transfer Capacitance (Crss)": "55pF",
+    "RDS(on)": "47mΩ@10V;60mΩ@4.5V;85mΩ@2.5V",
+    "Number": "1 P-Channel",
+    "Gate Charge(Qg)": "14nC@10V",
+    "Gate Threshold Voltage (Vgs(th))": "900mV",
+    "Type": "-"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0428,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 1025180
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/fee353dd1e9e0bc90b295f14f381aa4c.pdf?productCode=C15127"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C15127/components?version=6.4.19.5",
+    "sha256_raw": "f4647cd5d696031ccfd367060f13c2f14b89e3d794f5b814d22558d5a848b26e",
+    "accessed": "2026-12-27T03:35:46.446748+00:00",
+    "title": "AO3401A",
+    "package": "SOT-23_L2.9-W1.3-P1.90-LS2.4-BR",
+    "pins": [
+      [
+        "3",
+        "D"
+      ],
+      [
+        "1",
+        "G"
+      ],
+      [
+        "2",
+        "S"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "399.803",
+        "y": "299.55",
+        "w": "3.937",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "180"
+      },
+      {
+        "num": "3",
+        "x": "390.748",
+        "y": "303.29",
+        "w": "3.937",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "180"
+      },
+      {
+        "num": "1",
+        "x": "399.803",
+        "y": "307.03",
+        "w": "3.937",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "180"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

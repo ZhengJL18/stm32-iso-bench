@@ -1,0 +1,92 @@
+{
+  "id": "C160259",
+  "source": "https://www.lcsc.com/product-detail/C160259.html",
+  "accessed": "2026-12-27T08:37:22.348758+00:00",
+  "sha256_raw": "310974e98997aba36106f323f70952b57f503294ab206194c7fb4639929f7371",
+  "mpn": "B3B-EH-A(LF)(SN)",
+  "brand": "JST",
+  "description": "Connector Header 3 position 2.5mm Pitch 3A Through Hole -25℃~+85℃",
+  "specs": {
+    "Package": "Through Hole,P=2.5mm",
+    "Connector Type": "Through Hole",
+    "Reference Series": "EH",
+    "Voltage Rating (Max)": "250V",
+    "Contact Material": "Brass",
+    "Number of PINs Per Row": "3",
+    "Number of Rows": "1",
+    "Pitch": "2.5mm",
+    "Flame Retardant Rating": "UL94V-0",
+    "Current Rating": "3A",
+    "Supplementary Features": "Kinked Pin",
+    "Operating Temperature": "-25℃~+85℃",
+    "Contact Plating": "Tin",
+    "Number of PINs": "3P",
+    "Plastic Material": "PA66",
+    "Color": "White",
+    "X-Length of Bottom Edge on Board (Spacing Line)": "10mm",
+    "Row Spacing": "-",
+    "Pin Structure": "1x3P"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0273,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 12550
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/04fd2e1d101b158e830de8f85fe20bc8.pdf?productCode=C160259"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C160259/components?version=6.4.19.5",
+    "sha256_raw": "6db350982eb5512037639e3ab377f3995eb448d40bd49ef739f626185fda7981",
+    "accessed": "2026-12-27T08:37:23.032510+00:00",
+    "title": "B3B-EH-A (LF)(SN)",
+    "package": "CONN-TH_B3B-EH-A-LF-SN",
+    "pins": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "2"
+      ],
+      [
+        "3",
+        "3"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "3",
+        "x": "306.299",
+        "y": "364.174",
+        "w": "7.2835",
+        "h": "7.2835",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "296.457",
+        "y": "364.174",
+        "w": "7.2835",
+        "h": "7.2835",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "286.614",
+        "y": "364.174",
+        "w": "7.2835",
+        "h": "7.2835",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

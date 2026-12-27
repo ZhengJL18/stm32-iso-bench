@@ -1,0 +1,41 @@
+{
+  "id": "C158011",
+  "source": "https://www.lcsc.com/product-detail/C158011.html",
+  "accessed": "2026-12-27T08:37:55.836979+00:00",
+  "sha256_raw": "13db94b6f0b0fbcc89e76429df7db9017d8d5696b4bde8f3f4552c99d4a13a59",
+  "mpn": "B2B-ZR(LF)(SN)",
+  "brand": "JST",
+  "description": "Connector Header 2 position 1.5mm Pitch 1A Through Hole -25℃~+85℃",
+  "specs": {
+    "Package": "Through Hole,P=1.5mm",
+    "Connector Type": "Through Hole",
+    "Reference Series": "ZH",
+    "Voltage Rating (Max)": "50V",
+    "Contact Material": "Brass",
+    "Number of PINs Per Row": "2",
+    "Number of Rows": "1",
+    "Pitch": "1.5mm",
+    "Current Rating": "1A",
+    "Flame Retardant Rating": "UL94V-0",
+    "Supplementary Features": "-",
+    "Operating Temperature": "-25℃~+85℃",
+    "Contact Plating": "Tin",
+    "Number of PINs": "2P",
+    "Plastic Material": "Glass fiber reinforced PA66",
+    "Color": "White",
+    "X-Length of Bottom Edge on Board (Spacing Line)": "4.5mm",
+    "Row Spacing": "-",
+    "Pin Structure": "1x2P"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.127,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 5440
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/fd137b993201486eaf6de3ca021ec1ce.pdf?productCode=C158011"
+  }
+}

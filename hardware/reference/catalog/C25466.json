@@ -1,0 +1,68 @@
+{
+  "id": "C25466",
+  "source": "https://www.lcsc.com/product-detail/C25466.html",
+  "accessed": "2026-12-27T03:46:57.235650+00:00",
+  "sha256_raw": "ed50592eec0202100a49673cb101f18b926104c40525cbab0c958945dfb28f66",
+  "mpn": "25121WF100LT4E",
+  "brand": "UNI-ROYAL",
+  "description": "100mΩ 1W 200V Thick Film Resistor ±800ppm/℃ ±1% 2512 Chip Resistor - Surface Mount RoHS",
+  "specs": {
+    "Package": "2512",
+    "Resistance": "100mΩ",
+    "Power(Watts)": "1W",
+    "Voltage Rating": "200V",
+    "Type": "Thick Film Resistor",
+    "Temperature Coefficient": "±800ppm/℃",
+    "Tolerance": "±1%",
+    "Operating Temperature": "-55℃~+155℃"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.023,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 60260
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25466"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C25466/components?version=6.4.19.5",
+    "sha256_raw": "d27472c8668706a3c30d8b623790aed3b06792c5acbfa10678956b99a0145e08",
+    "accessed": "2026-12-27T03:46:58.595035+00:00",
+    "title": "25121WF100LT4E",
+    "package": "R2512",
+    "pins": [
+      [
+        "2",
+        "2"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4012.072",
+        "y": "3000",
+        "w": "5.0493",
+        "h": "13.6063",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3987.928",
+        "y": "3000",
+        "w": "5.0493",
+        "h": "13.6063",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

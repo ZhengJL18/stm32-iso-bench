@@ -1,0 +1,88 @@
+{
+  "id": "C8545",
+  "source": "https://www.lcsc.com/product-detail/C8545.html",
+  "accessed": "2026-12-27T03:35:54.618491+00:00",
+  "sha256_raw": "564a3db8f05fa38e98483f8201ad26e154b43a1d76de3f18ab9c6f9563424977",
+  "mpn": "2N7002",
+  "brand": "JSCJ",
+  "description": "N-Channel 60V 115mA 0.225W Surface Mount SOT-23",
+  "specs": {
+    "Package": "SOT-23",
+    "Output Capacitance(Coss)": "25pF",
+    "Ciss-Input Capacitance": "50pF",
+    "Pd - Power Dissipation": "225mW",
+    "Configuration": "-",
+    "Operating Temperature": "-",
+    "Drain to Source Voltage": "60V",
+    "Current - Continuous Drain(Id)": "115mA",
+    "Reverse Transfer Capacitance (Crss)": "5pF",
+    "RDS(on)": "5Ω@10V",
+    "Number": "1 N-channel",
+    "Gate Charge(Qg)": "-",
+    "Vgs": "±20V",
+    "Gate Threshold Voltage (Vgs(th))": "2.5V",
+    "Type": "N-Channel"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.008,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 3637250
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/a141b8bd86b14475955ac8c4d3eea0a8.pdf?productCode=C8545"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C8545/components?version=6.4.19.5",
+    "sha256_raw": "854905d63180646364469244268a02853cbf17711bd98da8dc158f1c50fbe10e",
+    "accessed": "2026-12-27T03:35:55.209301+00:00",
+    "title": "2N7002",
+    "package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+    "pins": [
+      [
+        "3",
+        "D"
+      ],
+      [
+        "1",
+        "G"
+      ],
+      [
+        "2",
+        "S"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "4003.937",
+        "y": "3003.74",
+        "w": "3.937",
+        "h": "2.5591",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "4003.937",
+        "y": "2996.26",
+        "w": "3.937",
+        "h": "2.5591",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "3",
+        "x": "3996.063",
+        "y": "3000",
+        "w": "3.937",
+        "h": "2.5591",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

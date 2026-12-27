@@ -1,0 +1,117 @@
+{
+  "id": "C122228",
+  "source": "https://www.lcsc.com/product-detail/C122228.html",
+  "accessed": "2026-12-26T18:32:05.826988+00:00",
+  "sha256_raw": "5e332d2b6507de15e11fbf6834b036950d323c2ff6949228c9763210e692ddad",
+  "mpn": "INA180A1IDBVR",
+  "brand": "TI",
+  "description": "8mA 1 25uV -200mV~26V 2V/us 100dB 100nA 197uA 20V/V SOT-23-5 Instrumentation, Op Amps, Buffer Amps RoHS",
+  "specs": {
+    "Package": "SOT-23-5",
+    "Output Current": "8mA",
+    "Number of Channels": "1",
+    "Vos - Input Offset Voltage": "25uV",
+    "Vcm - Common Mode Voltage": "-200mV~26V",
+    "Slew Rate": "2V/us",
+    "Operating Temperature": "-40℃~+125℃",
+    "Common Mode Rejection Ratio(CMRR)": "100dB",
+    "Ib - Input Bias Current": "100nA",
+    "Input Offset Voltage Drift(Vos TC)": "1uV/℃",
+    "-3dB Bandwidth": "350kHz",
+    "Quiescent Current": "197uA",
+    "Gain": "20V/V",
+    "Features": "High-side detection;Low-side detection;Analog output interface;External shunt",
+    "Input Voltage Noise Density": "40nV/√Hz@1kHz",
+    "Differential Voltage": "±26V",
+    "Dual Supply": "-",
+    "Single Supply": "2.7V~5.5V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.34,
+    "availability": "http://schema.org/OutOfStock",
+    "inventoryLevel": 0
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/6ec902f5f7e23b75a307ef39977f5cb7.pdf?productCode=C122228"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C122228/components?version=6.4.19.5",
+    "sha256_raw": "af9fa60f6c3cfe6d49b5088be9b64912dd14d527b570adb00999b0361adda1dc",
+    "accessed": "2026-12-26T18:32:06.748839+00:00",
+    "title": "INA180A1IDBVR",
+    "package": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+    "pins": [
+      [
+        "1",
+        "OUT"
+      ],
+      [
+        "2",
+        "GND"
+      ],
+      [
+        "3",
+        "IN+"
+      ],
+      [
+        "4",
+        "IN-"
+      ],
+      [
+        "5",
+        "VS"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "5",
+        "x": "3973.133",
+        "y": "2997.491",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "4",
+        "x": "3973.133",
+        "y": "2990.011",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "3",
+        "x": "3983.37",
+        "y": "2990.011",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "3983.37",
+        "y": "2993.751",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3983.37",
+        "y": "2997.491",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

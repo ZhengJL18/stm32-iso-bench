@@ -1,0 +1,159 @@
+{
+  "id": "C2878091",
+  "source": "https://www.lcsc.com/product-detail/C2878091.html",
+  "accessed": "2026-12-27T03:41:49.183855+00:00",
+  "sha256_raw": "708b85ac840a61c8b017b8205e47811e9e17228360d9742f65675adc2ead24db",
+  "mpn": "TPS3431SQDRBRQ1",
+  "brand": "TI",
+  "description": "Yes HVSON-8-EP(3x3) Programmable Timers and Oscillators RoHS",
+  "specs": {
+    "Package": "HVSON-8-EP(3x3)",
+    "Supply Current": "10uA",
+    "Operating Temperature": "-40℃~+125℃",
+    "Quiescent Current": "10uA",
+    "Features": "Watchdog timer",
+    "Programmable": "Yes",
+    "Timer Number": "1",
+    "Voltage - Supply": "1.8V~6.5V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 3.008,
+    "availability": "http://schema.org/OutOfStock",
+    "inventoryLevel": 0
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://www.ti.com/cn/lit/ds/symlink/tps3431-q1.pdf"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C2878091/components?version=6.4.19.5",
+    "sha256_raw": "5548badb0defbe9632a64f2acf87a342d4386d54811a0b13bab5fc6eb2139757",
+    "accessed": "2026-12-27T03:41:49.784495+00:00",
+    "title": "TPS3431SQDRBRQ1",
+    "package": "HVSON-8_L3.0-W3.0-P0.65-BL-EP",
+    "pins": [
+      [
+        "1",
+        "VDD"
+      ],
+      [
+        "2",
+        "CWD"
+      ],
+      [
+        "3",
+        "EN"
+      ],
+      [
+        "4",
+        "GND"
+      ],
+      [
+        "5",
+        "SET1"
+      ],
+      [
+        "6",
+        "WDI"
+      ],
+      [
+        "7",
+        "WDO#"
+      ],
+      [
+        "8",
+        "ENOUT"
+      ],
+      [
+        "9",
+        "EP"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "396.161",
+        "y": "305.64",
+        "w": "1.4",
+        "h": "2.8",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "398.721",
+        "y": "305.64",
+        "w": "1.4",
+        "h": "2.8",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "3",
+        "x": "401.28",
+        "y": "305.64",
+        "w": "1.4",
+        "h": "2.8",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "4",
+        "x": "403.839",
+        "y": "305.64",
+        "w": "1.4",
+        "h": "2.8",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "5",
+        "x": "403.839",
+        "y": "294.36",
+        "w": "1.4",
+        "h": "2.8",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "6",
+        "x": "401.28",
+        "y": "294.36",
+        "w": "1.4",
+        "h": "2.8",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "7",
+        "x": "398.721",
+        "y": "294.36",
+        "w": "1.4",
+        "h": "2.8",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "8",
+        "x": "396.161",
+        "y": "294.36",
+        "w": "1.4",
+        "h": "2.8",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "9",
+        "x": "400",
+        "y": "300",
+        "w": "9.4488",
+        "h": "6.2992",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

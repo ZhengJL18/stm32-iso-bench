@@ -1,0 +1,13 @@
+{
+  "all_passed": true,
+  "error_count": 0,
+  "errors": [],
+  "stl_count": 33,
+  "stl_max_bbox_err_mm": 0.0186,
+  "stl_pla_solid_g": 444.38,
+  "p01_hole_verts": [
+    113,
+    113
+  ],
+  "s08_cad_mass_g": 600.27
+}

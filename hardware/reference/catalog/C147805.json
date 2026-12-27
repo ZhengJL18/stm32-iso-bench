@@ -1,0 +1,30 @@
+{
+  "id": "C147805",
+  "source": "https://www.lcsc.com/product-detail/C147805.html",
+  "accessed": "2026-12-27T03:47:56.760039+00:00",
+  "sha256_raw": "00f6bd570573c26047d08a2026d4cbcfd7a8d4e24fb4b654246acb8c27cd153f",
+  "mpn": "RM10FTN4702",
+  "brand": "TA-I Tech",
+  "description": "47kΩ ±1% 125mW 0805 Thick Film Resistor",
+  "specs": {
+    "Package": "0805",
+    "Power(Watts)": "125mW",
+    "Resistance": "47kΩ",
+    "Voltage Rating": "150V",
+    "Type": "Thick Film Resistor",
+    "Temperature Coefficient": "±100ppm/℃",
+    "Tolerance": "±1%",
+    "Operating Temperature": "-55℃~+155℃"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": "0.00",
+    "availability": "http://schema.org/OutOfStock",
+    "inventoryLevel": 0
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/1c0b2b390ec3e99bfb0c31b05143bb00.pdf?productCode=C147805"
+  }
+}

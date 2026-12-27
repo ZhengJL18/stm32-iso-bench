@@ -1,0 +1,71 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {},
+      "drc_exclusions": [],
+      "rules": {},
+      "track_widths": [],
+      "via_dimensions": []
+    }
+  },
+  "libraries": {
+    "pinned_footprint_libs": [
+      "RM27"
+    ],
+    "pinned_symbol_libs": [
+      "RM27"
+    ]
+  },
+  "meta": {
+    "filename": "RM27_B1.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [],
+    "meta": {
+      "version": 0
+    }
+  },
+  "pcbnew": {
+    "page_layout_descr_file": ""
+  },
+  "sheets": [
+    [
+      "07955b41-9849-5bf3-8132-79c9d1662d1f",
+      "Root"
+    ],
+    [
+      "05288af4-38a6-5052-89b7-9fda82f27866",
+      "Processor and supervision"
+    ],
+    [
+      "46d77baf-1863-5e1d-b26d-1ddac7a08a3d",
+      "Logic supply"
+    ],
+    [
+      "a8a0a619-bf75-5b29-a7a9-03b7d8353d5a",
+      "Interlock and contactor"
+    ],
+    [
+      "02234133-059b-5659-9d8e-16a50a37cc48",
+      "Measurements and data links"
+    ],
+    [
+      "892cc9a8-bbd2-50aa-b96d-8ec4bbeaa010",
+      "Actuator signal conditioning"
+    ],
+    [
+      "acd35515-6b09-5526-aedf-f96625aff905",
+      "Wheel feedback and bridge link"
+    ],
+    [
+      "7a241a70-cd51-5f38-ac99-d88eab37ddc6",
+      "Restart lockout and diagnostics"
+    ],
+    [
+      "6ec3bf6f-0139-55a7-b3fb-3658f0f83c51",
+      "C18.1 B1-side direction mux (open-wire safe)"
+    ]
+  ],
+  "text_variables": {}
+}

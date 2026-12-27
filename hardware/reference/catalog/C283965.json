@@ -1,0 +1,33 @@
+{
+  "id": "C283965",
+  "source": "https://www.lcsc.com/product-detail/C283965.html",
+  "accessed": "2026-12-27T08:37:59.555972+00:00",
+  "sha256_raw": "83c4b6bb3a90cfccc2d87e5e714d5883b41c6a9fb50e58f563013789be9c8bc1",
+  "mpn": "SMAJ7.0A",
+  "brand": "DOWO",
+  "description": "12VC Clamp 33.33A Ipp TVS DIODE SMA(DO-214AC)",
+  "specs": {
+    "Package": "SMA(DO-214AC)",
+    "Clamping Voltage": "12V",
+    "Operating Temperature": "-55℃~+150℃",
+    "Peak Pulse Current (Ipp)": "33.33A@10/1000us",
+    "Peak Pulse Power Dissipation (Ppp)": "400W@10/1000us",
+    "Number of Channels": "Single-channel",
+    "Voltage - Breakdown": "7.78V",
+    "type": "TVS",
+    "Polarity": "Unidirectional",
+    "Reverse Leakage Current (Ir)": "200uA",
+    "Reverse Stand-Off Voltage (Vrwm)": "7V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0139,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 2880
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/dce0b18336f94a8d8b692d8ae296d93a.pdf?productCode=C283965"
+  }
+}

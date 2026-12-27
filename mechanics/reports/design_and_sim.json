@@ -1,0 +1,2932 @@
+{
+  "spec": {
+    "meta": {
+      "project": "ROBOMINI 2027 机甲杯中期机械 V2.2 (SolidWorks 2026 + Blender 5.3.0)",
+      "cart_name": "磐石-双翼 V2.2",
+      "launcher_name": "雷隼-MK1 V2.2"
+    },
+    "cart": {
+      "wheel_d": 88.0,
+      "wheel_w": 24.0,
+      "axle_x_front": 60.0,
+      "axle_x_rear": -73.0,
+      "wheel_y": 100.0,
+      "wheel_z": 44.0,
+      "t_wood": 4.0,
+      "bot_z0": 20.0,
+      "bot_z1": 24.0,
+      "top_z0": 68.0,
+      "top_z1": 72.0,
+      "bot_x": [
+        -106.0,
+        92.0
+      ],
+      "bot_y": [
+        -84.0,
+        84.0
+      ],
+      "top_x": [
+        -108.0,
+        92.0
+      ],
+      "top_y": [
+        -85.0,
+        85.0
+      ],
+      "side_x": [
+        -104.0,
+        90.0
+      ],
+      "side_y_in": 80.0,
+      "side_y_out": 84.0,
+      "end_x_front": [
+        86.0,
+        90.0
+      ],
+      "end_x_rear": [
+        -104.0,
+        -100.0
+      ],
+      "skid_x": [
+        90.1,
+        100.1
+      ],
+      "skid_z": [
+        26.0,
+        38.0
+      ],
+      "skid_y": [
+        -70.0,
+        70.0
+      ],
+      "batt_ctr": [
+        -36.0,
+        0.0,
+        36.5
+      ],
+      "batt_sz": [
+        35.0,
+        106.0,
+        25.0
+      ],
+      "ballast_ctr": [
+        -78.0,
+        0.0,
+        45.5
+      ],
+      "ballast_sz": [
+        43.0,
+        42.0,
+        43.0
+      ],
+      "ballast_kg": 0.6,
+      "drv_ctr": [
+        10.0,
+        0.0,
+        37.7
+      ],
+      "drv_sz": [
+        46.0,
+        62.0,
+        11.4
+      ],
+      "drv_standoff_h": 8.0,
+      "mcu_ctr": [
+        -78.0,
+        0.0,
+        84.85
+      ],
+      "mcu_sz": [
+        50.0,
+        48.0,
+        9.7
+      ],
+      "mcu_standoff_h": 8.0,
+      "tower_x": [
+        -42.0,
+        10.0
+      ],
+      "tower_y_in": 48.0,
+      "tower_y_out": 52.0,
+      "tower_z0": 72.0,
+      "tower_z1": 180.0,
+      "pivot_x": -16.0,
+      "pivot_zL": 132.0,
+      "pivot_zU": 164.0,
+      "arm_L": 244.0,
+      "arm_w": 18.0,
+      "arm_total_L": 262.0,
+      "arm_yL": 65.5,
+      "arm_yU": 70.5,
+      "gear_m": 1.6,
+      "gear_z1": 14,
+      "gear_z2": 24,
+      "gear_a": 30.4,
+      "gear_y": -38.6,
+      "gear_t": 7.0,
+      "servo_lift_z": 101.6,
+      "end_dx_beam": 16.0,
+      "beam_t": 4.0,
+      "beam_w": 252.0,
+      "beam_h": 40.0,
+      "beam_top_d": 14.0,
+      "grip_bay_y": 100.0,
+      "grip_gear_m": 1.4,
+      "grip_gear_z": 14,
+      "grip_pivot_dy": 9.8,
+      "grip_pivot_dx": 44.0,
+      "grip_center_dx": 94.0,
+      "grip_center_dz": -16.0,
+      "grip_tip_dx": 124.0,
+      "poses": {
+        "01_检录收拢": {
+          "theta": 60.0,
+          "open": 40.0
+        },
+        "02_地面拾取方块": {
+          "theta": -22.0,
+          "open": 42.0
+        },
+        "03_二级台取能量": {
+          "theta": 8.5,
+          "open": 64.0
+        },
+        "04_满载过门架": {
+          "theta": -4.0,
+          "open": 64.0
+        },
+        "05_双孔同步释放": {
+          "theta": 46.0,
+          "open": 74.0
+        }
+      }
+    },
+    "launcher": {
+      "t_wood": 4.0,
+      "pad_h": 6.0,
+      "pad_d": 20.0,
+      "base_sz": [
+        208.0,
+        208.0,
+        4.0
+      ],
+      "base_z0": 6.0,
+      "base_z1": 10.0,
+      "yaw_x": 20.0,
+      "yaw_y": 0.0,
+      "yaw_ped_z0": 10.0,
+      "yaw_ped_z1": 42.0,
+      "yaw_ped_d": 36.0,
+      "yaw_ring_z0": 42.0,
+      "yaw_ring_z1": 58.0,
+      "yaw_m": 2.0,
+      "yaw_z1": 14,
+      "yaw_z2": 42,
+      "yaw_a": 56.0,
+      "yaw_gear_z0": 58.0,
+      "yaw_gear_z1": 64.0,
+      "yaw_servo_ang_deg": -140.0,
+      "yaw_pinion_x": -22.898488814662763,
+      "yaw_pinion_y": -35.99610614244621,
+      "turntable_x": [
+        -30.0,
+        70.0
+      ],
+      "turntable_y": [
+        -86.0,
+        86.0
+      ],
+      "turntable_z0": 64.0,
+      "turntable_z1": 68.0,
+      "yoke_x": [
+        -16.0,
+        56.0
+      ],
+      "yoke_y_in": 80.0,
+      "yoke_y_out": 84.0,
+      "yoke_z0": 68.0,
+      "yoke_z1": 176.0,
+      "pitch_x": 20.0,
+      "pitch_z": 160.0,
+      "box_x": [
+        -42.0,
+        94.0
+      ],
+      "box_y": [
+        -74.0,
+        74.0
+      ],
+      "lplate_z0": 133.5,
+      "lplate_z1": 137.5,
+      "uplate_z0": 182.5,
+      "uplate_z1": 186.5,
+      "fw_x": 60.0,
+      "fw_y": 45.5,
+      "fw_groove_d": 53.0,
+      "fw_lip_d": 56.6,
+      "fw_h": 25.0,
+      "ball_d": 40.0,
+      "feed_m": 1.5,
+      "feed_z": 12,
+      "feed_pitch_r": 9.0,
+      "feed_pinion_x": -24.0,
+      "feed_pinion_y": -17.0,
+      "feed_pinion_z": 160.0,
+      "hopper_x": 10.0,
+      "hopper_z0": 186.5,
+      "hopper_z1": 282.5,
+      "cam_x": 66.0,
+      "cam_z0": 186.5,
+      "poses": {
+        "01_检录归中": {
+          "yaw": 0.0,
+          "pitch": 0.0,
+          "push": 0.0
+        },
+        "02_瞄准高靶": {
+          "yaw": 10.7,
+          "pitch": 28.0,
+          "push": 0.0
+        },
+        "03_推弹击发": {
+          "yaw": 10.7,
+          "pitch": 28.0,
+          "push": 38.0
+        },
+        "04_瞄准低靶": {
+          "yaw": -10.7,
+          "pitch": 6.0,
+          "push": 0.0
+        }
+      }
+    }
+  },
+  "cart_poses": {
+    "01_检录收拢": {
+      "theta_deg": 60.0,
+      "open_mm": 40.0,
+      "L_mm": 347.0,
+      "W_mm": 260.0,
+      "H_mm": 384.31,
+      "grip_X": 200.0,
+      "grip_Z": 327.31,
+      "chassis_arm_clr_mm": 229.06,
+      "ahead_of_wheel_mm": 96.0
+    },
+    "02_地面拾取方块": {
+      "theta_deg": -22.0,
+      "open_mm": 42.0,
+      "L_mm": 451.23,
+      "W_mm": 262.0,
+      "H_mm": 180.0,
+      "grip_X": 304.23,
+      "grip_Z": 24.6,
+      "chassis_arm_clr_mm": 6.66,
+      "ahead_of_wheel_mm": 200.23
+    },
+    "03_二级台取能量": {
+      "theta_deg": 8.5,
+      "open_mm": 64.0,
+      "L_mm": 466.32,
+      "W_mm": 284.0,
+      "H_mm": 209.07,
+      "grip_X": 319.32,
+      "grip_Z": 152.07,
+      "chassis_arm_clr_mm": 67.04,
+      "ahead_of_wheel_mm": 215.32
+    },
+    "04_满载过门架": {
+      "theta_deg": -4.0,
+      "open_mm": 64.0,
+      "L_mm": 468.41,
+      "W_mm": 284.0,
+      "H_mm": 180.0,
+      "grip_X": 321.41,
+      "grip_Z": 98.98,
+      "chassis_arm_clr_mm": 43.43,
+      "ahead_of_wheel_mm": 217.41
+    },
+    "05_双孔同步释放": {
+      "theta_deg": 46.0,
+      "open_mm": 74.0,
+      "L_mm": 394.5,
+      "W_mm": 294.0,
+      "H_mm": 348.52,
+      "grip_X": 247.5,
+      "grip_Z": 291.52,
+      "chassis_arm_clr_mm": 158.88,
+      "ahead_of_wheel_mm": 143.5
+    }
+  },
+  "cart_ramp": {
+    "breakover_deg": 33.48,
+    "front_skid_clr_30deg_mm": 9.66
+  },
+  "cart_statics": {
+    "loaded_mass_kg": 3.114,
+    "peak_torque_kgcm": 12.18,
+    "avail_torque_kgcm": 37.71,
+    "torque_SF": 3.1,
+    "gear_lewis_MPa": 20.13,
+    "gear_lewis_SF": 2.24,
+    "worst_Nr_flat_N": 8.24,
+    "worst_Nr_15down_brake_N": 0.95,
+    "worst_Nr_15down_brake_theta_deg": 22.0,
+    "worst_Nf_30up_climb_N": 9.4,
+    "worst_Nf_30up_N": 9.4,
+    "worst_Nf_30up_fullrange_N": 1.82,
+    "worst_Nf_30up_fullrange_theta_deg": 66.0,
+    "ballast_cad_mass_g": 600.3,
+    "ballast_cad_cg_mm": [
+      -78.0,
+      0.0,
+      45.5
+    ],
+    "sweep": [
+      {
+        "theta": -25.0,
+        "m_tot_kg": 3.114,
+        "xcg": 20.47,
+        "zcg": 49.77,
+        "Nf_flat": 21.47,
+        "Nr_flat": 9.08,
+        "Nf_15down_brake": 25.42,
+        "Nr_15down_brake": 4.07,
+        "Nf_30up": 12.3,
+        "Nr_30up": 14.15,
+        "T_req_kgcm": 11.04,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.42
+      },
+      {
+        "theta": -24.0,
+        "m_tot_kg": 3.114,
+        "xcg": 20.75,
+        "zcg": 50.39,
+        "Nf_flat": 21.53,
+        "Nr_flat": 9.02,
+        "Nf_15down_brake": 25.54,
+        "Nr_15down_brake": 3.95,
+        "Nf_30up": 12.28,
+        "Nr_30up": 14.17,
+        "T_req_kgcm": 11.13,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.39
+      },
+      {
+        "theta": -23.0,
+        "m_tot_kg": 3.114,
+        "xcg": 21.02,
+        "zcg": 51.01,
+        "Nf_flat": 21.6,
+        "Nr_flat": 8.95,
+        "Nf_15down_brake": 25.66,
+        "Nr_15down_brake": 3.83,
+        "Nf_30up": 12.26,
+        "Nr_30up": 14.2,
+        "T_req_kgcm": 11.21,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.36
+      },
+      {
+        "theta": -22.0,
+        "m_tot_kg": 3.114,
+        "xcg": 21.28,
+        "zcg": 51.64,
+        "Nf_flat": 21.66,
+        "Nr_flat": 8.89,
+        "Nf_15down_brake": 25.78,
+        "Nr_15down_brake": 3.72,
+        "Nf_30up": 12.23,
+        "Nr_30up": 14.23,
+        "T_req_kgcm": 11.29,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.34
+      },
+      {
+        "theta": -21.0,
+        "m_tot_kg": 3.114,
+        "xcg": 21.53,
+        "zcg": 52.28,
+        "Nf_flat": 21.71,
+        "Nr_flat": 8.84,
+        "Nf_15down_brake": 25.89,
+        "Nr_15down_brake": 3.6,
+        "Nf_30up": 12.2,
+        "Nr_30up": 14.26,
+        "T_req_kgcm": 11.37,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.32
+      },
+      {
+        "theta": -20.0,
+        "m_tot_kg": 3.114,
+        "xcg": 21.77,
+        "zcg": 52.92,
+        "Nf_flat": 21.77,
+        "Nr_flat": 8.78,
+        "Nf_15down_brake": 26.01,
+        "Nr_15down_brake": 3.49,
+        "Nf_30up": 12.17,
+        "Nr_30up": 14.29,
+        "T_req_kgcm": 11.45,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.3
+      },
+      {
+        "theta": -19.0,
+        "m_tot_kg": 3.114,
+        "xcg": 22.0,
+        "zcg": 53.56,
+        "Nf_flat": 21.82,
+        "Nr_flat": 8.73,
+        "Nf_15down_brake": 26.12,
+        "Nr_15down_brake": 3.38,
+        "Nf_30up": 12.13,
+        "Nr_30up": 14.33,
+        "T_req_kgcm": 11.52,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.27
+      },
+      {
+        "theta": -18.0,
+        "m_tot_kg": 3.114,
+        "xcg": 22.22,
+        "zcg": 54.21,
+        "Nf_flat": 21.87,
+        "Nr_flat": 8.68,
+        "Nf_15down_brake": 26.23,
+        "Nr_15down_brake": 3.27,
+        "Nf_30up": 12.09,
+        "Nr_30up": 14.36,
+        "T_req_kgcm": 11.58,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.26
+      },
+      {
+        "theta": -17.0,
+        "m_tot_kg": 3.114,
+        "xcg": 22.42,
+        "zcg": 54.86,
+        "Nf_flat": 21.92,
+        "Nr_flat": 8.63,
+        "Nf_15down_brake": 26.33,
+        "Nr_15down_brake": 3.16,
+        "Nf_30up": 12.05,
+        "Nr_30up": 14.41,
+        "T_req_kgcm": 11.65,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.24
+      },
+      {
+        "theta": -16.0,
+        "m_tot_kg": 3.114,
+        "xcg": 22.61,
+        "zcg": 55.51,
+        "Nf_flat": 21.96,
+        "Nr_flat": 8.59,
+        "Nf_15down_brake": 26.44,
+        "Nr_15down_brake": 3.06,
+        "Nf_30up": 12.01,
+        "Nr_30up": 14.45,
+        "T_req_kgcm": 11.71,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.22
+      },
+      {
+        "theta": -15.0,
+        "m_tot_kg": 3.114,
+        "xcg": 22.8,
+        "zcg": 56.17,
+        "Nf_flat": 22.0,
+        "Nr_flat": 8.55,
+        "Nf_15down_brake": 26.54,
+        "Nr_15down_brake": 2.95,
+        "Nf_30up": 11.96,
+        "Nr_30up": 14.5,
+        "T_req_kgcm": 11.76,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.21
+      },
+      {
+        "theta": -14.0,
+        "m_tot_kg": 3.114,
+        "xcg": 22.97,
+        "zcg": 56.83,
+        "Nf_flat": 22.04,
+        "Nr_flat": 8.51,
+        "Nf_15down_brake": 26.64,
+        "Nr_15down_brake": 2.85,
+        "Nf_30up": 11.91,
+        "Nr_30up": 14.55,
+        "T_req_kgcm": 11.82,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.19
+      },
+      {
+        "theta": -13.0,
+        "m_tot_kg": 3.114,
+        "xcg": 23.13,
+        "zcg": 57.5,
+        "Nf_flat": 22.08,
+        "Nr_flat": 8.47,
+        "Nf_15down_brake": 26.74,
+        "Nr_15down_brake": 2.76,
+        "Nf_30up": 11.86,
+        "Nr_30up": 14.6,
+        "T_req_kgcm": 11.87,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.18
+      },
+      {
+        "theta": -12.0,
+        "m_tot_kg": 3.114,
+        "xcg": 23.27,
+        "zcg": 58.16,
+        "Nf_flat": 22.11,
+        "Nr_flat": 8.44,
+        "Nf_15down_brake": 26.83,
+        "Nr_15down_brake": 2.66,
+        "Nf_30up": 11.8,
+        "Nr_30up": 14.65,
+        "T_req_kgcm": 11.91,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.17
+      },
+      {
+        "theta": -11.0,
+        "m_tot_kg": 3.114,
+        "xcg": 23.41,
+        "zcg": 58.83,
+        "Nf_flat": 22.14,
+        "Nr_flat": 8.4,
+        "Nf_15down_brake": 26.93,
+        "Nr_15down_brake": 2.57,
+        "Nf_30up": 11.75,
+        "Nr_30up": 14.71,
+        "T_req_kgcm": 11.96,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.15
+      },
+      {
+        "theta": -10.0,
+        "m_tot_kg": 3.114,
+        "xcg": 23.54,
+        "zcg": 59.5,
+        "Nf_flat": 22.17,
+        "Nr_flat": 8.38,
+        "Nf_15down_brake": 27.02,
+        "Nr_15down_brake": 2.48,
+        "Nf_30up": 11.69,
+        "Nr_30up": 14.77,
+        "T_req_kgcm": 11.99,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.14
+      },
+      {
+        "theta": -9.0,
+        "m_tot_kg": 3.114,
+        "xcg": 23.65,
+        "zcg": 60.17,
+        "Nf_flat": 22.2,
+        "Nr_flat": 8.35,
+        "Nf_15down_brake": 27.11,
+        "Nr_15down_brake": 2.39,
+        "Nf_30up": 11.62,
+        "Nr_30up": 14.83,
+        "T_req_kgcm": 12.03,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.14
+      },
+      {
+        "theta": -8.0,
+        "m_tot_kg": 3.114,
+        "xcg": 23.75,
+        "zcg": 60.85,
+        "Nf_flat": 22.22,
+        "Nr_flat": 8.33,
+        "Nf_15down_brake": 27.19,
+        "Nr_15down_brake": 2.3,
+        "Nf_30up": 11.56,
+        "Nr_30up": 14.9,
+        "T_req_kgcm": 12.06,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.13
+      },
+      {
+        "theta": -7.0,
+        "m_tot_kg": 3.114,
+        "xcg": 23.84,
+        "zcg": 61.53,
+        "Nf_flat": 22.24,
+        "Nr_flat": 8.31,
+        "Nf_15down_brake": 27.28,
+        "Nr_15down_brake": 2.22,
+        "Nf_30up": 11.49,
+        "Nr_30up": 14.97,
+        "T_req_kgcm": 12.09,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.12
+      },
+      {
+        "theta": -6.0,
+        "m_tot_kg": 3.114,
+        "xcg": 23.91,
+        "zcg": 62.2,
+        "Nf_flat": 22.26,
+        "Nr_flat": 8.29,
+        "Nf_15down_brake": 27.36,
+        "Nr_15down_brake": 2.14,
+        "Nf_30up": 11.42,
+        "Nr_30up": 15.04,
+        "T_req_kgcm": 12.11,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.11
+      },
+      {
+        "theta": -5.0,
+        "m_tot_kg": 3.114,
+        "xcg": 23.98,
+        "zcg": 62.88,
+        "Nf_flat": 22.28,
+        "Nr_flat": 8.27,
+        "Nf_15down_brake": 27.44,
+        "Nr_15down_brake": 2.06,
+        "Nf_30up": 11.35,
+        "Nr_30up": 15.11,
+        "T_req_kgcm": 12.13,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.11
+      },
+      {
+        "theta": -4.0,
+        "m_tot_kg": 3.114,
+        "xcg": 24.03,
+        "zcg": 63.56,
+        "Nf_flat": 22.29,
+        "Nr_flat": 8.26,
+        "Nf_15down_brake": 27.51,
+        "Nr_15down_brake": 1.98,
+        "Nf_30up": 11.27,
+        "Nr_30up": 15.18,
+        "T_req_kgcm": 12.15,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.1
+      },
+      {
+        "theta": -3.0,
+        "m_tot_kg": 3.114,
+        "xcg": 24.08,
+        "zcg": 64.24,
+        "Nf_flat": 22.3,
+        "Nr_flat": 8.25,
+        "Nf_15down_brake": 27.58,
+        "Nr_15down_brake": 1.91,
+        "Nf_30up": 11.19,
+        "Nr_30up": 15.26,
+        "T_req_kgcm": 12.16,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.1
+      },
+      {
+        "theta": -2.0,
+        "m_tot_kg": 3.114,
+        "xcg": 24.11,
+        "zcg": 64.93,
+        "Nf_flat": 22.3,
+        "Nr_flat": 8.24,
+        "Nf_15down_brake": 27.66,
+        "Nr_15down_brake": 1.84,
+        "Nf_30up": 11.11,
+        "Nr_30up": 15.34,
+        "T_req_kgcm": 12.17,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.1
+      },
+      {
+        "theta": -1.0,
+        "m_tot_kg": 3.114,
+        "xcg": 24.12,
+        "zcg": 65.61,
+        "Nf_flat": 22.31,
+        "Nr_flat": 8.24,
+        "Nf_15down_brake": 27.72,
+        "Nr_15down_brake": 1.77,
+        "Nf_30up": 11.03,
+        "Nr_30up": 15.42,
+        "T_req_kgcm": 12.18,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.1
+      },
+      {
+        "theta": 0.0,
+        "m_tot_kg": 3.114,
+        "xcg": 24.13,
+        "zcg": 66.29,
+        "Nf_flat": 22.31,
+        "Nr_flat": 8.24,
+        "Nf_15down_brake": 27.79,
+        "Nr_15down_brake": 1.7,
+        "Nf_30up": 10.95,
+        "Nr_30up": 15.51,
+        "T_req_kgcm": 12.18,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.1
+      },
+      {
+        "theta": 1.0,
+        "m_tot_kg": 3.114,
+        "xcg": 24.12,
+        "zcg": 66.97,
+        "Nf_flat": 22.31,
+        "Nr_flat": 8.24,
+        "Nf_15down_brake": 27.85,
+        "Nr_15down_brake": 1.64,
+        "Nf_30up": 10.86,
+        "Nr_30up": 15.6,
+        "T_req_kgcm": 12.18,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.1
+      },
+      {
+        "theta": 2.0,
+        "m_tot_kg": 3.114,
+        "xcg": 24.11,
+        "zcg": 67.66,
+        "Nf_flat": 22.3,
+        "Nr_flat": 8.24,
+        "Nf_15down_brake": 27.91,
+        "Nr_15down_brake": 1.58,
+        "Nf_30up": 10.77,
+        "Nr_30up": 15.69,
+        "T_req_kgcm": 12.17,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.1
+      },
+      {
+        "theta": 3.0,
+        "m_tot_kg": 3.114,
+        "xcg": 24.08,
+        "zcg": 68.34,
+        "Nf_flat": 22.3,
+        "Nr_flat": 8.25,
+        "Nf_15down_brake": 27.97,
+        "Nr_15down_brake": 1.52,
+        "Nf_30up": 10.68,
+        "Nr_30up": 15.78,
+        "T_req_kgcm": 12.16,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.1
+      },
+      {
+        "theta": 4.0,
+        "m_tot_kg": 3.114,
+        "xcg": 24.03,
+        "zcg": 69.02,
+        "Nf_flat": 22.29,
+        "Nr_flat": 8.26,
+        "Nf_15down_brake": 28.03,
+        "Nr_15down_brake": 1.47,
+        "Nf_30up": 10.58,
+        "Nr_30up": 15.87,
+        "T_req_kgcm": 12.15,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.1
+      },
+      {
+        "theta": 5.0,
+        "m_tot_kg": 3.114,
+        "xcg": 23.98,
+        "zcg": 69.7,
+        "Nf_flat": 22.28,
+        "Nr_flat": 8.27,
+        "Nf_15down_brake": 28.08,
+        "Nr_15down_brake": 1.42,
+        "Nf_30up": 10.49,
+        "Nr_30up": 15.97,
+        "T_req_kgcm": 12.13,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.11
+      },
+      {
+        "theta": 6.0,
+        "m_tot_kg": 3.114,
+        "xcg": 23.91,
+        "zcg": 70.38,
+        "Nf_flat": 22.26,
+        "Nr_flat": 8.29,
+        "Nf_15down_brake": 28.13,
+        "Nr_15down_brake": 1.37,
+        "Nf_30up": 10.39,
+        "Nr_30up": 16.07,
+        "T_req_kgcm": 12.11,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.11
+      },
+      {
+        "theta": 7.0,
+        "m_tot_kg": 3.114,
+        "xcg": 23.84,
+        "zcg": 71.06,
+        "Nf_flat": 22.24,
+        "Nr_flat": 8.31,
+        "Nf_15down_brake": 28.17,
+        "Nr_15down_brake": 1.32,
+        "Nf_30up": 10.29,
+        "Nr_30up": 16.17,
+        "T_req_kgcm": 12.09,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.12
+      },
+      {
+        "theta": 8.0,
+        "m_tot_kg": 3.114,
+        "xcg": 23.75,
+        "zcg": 71.73,
+        "Nf_flat": 22.22,
+        "Nr_flat": 8.33,
+        "Nf_15down_brake": 28.22,
+        "Nr_15down_brake": 1.28,
+        "Nf_30up": 10.18,
+        "Nr_30up": 16.27,
+        "T_req_kgcm": 12.06,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.13
+      },
+      {
+        "theta": 9.0,
+        "m_tot_kg": 3.114,
+        "xcg": 23.65,
+        "zcg": 72.41,
+        "Nf_flat": 22.2,
+        "Nr_flat": 8.35,
+        "Nf_15down_brake": 28.26,
+        "Nr_15down_brake": 1.23,
+        "Nf_30up": 10.08,
+        "Nr_30up": 16.38,
+        "T_req_kgcm": 12.03,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.14
+      },
+      {
+        "theta": 10.0,
+        "m_tot_kg": 3.114,
+        "xcg": 23.54,
+        "zcg": 73.08,
+        "Nf_flat": 22.17,
+        "Nr_flat": 8.38,
+        "Nf_15down_brake": 28.3,
+        "Nr_15down_brake": 1.2,
+        "Nf_30up": 9.97,
+        "Nr_30up": 16.49,
+        "T_req_kgcm": 11.99,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.14
+      },
+      {
+        "theta": 11.0,
+        "m_tot_kg": 3.114,
+        "xcg": 23.41,
+        "zcg": 73.75,
+        "Nf_flat": 22.14,
+        "Nr_flat": 8.4,
+        "Nf_15down_brake": 28.33,
+        "Nr_15down_brake": 1.16,
+        "Nf_30up": 9.86,
+        "Nr_30up": 16.6,
+        "T_req_kgcm": 11.96,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.15
+      },
+      {
+        "theta": 12.0,
+        "m_tot_kg": 3.114,
+        "xcg": 23.27,
+        "zcg": 74.42,
+        "Nf_flat": 22.11,
+        "Nr_flat": 8.44,
+        "Nf_15down_brake": 28.37,
+        "Nr_15down_brake": 1.13,
+        "Nf_30up": 9.75,
+        "Nr_30up": 16.71,
+        "T_req_kgcm": 11.91,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.17
+      },
+      {
+        "theta": 13.0,
+        "m_tot_kg": 3.114,
+        "xcg": 23.13,
+        "zcg": 75.09,
+        "Nf_flat": 22.08,
+        "Nr_flat": 8.47,
+        "Nf_15down_brake": 28.4,
+        "Nr_15down_brake": 1.1,
+        "Nf_30up": 9.64,
+        "Nr_30up": 16.82,
+        "T_req_kgcm": 11.87,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.18
+      },
+      {
+        "theta": 14.0,
+        "m_tot_kg": 3.114,
+        "xcg": 22.97,
+        "zcg": 75.75,
+        "Nf_flat": 22.04,
+        "Nr_flat": 8.51,
+        "Nf_15down_brake": 28.42,
+        "Nr_15down_brake": 1.07,
+        "Nf_30up": 9.52,
+        "Nr_30up": 16.94,
+        "T_req_kgcm": 11.82,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.19
+      },
+      {
+        "theta": 15.0,
+        "m_tot_kg": 3.114,
+        "xcg": 22.8,
+        "zcg": 76.41,
+        "Nf_flat": 22.0,
+        "Nr_flat": 8.55,
+        "Nf_15down_brake": 28.45,
+        "Nr_15down_brake": 1.05,
+        "Nf_30up": 9.4,
+        "Nr_30up": 17.05,
+        "T_req_kgcm": 11.76,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.21
+      },
+      {
+        "theta": 16.0,
+        "m_tot_kg": 3.114,
+        "xcg": 22.61,
+        "zcg": 77.07,
+        "Nf_flat": 21.96,
+        "Nr_flat": 8.59,
+        "Nf_15down_brake": 28.47,
+        "Nr_15down_brake": 1.02,
+        "Nf_30up": 9.28,
+        "Nr_30up": 17.17,
+        "T_req_kgcm": 11.71,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.22
+      },
+      {
+        "theta": 17.0,
+        "m_tot_kg": 3.114,
+        "xcg": 22.42,
+        "zcg": 77.72,
+        "Nf_flat": 21.92,
+        "Nr_flat": 8.63,
+        "Nf_15down_brake": 28.49,
+        "Nr_15down_brake": 1.01,
+        "Nf_30up": 9.16,
+        "Nr_30up": 17.29,
+        "T_req_kgcm": 11.65,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.24
+      },
+      {
+        "theta": 18.0,
+        "m_tot_kg": 3.114,
+        "xcg": 22.22,
+        "zcg": 78.37,
+        "Nf_flat": 21.87,
+        "Nr_flat": 8.68,
+        "Nf_15down_brake": 28.5,
+        "Nr_15down_brake": 0.99,
+        "Nf_30up": 9.04,
+        "Nr_30up": 17.42,
+        "T_req_kgcm": 11.58,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.26
+      },
+      {
+        "theta": 19.0,
+        "m_tot_kg": 3.114,
+        "xcg": 22.0,
+        "zcg": 79.02,
+        "Nf_flat": 21.82,
+        "Nr_flat": 8.73,
+        "Nf_15down_brake": 28.52,
+        "Nr_15down_brake": 0.98,
+        "Nf_30up": 8.91,
+        "Nr_30up": 17.54,
+        "T_req_kgcm": 11.52,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.27
+      },
+      {
+        "theta": 20.0,
+        "m_tot_kg": 3.114,
+        "xcg": 21.77,
+        "zcg": 79.66,
+        "Nf_flat": 21.77,
+        "Nr_flat": 8.78,
+        "Nf_15down_brake": 28.53,
+        "Nr_15down_brake": 0.97,
+        "Nf_30up": 8.79,
+        "Nr_30up": 17.67,
+        "T_req_kgcm": 11.45,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.3
+      },
+      {
+        "theta": 21.0,
+        "m_tot_kg": 3.114,
+        "xcg": 21.53,
+        "zcg": 80.3,
+        "Nf_flat": 21.71,
+        "Nr_flat": 8.84,
+        "Nf_15down_brake": 28.53,
+        "Nr_15down_brake": 0.96,
+        "Nf_30up": 8.66,
+        "Nr_30up": 17.8,
+        "T_req_kgcm": 11.37,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.32
+      },
+      {
+        "theta": 22.0,
+        "m_tot_kg": 3.114,
+        "xcg": 21.28,
+        "zcg": 80.94,
+        "Nf_flat": 21.66,
+        "Nr_flat": 8.89,
+        "Nf_15down_brake": 28.54,
+        "Nr_15down_brake": 0.95,
+        "Nf_30up": 8.53,
+        "Nr_30up": 17.93,
+        "T_req_kgcm": 11.29,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.34
+      },
+      {
+        "theta": 23.0,
+        "m_tot_kg": 3.114,
+        "xcg": 21.02,
+        "zcg": 81.57,
+        "Nf_flat": 21.6,
+        "Nr_flat": 8.95,
+        "Nf_15down_brake": 28.54,
+        "Nr_15down_brake": 0.95,
+        "Nf_30up": 8.4,
+        "Nr_30up": 18.06,
+        "T_req_kgcm": 11.21,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.36
+      },
+      {
+        "theta": 24.0,
+        "m_tot_kg": 3.114,
+        "xcg": 20.75,
+        "zcg": 82.19,
+        "Nf_flat": 21.53,
+        "Nr_flat": 9.02,
+        "Nf_15down_brake": 28.54,
+        "Nr_15down_brake": 0.95,
+        "Nf_30up": 8.26,
+        "Nr_30up": 18.19,
+        "T_req_kgcm": 11.13,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.39
+      },
+      {
+        "theta": 25.0,
+        "m_tot_kg": 3.114,
+        "xcg": 20.47,
+        "zcg": 82.82,
+        "Nf_flat": 21.47,
+        "Nr_flat": 9.08,
+        "Nf_15down_brake": 28.54,
+        "Nr_15down_brake": 0.96,
+        "Nf_30up": 8.13,
+        "Nr_30up": 18.33,
+        "T_req_kgcm": 11.04,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.42
+      },
+      {
+        "theta": 26.0,
+        "m_tot_kg": 3.114,
+        "xcg": 20.17,
+        "zcg": 83.43,
+        "Nf_flat": 21.4,
+        "Nr_flat": 9.15,
+        "Nf_15down_brake": 28.53,
+        "Nr_15down_brake": 0.97,
+        "Nf_30up": 7.99,
+        "Nr_30up": 18.46,
+        "T_req_kgcm": 10.95,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.45
+      },
+      {
+        "theta": 27.0,
+        "m_tot_kg": 3.114,
+        "xcg": 19.87,
+        "zcg": 84.04,
+        "Nf_flat": 21.33,
+        "Nr_flat": 9.22,
+        "Nf_15down_brake": 28.52,
+        "Nr_15down_brake": 0.98,
+        "Nf_30up": 7.86,
+        "Nr_30up": 18.6,
+        "T_req_kgcm": 10.85,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.48
+      },
+      {
+        "theta": 28.0,
+        "m_tot_kg": 3.114,
+        "xcg": 19.55,
+        "zcg": 84.65,
+        "Nf_flat": 21.26,
+        "Nr_flat": 9.29,
+        "Nf_15down_brake": 28.51,
+        "Nr_15down_brake": 0.99,
+        "Nf_30up": 7.72,
+        "Nr_30up": 18.74,
+        "T_req_kgcm": 10.75,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.51
+      },
+      {
+        "theta": 29.0,
+        "m_tot_kg": 3.114,
+        "xcg": 19.23,
+        "zcg": 85.25,
+        "Nf_flat": 21.18,
+        "Nr_flat": 9.37,
+        "Nf_15down_brake": 28.49,
+        "Nr_15down_brake": 1.0,
+        "Nf_30up": 7.58,
+        "Nr_30up": 18.88,
+        "T_req_kgcm": 10.65,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.54
+      },
+      {
+        "theta": 30.0,
+        "m_tot_kg": 3.114,
+        "xcg": 18.89,
+        "zcg": 85.84,
+        "Nf_flat": 21.11,
+        "Nr_flat": 9.44,
+        "Nf_15down_brake": 28.47,
+        "Nr_15down_brake": 1.02,
+        "Nf_30up": 7.43,
+        "Nr_30up": 19.02,
+        "T_req_kgcm": 10.55,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.58
+      },
+      {
+        "theta": 31.0,
+        "m_tot_kg": 3.114,
+        "xcg": 18.54,
+        "zcg": 86.43,
+        "Nf_flat": 21.03,
+        "Nr_flat": 9.52,
+        "Nf_15down_brake": 28.45,
+        "Nr_15down_brake": 1.04,
+        "Nf_30up": 7.29,
+        "Nr_30up": 19.16,
+        "T_req_kgcm": 10.44,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.61
+      },
+      {
+        "theta": 32.0,
+        "m_tot_kg": 3.114,
+        "xcg": 18.19,
+        "zcg": 87.01,
+        "Nf_flat": 20.94,
+        "Nr_flat": 9.6,
+        "Nf_15down_brake": 28.43,
+        "Nr_15down_brake": 1.07,
+        "Nf_30up": 7.15,
+        "Nr_30up": 19.31,
+        "T_req_kgcm": 10.33,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.65
+      },
+      {
+        "theta": 33.0,
+        "m_tot_kg": 3.114,
+        "xcg": 17.82,
+        "zcg": 87.59,
+        "Nf_flat": 20.86,
+        "Nr_flat": 9.69,
+        "Nf_15down_brake": 28.4,
+        "Nr_15down_brake": 1.1,
+        "Nf_30up": 7.0,
+        "Nr_30up": 19.45,
+        "T_req_kgcm": 10.21,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.69
+      },
+      {
+        "theta": 34.0,
+        "m_tot_kg": 3.114,
+        "xcg": 17.44,
+        "zcg": 88.16,
+        "Nf_flat": 20.77,
+        "Nr_flat": 9.77,
+        "Nf_15down_brake": 28.37,
+        "Nr_15down_brake": 1.12,
+        "Nf_30up": 6.85,
+        "Nr_30up": 19.6,
+        "T_req_kgcm": 10.1,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.74
+      },
+      {
+        "theta": 35.0,
+        "m_tot_kg": 3.114,
+        "xcg": 17.06,
+        "zcg": 88.72,
+        "Nf_flat": 20.69,
+        "Nr_flat": 9.86,
+        "Nf_15down_brake": 28.34,
+        "Nr_15down_brake": 1.16,
+        "Nf_30up": 6.71,
+        "Nr_30up": 19.75,
+        "T_req_kgcm": 9.98,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.78
+      },
+      {
+        "theta": 36.0,
+        "m_tot_kg": 3.114,
+        "xcg": 16.66,
+        "zcg": 89.27,
+        "Nf_flat": 20.59,
+        "Nr_flat": 9.95,
+        "Nf_15down_brake": 28.3,
+        "Nr_15down_brake": 1.19,
+        "Nf_30up": 6.56,
+        "Nr_30up": 19.9,
+        "T_req_kgcm": 9.85,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.83
+      },
+      {
+        "theta": 37.0,
+        "m_tot_kg": 3.114,
+        "xcg": 16.26,
+        "zcg": 89.82,
+        "Nf_flat": 20.5,
+        "Nr_flat": 10.05,
+        "Nf_15down_brake": 28.26,
+        "Nr_15down_brake": 1.23,
+        "Nf_30up": 6.41,
+        "Nr_30up": 20.05,
+        "T_req_kgcm": 9.73,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.88
+      },
+      {
+        "theta": 38.0,
+        "m_tot_kg": 3.114,
+        "xcg": 15.84,
+        "zcg": 90.36,
+        "Nf_flat": 20.41,
+        "Nr_flat": 10.14,
+        "Nf_15down_brake": 28.22,
+        "Nr_15down_brake": 1.27,
+        "Nf_30up": 6.26,
+        "Nr_30up": 20.2,
+        "T_req_kgcm": 9.6,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.93
+      },
+      {
+        "theta": 39.0,
+        "m_tot_kg": 3.114,
+        "xcg": 15.42,
+        "zcg": 90.9,
+        "Nf_flat": 20.31,
+        "Nr_flat": 10.24,
+        "Nf_15down_brake": 28.18,
+        "Nr_15down_brake": 1.32,
+        "Nf_30up": 6.1,
+        "Nr_30up": 20.35,
+        "T_req_kgcm": 9.47,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 3.98
+      },
+      {
+        "theta": 40.0,
+        "m_tot_kg": 3.114,
+        "xcg": 14.98,
+        "zcg": 91.42,
+        "Nf_flat": 20.21,
+        "Nr_flat": 10.34,
+        "Nf_15down_brake": 28.13,
+        "Nr_15down_brake": 1.36,
+        "Nf_30up": 5.95,
+        "Nr_30up": 20.5,
+        "T_req_kgcm": 9.33,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 4.04
+      },
+      {
+        "theta": 41.0,
+        "m_tot_kg": 3.114,
+        "xcg": 14.54,
+        "zcg": 91.94,
+        "Nf_flat": 20.11,
+        "Nr_flat": 10.44,
+        "Nf_15down_brake": 28.08,
+        "Nr_15down_brake": 1.41,
+        "Nf_30up": 5.8,
+        "Nr_30up": 20.66,
+        "T_req_kgcm": 9.19,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 4.1
+      },
+      {
+        "theta": 42.0,
+        "m_tot_kg": 3.114,
+        "xcg": 14.09,
+        "zcg": 92.45,
+        "Nf_flat": 20.0,
+        "Nr_flat": 10.55,
+        "Nf_15down_brake": 28.03,
+        "Nr_15down_brake": 1.46,
+        "Nf_30up": 5.64,
+        "Nr_30up": 20.81,
+        "T_req_kgcm": 9.05,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 4.17
+      },
+      {
+        "theta": 43.0,
+        "m_tot_kg": 3.114,
+        "xcg": 13.63,
+        "zcg": 92.96,
+        "Nf_flat": 19.9,
+        "Nr_flat": 10.65,
+        "Nf_15down_brake": 27.97,
+        "Nr_15down_brake": 1.52,
+        "Nf_30up": 5.49,
+        "Nr_30up": 20.97,
+        "T_req_kgcm": 8.91,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 4.23
+      },
+      {
+        "theta": 44.0,
+        "m_tot_kg": 3.114,
+        "xcg": 13.16,
+        "zcg": 93.45,
+        "Nf_flat": 19.79,
+        "Nr_flat": 10.76,
+        "Nf_15down_brake": 27.92,
+        "Nr_15down_brake": 1.58,
+        "Nf_30up": 5.33,
+        "Nr_30up": 21.12,
+        "T_req_kgcm": 8.76,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 4.3
+      },
+      {
+        "theta": 45.0,
+        "m_tot_kg": 3.114,
+        "xcg": 12.68,
+        "zcg": 93.94,
+        "Nf_flat": 19.68,
+        "Nr_flat": 10.87,
+        "Nf_15down_brake": 27.86,
+        "Nr_15down_brake": 1.64,
+        "Nf_30up": 5.18,
+        "Nr_30up": 21.28,
+        "T_req_kgcm": 8.61,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 4.38
+      },
+      {
+        "theta": 46.0,
+        "m_tot_kg": 3.114,
+        "xcg": 12.19,
+        "zcg": 94.42,
+        "Nf_flat": 19.57,
+        "Nr_flat": 10.98,
+        "Nf_15down_brake": 27.79,
+        "Nr_15down_brake": 1.7,
+        "Nf_30up": 5.02,
+        "Nr_30up": 21.44,
+        "T_req_kgcm": 8.46,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 4.46
+      },
+      {
+        "theta": 47.0,
+        "m_tot_kg": 3.114,
+        "xcg": 11.7,
+        "zcg": 94.89,
+        "Nf_flat": 19.45,
+        "Nr_flat": 11.09,
+        "Nf_15down_brake": 27.73,
+        "Nr_15down_brake": 1.77,
+        "Nf_30up": 4.86,
+        "Nr_30up": 21.6,
+        "T_req_kgcm": 8.31,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 4.54
+      },
+      {
+        "theta": 48.0,
+        "m_tot_kg": 3.114,
+        "xcg": 11.19,
+        "zcg": 95.35,
+        "Nf_flat": 19.34,
+        "Nr_flat": 11.21,
+        "Nf_15down_brake": 27.66,
+        "Nr_15down_brake": 1.83,
+        "Nf_30up": 4.7,
+        "Nr_30up": 21.75,
+        "T_req_kgcm": 8.15,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 4.63
+      },
+      {
+        "theta": 49.0,
+        "m_tot_kg": 3.114,
+        "xcg": 10.68,
+        "zcg": 95.8,
+        "Nf_flat": 19.22,
+        "Nr_flat": 11.33,
+        "Nf_15down_brake": 27.59,
+        "Nr_15down_brake": 1.9,
+        "Nf_30up": 4.54,
+        "Nr_30up": 21.91,
+        "T_req_kgcm": 7.99,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 4.72
+      },
+      {
+        "theta": 50.0,
+        "m_tot_kg": 3.114,
+        "xcg": 10.16,
+        "zcg": 96.24,
+        "Nf_flat": 19.1,
+        "Nr_flat": 11.45,
+        "Nf_15down_brake": 27.52,
+        "Nr_15down_brake": 1.98,
+        "Nf_30up": 4.38,
+        "Nr_30up": 22.07,
+        "T_req_kgcm": 7.83,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 4.82
+      },
+      {
+        "theta": 51.0,
+        "m_tot_kg": 3.114,
+        "xcg": 9.64,
+        "zcg": 96.68,
+        "Nf_flat": 18.98,
+        "Nr_flat": 11.57,
+        "Nf_15down_brake": 27.44,
+        "Nr_15down_brake": 2.05,
+        "Nf_30up": 4.22,
+        "Nr_30up": 22.23,
+        "T_req_kgcm": 7.66,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 4.92
+      },
+      {
+        "theta": 52.0,
+        "m_tot_kg": 3.114,
+        "xcg": 9.1,
+        "zcg": 97.1,
+        "Nf_flat": 18.86,
+        "Nr_flat": 11.69,
+        "Nf_15down_brake": 27.36,
+        "Nr_15down_brake": 2.13,
+        "Nf_30up": 4.06,
+        "Nr_30up": 22.39,
+        "T_req_kgcm": 7.5,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 5.03
+      },
+      {
+        "theta": 53.0,
+        "m_tot_kg": 3.114,
+        "xcg": 8.56,
+        "zcg": 97.52,
+        "Nf_flat": 18.73,
+        "Nr_flat": 11.82,
+        "Nf_15down_brake": 27.28,
+        "Nr_15down_brake": 2.21,
+        "Nf_30up": 3.9,
+        "Nr_30up": 22.55,
+        "T_req_kgcm": 7.33,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 5.15
+      },
+      {
+        "theta": 54.0,
+        "m_tot_kg": 3.114,
+        "xcg": 8.01,
+        "zcg": 97.92,
+        "Nf_flat": 18.61,
+        "Nr_flat": 11.94,
+        "Nf_15down_brake": 27.2,
+        "Nr_15down_brake": 2.3,
+        "Nf_30up": 3.74,
+        "Nr_30up": 22.71,
+        "T_req_kgcm": 7.16,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 5.27
+      },
+      {
+        "theta": 55.0,
+        "m_tot_kg": 3.114,
+        "xcg": 7.46,
+        "zcg": 98.32,
+        "Nf_flat": 18.48,
+        "Nr_flat": 12.07,
+        "Nf_15down_brake": 27.11,
+        "Nr_15down_brake": 2.38,
+        "Nf_30up": 3.58,
+        "Nr_30up": 22.87,
+        "T_req_kgcm": 6.99,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 5.4
+      },
+      {
+        "theta": 56.0,
+        "m_tot_kg": 3.114,
+        "xcg": 6.89,
+        "zcg": 98.71,
+        "Nf_flat": 18.35,
+        "Nr_flat": 12.2,
+        "Nf_15down_brake": 27.02,
+        "Nr_15down_brake": 2.47,
+        "Nf_30up": 3.42,
+        "Nr_30up": 23.03,
+        "T_req_kgcm": 6.81,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 5.54
+      },
+      {
+        "theta": 57.0,
+        "m_tot_kg": 3.114,
+        "xcg": 6.32,
+        "zcg": 99.08,
+        "Nf_flat": 18.22,
+        "Nr_flat": 12.33,
+        "Nf_15down_brake": 26.93,
+        "Nr_15down_brake": 2.56,
+        "Nf_30up": 3.26,
+        "Nr_30up": 23.19,
+        "T_req_kgcm": 6.63,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 5.69
+      },
+      {
+        "theta": 58.0,
+        "m_tot_kg": 3.114,
+        "xcg": 5.75,
+        "zcg": 99.45,
+        "Nf_flat": 18.09,
+        "Nr_flat": 12.46,
+        "Nf_15down_brake": 26.84,
+        "Nr_15down_brake": 2.65,
+        "Nf_30up": 3.1,
+        "Nr_30up": 23.35,
+        "T_req_kgcm": 6.45,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 5.84
+      },
+      {
+        "theta": 59.0,
+        "m_tot_kg": 3.114,
+        "xcg": 5.17,
+        "zcg": 99.81,
+        "Nf_flat": 17.95,
+        "Nr_flat": 12.59,
+        "Nf_15down_brake": 26.74,
+        "Nr_15down_brake": 2.75,
+        "Nf_30up": 2.94,
+        "Nr_30up": 23.52,
+        "T_req_kgcm": 6.27,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 6.01
+      },
+      {
+        "theta": 60.0,
+        "m_tot_kg": 3.114,
+        "xcg": 4.58,
+        "zcg": 100.15,
+        "Nf_flat": 17.82,
+        "Nr_flat": 12.73,
+        "Nf_15down_brake": 26.65,
+        "Nr_15down_brake": 2.85,
+        "Nf_30up": 2.78,
+        "Nr_30up": 23.68,
+        "T_req_kgcm": 6.09,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 6.19
+      },
+      {
+        "theta": 61.0,
+        "m_tot_kg": 3.114,
+        "xcg": 3.99,
+        "zcg": 100.49,
+        "Nf_flat": 17.68,
+        "Nr_flat": 12.87,
+        "Nf_15down_brake": 26.55,
+        "Nr_15down_brake": 2.95,
+        "Nf_30up": 2.62,
+        "Nr_30up": 23.84,
+        "T_req_kgcm": 5.9,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 6.39
+      },
+      {
+        "theta": 62.0,
+        "m_tot_kg": 3.114,
+        "xcg": 3.39,
+        "zcg": 100.81,
+        "Nf_flat": 17.54,
+        "Nr_flat": 13.0,
+        "Nf_15down_brake": 26.44,
+        "Nr_15down_brake": 3.05,
+        "Nf_30up": 2.46,
+        "Nr_30up": 24.0,
+        "T_req_kgcm": 5.72,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 6.6
+      },
+      {
+        "theta": 63.0,
+        "m_tot_kg": 3.114,
+        "xcg": 2.78,
+        "zcg": 101.13,
+        "Nf_flat": 17.41,
+        "Nr_flat": 13.14,
+        "Nf_15down_brake": 26.34,
+        "Nr_15down_brake": 3.15,
+        "Nf_30up": 2.3,
+        "Nr_30up": 24.16,
+        "T_req_kgcm": 5.53,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 6.82
+      },
+      {
+        "theta": 64.0,
+        "m_tot_kg": 3.114,
+        "xcg": 2.17,
+        "zcg": 101.43,
+        "Nf_flat": 17.27,
+        "Nr_flat": 13.28,
+        "Nf_15down_brake": 26.23,
+        "Nr_15down_brake": 3.26,
+        "Nf_30up": 2.14,
+        "Nr_30up": 24.32,
+        "T_req_kgcm": 5.34,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 7.06
+      },
+      {
+        "theta": 65.0,
+        "m_tot_kg": 3.114,
+        "xcg": 1.55,
+        "zcg": 101.73,
+        "Nf_flat": 17.12,
+        "Nr_flat": 13.42,
+        "Nf_15down_brake": 26.12,
+        "Nr_15down_brake": 3.37,
+        "Nf_30up": 1.98,
+        "Nr_30up": 24.48,
+        "T_req_kgcm": 5.15,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 7.33
+      },
+      {
+        "theta": 66.0,
+        "m_tot_kg": 3.114,
+        "xcg": 0.93,
+        "zcg": 102.01,
+        "Nf_flat": 16.98,
+        "Nr_flat": 13.57,
+        "Nf_15down_brake": 26.01,
+        "Nr_15down_brake": 3.48,
+        "Nf_30up": 1.82,
+        "Nr_30up": 24.64,
+        "T_req_kgcm": 4.95,
+        "T_avail_kgcm": 37.71,
+        "torque_SF": 7.61
+      }
+    ]
+  },
+  "launcher_ballistics": {
+    "v0_ms": 14.5,
+    "D_shot_mm": 1854.0,
+    "Z_muzzle_mm": 470.0,
+    "Z_hub_mm": 929.07,
+    "min_pitch_turntable_clr_mm": 31.78,
+    "targets": [
+      {
+        "target": "底部靶位 (Bottom)",
+        "z_mm": 579.1,
+        "y_mm": 0.0,
+        "geom_pitch_deg": 3.37,
+        "req_pitch_14p5_deg": 6.33,
+        "req_pitch_12p0_deg": 7.71,
+        "gravity_drop_deg": 2.96,
+        "yaw_deg": 0.0,
+        "tof_ms": 146.0,
+        "v_impact_ms": 11.29,
+        "traj": [
+          [
+            0.0,
+            470.0
+          ],
+          [
+            21.6,
+            472.4
+          ],
+          [
+            43.1,
+            474.7
+          ],
+          [
+            64.5,
+            477.1
+          ],
+          [
+            85.9,
+            479.3
+          ],
+          [
+            107.3,
+            481.6
+          ],
+          [
+            128.5,
+            483.8
+          ],
+          [
+            149.8,
+            486.1
+          ],
+          [
+            170.9,
+            488.2
+          ],
+          [
+            192.0,
+            490.4
+          ],
+          [
+            213.0,
+            492.5
+          ],
+          [
+            234.0,
+            494.6
+          ],
+          [
+            254.9,
+            496.7
+          ],
+          [
+            275.8,
+            498.7
+          ],
+          [
+            296.6,
+            500.7
+          ],
+          [
+            317.4,
+            502.7
+          ],
+          [
+            338.1,
+            504.7
+          ],
+          [
+            358.7,
+            506.6
+          ],
+          [
+            379.3,
+            508.5
+          ],
+          [
+            399.8,
+            510.4
+          ],
+          [
+            420.3,
+            512.2
+          ],
+          [
+            440.7,
+            514.0
+          ],
+          [
+            461.0,
+            515.8
+          ],
+          [
+            481.3,
+            517.6
+          ],
+          [
+            501.6,
+            519.3
+          ],
+          [
+            521.8,
+            521.1
+          ],
+          [
+            541.9,
+            522.8
+          ],
+          [
+            562.0,
+            524.4
+          ],
+          [
+            582.0,
+            526.0
+          ],
+          [
+            602.0,
+            527.7
+          ],
+          [
+            622.0,
+            529.2
+          ],
+          [
+            641.8,
+            530.8
+          ],
+          [
+            661.7,
+            532.3
+          ],
+          [
+            681.4,
+            533.8
+          ],
+          [
+            701.2,
+            535.3
+          ],
+          [
+            720.8,
+            536.8
+          ],
+          [
+            740.5,
+            538.2
+          ],
+          [
+            760.0,
+            539.6
+          ],
+          [
+            779.5,
+            541.0
+          ],
+          [
+            799.0,
+            542.3
+          ],
+          [
+            1856.3,
+            579.1
+          ]
+        ]
+      },
+      {
+        "target": "中下靶位 (-54°)",
+        "z_mm": 645.9,
+        "y_mm": -205.7,
+        "geom_pitch_deg": 5.42,
+        "req_pitch_14p5_deg": 8.39,
+        "req_pitch_12p0_deg": 9.78,
+        "gravity_drop_deg": 2.97,
+        "yaw_deg": -6.33,
+        "tof_ms": 147.0,
+        "v_impact_ms": 11.23,
+        "traj": [
+          [
+            0.0,
+            470.0
+          ],
+          [
+            21.5,
+            473.2
+          ],
+          [
+            42.9,
+            476.3
+          ],
+          [
+            64.2,
+            479.4
+          ],
+          [
+            85.5,
+            482.4
+          ],
+          [
+            106.8,
+            485.4
+          ],
+          [
+            127.9,
+            488.4
+          ],
+          [
+            149.1,
+            491.4
+          ],
+          [
+            170.1,
+            494.4
+          ],
+          [
+            191.1,
+            497.3
+          ],
+          [
+            212.1,
+            500.1
+          ],
+          [
+            232.9,
+            503.0
+          ],
+          [
+            253.8,
+            505.8
+          ],
+          [
+            274.5,
+            508.6
+          ],
+          [
+            295.2,
+            511.3
+          ],
+          [
+            315.9,
+            514.1
+          ],
+          [
+            336.5,
+            516.8
+          ],
+          [
+            357.0,
+            519.4
+          ],
+          [
+            377.5,
+            522.1
+          ],
+          [
+            397.9,
+            524.7
+          ],
+          [
+            418.3,
+            527.3
+          ],
+          [
+            438.6,
+            529.8
+          ],
+          [
+            458.9,
+            532.3
+          ],
+          [
+            479.1,
+            534.8
+          ],
+          [
+            499.3,
+            537.3
+          ],
+          [
+            519.4,
+            539.7
+          ],
+          [
+            539.4,
+            542.2
+          ],
+          [
+            559.4,
+            544.5
+          ],
+          [
+            579.4,
+            546.9
+          ],
+          [
+            599.3,
+            549.2
+          ],
+          [
+            619.1,
+            551.5
+          ],
+          [
+            638.9,
+            553.8
+          ],
+          [
+            658.6,
+            556.0
+          ],
+          [
+            678.3,
+            558.2
+          ],
+          [
+            697.9,
+            560.4
+          ],
+          [
+            717.5,
+            562.6
+          ],
+          [
+            737.0,
+            564.7
+          ],
+          [
+            756.5,
+            566.8
+          ],
+          [
+            776.0,
+            568.9
+          ],
+          [
+            795.3,
+            570.9
+          ],
+          [
+            1859.2,
+            645.9
+          ]
+        ]
+      },
+      {
+        "target": "机关中心 (Hub)",
+        "z_mm": 929.1,
+        "y_mm": 0.0,
+        "geom_pitch_deg": 13.91,
+        "req_pitch_14p5_deg": 16.89,
+        "req_pitch_12p0_deg": 18.33,
+        "gravity_drop_deg": 2.99,
+        "yaw_deg": 0.0,
+        "tof_ms": 152.5,
+        "v_impact_ms": 10.96,
+        "traj": [
+          [
+            0.0,
+            470.0
+          ],
+          [
+            20.8,
+            476.3
+          ],
+          [
+            41.5,
+            482.5
+          ],
+          [
+            62.1,
+            488.8
+          ],
+          [
+            82.7,
+            494.9
+          ],
+          [
+            103.3,
+            501.1
+          ],
+          [
+            123.8,
+            507.2
+          ],
+          [
+            144.2,
+            513.2
+          ],
+          [
+            164.5,
+            519.2
+          ],
+          [
+            184.8,
+            525.2
+          ],
+          [
+            205.1,
+            531.2
+          ],
+          [
+            225.3,
+            537.1
+          ],
+          [
+            245.4,
+            542.9
+          ],
+          [
+            265.5,
+            548.8
+          ],
+          [
+            285.6,
+            554.5
+          ],
+          [
+            305.5,
+            560.3
+          ],
+          [
+            325.5,
+            566.0
+          ],
+          [
+            345.3,
+            571.7
+          ],
+          [
+            365.1,
+            577.3
+          ],
+          [
+            384.9,
+            582.9
+          ],
+          [
+            404.6,
+            588.5
+          ],
+          [
+            424.3,
+            594.0
+          ],
+          [
+            443.9,
+            599.5
+          ],
+          [
+            463.4,
+            604.9
+          ],
+          [
+            482.9,
+            610.4
+          ],
+          [
+            502.3,
+            615.7
+          ],
+          [
+            521.7,
+            621.1
+          ],
+          [
+            541.1,
+            626.4
+          ],
+          [
+            560.4,
+            631.7
+          ],
+          [
+            579.6,
+            636.9
+          ],
+          [
+            598.8,
+            642.1
+          ],
+          [
+            618.0,
+            647.3
+          ],
+          [
+            637.0,
+            652.4
+          ],
+          [
+            656.1,
+            657.5
+          ],
+          [
+            675.1,
+            662.5
+          ],
+          [
+            694.0,
+            667.6
+          ],
+          [
+            712.9,
+            672.5
+          ],
+          [
+            731.8,
+            677.5
+          ],
+          [
+            750.6,
+            682.4
+          ],
+          [
+            769.3,
+            687.3
+          ],
+          [
+            1858.7,
+            929.1
+          ]
+        ]
+      },
+      {
+        "target": "中上靶位 (+18°)",
+        "z_mm": 1037.2,
+        "y_mm": 332.9,
+        "geom_pitch_deg": 17.01,
+        "req_pitch_14p5_deg": 20.02,
+        "req_pitch_12p0_deg": 21.48,
+        "gravity_drop_deg": 3.01,
+        "yaw_deg": 10.18,
+        "tof_ms": 155.5,
+        "v_impact_ms": 10.84,
+        "traj": [
+          [
+            0.0,
+            470.0
+          ],
+          [
+            20.4,
+            477.4
+          ],
+          [
+            40.7,
+            484.8
+          ],
+          [
+            61.0,
+            492.1
+          ],
+          [
+            81.2,
+            499.4
+          ],
+          [
+            101.4,
+            506.7
+          ],
+          [
+            121.5,
+            513.9
+          ],
+          [
+            141.6,
+            521.0
+          ],
+          [
+            161.6,
+            528.1
+          ],
+          [
+            181.5,
+            535.2
+          ],
+          [
+            201.4,
+            542.3
+          ],
+          [
+            221.2,
+            549.2
+          ],
+          [
+            241.0,
+            556.2
+          ],
+          [
+            260.7,
+            563.1
+          ],
+          [
+            280.4,
+            570.0
+          ],
+          [
+            300.0,
+            576.8
+          ],
+          [
+            319.6,
+            583.6
+          ],
+          [
+            339.1,
+            590.4
+          ],
+          [
+            358.5,
+            597.1
+          ],
+          [
+            378.0,
+            603.7
+          ],
+          [
+            397.3,
+            610.4
+          ],
+          [
+            416.6,
+            616.9
+          ],
+          [
+            435.9,
+            623.5
+          ],
+          [
+            455.0,
+            630.0
+          ],
+          [
+            474.2,
+            636.5
+          ],
+          [
+            493.3,
+            642.9
+          ],
+          [
+            512.3,
+            649.3
+          ],
+          [
+            531.3,
+            655.7
+          ],
+          [
+            550.3,
+            662.0
+          ],
+          [
+            569.2,
+            668.2
+          ],
+          [
+            588.0,
+            674.5
+          ],
+          [
+            606.8,
+            680.7
+          ],
+          [
+            625.6,
+            686.8
+          ],
+          [
+            644.3,
+            693.0
+          ],
+          [
+            662.9,
+            699.0
+          ],
+          [
+            681.5,
+            705.1
+          ],
+          [
+            700.1,
+            711.1
+          ],
+          [
+            718.6,
+            717.1
+          ],
+          [
+            737.0,
+            723.0
+          ],
+          [
+            755.5,
+            728.9
+          ],
+          [
+            1857.3,
+            1037.2
+          ]
+        ]
+      },
+      {
+        "target": "顶部靶位 (Top)",
+        "z_mm": 1279.1,
+        "y_mm": 0.0,
+        "geom_pitch_deg": 23.58,
+        "req_pitch_14p5_deg": 26.62,
+        "req_pitch_12p0_deg": 28.11,
+        "gravity_drop_deg": 3.04,
+        "yaw_deg": 0.0,
+        "tof_ms": 164.5,
+        "v_impact_ms": 10.55,
+        "traj": [
+          [
+            0.0,
+            470.0
+          ],
+          [
+            19.4,
+            479.7
+          ],
+          [
+            38.8,
+            489.4
+          ],
+          [
+            58.1,
+            499.0
+          ],
+          [
+            77.3,
+            508.6
+          ],
+          [
+            96.5,
+            518.1
+          ],
+          [
+            115.6,
+            527.5
+          ],
+          [
+            134.7,
+            537.0
+          ],
+          [
+            153.7,
+            546.3
+          ],
+          [
+            172.7,
+            555.6
+          ],
+          [
+            191.6,
+            564.9
+          ],
+          [
+            210.5,
+            574.1
+          ],
+          [
+            229.3,
+            583.3
+          ],
+          [
+            248.1,
+            592.5
+          ],
+          [
+            266.8,
+            601.5
+          ],
+          [
+            285.5,
+            610.6
+          ],
+          [
+            304.1,
+            619.6
+          ],
+          [
+            322.6,
+            628.5
+          ],
+          [
+            341.2,
+            637.4
+          ],
+          [
+            359.6,
+            646.3
+          ],
+          [
+            378.0,
+            655.1
+          ],
+          [
+            396.4,
+            663.8
+          ],
+          [
+            414.7,
+            672.5
+          ],
+          [
+            433.0,
+            681.2
+          ],
+          [
+            451.2,
+            689.8
+          ],
+          [
+            469.4,
+            698.4
+          ],
+          [
+            487.5,
+            707.0
+          ],
+          [
+            505.6,
+            715.4
+          ],
+          [
+            523.6,
+            723.9
+          ],
+          [
+            541.6,
+            732.3
+          ],
+          [
+            559.5,
+            740.7
+          ],
+          [
+            577.4,
+            749.0
+          ],
+          [
+            595.3,
+            757.2
+          ],
+          [
+            613.0,
+            765.5
+          ],
+          [
+            630.8,
+            773.7
+          ],
+          [
+            648.5,
+            781.8
+          ],
+          [
+            666.2,
+            789.9
+          ],
+          [
+            683.8,
+            797.9
+          ],
+          [
+            701.3,
+            806.0
+          ],
+          [
+            718.9,
+            813.9
+          ],
+          [
+            1858.0,
+            1279.1
+          ]
+        ]
+      }
+    ]
+  },
+  "wood_nesting": [
+    [
+      {
+        "id": "W01",
+        "mod": "M2",
+        "name": "发射架主底板",
+        "base_name": "发射架主底板",
+        "w": 208.0,
+        "h": 208.0,
+        "x": 3.0,
+        "y": 3.0,
+        "pw": 208.0,
+        "ph": 208.0,
+        "rot": false
+      },
+      {
+        "id": "W02",
+        "mod": "M1",
+        "name": "底盘上承板",
+        "base_name": "底盘上承板",
+        "w": 200.0,
+        "h": 170.0,
+        "x": 214.0,
+        "y": 3.0,
+        "pw": 170.0,
+        "ph": 200.0,
+        "rot": true
+      },
+      {
+        "id": "W03",
+        "mod": "M1",
+        "name": "底盘下底板",
+        "base_name": "底盘下底板",
+        "w": 198.0,
+        "h": 168.0,
+        "x": 3.0,
+        "y": 214.0,
+        "pw": 198.0,
+        "ph": 168.0,
+        "rot": false
+      },
+      {
+        "id": "W04",
+        "mod": "M2",
+        "name": "上发射基板",
+        "base_name": "上发射基板",
+        "w": 148.0,
+        "h": 136.0,
+        "x": 214.0,
+        "y": 206.0,
+        "pw": 136.0,
+        "ph": 148.0,
+        "rot": true
+      },
+      {
+        "id": "W11",
+        "mod": "M1",
+        "name": "前防撞端板",
+        "base_name": "前防撞端板",
+        "w": 160.0,
+        "h": 44.0,
+        "x": 353.0,
+        "y": 206.0,
+        "pw": 44.0,
+        "ph": 160.0,
+        "rot": true
+      },
+      {
+        "id": "W15",
+        "mod": "M1",
+        "name": "平行臂端架侧板_1",
+        "base_name": "平行臂端架侧板",
+        "w": 62.0,
+        "h": 30.0,
+        "x": 204.0,
+        "y": 357.0,
+        "pw": 62.0,
+        "ph": 30.0,
+        "rot": false
+      },
+      {
+        "id": "W15",
+        "mod": "M1",
+        "name": "平行臂端架侧板_2",
+        "base_name": "平行臂端架侧板",
+        "w": 62.0,
+        "h": 30.0,
+        "x": 269.0,
+        "y": 357.0,
+        "pw": 62.0,
+        "ph": 30.0,
+        "rot": false
+      }
+    ],
+    [
+      {
+        "id": "W05",
+        "mod": "M2",
+        "name": "下发射基板",
+        "base_name": "下发射基板",
+        "w": 148.0,
+        "h": 136.0,
+        "x": 3.0,
+        "y": 3.0,
+        "pw": 148.0,
+        "ph": 136.0,
+        "rot": false
+      },
+      {
+        "id": "W06",
+        "mod": "M2",
+        "name": "偏航回转转盘",
+        "base_name": "偏航回转转盘",
+        "w": 172.0,
+        "h": 100.0,
+        "x": 154.0,
+        "y": 3.0,
+        "pw": 100.0,
+        "ph": 172.0,
+        "rot": true
+      },
+      {
+        "id": "W07",
+        "mod": "M1",
+        "name": "双工位主横梁立板",
+        "base_name": "双工位主横梁立板",
+        "w": 252.0,
+        "h": 40.0,
+        "x": 3.0,
+        "y": 142.0,
+        "pw": 40.0,
+        "ph": 252.0,
+        "rot": true
+      },
+      {
+        "id": "W08",
+        "mod": "M1",
+        "name": "底盘侧围板_1",
+        "base_name": "底盘侧围板",
+        "w": 194.0,
+        "h": 44.0,
+        "x": 46.0,
+        "y": 142.0,
+        "pw": 44.0,
+        "ph": 194.0,
+        "rot": true
+      },
+      {
+        "id": "W08",
+        "mod": "M1",
+        "name": "底盘侧围板_2",
+        "base_name": "底盘侧围板",
+        "w": 194.0,
+        "h": 44.0,
+        "x": 93.0,
+        "y": 142.0,
+        "pw": 44.0,
+        "ph": 194.0,
+        "rot": true
+      },
+      {
+        "id": "W09",
+        "mod": "M2",
+        "name": "俯仰云台侧臂_1",
+        "base_name": "俯仰云台侧臂",
+        "w": 108.0,
+        "h": 72.0,
+        "x": 140.0,
+        "y": 178.0,
+        "pw": 108.0,
+        "ph": 72.0,
+        "rot": false
+      },
+      {
+        "id": "W09",
+        "mod": "M2",
+        "name": "俯仰云台侧臂_2",
+        "base_name": "俯仰云台侧臂",
+        "w": 108.0,
+        "h": 72.0,
+        "x": 251.0,
+        "y": 178.0,
+        "pw": 72.0,
+        "ph": 108.0,
+        "rot": true
+      },
+      {
+        "id": "W12",
+        "mod": "M1",
+        "name": "后电源接口端板",
+        "base_name": "后电源接口端板",
+        "w": 160.0,
+        "h": 44.0,
+        "x": 257.0,
+        "y": 3.0,
+        "pw": 44.0,
+        "ph": 160.0,
+        "rot": true
+      },
+      {
+        "id": "W10",
+        "mod": "M1",
+        "name": "塔架后加强横板",
+        "base_name": "塔架后加强横板",
+        "w": 96.0,
+        "h": 60.0,
+        "x": 140.0,
+        "y": 253.0,
+        "pw": 60.0,
+        "ph": 96.0,
+        "rot": true
+      },
+      {
+        "id": "W13",
+        "mod": "M1",
+        "name": "龙门塔架侧板_1",
+        "base_name": "龙门塔架侧板",
+        "w": 108.0,
+        "h": 52.0,
+        "x": 304.0,
+        "y": 3.0,
+        "pw": 52.0,
+        "ph": 108.0,
+        "rot": true
+      },
+      {
+        "id": "W13",
+        "mod": "M1",
+        "name": "龙门塔架侧板_2",
+        "base_name": "龙门塔架侧板",
+        "w": 108.0,
+        "h": 52.0,
+        "x": 203.0,
+        "y": 289.0,
+        "pw": 108.0,
+        "ph": 52.0,
+        "rot": false
+      },
+      {
+        "id": "W14",
+        "mod": "M1",
+        "name": "平行四连杆主臂_1",
+        "base_name": "平行四连杆主臂",
+        "w": 262.0,
+        "h": 18.0,
+        "x": 326.0,
+        "y": 114.0,
+        "pw": 18.0,
+        "ph": 262.0,
+        "rot": true
+      },
+      {
+        "id": "W14",
+        "mod": "M1",
+        "name": "平行四连杆主臂_2",
+        "base_name": "平行四连杆主臂",
+        "w": 262.0,
+        "h": 18.0,
+        "x": 46.0,
+        "y": 352.0,
+        "pw": 262.0,
+        "ph": 18.0,
+        "rot": false
+      },
+      {
+        "id": "W14",
+        "mod": "M1",
+        "name": "平行四连杆主臂_3",
+        "base_name": "平行四连杆主臂",
+        "w": 262.0,
+        "h": 18.0,
+        "x": 46.0,
+        "y": 373.0,
+        "pw": 262.0,
+        "ph": 18.0,
+        "rot": false
+      },
+      {
+        "id": "W14",
+        "mod": "M1",
+        "name": "平行四连杆主臂_4",
+        "base_name": "平行四连杆主臂",
+        "w": 262.0,
+        "h": 18.0,
+        "x": 347.0,
+        "y": 114.0,
+        "pw": 18.0,
+        "ph": 262.0,
+        "rot": true
+      },
+      {
+        "id": "W16",
+        "mod": "M1",
+        "name": "双工位横梁顶盖板",
+        "base_name": "双工位横梁顶盖板",
+        "w": 250.0,
+        "h": 14.0,
+        "x": 368.0,
+        "y": 3.0,
+        "pw": 14.0,
+        "ph": 250.0,
+        "rot": true
+      }
+    ]
+  ]
+}

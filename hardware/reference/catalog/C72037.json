@@ -1,0 +1,70 @@
+{
+  "id": "C72037",
+  "source": "https://www.lcsc.com/product-detail/C72037.html",
+  "accessed": "2026-12-27T03:47:07.412981+00:00",
+  "sha256_raw": "a27553d24b04e2fb34d76abaa0862c9a6d8448e563e708eafd030f5492b932fe",
+  "mpn": "17-21SURC/S530-A3/TR8",
+  "brand": "EVERLIGHT",
+  "description": "Orange Red 632nm LED Indication - Discrete 2V 0805",
+  "specs": {
+    "Package": "0805",
+    "Installation method": "-",
+    "Color Temperature": "-",
+    "Peak Wavelength": "632nm",
+    "Lens Color": "Water Clear",
+    "Luminous Intensity": "41mcd~61mcd",
+    "Viewing Angle": "140°",
+    "Forward Current": "20mA",
+    "Illumination Color": "Orange Red",
+    "Lamp Holder Type": "-",
+    "Voltage - Forward(Vf)": "2V",
+    "Operating Temperature": "-40℃~+85℃",
+    "Wavelength": "624nm",
+    "Diode Configuration": "-"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": "0.00",
+    "availability": "http://schema.org/OutOfStock",
+    "inventoryLevel": 0
+  },
+  "docs": null,
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C72037/components?version=6.4.19.5",
+    "sha256_raw": "47780576bd2147dea70adade1acaf2d9638c5f0d48772aae5ebb024598c3bb6c",
+    "accessed": "2026-12-27T03:47:07.810523+00:00",
+    "title": "17-21SURC/S530-A3/TR8",
+    "package": "LED0805-R-RD",
+    "pins": [
+      [
+        "1",
+        "A"
+      ],
+      [
+        "2",
+        "C"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "395.8",
+        "y": "299.995",
+        "w": "3.937",
+        "h": "5.51",
+        "shape": "RECT",
+        "rotation": "180"
+      },
+      {
+        "num": "1",
+        "x": "404.07",
+        "y": "299.995",
+        "w": "3.937",
+        "h": "5.51",
+        "shape": "RECT",
+        "rotation": "180"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

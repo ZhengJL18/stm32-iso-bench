@@ -1,0 +1,90 @@
+{
+  "id": "C98732",
+  "source": "https://www.lcsc.com/product-detail/C98732.html",
+  "accessed": "2026-12-26T18:32:13.649414+00:00",
+  "sha256_raw": "e4b1a8f2c24da7e7d8764ba626749357cbf4a45a2c188349d1fa536d1461f4af",
+  "mpn": "XT60PW-M",
+  "brand": "Changzhou Amass Elec",
+  "description": "PCB Connector  XT60PW-M  2-Pin Right Angle Male Plug for LiPo Battery",
+  "specs": {
+    "Package": "-",
+    "colour": "Yellow",
+    "Connector type": "Horizontal plug",
+    "interface form": "Male"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.4483,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 80934
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/e258adf1ce44622bb05a5787d35fc0fa.pdf?productCode=C98732"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C98732/components?version=6.4.19.5",
+    "sha256_raw": "4067b209d27f83ff951682b30240a126ea73d9c1823a4b63b4c2f9a01560cb1b",
+    "accessed": "2026-12-26T18:32:14.481525+00:00",
+    "title": "XT60PW-M",
+    "package": "CONN-TH_XT60PW-M",
+    "pins": [
+      [
+        "1",
+        "-"
+      ],
+      [
+        "2",
+        "+"
+      ],
+      [
+        "3",
+        "3"
+      ],
+      [
+        "4",
+        "4"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "4",
+        "x": "4008.265",
+        "y": "3018.31",
+        "w": "5.5118",
+        "h": "9.4488",
+        "shape": "OVAL",
+        "rotation": "90"
+      },
+      {
+        "num": "3",
+        "x": "4008.265",
+        "y": "2965.16",
+        "w": "5.5118",
+        "h": "9.4488",
+        "shape": "OVAL",
+        "rotation": "90"
+      },
+      {
+        "num": "1",
+        "x": "4031.887",
+        "y": "3005.908",
+        "w": "14.9606",
+        "h": "14.9606",
+        "shape": "ELLIPSE",
+        "rotation": "90"
+      },
+      {
+        "num": "2",
+        "x": "4031.887",
+        "y": "2977.562",
+        "w": "14.9606",
+        "h": "14.9606",
+        "shape": "ELLIPSE",
+        "rotation": "90"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "C7835",
+  "source": "https://www.lcsc.com/product-detail/C7835.html",
+  "accessed": "2026-12-27T08:37:57.559680+00:00",
+  "sha256_raw": "6acb2768f78a41be07a103602e86f9810a306db43b5ef800d88ee58fbd0d7e2b",
+  "mpn": "SN74LVC1G14DBVR",
+  "brand": "TI",
+  "description": "Schmitt trigger 1.65V~5.5V 6.5ns@2.5V,50pF 10uA 1 SOT-23-5 Gates and Inverters RoHS",
+  "specs": {
+    "Package": "SOT-23-5",
+    "output type": "Push-pull",
+    "Logic Family": "74LVC",
+    "Input Type": "Schmitt trigger",
+    "Voltage - Supply": "1.65V~5.5V",
+    "Output Logic Level - Low": "550mV",
+    "Propagation Delay": "6.5ns@2.5V,50pF",
+    "Features": "Power shutdown protection;Noise suppression function",
+    "Operating Temperature": "-40℃~+85℃",
+    "Input Logic Level - High": "1.16V~3.33V",
+    "Input Logic Level - Low": "390mV~1.87V",
+    "Output Logic Level - High": "2.3V",
+    "Quiescent Current(Iq)": "10uA",
+    "Number of Channels": "1",
+    "Current - Output High(IOH)": "32mA",
+    "Current - Output Low(IOL)": "32mA"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0302,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 7080
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/0e43b480841b4c9eb7e0535f50137db3.pdf?productCode=C7835"
+  }
+}

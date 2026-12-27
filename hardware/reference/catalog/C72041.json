@@ -1,0 +1,36 @@
+{
+  "id": "C72041",
+  "source": "https://www.lcsc.com/product-detail/C72041.html",
+  "accessed": "2026-12-27T03:48:34.236144+00:00",
+  "sha256_raw": "f265c953eb6e0814542b76a433548a4a72f9580b316559971ba2decd8e85ff8d",
+  "mpn": "19-217/BHC-ZL1M2RY/3T",
+  "brand": "EVERLIGHT",
+  "description": "Blue 468nm LED Indication - Discrete 0603",
+  "specs": {
+    "Package": "0603",
+    "Installation method": "-",
+    "Color Temperature": "-",
+    "Peak Wavelength": "468nm",
+    "Lens Color": "Water Clear",
+    "Luminous Intensity": "24.5mcd~28.5mcd",
+    "Viewing Angle": "120°",
+    "Forward Current": "5mA",
+    "Illumination Color": "Blue",
+    "Lamp Holder Type": "-",
+    "Voltage - Forward(Vf)": "2.8V",
+    "Operating Temperature": "-40℃~+85℃",
+    "Diode Configuration": "Discrete Diode",
+    "Wavelength": "465nm~475nm"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": "0.00",
+    "availability": "http://schema.org/OutOfStock",
+    "inventoryLevel": 0
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://en.everlight.com/wp-content/plugins/ItemRelationship/product_files/pdf/19-217-BHC-ZL1M2RY-3T.pdf"
+  }
+}

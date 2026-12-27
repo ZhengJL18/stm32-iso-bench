@@ -1,0 +1,33 @@
+{
+  "id": "C97811",
+  "source": "https://www.lcsc.com/product-detail/C97811.html",
+  "accessed": "2026-12-27T03:48:32.349857+00:00",
+  "sha256_raw": "9ae14828ffb86ce475184c1cde5cc5e468b86652bc887bc75afb33b86598fcca",
+  "mpn": "CS1V101M-CRE77",
+  "brand": "ST(Semtech)",
+  "description": "100uF ±20% 35V Aluminum Electrolytic Capacitors 1000hrs@105℃",
+  "specs": {
+    "Package": "SMD,D6.3xL7.7mm",
+    "Tolerance": "±20%",
+    "Voltage Rating": "35V",
+    "Capacitance": "100uF",
+    "Lifetime": "1000hrs@105℃",
+    "Ripple Current": "-",
+    "Polarity type": "Polarized",
+    "Operating Temperature": "-40℃~+105℃",
+    "Equivalent Series Resistance(ESR)": "-",
+    "Height - Seated (Max)": "7.7mm",
+    "Diameter": "6.3mm"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0257,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 15380
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/ad96d26fe38fb98c0507084e829c58bc.pdf?productCode=C97811"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "C37704",
+  "source": "https://www.lcsc.com/product-detail/C37704.html",
+  "accessed": "2026-12-27T03:35:52.981725+00:00",
+  "sha256_raw": "08f83e58a1759ac57667d2b42a3c0f34094ee2df6fdb04bb68047017115fe515",
+  "mpn": "BAT54C,215",
+  "brand": "Nexperia",
+  "description": "Diode Array 1 Pair Common Cathode 30V 200mA Surface Mount SOT-23",
+  "specs": {
+    "Package": "SOT-23",
+    "Non-Repetitive Peak Forward Surge Current": "600mA",
+    "Diode Configuration": "1 Pair Common Cathode",
+    "Current - Rectified": "200mA",
+    "Voltage - DC Reverse(Vr)": "30V",
+    "Reverse Leakage Current (Ir)": "2uA@25V",
+    "Voltage - Forward(Vf@If)": "800mV@100mA"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0062,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 636950
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/753e903e66757b8dda706efd5e61ce1e.pdf?productCode=C37704"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C37704/components?version=6.4.19.5",
+    "sha256_raw": "289e3a5569b213862ee37fef13131aa4b824c4888da6237b862ad52e1b0d38b2",
+    "accessed": "2026-12-27T03:35:53.405996+00:00",
+    "title": "BAT54C,215",
+    "package": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+    "pins": [
+      [
+        "1",
+        "A"
+      ],
+      [
+        "2",
+        "A"
+      ],
+      [
+        "3",
+        "K"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "4004.863",
+        "y": "3003.74",
+        "w": "4.2126",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "4004.863",
+        "y": "2996.26",
+        "w": "4.2126",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "3",
+        "x": "3995.138",
+        "y": "3000",
+        "w": "4.2126",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

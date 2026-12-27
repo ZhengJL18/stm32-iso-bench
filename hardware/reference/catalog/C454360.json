@@ -1,0 +1,31 @@
+{
+  "id": "C454360",
+  "source": "https://www.lcsc.com/product-detail/C454360.html",
+  "accessed": "2026-12-27T14:45:40+00:00",
+  "mpn": "EEHZK1V101XP",
+  "brand": "PANASONIC",
+  "description": "EEHZK1V101XP 100uF 35V Hybrid Polymer Electrolytic SMD D6.3xL7.7mm (live-verified JLCEDA Pro 4.1.117 uuid=a3aacbfb944f443f91cc3c7d3323ef24)",
+  "specs": {
+    "Package": "SMD,D6.3xL7.7mm",
+    "Capacitance": "100uF",
+    "Voltage Rating": "35V",
+    "Tolerance": "±20%"
+  },
+  "retail": {
+    "availability": "http://schema.org/InStock"
+  },
+  "symbol": {
+    "title": "EEHZK1V101XP",
+    "package": "SMD,D6.3xL7.7mm",
+    "pins": [
+      [
+        "1",
+        "+"
+      ],
+      [
+        "2",
+        "-"
+      ]
+    ]
+  }
+}

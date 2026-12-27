@@ -1,0 +1,41 @@
+{
+  "id": "C144394",
+  "source": "https://www.lcsc.com/product-detail/C144394.html",
+  "accessed": "2026-12-27T03:47:49.021720+00:00",
+  "sha256_raw": "e335f18ad9597ae125ed9a66e3b5956ad3ddb96716ed7de784169c2bbbf70438",
+  "mpn": "B3B-XH-A(LF)(SN)",
+  "brand": "JST",
+  "description": "Connector Header 3 position 2.5mm Pitch 3A Through Hole -25℃~+85℃",
+  "specs": {
+    "Package": "Through Hole,P=2.5mm",
+    "Connector Type": "Through Hole",
+    "Reference Series": "XH",
+    "Voltage Rating (Max)": "250V",
+    "Contact Material": "Brass",
+    "Number of PINs Per Row": "3",
+    "Number of Rows": "1",
+    "Pitch": "2.5mm",
+    "Flame Retardant Rating": "UL94V-0",
+    "Current Rating": "3A",
+    "Supplementary Features": "Kinked Pin",
+    "Operating Temperature": "-25℃~+85℃",
+    "Contact Plating": "Tin",
+    "Number of PINs": "3P",
+    "Plastic Material": "PA66",
+    "Color": "White",
+    "X-Length of Bottom Edge on Board (Spacing Line)": "9.9mm",
+    "Row Spacing": "-",
+    "Pin Structure": "1x3P"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0266,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 262440
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/51bbcb0476af7caf7f697437212da775.pdf?productCode=C144394"
+  }
+}

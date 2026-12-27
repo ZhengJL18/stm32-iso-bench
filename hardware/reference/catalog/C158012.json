@@ -1,0 +1,41 @@
+{
+  "id": "C158012",
+  "source": "https://www.lcsc.com/product-detail/C158012.html",
+  "accessed": "2026-12-27T03:47:50.930226+00:00",
+  "sha256_raw": "5e728a5b394519315124357357b15336919fa9090fc47b273d3a04b0e6154370",
+  "mpn": "B2B-XH-A(LF)(SN)",
+  "brand": "JST",
+  "description": "Connector Header 2 position 2.5mm Pitch 3A Through Hole -25℃~+85℃",
+  "specs": {
+    "Package": "Through Hole,P=2.5mm",
+    "Connector Type": "Through Hole",
+    "Reference Series": "XH",
+    "Voltage Rating (Max)": "250V",
+    "Contact Material": "Brass",
+    "Number of PINs Per Row": "2",
+    "Number of Rows": "1",
+    "Pitch": "2.5mm",
+    "Flame Retardant Rating": "UL94V-0",
+    "Current Rating": "3A",
+    "Supplementary Features": "Kinked Pin",
+    "Operating Temperature": "-25℃~+85℃",
+    "Contact Plating": "Tin",
+    "Number of PINs": "2P",
+    "Plastic Material": "PA66",
+    "Color": "White",
+    "X-Length of Bottom Edge on Board (Spacing Line)": "7.4mm",
+    "Row Spacing": "-",
+    "Pin Structure": "1x2P"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.02,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 227660
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/51bbcb0476af7caf7f697437212da775.pdf?productCode=C158012"
+  }
+}

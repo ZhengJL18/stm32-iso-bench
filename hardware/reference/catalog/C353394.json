@@ -1,0 +1,71 @@
+{
+  "id": "C353394",
+  "source": "https://www.lcsc.com/product-detail/C353394.html",
+  "accessed": "2026-12-27T03:57:52.542417+00:00",
+  "sha256_raw": "041bbfe7cd11de9a2c22b7f1fd7b85c76a57ce315934c90a5bfed9703e7158eb",
+  "mpn": "SMBJ13A",
+  "brand": "Jingdao Microelectronics",
+  "description": "21.5VC Clamp 28A Ipp TVS DIODE SMB",
+  "specs": {
+    "Package": "SMB",
+    "Clamping Voltage": "21.5V",
+    "Operating Temperature": "-65℃~+150℃",
+    "Peak Pulse Current (Ipp)": "28A",
+    "Peak Pulse Power Dissipation (Ppp)": "600W@10/1000us",
+    "Number of Channels": "Single-channel",
+    "Voltage - Breakdown": "14.4V",
+    "type": "TVS",
+    "Polarity": "Unidirectional",
+    "Reverse Leakage Current (Ir)": "1uA",
+    "Reverse Stand-Off Voltage (Vrwm)": "13V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0224,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 7700
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/e9ed405dd94e697d37ae30ddb40fefa5.pdf?productCode=C353394"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C353394/components?version=6.4.19.5",
+    "sha256_raw": "ae93e5494fba35a29031baa565f13bc6e5102cf2f64b1a0352b9b4098f63028a",
+    "accessed": "2026-12-27T03:57:53.777372+00:00",
+    "title": "SMBJ13A_C353394",
+    "package": "SMB_L4.6-W3.6-LS5.3-RD",
+    "pins": [
+      [
+        "2",
+        "A"
+      ],
+      [
+        "1",
+        "C"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4009.294",
+        "y": "3000",
+        "w": "8.061",
+        "h": "8.6315",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3990.706",
+        "y": "3000",
+        "w": "8.061",
+        "h": "8.6315",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

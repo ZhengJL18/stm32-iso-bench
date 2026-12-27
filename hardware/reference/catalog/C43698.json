@@ -1,0 +1,123 @@
+{
+  "id": "C43698",
+  "source": "https://www.lcsc.com/product-detail/C43698.html",
+  "accessed": "2026-12-27T03:41:38.430436+00:00",
+  "sha256_raw": "3347c76e40fa3fccd883539e4718d0a6b91d89accf54a959530f042e5e90846f",
+  "mpn": "TPS3808G33DBVR",
+  "brand": "TI",
+  "description": "20ms Manual reset input Active Low 1.7V~6.5V 1 SOT-23-6 Supervisors RoHS",
+  "specs": {
+    "Package": "SOT-23-6",
+    "Reset Timeout": "20ms",
+    "Operating Temperature": "-40℃~+125℃",
+    "output type": "Open-drain",
+    "Function": "Manual reset input",
+    "Reset Active Level": "Active Low",
+    "standby current": "2.4uA",
+    "Voltage - Supply": "1.7V~6.5V",
+    "ChipType": "Voltage monitor",
+    "Threshold Voltage": "3.07V",
+    "Number of Voltages Monitored": "1"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.4786,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 15577
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/11f32af539b24342abd293a76f2241d9.pdf?productCode=C43698"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C43698/components?version=6.4.19.5",
+    "sha256_raw": "f523b1e6da8af3c1e90457f2e7bc09d2d7e2ff3a9d8d3f1bef682fdfebdb616f",
+    "accessed": "2026-12-27T03:41:39.026079+00:00",
+    "title": "TPS3808G33DBVR",
+    "package": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+    "pins": [
+      [
+        "1",
+        "RESET#"
+      ],
+      [
+        "2",
+        "GND"
+      ],
+      [
+        "3",
+        "MR#"
+      ],
+      [
+        "4",
+        "CT"
+      ],
+      [
+        "5",
+        "SENSE"
+      ],
+      [
+        "6",
+        "VDD"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "3",
+        "x": "4008.166",
+        "y": "2999.611",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "4008.166",
+        "y": "3003.351",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "4008.166",
+        "y": "3007.091",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "6",
+        "x": "3997.536",
+        "y": "3007.091",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "5",
+        "x": "3997.536",
+        "y": "3003.351",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "4",
+        "x": "3997.536",
+        "y": "2999.611",
+        "w": "4.3307",
+        "h": "2.3622",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

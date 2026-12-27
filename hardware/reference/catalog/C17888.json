@@ -1,0 +1,68 @@
+{
+  "id": "C17888",
+  "source": "https://www.lcsc.com/product-detail/C17888.html",
+  "accessed": "2026-12-27T03:47:00.362523+00:00",
+  "sha256_raw": "53a4674edec27fc6ae7f874fa6cde8d217c92c90d23dfb0a1d99697ad34261f5",
+  "mpn": "1206W4F0000T5E",
+  "brand": "UNI-ROYAL",
+  "description": "0Ω ±1% 250mW 1206 Thick Film Resistor",
+  "specs": {
+    "Package": "1206",
+    "Power(Watts)": "250mW",
+    "Resistance": "0Ω",
+    "Voltage Rating": "200V",
+    "Type": "Thick Film Resistor",
+    "Temperature Coefficient": "±800ppm/℃",
+    "Tolerance": "±1%",
+    "Operating Temperature": "-55℃~+155℃"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.002,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 884100
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17888"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C17888/components?version=6.4.19.5",
+    "sha256_raw": "ddcf826fc2f0f3163c78f25b4857c921ff1822407da9e85be75e0079e1ad6994",
+    "accessed": "2026-12-27T03:47:00.840319+00:00",
+    "title": "1206W4F0000T5E",
+    "package": "R1206",
+    "pins": [
+      [
+        "2",
+        "2"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4005.822",
+        "y": "3000",
+        "w": "4.754",
+        "h": "6.6969",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3994.178",
+        "y": "3000",
+        "w": "4.754",
+        "h": "6.6969",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

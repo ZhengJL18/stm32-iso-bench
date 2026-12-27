@@ -1,0 +1,71 @@
+{
+  "id": "C74693",
+  "source": "https://www.lcsc.com/product-detail/C74693.html",
+  "accessed": "2026-12-27T08:37:28.647025+00:00",
+  "sha256_raw": "c9d046a0488ac8b269e065198a69f1341aa6b29ef45fd6508eae029b49fc2d6b",
+  "mpn": "SMAJ9.0A",
+  "brand": "RUILON",
+  "description": "15.4VC Clamp 26A Ipp TVS DIODE DO-214AC(SMA)",
+  "specs": {
+    "Package": "DO-214AC(SMA)",
+    "Clamping Voltage": "15.4V",
+    "Operating Temperature": "-55℃~+150℃",
+    "Peak Pulse Current (Ipp)": "26A",
+    "Peak Pulse Power Dissipation (Ppp)": "400W@10/1000us",
+    "Number of Channels": "Single-channel",
+    "Voltage - Breakdown": "10V",
+    "type": "TVS",
+    "Polarity": "Unidirectional",
+    "Reverse Leakage Current (Ir)": "10uA",
+    "Reverse Stand-Off Voltage (Vrwm)": "9V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0411,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 3070
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/197b502ae2cd9193d5fd272f7a507d2b.pdf?productCode=C74693"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C74693/components?version=6.4.19.5",
+    "sha256_raw": "00c39fd228a07d5f7df10d2a3f6792de84c13767f7472f662061a18eabb447c4",
+    "accessed": "2026-12-27T08:37:29.946035+00:00",
+    "title": "SMAJ9.0A",
+    "package": "SMA_L4.3-W2.6-LS5.2-RD",
+    "pins": [
+      [
+        "2",
+        "A"
+      ],
+      [
+        "1",
+        "K"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4008.661",
+        "y": "3000",
+        "w": "7.874",
+        "h": "7.874",
+        "shape": "RECT",
+        "rotation": "180"
+      },
+      {
+        "num": "1",
+        "x": "3991.339",
+        "y": "3000",
+        "w": "7.874",
+        "h": "7.874",
+        "shape": "RECT",
+        "rotation": "180"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

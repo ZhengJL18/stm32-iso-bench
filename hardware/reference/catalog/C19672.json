@@ -1,0 +1,35 @@
+{
+  "id": "C19672",
+  "source": "https://www.lcsc.com/product-detail/C19672.html",
+  "accessed": "2026-12-27T03:47:51.808318+00:00",
+  "sha256_raw": "03939b81b5482f20955ea8abbf0d2161420f90eaffd70d17f6d54982d5cdd61f",
+  "mpn": "2.54-2*7P",
+  "brand": "BOOMELE(Boom Precision Elec)",
+  "description": "Connector IDC Connectorector 3-Piece (Connectorector + Crimp Bar + Reverse Fold Cover) 14 position 2.54mm",
+  "specs": {
+    "Package": "P=2.54mm",
+    "Number of Positions or Pins": "2x7P",
+    "Voltage Rating": "250V",
+    "Number of Rows": "2",
+    "working temperature": "-40℃~+105℃",
+    "Row spacing": "2.54mm",
+    "Connector Type": "Pressure fitting head (with reverse flap cover)",
+    "Number of PINs Per Row": "7",
+    "Pitch": "2.54mm",
+    "Contact Plating": "Gold",
+    "Current Rating": "1A",
+    "Contact Material": "Brass",
+    "Mounting Type": "Free Hanging"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.059,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 3456
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/7d1b4cda30d34895a9c9312a639fd15c.pdf?productCode=C19672"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "C89347",
+  "source": "https://www.lcsc.com/product-detail/C89347.html",
+  "accessed": "2026-12-27T14:45:40+00:00",
+  "mpn": "TPS70933DBVR",
+  "brand": "Texas Instruments",
+  "description": "TPS70933DBVR 30V 150mA 3.3V Ultra-Low-Iq LDO SOT-23-5 thermal+reverse-current protected (live-verified JLCEDA Pro 4.1.117 uuid=efb0d2ccc84049d585059199a5c3542a)",
+  "specs": {
+    "Package": "SOT-23-5",
+    "Input Voltage": "30V",
+    "Output Voltage": "3.3V",
+    "Output Current": "150mA"
+  },
+  "retail": {
+    "availability": "http://schema.org/InStock"
+  },
+  "symbol": {
+    "title": "TPS70933DBVR",
+    "package": "SOT-23-5",
+    "pins": [
+      [
+        "1",
+        "IN"
+      ],
+      [
+        "2",
+        "GND"
+      ],
+      [
+        "3",
+        "EN"
+      ],
+      [
+        "4",
+        "NC"
+      ],
+      [
+        "5",
+        "OUT"
+      ]
+    ]
+  }
+}

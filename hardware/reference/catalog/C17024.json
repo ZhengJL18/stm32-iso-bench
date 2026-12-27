@@ -1,0 +1,27 @@
+{
+  "id": "C17024",
+  "source": "https://www.lcsc.com/product-detail/C17024.html",
+  "accessed": "2026-12-27T03:47:56.556808+00:00",
+  "sha256_raw": "132369b799bba545f1619d4e94861ac1dbf03258738e7f42c600ad783e79624b",
+  "mpn": "CL21A106KPFNNNE",
+  "brand": "Samsung Electro-Mechanics",
+  "description": "10uF ±10% 10V Ceramic Capacitor X5R 0805",
+  "specs": {
+    "Package": "0805",
+    "Capacitance": "10uF",
+    "Temperature Coefficient": "X5R",
+    "Tolerance": "±10%",
+    "Voltage Rating": "10V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0079,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 494600
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C17024"
+  }
+}

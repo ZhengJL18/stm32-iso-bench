@@ -1,0 +1,88 @@
+{
+  "id": "C400894",
+  "source": "https://www.lcsc.com/product-detail/C400894.html",
+  "accessed": "2026-12-26T18:32:09.578080+00:00",
+  "sha256_raw": "42d74ef9f7ba39fb5385ecb27d8c5218bf0009cd903933fe47f6dec425d97d43",
+  "mpn": "AOD4185",
+  "brand": "AOS",
+  "description": "P-Channel 40V 40A 62.5W Surface Mount TO-252(DPAK)",
+  "specs": {
+    "Package": "TO-252(DPAK)",
+    "Output Capacitance(Coss)": "280pF",
+    "Ciss-Input Capacitance": "2.55nF",
+    "Pd - Power Dissipation": "62.5W",
+    "Configuration": "-",
+    "Operating Temperature": "-55℃~+175℃",
+    "Drain to Source Voltage": "40V",
+    "Current - Continuous Drain(Id)": "40A",
+    "Reverse Transfer Capacitance (Crss)": "190pF",
+    "RDS(on)": "15mΩ@10V",
+    "Number": "1 P-Channel",
+    "Gate Charge(Qg)": "55nC@10V",
+    "Vgs": "±20V",
+    "Gate Threshold Voltage (Vgs(th))": "3V",
+    "Type": "P-Channel"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.1734,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 21155
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/47e4698e6f98bbc299640fa9c798adb0.pdf?productCode=C400894"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C400894/components?version=6.4.19.5",
+    "sha256_raw": "a35811fc389895e29218902ce43f313a80b329d061f840f16146ded8fc0e17e4",
+    "accessed": "2026-12-26T18:32:10.152251+00:00",
+    "title": "AOD4185_C400894",
+    "package": "TO-252-3_L6.6-W6.1-P4.57-LS9.9-BR-CW",
+    "pins": [
+      [
+        "3",
+        "S"
+      ],
+      [
+        "1",
+        "G"
+      ],
+      [
+        "2",
+        "D"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "3992.323",
+        "y": "3000",
+        "w": "25.5906",
+        "h": "23.622",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "3",
+        "x": "4019.685",
+        "y": "2991",
+        "w": "9.8425",
+        "h": "4.7244",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "4019.685",
+        "y": "3009",
+        "w": "9.8425",
+        "h": "4.7244",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "C167220",
+  "source": "https://www.lcsc.com/product-detail/C167220.html",
+  "accessed": "2026-12-27T03:35:46.253633+00:00",
+  "sha256_raw": "0eac8f627bd9ab164990ebea7a4ee27c78c82a8120176e75a7b567dc916c2bea",
+  "mpn": "FXL0630-4R7-M",
+  "brand": "cjiang",
+  "description": "6A 4.7uH ±20% 9A 33mΩ Molded inductor SMD,7x6.6mm Fixed Inductors RoHS",
+  "specs": {
+    "Package": "SMD,7x6.6mm",
+    "Current Rating": "6A",
+    "Inductance": "4.7uH",
+    "Tolerance": "±20%",
+    "Current - Saturation(Isat)": "9A",
+    "DC Resistance(DCR)": "33mΩ",
+    "Type": "Molded inductor",
+    "Application Grade": "Consumer grade"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0827,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 142690
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/113b516de4611fe02a7bb7634907c9e1.pdf?productCode=C167220"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C167220/components?version=6.4.19.5",
+    "sha256_raw": "261009bde7da58b1e5c155dc2eafc8e3f8e5ee24c97620567324ec517b228621",
+    "accessed": "2026-12-27T03:35:46.801704+00:00",
+    "title": "FXL0630-4R7-M",
+    "package": "IND-SMD_L7.0-W6.6",
+    "pins": [
+      [
+        "2",
+        "2"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "3976.154",
+        "y": "3009",
+        "w": "9.4488",
+        "h": "12.5984",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "3999.776",
+        "y": "3009",
+        "w": "9.4488",
+        "h": "12.5984",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

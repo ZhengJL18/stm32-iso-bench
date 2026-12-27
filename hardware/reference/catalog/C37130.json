@@ -1,0 +1,36 @@
+{
+  "id": "C37130",
+  "source": "https://www.lcsc.com/product-detail/C37130.html",
+  "accessed": "2026-12-27T14:45:40+00:00",
+  "mpn": "AO3422",
+  "brand": "Alpha & Omega Semicon",
+  "description": "AO3422 55V 2.1A N-Channel MOSFET SOT-23 Rds(on)<=200mOhm@2.5V (live-verified JLCEDA Pro 4.1.117 uuid=6f02f0b2d49a4bc7bf634687168d1158)",
+  "specs": {
+    "Package": "SOT-23",
+    "Drain to Source Voltage": "55V",
+    "Current - Continuous Drain(Id)": "2.1A",
+    "RDS(on)": "160mΩ@4.5V",
+    "Type": "N-Channel"
+  },
+  "retail": {
+    "availability": "http://schema.org/InStock"
+  },
+  "symbol": {
+    "title": "AO3422",
+    "package": "SOT-23",
+    "pins": [
+      [
+        "1",
+        "G"
+      ],
+      [
+        "2",
+        "S"
+      ],
+      [
+        "3",
+        "D"
+      ]
+    ]
+  }
+}

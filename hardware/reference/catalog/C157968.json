@@ -1,0 +1,170 @@
+{
+  "id": "C157968",
+  "source": "https://www.lcsc.com/product-detail/C157968.html",
+  "accessed": "2026-12-27T08:37:15.394508+00:00",
+  "sha256_raw": "6ec2701cb0e6c2c0014630f4a7ad93c429deec7a9c03363666989b8c719a79d4",
+  "mpn": "B9B-PH-K-S(LF)(SN)",
+  "brand": "JST",
+  "description": "Connector Header 9 position 2mm Pitch 2A Through Hole -25℃~+85℃",
+  "specs": {
+    "Package": "Through Hole,P=2mm",
+    "Connector Type": "Through Hole",
+    "Reference Series": "PH",
+    "Voltage Rating (Max)": "100V",
+    "Contact Material": "Brass",
+    "Number of PINs Per Row": "9",
+    "Number of Rows": "1",
+    "Pitch": "2mm",
+    "Flame Retardant Rating": "UL94V-0",
+    "Current Rating": "2A",
+    "Supplementary Features": "Kinked Pin",
+    "Operating Temperature": "-25℃~+85℃",
+    "Contact Plating": "Tin",
+    "Number of PINs": "9P",
+    "Plastic Material": "PA66",
+    "Color": "White",
+    "X-Length of Bottom Edge on Board (Spacing Line)": "19.9mm",
+    "Row Spacing": "-",
+    "Pin Structure": "1x9P"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0711,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 8805
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/6c6fce4367275d84ec6a99bf09f1250f.pdf?productCode=C157968"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C157968/components?version=6.4.19.5",
+    "sha256_raw": "a36b9ce33cc28b5330baa0c4ba3ee951095203f4dce6016cc5f2be1c580403b0",
+    "accessed": "2026-12-27T08:37:16.690750+00:00",
+    "title": "B9B-PH-K-S-(LF)(SN)",
+    "package": "CONN-TH_9P-P2.00_B9B-PH-K-S-LF-SN",
+    "pins": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "2"
+      ],
+      [
+        "3",
+        "3"
+      ],
+      [
+        "4",
+        "4"
+      ],
+      [
+        "5",
+        "5"
+      ],
+      [
+        "6",
+        "6"
+      ],
+      [
+        "7",
+        "7"
+      ],
+      [
+        "8",
+        "8"
+      ],
+      [
+        "9",
+        "9"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "9",
+        "x": "4031.492",
+        "y": "3001",
+        "w": "6.1024",
+        "h": "6.1024",
+        "shape": "ELLIPSE",
+        "rotation": "180"
+      },
+      {
+        "num": "8",
+        "x": "4023.618",
+        "y": "3001",
+        "w": "6.1024",
+        "h": "6.1024",
+        "shape": "ELLIPSE",
+        "rotation": "180"
+      },
+      {
+        "num": "7",
+        "x": "4015.744",
+        "y": "3001",
+        "w": "6.1024",
+        "h": "6.1024",
+        "shape": "ELLIPSE",
+        "rotation": "180"
+      },
+      {
+        "num": "6",
+        "x": "4007.87",
+        "y": "3001",
+        "w": "6.1024",
+        "h": "6.1024",
+        "shape": "ELLIPSE",
+        "rotation": "180"
+      },
+      {
+        "num": "5",
+        "x": "3999.996",
+        "y": "3001",
+        "w": "6.1024",
+        "h": "6.1024",
+        "shape": "ELLIPSE",
+        "rotation": "180"
+      },
+      {
+        "num": "4",
+        "x": "3992.122",
+        "y": "3001",
+        "w": "6.1024",
+        "h": "6.1024",
+        "shape": "ELLIPSE",
+        "rotation": "180"
+      },
+      {
+        "num": "3",
+        "x": "3984.248",
+        "y": "3001",
+        "w": "6.1024",
+        "h": "6.1024",
+        "shape": "ELLIPSE",
+        "rotation": "180"
+      },
+      {
+        "num": "2",
+        "x": "3976.374",
+        "y": "3001",
+        "w": "6.1024",
+        "h": "6.1024",
+        "shape": "ELLIPSE",
+        "rotation": "180"
+      },
+      {
+        "num": "1",
+        "x": "3968.5",
+        "y": "3001",
+        "w": "6.2992",
+        "h": "6.1024",
+        "shape": "RECT",
+        "rotation": "180"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

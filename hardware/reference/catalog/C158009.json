@@ -1,0 +1,79 @@
+{
+  "id": "C158009",
+  "source": "https://www.lcsc.com/product-detail/C158009.html",
+  "accessed": "2026-12-27T08:37:19.538158+00:00",
+  "sha256_raw": "91a16caf539cfa11266682bfd353735336bdd768646c0028cbee698a590e2648",
+  "mpn": "B2P3-VH-FB-B(LF)(SN)",
+  "brand": "JST",
+  "description": "Connector Header 2 position 7.92mm Pitch 10A Through Hole -25℃~+85℃",
+  "specs": {
+    "Package": "Through Hole,P=7.92mm",
+    "Connector Type": "Through Hole",
+    "Reference Series": "VH",
+    "Voltage Rating (Max)": "250V",
+    "Contact Material": "Copper Alloy",
+    "Number of PINs Per Row": "3",
+    "Number of Rows": "1",
+    "Pitch": "7.92mm",
+    "Flame Retardant Rating": "UL94V-0",
+    "Current Rating": "10A",
+    "Supplementary Features": "With column;Missing pin",
+    "Operating Temperature": "-25℃~+85℃",
+    "Contact Plating": "Tin",
+    "Number of PINs": "2P (3P Missing 1P)",
+    "Plastic Material": "Glass-Fiber Reinforced PBT",
+    "Color": "White",
+    "X-Length of Bottom Edge on Board (Spacing Line)": "13.76mm",
+    "Row Spacing": "-",
+    "Pin Structure": "1x3P (missing 1P)"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0715,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 23415
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/292cb74adc335163ce2b6c7a20aa2f0d.pdf?productCode=C158009"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C158009/components?version=6.4.19.5",
+    "sha256_raw": "1c15f4fc362252921f801715177aaaf5f27a9bad9efdc195cdb89c2b4f0e9a6f",
+    "accessed": "2026-12-27T08:37:20.125475+00:00",
+    "title": "B2P3-VH-FB-B-(LF)(SN)",
+    "package": "CONN-TH_2P-P7.92_B2P3-VH-FB-B-LF-SN",
+    "pins": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "2"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4082.268",
+        "y": "2997.323",
+        "w": "9.8425",
+        "h": "9.8425",
+        "shape": "ELLIPSE",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "4051.087",
+        "y": "2997.323",
+        "w": "9.8425",
+        "h": "9.8425",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

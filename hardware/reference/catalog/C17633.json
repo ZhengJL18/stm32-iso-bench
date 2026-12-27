@@ -1,0 +1,68 @@
+{
+  "id": "C17633",
+  "source": "https://www.lcsc.com/product-detail/C17633.html",
+  "accessed": "2026-12-27T03:41:42.835346+00:00",
+  "sha256_raw": "720348229de14c9af826be68989f54a1ca95a455b391e1f5fc7061918ca0cdba",
+  "mpn": "0805W8F3302T5E",
+  "brand": "UNI-ROYAL",
+  "description": "33kΩ ±1% 125mW 0805 Thick Film Resistor",
+  "specs": {
+    "Package": "0805",
+    "Power(Watts)": "125mW",
+    "Resistance": "33kΩ",
+    "Voltage Rating": "150V",
+    "Type": "Thick Film Resistor",
+    "Temperature Coefficient": "±100ppm/℃",
+    "Tolerance": "±1%",
+    "Operating Temperature": "-55℃~+155℃"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0014,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 208700
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17633"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C17633/components?version=6.4.19.5",
+    "sha256_raw": "bd7d0db14d81595c6f366acd3a7fd736b97cddf2b023f0b9d234d1a9e5a08572",
+    "accessed": "2026-12-27T03:41:43.214632+00:00",
+    "title": "0805W8F3302T5E",
+    "package": "R0805",
+    "pins": [
+      [
+        "2",
+        "2"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4003.937",
+        "y": "3000",
+        "w": "4.4588",
+        "h": "5.4213",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3996.063",
+        "y": "3000",
+        "w": "4.4588",
+        "h": "5.4213",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

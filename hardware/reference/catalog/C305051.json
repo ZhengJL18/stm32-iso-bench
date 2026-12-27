@@ -1,0 +1,29 @@
+{
+  "id": "C305051",
+  "source": "https://www.lcsc.com/product-detail/C305051.html",
+  "accessed": "2026-12-27T08:40:05.436334+00:00",
+  "sha256_raw": "9641b6827f1f3d528111ccab696d2d06b990b93cad17072ac78f3e5854115934",
+  "mpn": "RTT06R036FTP",
+  "brand": "RALEC",
+  "description": "36mΩ ±1% 333mW 1206 Thick Film Resistor",
+  "specs": {
+    "Package": "1206",
+    "Resistance": "36mΩ",
+    "Power(Watts)": "333mW",
+    "Type": "Thick Film Resistor",
+    "Temperature Coefficient": "±1000ppm/℃",
+    "Tolerance": "±1%",
+    "Operating Temperature": "-55℃~+155℃"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0054,
+    "availability": "http://schema.org/OutOfStock",
+    "inventoryLevel": 0
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/3d470e0637e571efd399bafc5121c254.pdf?productCode=C305051"
+  }
+}

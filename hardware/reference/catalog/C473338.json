@@ -1,0 +1,36 @@
+{
+  "id": "C473338",
+  "source": "https://www.lcsc.com/product-detail/C473338.html",
+  "accessed": "2026-12-27T03:49:35.422457+00:00",
+  "sha256_raw": "a3108470e801abeb002ae74b2936453bbef8a7607293351dcc9e0286cd56fde9",
+  "mpn": "SN74LV1T125DBVR",
+  "brand": "TI",
+  "description": "1.6V~5.5V 1 1 5.5ns@5V,15pF SOT-23-5 Buffers, Drivers, Receivers, Transceivers RoHS",
+  "specs": {
+    "Package": "SOT-23-5",
+    "Function": "Level shifting",
+    "Input type": "-",
+    "Current - Output High(IOH)": "8mA",
+    "Series": "74LV",
+    "Voltage - Supply": "1.6V~5.5V",
+    "Output Type": "Tri-State",
+    "Current - Output Low(IOL)": "8mA",
+    "Number of Bits per Element": "1",
+    "Channel Type": "Unidirectional",
+    "Number of Elements": "1",
+    "Operating Temperature": "-40℃~+125℃",
+    "Quiescent Supply Current": "10uA",
+    "Propagation Delay": "5.5ns@5V,15pF"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0958,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 70960
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/7776e0ca028a740e89846033f77d1256.pdf?productCode=C473338"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "C104218",
+  "source": "https://www.lcsc.com/product-detail/C104218.html",
+  "accessed": "2026-12-27T03:35:40.210716+00:00",
+  "sha256_raw": "e55ac4bd3d7f45287ae2ba435264d89487a9e530f51751a3fa53321e2699622a",
+  "mpn": "RTT0530R0FTP",
+  "brand": "RALEC",
+  "description": "30Ω ±1% 125mW 0805 Thick Film Resistor",
+  "specs": {
+    "Package": "0805",
+    "Power(Watts)": "125mW",
+    "Resistance": "30Ω",
+    "Voltage Rating": "150V",
+    "Type": "Thick Film Resistor",
+    "Temperature Coefficient": "±100ppm/℃",
+    "Tolerance": "±1%",
+    "Operating Temperature": "-55℃~+155℃"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0009,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 400
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/f561434f78d3b0bc4bb578492d55b729.pdf?productCode=C104218"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C104218/components?version=6.4.19.5",
+    "sha256_raw": "0623b01fdac51ec7a81e5228fa6cbb6061cd82b067fabf0e0e8b2a794d895391",
+    "accessed": "2026-12-27T03:35:40.916164+00:00",
+    "title": "RTT0530R0FTP",
+    "package": "R0805",
+    "pins": [
+      [
+        "2",
+        "2"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4003.937",
+        "y": "3000",
+        "w": "4.4588",
+        "h": "5.4213",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3996.063",
+        "y": "3000",
+        "w": "4.4588",
+        "h": "5.4213",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

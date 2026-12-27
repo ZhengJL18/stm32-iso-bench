@@ -1,0 +1,29 @@
+{
+  "id": "C246762",
+  "source": "https://www.lcsc.com/product-detail/C246762.html",
+  "accessed": "2026-12-27T08:40:01.289430+00:00",
+  "sha256_raw": "7a81822910e1eb0bbf8c690d0785658e2f82ff1677d235834c19d426fe251317",
+  "mpn": "430300002",
+  "brand": "MOLEX",
+  "description": "Connector Terminal Micro-Fit(MX 3.0) Gold 20~24 AWG Crimp",
+  "specs": {
+    "Package": "-",
+    "Gender": "Female",
+    "Wire Gauge - AWG": "20~24",
+    "Contact Plating": "Gold",
+    "Contact Material": "Phosphor Bronze",
+    "Reference Series": "Micro-Fit(MX 3.0)",
+    "Insulation OD": "1.85mm"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0282,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 178500
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/430/43030/430300002_sd.pdf?inline\\"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "id": "C7828",
+  "source": "https://www.lcsc.com/product-detail/C7828.html",
+  "accessed": "2026-12-27T03:35:53.940913+00:00",
+  "sha256_raw": "f92a10cf151aa3b1ad0cfdf87e7425a87b0bfd6c2174647afff9d916f8b993c8",
+  "mpn": "SN74LVC1G06DCKR",
+  "brand": "TI",
+  "description": "Schmitt trigger 1.65V~5.5V 3.5ns@5V,50pF 10uA 1 SC-70-5 Gates and Inverters RoHS",
+  "specs": {
+    "Package": "SC-70-5",
+    "output type": "Open-drain",
+    "Input Type": "Schmitt trigger",
+    "Logic Family": "74LVC",
+    "Voltage - Supply": "1.65V~5.5V",
+    "Output Logic Level - Low": "550mV",
+    "Propagation Delay": "3.5ns@5V,50pF",
+    "Features": "Power shutdown protection;Noise suppression function",
+    "Input Logic Level - Low": "580mV~1.65V",
+    "Input Logic Level - High": "1.07V~3.85V",
+    "Operating Temperature": "-40℃~+125℃",
+    "Output Logic Level - High": "-",
+    "Quiescent Current(Iq)": "10uA",
+    "Current - Output High(IOH)": "-",
+    "Number of Channels": "1",
+    "Current - Output Low(IOL)": "32mA"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.1069,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 2455
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/17b66a141fe14750a0947df9cbbe4e3e.pdf?productCode=C7828"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C7828/components?version=6.4.19.5",
+    "sha256_raw": "86d9b47c6e16a10f3930ded7148c4b8dc9c55ce9a02b0bce06567a0cdf52e6b0",
+    "accessed": "2026-12-27T03:35:54.240960+00:00",
+    "title": "SN74LVC1G06DCKR",
+    "package": "SOT-353_L2.2-W1.4-P0.65-LS2.4-BR",
+    "pins": [
+      [
+        "1",
+        "NC"
+      ],
+      [
+        "2",
+        "A"
+      ],
+      [
+        "3",
+        "GND"
+      ],
+      [
+        "4",
+        "Y"
+      ],
+      [
+        "5",
+        "VCC"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "4004.3336",
+        "y": "3002.559",
+        "w": "1.5748",
+        "h": "3.1496",
+        "shape": "RECT",
+        "rotation": "270"
+      },
+      {
+        "num": "2",
+        "x": "4004.3336",
+        "y": "3000",
+        "w": "1.5748",
+        "h": "3.1496",
+        "shape": "RECT",
+        "rotation": "270"
+      },
+      {
+        "num": "3",
+        "x": "4004.3336",
+        "y": "2997.441",
+        "w": "1.5748",
+        "h": "3.1496",
+        "shape": "RECT",
+        "rotation": "270"
+      },
+      {
+        "num": "4",
+        "x": "3996.0664",
+        "y": "2997.441",
+        "w": "1.5748",
+        "h": "3.1496",
+        "shape": "RECT",
+        "rotation": "270"
+      },
+      {
+        "num": "5",
+        "x": "3996.0664",
+        "y": "3002.559",
+        "w": "1.5748",
+        "h": "3.1496",
+        "shape": "RECT",
+        "rotation": "270"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

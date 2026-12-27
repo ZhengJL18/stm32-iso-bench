@@ -1,0 +1,66 @@
+{
+  "id": "C105144",
+  "source": "https://www.lcsc.com/product-detail/C105144.html",
+  "accessed": "2026-12-26T18:32:12.936772+00:00",
+  "sha256_raw": "9478493af753aa4896e6d398df56d8a0437a82576e3f3d9736f965e40423d78a",
+  "mpn": "RTT25R02JTE",
+  "brand": "RALEC",
+  "description": "20mΩ ±5% 1W 2512 Thick Film Resistor",
+  "specs": {
+    "Package": "2512",
+    "Power(Watts)": "1W",
+    "Resistance": "20mΩ",
+    "Type": "Thick Film Resistor",
+    "Tolerance": "±5%",
+    "Operating Temperature": "-55℃~+155℃"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0249,
+    "availability": "http://schema.org/OutOfStock",
+    "inventoryLevel": 0
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/f561434f78d3b0bc4bb578492d55b729.pdf?productCode=C105144"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C105144/components?version=6.4.19.5",
+    "sha256_raw": "2041632b24a64947c25463a6c70a15e717afc094c60310cd56004c21700c762b",
+    "accessed": "2026-12-26T18:32:13.546876+00:00",
+    "title": "RTT25R02JTE",
+    "package": "R2512",
+    "pins": [
+      [
+        "2",
+        "2"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4012.072",
+        "y": "3000",
+        "w": "5.0493",
+        "h": "13.6063",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3987.928",
+        "y": "3000",
+        "w": "5.0493",
+        "h": "13.6063",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

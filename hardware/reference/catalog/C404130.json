@@ -1,0 +1,71 @@
+{
+  "id": "C404130",
+  "source": "https://www.lcsc.com/product-detail/C404130.html",
+  "accessed": "2026-12-27T03:57:53.325840+00:00",
+  "sha256_raw": "d446350f837842c7cc5a624b27cdebbe1bbbe7ae35ebadbfcc460c7976c2759f",
+  "mpn": "SMBJ13A",
+  "brand": "MDD(Microdiode Semiconductor)",
+  "description": "21.5VC Clamp 28A Ipp TVS DIODE DO-214AA(SMB)",
+  "specs": {
+    "Package": "DO-214AA(SMB)",
+    "Clamping Voltage": "21.5V",
+    "Operating Temperature": "-65℃~+150℃",
+    "Peak Pulse Current (Ipp)": "28A",
+    "Peak Pulse Power Dissipation (Ppp)": "600W@10/1000us",
+    "Number of Channels": "Single-channel",
+    "Voltage - Breakdown": "15.9V",
+    "type": "TVS",
+    "Polarity": "Unidirectional",
+    "Reverse Leakage Current (Ir)": "1uA",
+    "Reverse Stand-Off Voltage (Vrwm)": "13V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0243,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 2240
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/2fdb55289569ebfc0bc21eab3853afe6.pdf?productCode=C404130"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C404130/components?version=6.4.19.5",
+    "sha256_raw": "c5fa09c6f62d299714ec4d6479ec3bbac1489eddc92c715ed93da68f6534f8d9",
+    "accessed": "2026-12-27T03:57:54.794081+00:00",
+    "title": "SMBJ13A_C404130",
+    "package": "SMB_L4.6-W3.6-LS5.3-RD",
+    "pins": [
+      [
+        "2",
+        "A"
+      ],
+      [
+        "1",
+        "K"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4009.294",
+        "y": "3000",
+        "w": "8.061",
+        "h": "8.6315",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3990.706",
+        "y": "3000",
+        "w": "8.061",
+        "h": "8.6315",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

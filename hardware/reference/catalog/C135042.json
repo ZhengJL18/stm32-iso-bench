@@ -1,0 +1,71 @@
+{
+  "id": "C135042",
+  "source": "https://www.lcsc.com/product-detail/C135042.html",
+  "accessed": "2026-12-27T03:57:48.364104+00:00",
+  "sha256_raw": "2f0b824207f688d08c2193ed717009bbfdacf8695c9bf96b81c722ab25825401",
+  "mpn": "SMBJ13A-13-F",
+  "brand": "DIODES",
+  "description": "21.5VC Clamp 27.9A Ipp TVS DIODE SMB",
+  "specs": {
+    "Package": "SMB",
+    "Clamping Voltage": "21.5V",
+    "Operating Temperature": "-55℃~+150℃",
+    "Peak Pulse Current (Ipp)": "27.9A",
+    "Peak Pulse Power Dissipation (Ppp)": "600W",
+    "Number of Channels": "Single-channel",
+    "Voltage - Breakdown": "16.5V",
+    "type": "TVS",
+    "Reverse Leakage Current (Ir)": "5uA",
+    "Polarity": "Unidirectional",
+    "Reverse Stand-Off Voltage (Vrwm)": "13V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.1531,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 1660
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/a98dcba2e58a9f9a1a005c1c0c468785.pdf?productCode=C135042"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C135042/components?version=6.4.19.5",
+    "sha256_raw": "112c91712a5fbe8aff8071027342957c051c4b07eb47037e3ab350f831708a17",
+    "accessed": "2026-12-27T03:57:48.912943+00:00",
+    "title": "SMBJ13A-13-F",
+    "package": "SMB_L4.6-W3.6-LS5.3-RD",
+    "pins": [
+      [
+        "2",
+        "A"
+      ],
+      [
+        "1",
+        "K"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4009.294",
+        "y": "3000",
+        "w": "8.061",
+        "h": "8.6315",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3990.706",
+        "y": "3000",
+        "w": "8.061",
+        "h": "8.6315",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

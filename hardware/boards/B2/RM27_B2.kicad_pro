@@ -1,0 +1,55 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {},
+      "drc_exclusions": [],
+      "rules": {},
+      "track_widths": [],
+      "via_dimensions": []
+    }
+  },
+  "libraries": {
+    "pinned_footprint_libs": [
+      "RM27"
+    ],
+    "pinned_symbol_libs": [
+      "RM27"
+    ]
+  },
+  "meta": {
+    "filename": "RM27_B2.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [],
+    "meta": {
+      "version": 0
+    }
+  },
+  "pcbnew": {
+    "page_layout_descr_file": ""
+  },
+  "sheets": [
+    [
+      "cb6fa342-a7ba-5cf6-b28c-3d41f09c5da0",
+      "Root"
+    ],
+    [
+      "ed41ef17-f38f-5555-9048-f18f404263f4",
+      "C18.1 Galvanically Isolated Distribution & V33_ISO"
+    ],
+    [
+      "81b6e543-8361-55b6-ae3e-c1dc6de9403c",
+      "C18.1 Galvanic Isolation Barrier (2x ISO7740F + LTV-356T-B)"
+    ],
+    [
+      "406e80cb-b08e-56fe-989e-373d447b7f9b",
+      "Front axle   /   FL + FR"
+    ],
+    [
+      "892cf9a4-f174-593f-b5c1-c98361b64cc4",
+      "Rear axle   /   RL + RR"
+    ]
+  ],
+  "text_variables": {}
+}

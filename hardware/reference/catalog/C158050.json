@@ -1,0 +1,41 @@
+{
+  "id": "C158050",
+  "source": "https://www.lcsc.com/product-detail/C158050.html",
+  "accessed": "2026-12-27T08:39:13.851013+00:00",
+  "sha256_raw": "809fd007cbb4702c967ccaf225f6b3c7cc2583f35cc72d30ada52a758a2052fd",
+  "mpn": "B02B-PASK(LF)(SN)",
+  "brand": "JST",
+  "description": "Connector Header 2 position 2mm Pitch 3A Through Hole -25℃~+85℃",
+  "specs": {
+    "Package": "Through Hole,P=2mm",
+    "Connector Type": "Through Hole",
+    "Reference Series": "PA",
+    "Voltage Rating (Max)": "250V",
+    "Contact Material": "Copper Alloy",
+    "Number of PINs Per Row": "2",
+    "Number of Rows": "1",
+    "Pitch": "2mm",
+    "Flame Retardant Rating": "UL94V-0",
+    "Current Rating": "3A",
+    "Supplementary Features": "Kinked Pin",
+    "Operating Temperature": "-25℃~+85℃",
+    "Contact Plating": "Tin",
+    "Number of PINs": "2P",
+    "Plastic Material": "Glass-Fiber Reinforced PBT",
+    "Color": "White",
+    "X-Length of Bottom Edge on Board (Spacing Line)": "6mm",
+    "Row Spacing": "-",
+    "Pin Structure": "1x2P"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0692,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 39550
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/eb034f26a88ddad549b79dd43a587184.pdf?productCode=C158050"
+  }
+}

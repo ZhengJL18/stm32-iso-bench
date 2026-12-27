@@ -1,0 +1,41 @@
+{
+  "id": "C157993",
+  "source": "https://www.lcsc.com/product-detail/C157993.html",
+  "accessed": "2026-12-27T03:47:48.645175+00:00",
+  "sha256_raw": "3466817ab349196b8714434192fb0b38cd1081d30e1b28b69a4daecb4bdf4480",
+  "mpn": "B5B-PH-K-S(LF)(SN)",
+  "brand": "JST",
+  "description": "Connector Header 5 position 2mm Pitch 2A Through Hole -25℃~+85℃",
+  "specs": {
+    "Package": "Through Hole,P=2mm",
+    "Connector Type": "Through Hole",
+    "Reference Series": "PH",
+    "Voltage Rating (Max)": "100V",
+    "Contact Material": "Brass",
+    "Number of PINs Per Row": "5",
+    "Number of Rows": "1",
+    "Pitch": "2mm",
+    "Flame Retardant Rating": "UL94V-0",
+    "Current Rating": "2A",
+    "Supplementary Features": "Kinked Pin",
+    "Operating Temperature": "-25℃~+85℃",
+    "Contact Plating": "Tin",
+    "Number of PINs": "5P",
+    "Plastic Material": "PA66",
+    "Color": "White",
+    "X-Length of Bottom Edge on Board (Spacing Line)": "11.9mm",
+    "Row Spacing": "-",
+    "Pin Structure": "1x5P"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0308,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 184290
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/6c6fce4367275d84ec6a99bf09f1250f.pdf?productCode=C157993"
+  }
+}

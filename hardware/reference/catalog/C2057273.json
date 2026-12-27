@@ -1,0 +1,39 @@
+{
+  "id": "C2057273",
+  "source": "https://www.lcsc.com/product-detail/C2057273.html",
+  "accessed": "2026-12-27T03:58:25.270670+00:00",
+  "sha256_raw": "c81fd3db779764ce60a058c3124a712cdd713d5d9f14d7f1614f507d57e2cd64",
+  "mpn": "INA180A1IDBVT",
+  "brand": "TI",
+  "description": "8mA 1 25uV -200mV~26V 2V/us 100dB 100nA 197uA 20V/V SOT-23-5 Instrumentation, Op Amps, Buffer Amps RoHS",
+  "specs": {
+    "Package": "SOT-23-5",
+    "Output Current": "8mA",
+    "Number of Channels": "1",
+    "Vos - Input Offset Voltage": "25uV",
+    "Vcm - Common Mode Voltage": "-200mV~26V",
+    "Slew Rate": "2V/us",
+    "Operating Temperature": "-40℃~+125℃",
+    "Common Mode Rejection Ratio(CMRR)": "100dB",
+    "Ib - Input Bias Current": "100nA",
+    "Input Offset Voltage Drift(Vos TC)": "1uV/℃",
+    "-3dB Bandwidth": "350kHz",
+    "Quiescent Current": "197uA",
+    "Gain": "20V/V",
+    "Features": "High-side detection;Low-side detection;External shunt;Analog output interface",
+    "Input Voltage Noise Density": "40nV/√Hz@1kHz",
+    "Differential Voltage": "±26V",
+    "Single Supply": "2.7V~5.5V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.1671,
+    "availability": "http://schema.org/OutOfStock",
+    "inventoryLevel": 0
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/ce519dc73082539df5025865627aef02.pdf?productCode=C2057273"
+  }
+}

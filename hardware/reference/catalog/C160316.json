@@ -1,0 +1,40 @@
+{
+  "id": "C160316",
+  "source": "https://www.lcsc.com/product-detail/C160316.html",
+  "accessed": "2026-12-27T08:37:54.305743+00:00",
+  "sha256_raw": "41ff044d9aab3ad3f1aa36a97f2354084064311699b8f9bfeb8bb834db5865c8",
+  "mpn": "B3P-VH(LF)(SN)",
+  "brand": "JST",
+  "description": "Connector Header 3 position 3.96mm Pitch 10A Through Hole -25℃~+85℃",
+  "specs": {
+    "Package": "Through Hole,P=3.96mm",
+    "Connector Type": "Through Hole",
+    "Reference Series": "VH",
+    "Voltage Rating (Max)": "250V",
+    "Contact Material": "Brass",
+    "Number of PINs Per Row": "3",
+    "Number of Rows": "1",
+    "Pitch": "3.96mm",
+    "Flame Retardant Rating": "UL94V-0",
+    "Current Rating": "10A",
+    "Operating Temperature": "-25℃~+85℃",
+    "Contact Plating": "Tin",
+    "Number of PINs": "3P",
+    "Plastic Material": "PA66",
+    "Color": "White",
+    "X-Length of Bottom Edge on Board (Spacing Line)": "11.82mm",
+    "Row Spacing": "-",
+    "Pin Structure": "1x3P"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0499,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 34400
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/f47500ca07cdd31dc2add0c46e8104a5.pdf?productCode=C160316"
+  }
+}

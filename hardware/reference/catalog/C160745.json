@@ -1,0 +1,41 @@
+{
+  "id": "C160745",
+  "source": "https://www.lcsc.com/product-detail/C160745.html",
+  "accessed": "2026-12-27T08:37:54.301687+00:00",
+  "sha256_raw": "e3de68b0e1c8c3171ecae3049b59211a03eea680cf476499d5162a2d29917388",
+  "mpn": "B2P3-VH(LF)(SN)",
+  "brand": "JST",
+  "description": "Connector Header 2 position 7.92mm Pitch 10A Through Hole -25℃~+85℃",
+  "specs": {
+    "Package": "Through Hole,P=7.92mm",
+    "Connector Type": "Through Hole",
+    "Reference Series": "VH",
+    "Voltage Rating (Max)": "250V",
+    "Contact Material": "Brass",
+    "Number of PINs Per Row": "3",
+    "Number of Rows": "1",
+    "Pitch": "7.92mm",
+    "Flame Retardant Rating": "UL94V-0",
+    "Current Rating": "10A",
+    "Supplementary Features": "Missing pin",
+    "Operating Temperature": "-25℃~+85℃",
+    "Contact Plating": "Tin",
+    "Number of PINs": "2P (3P Missing 1P)",
+    "Plastic Material": "PA66",
+    "Color": "White",
+    "X-Length of Bottom Edge on Board (Spacing Line)": "11.82mm",
+    "Row Spacing": "-",
+    "Pin Structure": "1x3P (missing 1P)"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0523,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 21850
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/072f8b22b6b5a90f7252035a3be502b7.pdf?productCode=C160745"
+  }
+}

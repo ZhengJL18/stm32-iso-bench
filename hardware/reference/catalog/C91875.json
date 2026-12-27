@@ -1,0 +1,152 @@
+{
+  "id": "C91875",
+  "source": "https://www.lcsc.com/product-detail/C91875.html",
+  "accessed": "2026-12-27T03:41:51.354939+00:00",
+  "sha256_raw": "f89cfb441953a45f9bb1fb341cf97ee89495377c7a035a4f5a93462c9e97ef85",
+  "mpn": "SN74LVC2G08DCUR",
+  "brand": "TI",
+  "description": "1.65V~5.5V 3.8ns@5V,50pF 10uA VSSOP-8-0.5mm Gates and Inverters RoHS",
+  "specs": {
+    "Package": "VSSOP-8-0.5mm",
+    "Logic Family": "74LVC Series",
+    "Voltage - Supply": "1.65V~5.5V",
+    "Output Logic Level - Low": "450mV;300mV;400mV;550mV",
+    "Propagation Delay": "3.8ns@5V,50pF",
+    "Features": "Live insertion protection;Local shutdown mode;Rear drive protection;Overvoltage-tolerant input",
+    "Input Logic Level - Low": "700mV~800mV",
+    "Input Logic Level - High": "1.7V~2V",
+    "Operating Temperature": "-40℃~+125℃",
+    "Output Logic Level - High": "1.2V;1.9V;2.4V;3.8V",
+    "Quiescent Current(Iq)": "10uA",
+    "Number of Channels": "2;2",
+    "Current - Output High(IOH)": "32mA",
+    "Current - Output Low(IOL)": "32mA"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.292,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 8340
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/968bfbac32a9456f9c39b7fabd4a8c54.pdf?productCode=C91875"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C91875/components?version=6.4.19.5",
+    "sha256_raw": "4a8d9eb0a9cd45291e2dcfced3ca8a7f0d27b9cbf93a31b19ace6a10e1960e22",
+    "accessed": "2026-12-27T03:41:51.999867+00:00",
+    "title": "SN74LVC2G08DCUR",
+    "package": "VSSOP-8_L2.4-W2.1-P0.50-LS3.2-BR",
+    "pins": [
+      [
+        "1",
+        "1A"
+      ],
+      [
+        "2",
+        "1B"
+      ],
+      [
+        "3",
+        "2Y"
+      ],
+      [
+        "4",
+        "GND"
+      ],
+      [
+        "5",
+        "2A"
+      ],
+      [
+        "6",
+        "2B"
+      ],
+      [
+        "7",
+        "1Y"
+      ],
+      [
+        "8",
+        "VCC"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "8",
+        "x": "3994.32",
+        "y": "3003.523",
+        "w": "2.9528",
+        "h": "0.9843",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "7",
+        "x": "3994.32",
+        "y": "3001.554",
+        "w": "2.9528",
+        "h": "0.9843",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "6",
+        "x": "3994.32",
+        "y": "2999.586",
+        "w": "2.9528",
+        "h": "0.9843",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "5",
+        "x": "3994.32",
+        "y": "2997.617",
+        "w": "2.9528",
+        "h": "0.9843",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "4",
+        "x": "4006.524",
+        "y": "2997.617",
+        "w": "2.9528",
+        "h": "0.9843",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "3",
+        "x": "4006.524",
+        "y": "2999.586",
+        "w": "2.9528",
+        "h": "0.9843",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "4006.524",
+        "y": "3001.554",
+        "w": "2.9528",
+        "h": "0.9843",
+        "shape": "OVAL",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "4006.524",
+        "y": "3003.523",
+        "w": "2.9528",
+        "h": "0.9843",
+        "shape": "OVAL",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

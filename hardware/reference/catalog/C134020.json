@@ -1,0 +1,31 @@
+{
+  "id": "C134020",
+  "source": "https://www.lcsc.com/product-detail/C134020.html",
+  "accessed": "2026-12-27T08:40:03.354744+00:00",
+  "sha256_raw": "c9a68807483c43c81313275db91fcd4f384266b6b2acac06ed386d0b77700812",
+  "mpn": "TPS22918TDBVTQ1",
+  "brand": "TI",
+  "description": "1 Active High 2A Load Switch SOT-23-6 Power Distribution Switches, Load Drivers RoHS",
+  "specs": {
+    "Package": "SOT-23-6",
+    "Operating Temperature": "-40℃~+105℃",
+    "Features": "Output discharge function;Soft-start;Integrated charge pump",
+    "number of channels": "1",
+    "Control Input Logic": "Active High",
+    "Maximum Continuous Current": "2A",
+    "Operating Voltage": "1V~5.5V",
+    "RDS(on)": "52mΩ",
+    "Type": "Load Switch"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.2714,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 2
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/ae91af13c2f043debfcd122821aaf8a9.pdf?productCode=C134020"
+  }
+}

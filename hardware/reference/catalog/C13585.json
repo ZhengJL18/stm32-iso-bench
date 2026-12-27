@@ -1,0 +1,27 @@
+{
+  "id": "C13585",
+  "source": "https://www.lcsc.com/product-detail/C13585.html",
+  "accessed": "2026-12-27T08:40:38.188018+00:00",
+  "sha256_raw": "f6f422401ea41b2889f7981000e18530894552b2ec8a29aea6df2b6530ca91a5",
+  "mpn": "CL31A106KBHNNNE",
+  "brand": "Samsung Electro-Mechanics",
+  "description": "10uF ±10% 50V Ceramic Capacitor X5R 1206",
+  "specs": {
+    "Package": "1206",
+    "Capacitance": "10uF",
+    "Temperature Coefficient": "X5R",
+    "Tolerance": "±10%",
+    "Voltage Rating": "50V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0464,
+    "availability": "http://schema.org/OutOfStock",
+    "inventoryLevel": 0
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C13585"
+  }
+}

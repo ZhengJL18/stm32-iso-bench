@@ -1,0 +1,41 @@
+{
+  "id": "C158001",
+  "source": "https://www.lcsc.com/product-detail/C158001.html",
+  "accessed": "2026-12-27T08:37:56.166262+00:00",
+  "sha256_raw": "961aa17e57226b8fb1e91cb81da800123dd52d7a396155414d3950666c9b6d3b",
+  "mpn": "B3B-ZR(LF)(SN)",
+  "brand": "JST",
+  "description": "Connector Header 3 position 1.5mm Pitch 1A Through Hole -25℃~+85℃",
+  "specs": {
+    "Package": "Through Hole,P=1.5mm",
+    "Connector Type": "Through Hole",
+    "Reference Series": "ZH",
+    "Voltage Rating (Max)": "50V",
+    "Contact Material": "Brass",
+    "Number of PINs Per Row": "3",
+    "Number of Rows": "1",
+    "Pitch": "1.5mm",
+    "Current Rating": "1A",
+    "Flame Retardant Rating": "UL94V-0",
+    "Supplementary Features": "-",
+    "Operating Temperature": "-25℃~+85℃",
+    "Contact Plating": "Tin",
+    "Number of PINs": "3P",
+    "Plastic Material": "Glass fiber reinforced PA66",
+    "Color": "White",
+    "X-Length of Bottom Edge on Board (Spacing Line)": "6mm",
+    "Row Spacing": "-",
+    "Pin Structure": "1x3P"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0387,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 16240
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/ea5d0349a6c3a16363d489da6a84290b.pdf?productCode=C158001"
+  }
+}

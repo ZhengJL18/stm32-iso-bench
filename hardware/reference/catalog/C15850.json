@@ -1,0 +1,65 @@
+{
+  "id": "C15850",
+  "source": "https://www.lcsc.com/product-detail/C15850.html",
+  "accessed": "2026-12-27T03:35:45.969781+00:00",
+  "sha256_raw": "bf519fc8755cfd2572bf72fd3c296f35872082f13d7b8e3f1ae6ed26638033e8",
+  "mpn": "CL21A106KAYNNNE",
+  "brand": "Samsung Electro-Mechanics",
+  "description": "10uF ±10% 25V Ceramic Capacitor X5R 0805",
+  "specs": {
+    "Package": "0805",
+    "Capacitance": "10uF",
+    "Temperature Coefficient": "X5R",
+    "Tolerance": "±10%",
+    "Voltage Rating": "25V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0112,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 1772160
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15850"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C15850/components?version=6.4.19.5",
+    "sha256_raw": "1b9f468323d9d1947de80968698aa3808efbe0acf8e4186b44bc52bfa2eb2453",
+    "accessed": "2026-12-27T03:35:46.610115+00:00",
+    "title": "CL21A106KAYNNNE",
+    "package": "C0805",
+    "pins": [
+      [
+        "2",
+        "2"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4003.937",
+        "y": "3000",
+        "w": "5.5512",
+        "h": "5.315",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3996.063",
+        "y": "3000",
+        "w": "5.5512",
+        "h": "5.315",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

@@ -1,0 +1,116 @@
+[
+  {
+    "board": "B1",
+    "wh_mm": [
+      80,
+      60
+    ],
+    "holes": [
+      [
+        20,
+        10
+      ],
+      [
+        60,
+        10
+      ],
+      [
+        20,
+        50
+      ],
+      [
+        60,
+        50
+      ]
+    ],
+    "total_devices": 194,
+    "placed_devices": 194,
+    "f_cu_count": 194,
+    "b_cu_count": 0,
+    "edge_violations": 0,
+    "keepout_violations": 0,
+    "overlap_violations": 0,
+    "moat_violations": 0,
+    "pcb_file": "hardware/boards/B1/RM27_B1.kicad_pcb",
+    "pcb_bytes": 658138,
+    "pcb_sha256": "9c8f94754b99df9e24838f8f4b3751be4aa17f02a0bfaaed523ca69460570633",
+    "bom_unique_skus": 59,
+    "cpl_fitted_parts": 177
+  },
+  {
+    "board": "B2",
+    "wh_mm": [
+      70,
+      50
+    ],
+    "holes": [
+      [
+        8,
+        5
+      ],
+      [
+        62,
+        5
+      ],
+      [
+        8,
+        45
+      ],
+      [
+        62,
+        45
+      ]
+    ],
+    "total_devices": 77,
+    "placed_devices": 77,
+    "f_cu_count": 77,
+    "b_cu_count": 0,
+    "edge_violations": 0,
+    "keepout_violations": 0,
+    "overlap_violations": 0,
+    "moat_violations": 0,
+    "pcb_file": "hardware/boards/B2/RM27_B2.kicad_pcb",
+    "pcb_bytes": 243497,
+    "pcb_sha256": "5974e5417e0111cd53250cb4cac9867c273dd2467c7432457468eabffdeb2893",
+    "bom_unique_skus": 17,
+    "cpl_fitted_parts": 67
+  },
+  {
+    "board": "B3",
+    "wh_mm": [
+      80,
+      60
+    ],
+    "holes": [
+      [
+        9,
+        23
+      ],
+      [
+        61,
+        23
+      ],
+      [
+        9,
+        51
+      ],
+      [
+        61,
+        51
+      ]
+    ],
+    "total_devices": 200,
+    "placed_devices": 200,
+    "f_cu_count": 200,
+    "b_cu_count": 0,
+    "edge_violations": 0,
+    "keepout_violations": 0,
+    "overlap_violations": 0,
+    "moat_violations": 0,
+    "pcb_file": "hardware/boards/B3/RM27_B3.kicad_pcb",
+    "pcb_bytes": 664623,
+    "pcb_sha256": "80cc50290dbce7c3aff56303536b2165f79d817c6b51434afd05115048141f06",
+    "bom_unique_skus": 64,
+    "cpl_fitted_parts": 180
+  }
+]

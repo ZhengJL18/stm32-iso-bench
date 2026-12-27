@@ -1,0 +1,34 @@
+{
+  "id": "C29428",
+  "source": "https://www.lcsc.com/product-detail/C29428.html",
+  "accessed": "2026-12-27T03:47:52.648839+00:00",
+  "sha256_raw": "c2fbe1e0520186cd42fa89591ffe547e9d481655adf74f5e12ddf70655a2a572",
+  "mpn": "2.0-2*7P",
+  "brand": "BOOMELE(Boom Precision Elec)",
+  "description": "Connector IDC Header Through Hole 2mm",
+  "specs": {
+    "Package": "Through Hole,P=2mm",
+    "Number of Positions or Pins": "2x7P",
+    "Number of Rows": "2",
+    "working temperature": "-40℃~+105℃",
+    "Row spacing": "2mm",
+    "Number of PINs Per Row": "7",
+    "Connector Type": "IDC Header",
+    "Pitch": "2mm",
+    "Contact Plating": "-",
+    "Current Rating": "1.5A",
+    "Mounting Type": "Through Hole",
+    "Contact Material": "Brass"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0816,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 13685
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/69d04145714d40f99caa04c6fa133ae7.pdf?productCode=C29428"
+  }
+}

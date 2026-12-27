@@ -1,0 +1,153 @@
+{
+  "id": "C70285",
+  "source": "https://www.lcsc.com/product-detail/C70285.html",
+  "accessed": "2026-12-27T08:37:15.210918+00:00",
+  "sha256_raw": "52f644a194cf4920d48855c504410dbbd8a82cc96e77d70d0deaee83081739e0",
+  "mpn": "SN74LVC1G74DCUR",
+  "brand": "TI",
+  "description": "1.65V~5.5V 1 1 6.4ns@5V,50pF VSSOP-8 Flip Flops RoHS",
+  "specs": {
+    "Package": "VSSOP-8",
+    "Voltage - Supply": "1.65V~5.5V",
+    "Number of Bits per Element": "1",
+    "Output Type": "Complementary",
+    "Operating Temperature": "-40℃~+125℃",
+    "Series": "74LVC Series",
+    "Synchronous/Asynchronous": "Asynchronous",
+    "Number of Elements": "1",
+    "Current - Output High(IOH)": "32mA",
+    "Current - Output Low(IOL)": "32mA",
+    "Setup Time": "1.1ns",
+    "Quiescent Current": "10uA",
+    "Hold Time": "500ps",
+    "Propagation Delay": "6.4ns@5V,50pF",
+    "Trigger Type": "Rising Edge"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.2855,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 16927
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/d81fc89027ae4813b4418e722d351b7c.pdf?productCode=C70285"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C70285/components?version=6.4.19.5",
+    "sha256_raw": "bef65fa079abb4e0135a498690d58666d8880077421260364d8fc047ea38f773",
+    "accessed": "2026-12-27T08:37:16.901151+00:00",
+    "title": "SN74LVC1G74DCUR_C70285",
+    "package": "SSOP-8_L2.0-W2.3-P0.50-LS3.1-BR",
+    "pins": [
+      [
+        "1",
+        "CLK"
+      ],
+      [
+        "2",
+        "D"
+      ],
+      [
+        "3",
+        "Q#"
+      ],
+      [
+        "4",
+        "GND"
+      ],
+      [
+        "5",
+        "Q"
+      ],
+      [
+        "6",
+        "CLR#"
+      ],
+      [
+        "7",
+        "PRE#"
+      ],
+      [
+        "8",
+        "VCC"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "4004.554",
+        "y": "3002.638",
+        "w": "2.7559",
+        "h": "1.0236",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "2",
+        "x": "4004.554",
+        "y": "3000.669",
+        "w": "2.7559",
+        "h": "1.0236",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "3",
+        "x": "4004.554",
+        "y": "2998.701",
+        "w": "2.7559",
+        "h": "1.0236",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "4",
+        "x": "4004.554",
+        "y": "2996.732",
+        "w": "2.7559",
+        "h": "1.0236",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "5",
+        "x": "3993.924",
+        "y": "2996.732",
+        "w": "2.7559",
+        "h": "1.0236",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "6",
+        "x": "3993.924",
+        "y": "2998.701",
+        "w": "2.7559",
+        "h": "1.0236",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "7",
+        "x": "3993.924",
+        "y": "3000.669",
+        "w": "2.7559",
+        "h": "1.0236",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "8",
+        "x": "3993.924",
+        "y": "3002.638",
+        "w": "2.7559",
+        "h": "1.0236",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

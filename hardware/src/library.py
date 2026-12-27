@@ -1,0 +1,102 @@
+"""Generate four project lands from dimensioned data, and vendor unmodified KiCad library dependencies locally."""
+from pathlib import Path
+import shutil,json,hashlib
+from parts import ROOT,HW,STOCK,OUT,CAT,REPORT,require
+from nets import BOARDS,allboards
+
+PRETTY=OUT/'RM27.pretty'
+def fp(name,desc,body,drill=False):
+    def prop(k,s,y,layer):
+        return f'(property "{k}" "{s}" (at 0 {y}) (layer "{layer}") (effects (font (size 0.8 0.8) (thickness 0.12))))'
+    return f'''(footprint "{name}"
+ (version 20241229) (generator "rm27") (layer "F.Cu")
+ (descr "{desc}")
+ {prop("Reference","REF**",-4.9,"F.SilkS")}
+ {prop("Value",name,4.9,"F.Fab")}
+ (attr {"exclude_from_pos_files exclude_from_bom" if drill else "smd"})
+ {body}
+)
+'''
+def rect(w,h,layer,pen):
+    return f'(fp_rect (start {-w/2} {-h/2}) (end {w/2} {h/2}) (stroke (width {pen}) (type solid)) (fill none) (layer "{layer}"))\n'
+def line(x,y,u,v,layer='F.SilkS',pen=.12):
+    return f'(fp_line (start {x} {y}) (end {u} {v}) (stroke (width {pen}) (type solid)) (layer "{layer}"))\n'
+def dot(x,y,r,layer='F.SilkS',pen=.12,fill='solid'):
+    return f'(fp_circle (center {x} {y}) (end {x+r} {y}) (stroke (width {pen}) (type solid)) (fill {fill}) (layer "{layer}"))\n'
+def pad(n,x,y,w,h,layers='F.Cu F.Paste F.Mask'):
+    layers=' '.join('"'+q+'"' for q in layers.split())
+    return f'(pad "{n}" smd roundrect (at {x} {y}) (size {w} {h}) (layers {layers}) (roundrect_rratio 0.15))\n'
+def chips(at):
+    if at:
+        bw,bh,p,w,h,step=3.9,4.9,2.9,1.5,.65,1.27
+        cw,ch=7.9,5.8;name='RM_AT8236_ESOP8'
+        desc='AT8236-S409-V1.1 p.10. ESOP8, EP2.40 x 3.30. Split stencil, no untented hole on land.'
+    else:
+        bw,bh,p,w,h,step=3.2,2.9,1.90,1.10,.40,.65
+        cw,ch=5.5,3.6;name='RM_DCT0008';desc='TI DCT0008A land pattern. 1.10 x 0.40 at 3.80 center spacing.'
+    s=rect(cw,ch,'F.CrtYd',.05)+rect(bw,bh,'F.Fab',.1)
+    for sig in [-1,1]:s+=line(-bw/2,(bh/2+.12)*sig,bw/2,(bh/2+.12)*sig)
+    s+=dot(-p,-bh/2-.04,.12 if at else .09,pen=.10)
+    s+=line(-bw/2,-bh/2+.6,-bw/2+.6,-bh/2,'F.Fab',.10)
+    for i in range(4):
+        y=round((i-1.5)*step,4)
+        s+=pad(i+1,-p,y,w,h)+pad(8-i,p,y,w,h)
+    if at:
+        s+=pad(9,0,0,2.40,3.30,'F.Cu F.Mask')
+        for x in (-.6,.6):
+            for y in (-.825,.825):s+=pad('',x,y,.99,1.32,'F.Paste')
+    return name,fp(name,desc,s)
+def ind():
+    name='RM_MHCI06030'
+    s=rect(9,7.3,'F.CrtYd',.05)+rect(7.3,6.8,'F.Fab',.1)
+    for k in [-1,1]:
+        s+=line(-3.72,3.48*k,3.72,3.48*k)
+        for j in [-1,1]:s+=line(3.72*j,3.48*k,3.72*j,2*k)
+    s+=pad(1,-3,0,2.35,3.50)+pad(2,3,0,2.35,3.50)
+    return name,fp(name,'C108296 MHCI06030-6R8M-R8. LCSC symbol pads, 6.00 centers. Check physical samples before fab.',s)
+def hole():
+    name='RM_M3_3p4'
+    s=dot(0,0,4,'F.CrtYd',.05,'none')+dot(0,0,3.25,'F.SilkS',.12,'none')+dot(0,0,3,'F.Fab',.10,'none')
+    s+='(pad "" np_thru_hole circle (at 0 0) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))'
+    return name,fp(name,'C08.1 M3 clearance hole with R4 keepout',s,True)
+def ssop16_dbq():
+    name='RM_SSOP16_DBQ'
+    bw,bh,p,w,h,step=3.9,4.9,2.70,1.55,0.35,0.635
+    cw,ch=7.2,5.6
+    s=rect(cw,ch,'F.CrtYd',.05)+rect(bw,bh,'F.Fab',.1)
+    for sig in [-1,1]:s+=line(-bw/2,(bh/2+.12)*sig,bw/2,(bh/2+.12)*sig)
+    s+=dot(-p,-bh/2-.15,.12,pen=.10)
+    s+=line(0,-bh/2,0,bh/2,'F.Fab',.08) # galvanic barrier centerline
+    for i in range(8):
+        y=round((i-3.5)*step,4)
+        s+=pad(i+1,-p,y,w,h)+pad(16-i,p,y,w,h)
+    return name,fp(name,'TI DBQ SSOP-16-150mil (ISO7740FDBQR C544482) 0.635mm pitch, 3.0kVrms galvanic barrier',s)
+def write_footprints():
+    PRETTY.mkdir(exist_ok=True,parents=True)
+    for name,s in [chips(0),chips(1),ind(),hole(),ssop16_dbq()]:
+        (PRETTY/(name+'.kicad_mod')).write_text(s)
+    used={d.spec.pattern for b in allboards() for d in b.devices.values()}
+    ledger={}
+    for pattern in sorted(used):
+        key=pattern.split(':')[-1]
+        p=PRETTY/(key+'.kicad_mod')
+        if ':' in pattern:
+            f=STOCK/(pattern.split(':')[0]+'.pretty')/p.name
+            if f.is_file():shutil.copyfile(f,p)
+        require(p.is_file(),p)
+        ledger[key]={'original':pattern,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+    (OUT/'footprint_sources.json').write_text(json.dumps(ledger,indent=2)+'\n')
+    lic=Path('/usr/share/doc/kicad-footprints/copyright')
+    if lic.is_file():shutil.copyfile(lic,OUT/'KiCad-footprints-LICENSE.txt')
+    require((OUT/'KiCad-footprints-LICENSE.txt').is_file(),'KiCad library license missing')
+    for board in BOARDS:
+        d=OUT/board;d.mkdir(exist_ok=True)
+        for what,kind,suffix in [('fp','fp','pretty'),('sym','sym','kicad_sym')]:
+            p=d/(what+'-lib-table')
+            p.write_text(f'''({kind}_lib_table
+ (version 7)
+ (lib (name "RM27")(type "KiCad")(uri "${{KIPRJMOD}}/../RM27.{suffix}")(options "")(descr "RM27 locked local library"))
+)
+''')
+    print('Self-contained RM27.pretty',len(ledger),'unique patterns')
+if __name__=='__main__':write_footprints()

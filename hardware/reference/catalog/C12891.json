@@ -1,0 +1,65 @@
+{
+  "id": "C12891",
+  "source": "https://www.lcsc.com/product-detail/C12891.html",
+  "accessed": "2026-12-27T03:46:57.341342+00:00",
+  "sha256_raw": "61e6a377211b41ef15dd3a96f53bc674ac353277703da0fd1e808941967bbe9f",
+  "mpn": "CL31A226KAHNNNE",
+  "brand": "Samsung Electro-Mechanics",
+  "description": "22uF ±10% 25V Ceramic Capacitor X5R 1206",
+  "specs": {
+    "Package": "1206",
+    "Capacitance": "22uF",
+    "Temperature Coefficient": "X5R",
+    "Tolerance": "±10%",
+    "Voltage Rating": "25V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0428,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 182740
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C12891"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C12891/components?version=6.4.19.5",
+    "sha256_raw": "2193afbeabb803466a4158bd4e0c8abe7cbbc00066c10d020def5b8b5b997a17",
+    "accessed": "2026-12-27T03:46:58.348806+00:00",
+    "title": "CL31A226KAHNNNE",
+    "package": "C1206",
+    "pins": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "2",
+        "2"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4006.27",
+        "y": "3000",
+        "w": "5.8465",
+        "h": "6.8031",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3993.73",
+        "y": "3000",
+        "w": "5.8465",
+        "h": "6.8031",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "C10208",
+  "source": "https://www.lcsc.com/product-detail/C10208.html",
+  "accessed": "2026-12-27T08:37:24.756654+00:00",
+  "sha256_raw": "17c550aa0e1a04ee669b77a0b5d5fd5e00880eb73e38eea435298600ffe2d9ee",
+  "mpn": "SMBJ10A",
+  "brand": "RUILON",
+  "description": "17VC Clamp 35.3A@10/1000us Ipp TVS DIODE DO-214AA(SMB)",
+  "specs": {
+    "Package": "DO-214AA(SMB)",
+    "Clamping Voltage": "17V",
+    "Operating Temperature": "-55℃~+150℃",
+    "Peak Pulse Current (Ipp)": "35.3A@10/1000us",
+    "Peak Pulse Power Dissipation (Ppp)": "600W@10/1000us",
+    "Number of Channels": "Single-channel",
+    "Voltage - Breakdown": "11.1V",
+    "type": "TVS",
+    "Polarity": "Unidirectional",
+    "Reverse Leakage Current (Ir)": "3uA",
+    "Reverse Stand-Off Voltage (Vrwm)": "10V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0465,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 270
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/b88329e05d92413a3a6ff8213c2f91d9.pdf?productCode=C10208"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C10208/components?version=6.4.19.5",
+    "sha256_raw": "4529b98e72b79e681c544d439838b9e560cb97a7686e5da7add8d875711e26cb",
+    "accessed": "2026-12-27T08:37:25.319753+00:00",
+    "title": "SMBJ10A",
+    "package": "SMB_L4.6-W3.6-LS5.3-RD",
+    "pins": [
+      [
+        "1",
+        "A"
+      ],
+      [
+        "2",
+        "K"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4009.294",
+        "y": "3000",
+        "w": "8.061",
+        "h": "8.6315",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3990.706",
+        "y": "3000",
+        "w": "8.061",
+        "h": "8.6315",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "C29718",
+  "source": "https://www.lcsc.com/product-detail/C29718.html",
+  "accessed": "2026-12-27T03:49:37.676818+00:00",
+  "sha256_raw": "0f295a4fcd3781a1c72f5f9e017cd63f9e0c09d887ff8d286041a24119c1ed7a",
+  "mpn": "4D03WGJ0103T5E",
+  "brand": "UNI-ROYAL",
+  "description": "10kΩ ±5% 62.5mW 0603x4 Resistor Networks, Arrays",
+  "specs": {
+    "Package": "0603x4",
+    "Number of Resistors": "4",
+    "Number of Pins": "8",
+    "Tolerance": "±5%",
+    "Resistance": "10kΩ",
+    "Power(Watts)": "62.5mW",
+    "Temperature Coefficient": "±200ppm/℃"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0032,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 1100800
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/27ea7f29d169b3fd0e42802e546ced43.pdf?productCode=C29718"
+  }
+}

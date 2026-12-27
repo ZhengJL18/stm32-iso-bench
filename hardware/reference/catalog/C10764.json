@@ -1,0 +1,33 @@
+{
+  "id": "C10764",
+  "source": "https://www.lcsc.com/product-detail/C10764.html",
+  "accessed": "2026-12-27T03:48:30.762369+00:00",
+  "sha256_raw": "eefa2d3b876717e9dffb2bf27f39ff99f3efc9d1b810b25d3d32d0321c77bfa8",
+  "mpn": "SMAJ13A",
+  "brand": "RUILON",
+  "description": "21.5VC Clamp 18.6A Ipp TVS DIODE DO-214AC(SMA)",
+  "specs": {
+    "Package": "DO-214AC(SMA)",
+    "Clamping Voltage": "21.5V",
+    "Operating Temperature": "-55℃~+150℃",
+    "Peak Pulse Current (Ipp)": "18.6A",
+    "Peak Pulse Power Dissipation (Ppp)": "400W@10/1000us",
+    "Number of Channels": "Single-channel",
+    "Voltage - Breakdown": "16.5V",
+    "type": "TVS",
+    "Polarity": "Unidirectional",
+    "Reverse Leakage Current (Ir)": "1uA",
+    "Reverse Stand-Off Voltage (Vrwm)": "13V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0385,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 3100
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/197b502ae2cd9193d5fd272f7a507d2b.pdf?productCode=C10764"
+  }
+}

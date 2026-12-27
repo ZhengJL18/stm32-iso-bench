@@ -1,0 +1,68 @@
+{
+  "id": "C17520",
+  "source": "https://www.lcsc.com/product-detail/C17520.html",
+  "accessed": "2026-12-27T08:37:31.580144+00:00",
+  "sha256_raw": "f332db0de8a10bb0a0415d96befbe1e635b2d6607caf74400441f0c8c378a20f",
+  "mpn": "0805W8F2201T5E",
+  "brand": "UNI-ROYAL",
+  "description": "2.2kΩ ±1% 125mW 0805 Thick Film Resistor",
+  "specs": {
+    "Package": "0805",
+    "Power(Watts)": "125mW",
+    "Resistance": "2.2kΩ",
+    "Voltage Rating": "150V",
+    "Type": "Thick Film Resistor",
+    "Temperature Coefficient": "±100ppm/℃",
+    "Tolerance": "±1%",
+    "Operating Temperature": "-55℃~+155℃"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.0017,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 1131300
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17520"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C17520/components?version=6.4.19.5",
+    "sha256_raw": "327caac6f564599bf6611eb3e42afcfffe9ba2c6598eaed443a0f45f46e08c68",
+    "accessed": "2026-12-27T08:37:32.366571+00:00",
+    "title": "0805W8F2201T5E",
+    "package": "R0805",
+    "pins": [
+      [
+        "2",
+        "2"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4003.937",
+        "y": "3000",
+        "w": "4.4588",
+        "h": "5.4213",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3996.063",
+        "y": "3000",
+        "w": "4.4588",
+        "h": "5.4213",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "C240832",
+  "source": "https://www.lcsc.com/product-detail/C240832.html",
+  "accessed": "2026-12-27T08:39:15.014116+00:00",
+  "sha256_raw": "21a1c9ddddd1d61f91e6bdd1e00cda15ba5cdf8a8e81f0a7e01d374273f6a5f4",
+  "mpn": "39301020",
+  "brand": "MOLEX",
+  "description": "Connector Header 2 position 4.2mm Pitch Right Angle",
+  "specs": {
+    "Package": "Through Hole,Right Angle,P=4.2mm",
+    "Connector Type": "Right Angle",
+    "Reference Series": "-",
+    "Voltage Rating (Max)": "600V",
+    "Contact Material": "Brass",
+    "Number of PINs Per Row": "1",
+    "Number of Rows": "2",
+    "Pitch": "4.2mm",
+    "Flame Retardant Rating": "UL94V-2",
+    "Current Rating": "13A",
+    "Supplementary Features": "Harpoon Contact (Plastic)",
+    "Contact Plating": "Tin",
+    "Number of PINs": "2P",
+    "Operating Temperature": "-40℃~+105℃",
+    "Plastic Material": "PA",
+    "Color": "White",
+    "X-Length of Bottom Edge on Board (Spacing Line)": "5.4mm",
+    "Pin Structure": "2x1P",
+    "Row Spacing": "4.2mm"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.2188,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 8890
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/1e04dca00a1184f6430a86b409fb7626.pdf?productCode=C240832"
+  }
+}
