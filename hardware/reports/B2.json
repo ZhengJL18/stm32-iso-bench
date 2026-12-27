@@ -301,11 +301,11 @@
       "code": "C89347",
       "mpn": "TPS70933DBVR",
       "group": "Distribution",
-      "note": "30V->3.3V isolated logic rail",
+      "note": "30V->3.3V isolated logic rail (EN open per TI SBVS186H §7.4)",
       "nets": [
         "VM_FILT",
         "PGND",
-        "VM_FILT",
+        null,
         null,
         "V33_ISO"
       ],

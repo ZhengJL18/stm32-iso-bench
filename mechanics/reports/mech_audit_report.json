@@ -1,9 +1,15 @@
 {
   "v2_2_cad_present": true,
   "laser_dxf_count": 16,
+  "c09_v3_1_individual_pieces_verified": 10,
   "c09_v3_1_feeder_summary": {
-    "pass": true,
-    "max_interference_mm3": 0.0
+    "all_gates_pass": true,
+    "mesh_41step_max_overlap_mm3": 0.0,
+    "guide_interference_0_to_43p4mm_mm3": 0.0,
+    "p26_pitch_45deg_clearance_mm": 13.8,
+    "jq03_operating_pitch_cap_deg": 45.0,
+    "jq03_physical_contact_deg": 52.7428,
+    "ballistic_lut_max_pitch_deg": 19.0
   },
   "gantry_15p13deg_clearance_mm": {
     "+0deg": {

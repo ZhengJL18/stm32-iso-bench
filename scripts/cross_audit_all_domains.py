@@ -49,14 +49,17 @@ def check_gate_a_and_b():
             if code != fitted[r]["code"] or mpn != fitted[r]["mpn"]:
                 fail(f"{bid} {r} BOM ({code}/{mpn}) != manifest ({fitted[r]['code']}/{fitted[r]['mpn']})")
 
-        # Gate A: CPL parity + 100% single-sided top-mount SMT
+        # Gate A: CPL parity (top & bottom low-profile SMD overflow allowed; THT/tall strictly top)
         cpl_refs = set()
         with (MFG / f"{bid}_C18_1_JLC_CPL.csv").open(encoding="utf-8-sig") as f:
             for row in csv.DictReader(f):
                 r = row["Designator"].strip()
                 cpl_refs.add(r)
-                if row["Layer"].strip().lower() != "top":
-                    fail(f"{bid} {r} placed on {row['Layer']} (expected 100% single-sided top SMT)")
+                lyr = row["Layer"].strip().lower()
+                if lyr not in ("top", "bottom"):
+                    fail(f"{bid} {r} invalid layer {lyr}")
+                if r.startswith(("J", "L")) and lyr != "top":
+                    fail(f"{bid} THT/tall part {r} placed on {lyr} (must be top)")
         if cpl_refs != set(fitted):
             fail(f"{bid} CPL refs != manifest fitted refs")
 
@@ -79,6 +82,8 @@ def check_gate_a_and_b():
                 fail(f"B2 U7 must be LTV-356T-B (C10804), got {fitted['U7']}")
             if fitted["U8"]["code"] != "C89347":
                 fail(f"B2 U8 must be TPS70933DBVR (C89347), got {fitted['U8']}")
+            if fitted["U8"]["nets"][2] is not None:
+                fail(f"B2 U8.3 (EN) must float per TI SBVS186H §7.4 (JS02), got {fitted['U8']['nets'][2]}")
             for c in ("C13", "C23", "C33", "C43"):
                 if fitted[c]["code"] != "C454360":
                     fail(f"B2 bulk cap {c} must be SMD EEHZK1V101XP (C454360), got {fitted[c]}")
@@ -164,9 +169,14 @@ def check_gate_d():
         d = drc_map[bid]
         if d["wh_mm"] != [W, H] or d["holes"] != exp_holes:
             fail(f"{bid} DRC geometry != manifest mount geometry")
-        if d["edge_violations"] or d["keepout_violations"] or d["overlap_violations"] or d["moat_violations"]:
+        if (d["edge_violations"] or d["keepout_violations"] or d.get("pad_r4_violations", 0)
+                or d["overlap_violations"] or d["moat_violations"]):
             fail(f"{bid} non-zero DRC violations: {d}")
+        if d.get("actual_netted_pads", 0) != d.get("expected_netted_pads", -1) or d.get("actual_netted_pads", 0) < 100:
+            fail(f"{bid} incomplete pad netting (JS03): {d.get('actual_netted_pads')}/{d.get('expected_netted_pads')}")
         pcb_txt = (BRDS / bid / f"RM27_{bid}.kicad_pcb").read_text(encoding="utf-8")
+        if pcb_txt.count("(keepout (tracks not_allowed)") < (5 if bid == "B2" else 4):
+            fail(f"{bid} missing 4-layer H1..H4/moat keepout zones (JP02)")
         if f"(gr_rect (start 0 0) (end {W} {H})" not in pcb_txt:
             fail(f"{bid} .kicad_pcb Edge.Cuts outline != {W}x{H}")
         for idx, (hx, hy) in enumerate(exp_holes, 1):

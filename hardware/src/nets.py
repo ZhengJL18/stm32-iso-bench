@@ -414,7 +414,7 @@ def driver(b):
     # Power-side 30V->3.3V isolated rail from switched VM (collapses to 0V when K opens!)
     b.r(60,'20','VM','VM_FILT','LDO RC pre-filter')
     b.c(6,'10HV','VM_FILT',G_P,'LDO input bulk')
-    b.add('U8','LDO_ISO',['VM_FILT',G_P,'VM_FILT',None,V_P],'30V->3.3V isolated logic rail')
+    b.add('U8','LDO_ISO',['VM_FILT',G_P,None,None,V_P],'30V->3.3V isolated logic rail (EN open per TI SBVS186H §7.4)')
     b.c(7,'10u',V_P,G_P,'V33_ISO bulk')
     b.c(5,'100n',V_P,G_P,'U5 side2')
     b.c(8,'100n',V_P,G_P,'U6 side2')

@@ -146,7 +146,7 @@ def validate(d):
         row('J1','V33_CTRL GND_CTRL FL_IN1_C FL_IN2_C GND_CTRL FR_IN1_C FR_IN2_C GND_CTRL RUN_HW_C RL_IN1_C RL_IN2_C GND_CTRL RR_IN1_C RR_IN2_C','PHD14')
         row('J2','VM PGND','VH2');row('D1','VM PGND','BUS_TVS');row('C1','VM PGND','C10HV')
         row('R60','VM VM_FILT','R20');row('C6','VM_FILT PGND','C10HV')
-        row('U8','VM_FILT PGND VM_FILT - V33_ISO','LDO_ISO');row('C7','V33_ISO PGND','C10u')
+        row('U8','VM_FILT PGND - - V33_ISO','LDO_ISO');row('C7','V33_ISO PGND','C10u')
         row('R9','RUN_HW_C RUN_LED_C','R150');row('U7','RUN_LED_C GND_CTRL ISO_EN V33_ISO','OP')
         between('R10','ISO_EN','PGND','R10k');between('C9','ISO_EN','PGND','C100n')
         row('U5','V33_CTRL GND_CTRL FL_IN1_C FL_IN2_C FR_IN1_C FR_IN2_C - GND_CTRL PGND ISO_EN FR_IN2 FR_IN1 FL_IN2 FL_IN1 PGND V33_ISO','ISO4')
@@ -256,7 +256,7 @@ MUTANTS=[
  ('B3','U11',3,'V33'),('B1','D17',1,'GND'),('B1','D15',2,'COIL_N'),('B3','J13',2,'TEST_SRC'),
  ('B3','R88',1,'V5M'),('B3','R79',1,'GND'),('B3','C66',1,'GND'),('B1','R64',1,'V5L'),
  ('B1','R15',1,'V33'),('B3','R87',2,'V33'),('B3','U13',1,'V33'),('B1','U13',6,'ESTOP_OK'),('B1','U16',5,'RR_A'),
- ('B1','U14',2,'GND'),('B2','U7',3,'V33_CTRL'),('B1','R90',1,'ESTOP_OK'),('B1','R98',1,'V33'),('B3','R75',1,'V5M'),('B3','C69',2,'GND')]
+ ('B1','U14',2,'GND'),('B2','U7',3,'V33_CTRL'),('B2','U8',3,'VM_FILT'),('B1','R90',1,'ESTOP_OK'),('B1','R98',1,'V33'),('B3','R75',1,'V5M'),('B3','C69',2,'GND')]
 BAD_CODES=[('B1','C21','C5674'),('B1','C20','C134738'),('B1','U4','C104218'),('B1','U5','C7828'),
            ('B2','U1','C91964'),('B2','R15','C25387'),('B3','U7','C189677'),('B3','R70','C25457'),
            ('B3','R32','C17471'),('B3','R33','C17622'),('B1','C9','C1804'),

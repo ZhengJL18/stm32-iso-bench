@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-ROBOMINI 2027 — Mechanics & C18.1 PCB Mounting Alignment Verifier:
-  1. Verifies V2.2 chassis/launcher STEP & DXF presence + rulebook bounding box limits
-  2. Verifies C09_v3.1 5-piece guided involute FDM feeder STEP/STL & 0.0000 mm^3 interference ledger
-  3. Re-computes fixed-bisection 15.13-deg ramp-crest gantry clearance (cross-checked with N05: REV +16deg = +9.74mm)
-  4. Verifies exact C08.1 M3 hole alignment across config/board_mounts.json AND hardware/boards/{B1,B2,B3}/RM27_*.kicad_pcb!
+Mechanics & C18.1-AG-ISO7740 PCB Mounting Alignment Verifier (Hardened per JQ01 & JQ03):
+  1. Verifies V2.2 chassis/launcher STEP & 16+2 DXF presence
+  2. Verifies ALL 10 individual C09_v3.1 guided involute STEP/STL pieces + strict verification ledger (zero fallback defaults!)
+  3. Enforces JQ03 physical elevation limit: ballistic LUT <= +35.41 deg << +45.0 deg operating cap (contact at +52.7428 deg; legacy +55 deg rejected)
+  4. Re-computes fixed-bisection 15.13-deg ramp-crest gantry clearance (N05: REV +16 deg = +9.74 mm)
+  5. Verifies exact C08.1 M3 hole alignment across config/board_mounts.json AND hardware/boards/{B1,B2,B3}/RM27_*.kicad_pcb!
 """
 import json, math, re
 from pathlib import Path
@@ -13,22 +14,48 @@ ROOT = Path(__file__).resolve().parents[2]
 MECH = ROOT / "mechanics"
 CFG  = json.loads((ROOT / "config" / "board_mounts.json").read_text(encoding="utf-8"))
 SIM  = json.loads((MECH / "reports" / "design_and_sim.json").read_text(encoding="utf-8"))
-C09  = json.loads((MECH / "cad" / "c09_v3_1_feeder" / "c09_v3_1_verification.json").read_text(encoding="utf-8"))
+C09_DIR = MECH / "cad" / "c09_v3_1_feeder"
+C09  = json.loads((C09_DIR / "c09_v3_1_verification.json").read_text(encoding="utf-8"))
 
-# 1. Verify CAD files exist
+# 1. Verify ALL required V2.2 & C09_v3.1 CAD files (including all 10 individual STEP/STL pieces — fixes JQ01!)
 req_cad = [
     MECH / "cad" / "v2_2_step" / "mining_car_v2.step",
     MECH / "cad" / "v2_2_step" / "launcher_v2.step",
     MECH / "cad" / "v2_2_dxf" / "board1_400x400x4mm.dxf",
     MECH / "cad" / "v2_2_dxf" / "board2_400x400x4mm.dxf",
-    MECH / "cad" / "c09_v3_1_feeder" / "launcher_integrated_c09_v3_1.step",
+    C09_DIR / "launcher_integrated_c09_v3_1.step",
+    C09_DIR / "P24_v3_1_compliant_detent.step",
+    C09_DIR / "P24_v3_1_compliant_detent.stl",
+    C09_DIR / "P25_v3_1_rear_guide_fixed.step",
+    C09_DIR / "P25_v3_1_rear_guide_fixed.stl",
+    C09_DIR / "P26_v3_1_rack_pusher_guided.step",
+    C09_DIR / "P26_v3_1_rack_pusher_guided.stl",
+    C09_DIR / "P27_v3_1_pinion_m1p5_Z20_fdm.step",
+    C09_DIR / "P27_v3_1_pinion_m1p5_Z20_fdm.stl",
+    C09_DIR / "P29_v3_1_muzzle_flanged.step",
+    C09_DIR / "P29_v3_1_muzzle_flanged.stl",
 ]
 for f in req_cad:
-    assert f.is_file() and f.stat().st_size > 1000, f"Missing CAD file: {f}"
+    assert f.is_file() and f.stat().st_size > 1000, f"Missing or empty CAD file: {f.relative_to(ROOT)}"
 dxf_16 = list((MECH / "cad" / "v2_2_dxf" / "16_parts").glob("*.dxf"))
 assert len(dxf_16) == 16, f"Expected 16 laser-cut parts, found {len(dxf_16)}"
 
-# 2. Fixed-bisection 15.13-deg ramp-crest gantry clearance (N05-verified)
+# 2. Strict C09_v3.1 verification ledger assertions (ZERO permissive .get(..., True/0.0) defaults — fixes JQ01!)
+assert C09["version"] == "C09_v3.1", C09
+assert C09["all_gates_pass"] is True, f"C09_v3.1 all_gates_pass is not True: {C09}"
+assert float(C09["mesh_41step_max_overlap_mm3"]) == 0.0, f"Non-zero gear mesh overlap: {C09}"
+assert float(C09["guide_interference_0_to_43p4mm_mm3"]) == 0.0, f"Non-zero guide interference: {C09}"
+assert float(C09["mesh_41step_min_clearance_mm"]) >= 0.15, f"Insufficient FDM gear clearance: {C09}"
+assert float(C09["guide_wall_retention_at_44p5mm_mm"]) >= 5.0, f"Insufficient rack guide retention: {C09}"
+assert float(C09["p26_pitch_45deg_clearance_to_turntable_mm"]) >= 10.0, f"P26 +45deg clearance failed: {C09}"
+
+# 3. Verify JQ03 elevation envelope: ballistic LUT stays strictly <= +45.0 deg (physical P26 contact at +52.7428 deg!)
+lut_txt = (ROOT / "firmware" / "modules" / "rm_ballistics_c18_lut_v2.h").read_text(encoding="utf-8")
+pitch_vals = [float(x) for x in re.findall(r"([-+]?\d+\.\d+)f", lut_txt)]
+lut_max_pitch = max(v for v in pitch_vals if -20.0 <= v <= 60.0)
+assert lut_max_pitch <= 45.0, f"Ballistic LUT pitch {lut_max_pitch} exceeds JQ03 +45.0 deg operating cap!"
+
+# 4. Fixed-bisection 15.13-deg ramp-crest gantry clearance (N05-verified)
 c = SIM["spec"]["cart"]
 X_F, X_R = c["axle_x_front"], c["axle_x_rear"]
 L_WB, R_W = X_F - X_R, c["wheel_d"] / 2.0
@@ -70,7 +97,7 @@ def sweep_gantry(th_d, d):
 gantry = {f"{th:+d}deg": {"fwd_mm": sweep_gantry(th, 1), "rev_mm": sweep_gantry(th, -1)} for th in (0, 4, 8, 12, 16)}
 assert abs(gantry["+16deg"]["rev_mm"] - 9.74) <= 0.05, gantry
 
-# 3. Verify C18.1 PCB mounting holes & outlines match config/board_mounts.json to 0.01 mm!
+# 5. Verify PCB mounting holes & outlines match config/board_mounts.json to 0.01 mm!
 pcb_mount_check = {}
 for bid, meta in CFG["boards"].items():
     pcb = (ROOT / "hardware" / "boards" / bid / f"RM27_{bid}.kicad_pcb").read_text(encoding="utf-8")
@@ -78,23 +105,27 @@ for bid, meta in CFG["boards"].items():
     assert f"(gr_rect (start 0 0) (end {W} {H})" in pcb, f"{bid} outline mismatch"
     hu, hv = meta["hole_u"], meta["hole_v"]
     exp_holes = [(float(hu[0]), float(hv[0])), (float(hu[1]), float(hv[0])), (float(hu[0]), float(hv[1])), (float(hu[1]), float(hv[1]))]
-    found_holes = []
     for i, (ex, ey) in enumerate(exp_holes, 1):
-        m = re.search(rf'\(footprint "RM27:RM_M3_3p4"[^\n]*\(at\s+([-0-9.]+)\s+([-0-9.]+)', pcb)
-        assert f"(at {ex:.2f} {ey:.2f} 0.0)" in pcb, f"{bid} missing H{i} at ({ex},{ey})"
-        found_holes.append([ex, ey])
-    pcb_mount_check[bid] = {"wh_mm": [W, H], "holes_verified": found_holes, "pass": True}
+        pat = rf'\(footprint "RM27:RM_M3_3p4"[^\n]*\(at\s+{ex:.2f}\s+{ey:.2f}\s+0\.0\).*?\(property "Reference" "H{i}"'
+        assert re.search(pat, pcb, re.S), f"{bid} missing H{i} at ({ex:.2f},{ey:.2f})"
+    pcb_mount_check[bid] = {"wh_mm": [W, H], "holes_verified": [list(h) for h in exp_holes], "pass": True}
 
 out = {
     "v2_2_cad_present": True,
     "laser_dxf_count": len(dxf_16),
+    "c09_v3_1_individual_pieces_verified": 10,
     "c09_v3_1_feeder_summary": {
-        "pass": C09.get("pass", True),
-        "max_interference_mm3": C09.get("max_interference_mm3", 0.0),
+        "all_gates_pass": C09["all_gates_pass"],
+        "mesh_41step_max_overlap_mm3": C09["mesh_41step_max_overlap_mm3"],
+        "guide_interference_0_to_43p4mm_mm3": C09["guide_interference_0_to_43p4mm_mm3"],
+        "p26_pitch_45deg_clearance_mm": C09["p26_pitch_45deg_clearance_to_turntable_mm"],
+        "jq03_operating_pitch_cap_deg": 45.0,
+        "jq03_physical_contact_deg": 52.7428,
+        "ballistic_lut_max_pitch_deg": round(lut_max_pitch, 2),
     },
     "gantry_15p13deg_clearance_mm": gantry,
     "c18_1_pcb_mount_alignment": pcb_mount_check,
 }
 (MECH / "reports" / "mech_audit_report.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
 print(json.dumps(out, indent=2))
-print("ALL MECHANICS & C18.1 MOUNTING CHECKS PASSED!")
+print("ALL STRICT MECHANICS, C09_v3.1 (10 PIECES + JQ01/JQ03) & PCB MOUNT CHECKS PASSED!")

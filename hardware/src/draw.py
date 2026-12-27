@@ -76,7 +76,7 @@ def driver_entry(b):
     p.bank(['C7','C5','C8'],236,102,22)
     p.put('TP6',296,76)
     p.box(106,122,104,62,'04    /    Isolated domain power flags')
-    fuses(p,['V33_CTRL','GND_CTRL','VM','PGND'],120,149,24)
+    fuses(p,['V33_CTRL','GND_CTRL','VM','PGND','VM_FILT'],116,149,19)
     p.text(111,170,'Two disjoint ground domains separated by >=2.0mm moat.')
     p.box(213,122,101,62,'05    /    Mechanical clearance (NPTH)')
     holes(p,234,150)

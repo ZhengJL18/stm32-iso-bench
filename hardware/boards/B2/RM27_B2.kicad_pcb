@@ -1,4 +1,4 @@
-(kicad_pcb (version 20241229) (generator "rm27_c18_1")
+(kicad_pcb (version 20241229) (generator "rm27_c18_1_ag")
   (general (thickness 1.6) (legacy_teardrops no))
   (paper "A4")
   (layers
@@ -57,10 +57,35 @@
   (net 40 "VM")
   (net 41 "VM_FILT")
   (gr_rect (start 0 0) (end 70 50) (stroke (width 0.15) (type solid)) (fill none) (layer "Edge.Cuts") (uuid "a96ed5ee-3a3f-5623-9058-2e6ce6834a81"))
-  (gr_text "ROBOMINI 2027 B2 C18.1 | TEAM:TBC | DRAWN:TBC | 2026-12-27" (at 35.0 2.2) (layer "F.SilkS") (uuid "63ad62eb-45aa-5559-9988-5879839a9a5e") (effects (font (size 1.0 1.0) (thickness 0.15))))
-  (gr_line (start 16.5 1.0) (end 16.5 49.0) (stroke (width 0.2) (type dash)) (layer "F.SilkS") (uuid "532dce87-48e8-557a-af6b-e4489f33772d"))
-  (gr_line (start 19.5 1.0) (end 19.5 49.0) (stroke (width 0.2) (type dash)) (layer "F.SilkS") (uuid "950e15ef-d75d-5de0-abf9-6a2254d76f50"))
-  (gr_text "2.5mm GALVANIC MOAT" (at 18.0 4.2) (layer "F.SilkS") (uuid "08ede3e2-56d9-5fbb-8a6c-4d77369a36d0") (effects (font (size 0.8 0.8) (thickness 0.12))))
+  (gr_text "RM27 B2 C18.1-AG-ISO7740 | TEAM:TBC | DRAWN:TBC | 2026-12-27" (at 35.0 1.8) (layer "F.Fab") (uuid "63ad62eb-45aa-5559-9988-5879839a9a5e") (effects (font (size 1.0 1.0) (thickness 0.15))))
+  (zone (net 0) (net_name "") (layers "F.Cu" "In1.Cu" "In2.Cu" "B.Cu") (uuid "ddf7839c-4187-5cc0-8d05-265ed189a81b")
+    (hatch edge 0.5)
+    (keepout (tracks not_allowed) (vias not_allowed) (pads not_allowed) (copperpour not_allowed) (footprints allowed))
+    (polygon (pts (xy 12.05 5.00) (xy 11.97 5.79) (xy 11.74 6.55) (xy 11.37 7.25) (xy 10.86 7.86) (xy 10.25 8.37) (xy 9.55 8.74) (xy 8.79 8.97) (xy 8.00 9.05) (xy 7.21 8.97) (xy 6.45 8.74) (xy 5.75 8.37) (xy 5.14 7.86) (xy 4.63 7.25) (xy 4.26 6.55) (xy 4.03 5.79) (xy 3.95 5.00) (xy 4.03 4.21) (xy 4.26 3.45) (xy 4.63 2.75) (xy 5.14 2.14) (xy 5.75 1.63) (xy 6.45 1.26) (xy 7.21 1.03) (xy 8.00 0.95) (xy 8.79 1.03) (xy 9.55 1.26) (xy 10.25 1.63) (xy 10.86 2.14) (xy 11.37 2.75) (xy 11.74 3.45) (xy 11.97 4.21)))
+  )
+  (zone (net 0) (net_name "") (layers "F.Cu" "In1.Cu" "In2.Cu" "B.Cu") (uuid "8ca7e45f-11d3-5f3d-8d1c-fee7e5d0599b")
+    (hatch edge 0.5)
+    (keepout (tracks not_allowed) (vias not_allowed) (pads not_allowed) (copperpour not_allowed) (footprints allowed))
+    (polygon (pts (xy 66.05 5.00) (xy 65.97 5.79) (xy 65.74 6.55) (xy 65.37 7.25) (xy 64.86 7.86) (xy 64.25 8.37) (xy 63.55 8.74) (xy 62.79 8.97) (xy 62.00 9.05) (xy 61.21 8.97) (xy 60.45 8.74) (xy 59.75 8.37) (xy 59.14 7.86) (xy 58.63 7.25) (xy 58.26 6.55) (xy 58.03 5.79) (xy 57.95 5.00) (xy 58.03 4.21) (xy 58.26 3.45) (xy 58.63 2.75) (xy 59.14 2.14) (xy 59.75 1.63) (xy 60.45 1.26) (xy 61.21 1.03) (xy 62.00 0.95) (xy 62.79 1.03) (xy 63.55 1.26) (xy 64.25 1.63) (xy 64.86 2.14) (xy 65.37 2.75) (xy 65.74 3.45) (xy 65.97 4.21)))
+  )
+  (zone (net 0) (net_name "") (layers "F.Cu" "In1.Cu" "In2.Cu" "B.Cu") (uuid "a127f977-e5d8-5dba-82a8-502f8d94a6fa")
+    (hatch edge 0.5)
+    (keepout (tracks not_allowed) (vias not_allowed) (pads not_allowed) (copperpour not_allowed) (footprints allowed))
+    (polygon (pts (xy 12.05 45.00) (xy 11.97 45.79) (xy 11.74 46.55) (xy 11.37 47.25) (xy 10.86 47.86) (xy 10.25 48.37) (xy 9.55 48.74) (xy 8.79 48.97) (xy 8.00 49.05) (xy 7.21 48.97) (xy 6.45 48.74) (xy 5.75 48.37) (xy 5.14 47.86) (xy 4.63 47.25) (xy 4.26 46.55) (xy 4.03 45.79) (xy 3.95 45.00) (xy 4.03 44.21) (xy 4.26 43.45) (xy 4.63 42.75) (xy 5.14 42.14) (xy 5.75 41.63) (xy 6.45 41.26) (xy 7.21 41.03) (xy 8.00 40.95) (xy 8.79 41.03) (xy 9.55 41.26) (xy 10.25 41.63) (xy 10.86 42.14) (xy 11.37 42.75) (xy 11.74 43.45) (xy 11.97 44.21)))
+  )
+  (zone (net 0) (net_name "") (layers "F.Cu" "In1.Cu" "In2.Cu" "B.Cu") (uuid "cd33ebf2-408e-5018-ba52-5d0aea85ed1f")
+    (hatch edge 0.5)
+    (keepout (tracks not_allowed) (vias not_allowed) (pads not_allowed) (copperpour not_allowed) (footprints allowed))
+    (polygon (pts (xy 66.05 45.00) (xy 65.97 45.79) (xy 65.74 46.55) (xy 65.37 47.25) (xy 64.86 47.86) (xy 64.25 48.37) (xy 63.55 48.74) (xy 62.79 48.97) (xy 62.00 49.05) (xy 61.21 48.97) (xy 60.45 48.74) (xy 59.75 48.37) (xy 59.14 47.86) (xy 58.63 47.25) (xy 58.26 46.55) (xy 58.03 45.79) (xy 57.95 45.00) (xy 58.03 44.21) (xy 58.26 43.45) (xy 58.63 42.75) (xy 59.14 42.14) (xy 59.75 41.63) (xy 60.45 41.26) (xy 61.21 41.03) (xy 62.00 40.95) (xy 62.79 41.03) (xy 63.55 41.26) (xy 64.25 41.63) (xy 64.86 42.14) (xy 65.37 42.75) (xy 65.74 43.45) (xy 65.97 44.21)))
+  )
+  (gr_line (start 16.5 1.0) (end 16.5 49.0) (stroke (width 0.2) (type dash)) (layer "F.Fab") (uuid "532dce87-48e8-557a-af6b-e4489f33772d"))
+  (gr_line (start 19.5 1.0) (end 19.5 49.0) (stroke (width 0.2) (type dash)) (layer "F.Fab") (uuid "950e15ef-d75d-5de0-abf9-6a2254d76f50"))
+  (gr_text "2.5mm GALVANIC MOAT" (at 18.0 4.2) (layer "F.Fab") (uuid "08ede3e2-56d9-5fbb-8a6c-4d77369a36d0") (effects (font (size 0.8 0.8) (thickness 0.12))))
+  (zone (net 0) (net_name "") (layers "F.Cu" "In1.Cu" "In2.Cu" "B.Cu") (uuid "b188cedd-9340-5f36-ad65-62d2247a155a")
+    (hatch edge 0.5)
+    (keepout (tracks not_allowed) (vias not_allowed) (pads not_allowed) (copperpour not_allowed) (footprints allowed))
+    (polygon (pts (xy 16.50 0.20) (xy 19.50 0.20) (xy 19.50 49.80) (xy 16.50 49.80)))
+  )
   (zone (net 17) (net_name "GND_CTRL") (layer "In1.Cu") (uuid "db551a61-a8f4-5cb1-a6e8-d3f1228130b6")
     (hatch edge 0.5) (connect_pads (clearance 0.25)) (min_thickness 0.2)
     (fill yes (thermal_gap 0.3) (thermal_bridge_width 0.4))
@@ -81,7 +106,7 @@
     (fill yes (thermal_gap 0.3) (thermal_bridge_width 0.4))
     (polygon (pts (xy 19.80 0.50) (xy 69.50 0.50) (xy 69.50 49.50) (xy 19.80 49.50)))
   )
-(footprint "RM27:C_1206_3216Metric" (layer "F.Cu") (uuid "fad59d77-80a2-5bf3-9c58-3827dc9f441c") (at 23.55 2.80 0.0)
+(footprint "RM27:C_1206_3216Metric" (layer "F.Cu") (uuid "fad59d77-80a2-5bf3-9c58-3827dc9f441c") (at 32.55 15.40 0.0)
   (property "LCSC" "C89632" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -90,7 +115,7 @@
 	(tags "capacitor")
 	(property "Reference" "C1"
 		(at 0 -1.85 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -214,13 +239,13 @@
 		(size 1.15 1.8)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.217391)
-	)
+	 (net 40 "VM"))
 	(pad "2" smd roundrect
 		(at 1.475 0)
 		(size 1.15 1.8)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.217391)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
 		(offset
@@ -235,7 +260,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "4e86e4c8-f217-5179-9be2-87afc1e5cd25") (at 35.55 5.30 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "4e86e4c8-f217-5179-9be2-87afc1e5cd25") (at 66.95 12.72 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -244,7 +269,7 @@
 	(tags "capacitor")
 	(property "Reference" "C11"
 		(at 0 -1.68 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -368,13 +393,13 @@
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 8 "FL_REF"))
 	(pad "2" smd roundrect
 		(at 0.95 0)
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 		(offset
@@ -389,7 +414,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "61af8b61-6a43-5b8d-b9ed-ffdcf4c65208") (at 38.55 5.30 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "61af8b61-6a43-5b8d-b9ed-ffdcf4c65208") (at 66.95 15.22 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -398,7 +423,7 @@
 	(tags "capacitor")
 	(property "Reference" "C12"
 		(at 0 -1.68 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -522,13 +547,13 @@
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 40 "VM"))
 	(pad "2" smd roundrect
 		(at 0.95 0)
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 		(offset
@@ -543,7 +568,7 @@
 	)
 
 )
-(footprint "RM27:CP_Elec_6.3x7.7" (layer "F.Cu") (uuid "015b948c-750c-5c09-b145-357aef9d365c") (at 45.00 14.00 0.0)
+(footprint "RM27:CP_Elec_6.3x7.7" (layer "F.Cu") (uuid "015b948c-750c-5c09-b145-357aef9d365c") (at 42.45 8.80 0.0)
   (property "LCSC" "C454360" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -552,7 +577,7 @@
 	(tags "capacitor electrolytic")
 	(property "Reference" "C13"
 		(at 0 -4.35 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -884,13 +909,13 @@
 		(size 3.5 1.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.15625)
-	)
+	 (net 40 "VM"))
 	(pad "2" smd roundrect
 		(at 2.7 0)
 		(size 3.5 1.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.15625)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_6.3x7.7.step"
 		(offset
@@ -905,7 +930,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "dbffd61c-ae3b-59da-a7f2-a3df3340dcdf") (at 3.05 8.30 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "dbffd61c-ae3b-59da-a7f2-a3df3340dcdf") (at 13.95 2.23 0.0)
   (property "LCSC" "C15850" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -914,7 +939,7 @@
 	(tags "capacitor")
 	(property "Reference" "C2"
 		(at 0 -1.68 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -1038,13 +1063,13 @@
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 38 "V33_CTRL"))
 	(pad "2" smd roundrect
 		(at 0.95 0)
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 17 "GND_CTRL"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 		(offset
@@ -1059,7 +1084,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "92f158b4-5c30-5538-a9ff-e03e0b61e00b") (at 23.55 7.80 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "92f158b4-5c30-5538-a9ff-e03e0b61e00b") (at 60.45 17.23 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -1068,7 +1093,7 @@
 	(tags "capacitor")
 	(property "Reference" "C21"
 		(at 0 -1.68 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -1192,13 +1217,13 @@
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 16 "FR_REF"))
 	(pad "2" smd roundrect
 		(at 0.95 0)
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 		(offset
@@ -1213,7 +1238,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "a4f9a302-3633-5f01-b386-abce47178b6d") (at 26.55 7.80 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "a4f9a302-3633-5f01-b386-abce47178b6d") (at 64.45 17.73 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -1222,7 +1247,7 @@
 	(tags "capacitor")
 	(property "Reference" "C22"
 		(at 0 -1.68 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -1346,13 +1371,13 @@
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 40 "VM"))
 	(pad "2" smd roundrect
 		(at 0.95 0)
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 		(offset
@@ -1367,7 +1392,7 @@
 	)
 
 )
-(footprint "RM27:CP_Elec_6.3x7.7" (layer "F.Cu") (uuid "f2ac1925-8240-56f9-8e50-7bd30eb2a8ac") (at 45.00 23.00 0.0)
+(footprint "RM27:CP_Elec_6.3x7.7" (layer "F.Cu") (uuid "f2ac1925-8240-56f9-8e50-7bd30eb2a8ac") (at 52.45 8.80 0.0)
   (property "LCSC" "C454360" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -1376,7 +1401,7 @@
 	(tags "capacitor electrolytic")
 	(property "Reference" "C23"
 		(at 0 -4.35 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -1708,13 +1733,13 @@
 		(size 3.5 1.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.15625)
-	)
+	 (net 40 "VM"))
 	(pad "2" smd roundrect
 		(at 2.7 0)
 		(size 3.5 1.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.15625)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_6.3x7.7.step"
 		(offset
@@ -1729,7 +1754,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "78d90647-ba17-5f7f-94d5-f5b376739b98") (at 12.55 8.80 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "78d90647-ba17-5f7f-94d5-f5b376739b98") (at 13.95 4.72 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -1738,7 +1763,7 @@
 	(tags "capacitor")
 	(property "Reference" "C3"
 		(at 0 -1.68 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -1862,13 +1887,13 @@
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 38 "V33_CTRL"))
 	(pad "2" smd roundrect
 		(at 0.95 0)
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 17 "GND_CTRL"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 		(offset
@@ -1883,7 +1908,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "440a42c0-7cb8-51db-b4b8-fe01e7aa9815") (at 41.55 7.80 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "440a42c0-7cb8-51db-b4b8-fe01e7aa9815") (at 31.95 18.23 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -1892,7 +1917,7 @@
 	(tags "capacitor")
 	(property "Reference" "C31"
 		(at 0 -1.68 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -2016,13 +2041,13 @@
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 27 "RL_REF"))
 	(pad "2" smd roundrect
 		(at 0.95 0)
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 		(offset
@@ -2037,7 +2062,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "ca371ed4-580a-50df-9170-d1a45b55d2ed") (at 44.55 7.80 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "ca371ed4-580a-50df-9170-d1a45b55d2ed") (at 35.95 18.23 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -2046,7 +2071,7 @@
 	(tags "capacitor")
 	(property "Reference" "C32"
 		(at 0 -1.68 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -2170,13 +2195,13 @@
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 40 "VM"))
 	(pad "2" smd roundrect
 		(at 0.95 0)
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 		(offset
@@ -2191,7 +2216,7 @@
 	)
 
 )
-(footprint "RM27:CP_Elec_6.3x7.7" (layer "F.Cu") (uuid "ddf4dfdd-8c76-5654-8106-57c532d9041e") (at 45.00 32.00 0.0)
+(footprint "RM27:CP_Elec_6.3x7.7" (layer "F.Cu") (uuid "ddf4dfdd-8c76-5654-8106-57c532d9041e") (at 62.45 10.30 0.0)
   (property "LCSC" "C454360" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -2200,7 +2225,7 @@
 	(tags "capacitor electrolytic")
 	(property "Reference" "C33"
 		(at 0 -4.35 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -2532,13 +2557,13 @@
 		(size 3.5 1.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.15625)
-	)
+	 (net 40 "VM"))
 	(pad "2" smd roundrect
 		(at 2.7 0)
 		(size 3.5 1.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.15625)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_6.3x7.7.step"
 		(offset
@@ -2553,7 +2578,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "37676bc0-2f18-529b-97ba-04f24c3b1c51") (at 6.05 10.30 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "37676bc0-2f18-529b-97ba-04f24c3b1c51") (at 13.95 7.22 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -2562,7 +2587,7 @@
 	(tags "capacitor")
 	(property "Reference" "C4"
 		(at 0 -1.68 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -2686,13 +2711,13 @@
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 38 "V33_CTRL"))
 	(pad "2" smd roundrect
 		(at 0.95 0)
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 17 "GND_CTRL"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 		(offset
@@ -2707,7 +2732,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "afcc6db2-8c82-530e-a122-9bd8e8d6c5e5") (at 58.05 9.30 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "afcc6db2-8c82-530e-a122-9bd8e8d6c5e5") (at 39.95 18.23 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -2716,7 +2741,7 @@
 	(tags "capacitor")
 	(property "Reference" "C41"
 		(at 0 -1.68 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -2840,13 +2865,13 @@
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 35 "RR_REF"))
 	(pad "2" smd roundrect
 		(at 0.95 0)
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 		(offset
@@ -2861,7 +2886,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "1e486fa2-a3d3-5582-8f74-66676f577a56") (at 23.55 10.30 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "1e486fa2-a3d3-5582-8f74-66676f577a56") (at 43.95 19.23 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -2870,7 +2895,7 @@
 	(tags "capacitor")
 	(property "Reference" "C42"
 		(at 0 -1.68 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -2994,13 +3019,13 @@
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 40 "VM"))
 	(pad "2" smd roundrect
 		(at 0.95 0)
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 		(offset
@@ -3015,7 +3040,7 @@
 	)
 
 )
-(footprint "RM27:CP_Elec_6.3x7.7" (layer "F.Cu") (uuid "ebc1f33c-e473-5d6a-bab7-4f202f004af0") (at 55.00 40.50 0.0)
+(footprint "RM27:CP_Elec_6.3x7.7" (layer "F.Cu") (uuid "ebc1f33c-e473-5d6a-bab7-4f202f004af0") (at 42.45 11.30 0.0)
   (property "LCSC" "C454360" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -3024,7 +3049,7 @@
 	(tags "capacitor electrolytic")
 	(property "Reference" "C43"
 		(at 0 -4.35 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -3356,13 +3381,13 @@
 		(size 3.5 1.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.15625)
-	)
+	 (net 40 "VM"))
 	(pad "2" smd roundrect
 		(at 2.7 0)
 		(size 3.5 1.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.15625)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_6.3x7.7.step"
 		(offset
@@ -3377,7 +3402,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "b825d048-ec1f-54b1-bae2-ecde42d6daf2") (at 44.55 2.80 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "b825d048-ec1f-54b1-bae2-ecde42d6daf2") (at 47.95 19.23 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -3386,7 +3411,7 @@
 	(tags "capacitor")
 	(property "Reference" "C5"
 		(at 0 -1.68 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -3510,13 +3535,13 @@
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 39 "V33_ISO"))
 	(pad "2" smd roundrect
 		(at 0.95 0)
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 		(offset
@@ -3531,7 +3556,7 @@
 	)
 
 )
-(footprint "RM27:C_1206_3216Metric" (layer "F.Cu") (uuid "21d030cb-7824-5b8b-974c-a425bb523113") (at 38.55 2.80 0.0)
+(footprint "RM27:C_1206_3216Metric" (layer "F.Cu") (uuid "21d030cb-7824-5b8b-974c-a425bb523113") (at 56.05 17.40 0.0)
   (property "LCSC" "C89632" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -3540,7 +3565,7 @@
 	(tags "capacitor")
 	(property "Reference" "C6"
 		(at 0 -1.85 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -3664,13 +3689,13 @@
 		(size 1.15 1.8)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.217391)
-	)
+	 (net 41 "VM_FILT"))
 	(pad "2" smd roundrect
 		(at 1.475 0)
 		(size 1.15 1.8)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.217391)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
 		(offset
@@ -3685,7 +3710,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "9c73438f-8d1d-55a4-85cd-f9c3ae70f627") (at 41.55 2.80 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "9c73438f-8d1d-55a4-85cd-f9c3ae70f627") (at 23.95 19.73 0.0)
   (property "LCSC" "C15850" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -3694,7 +3719,7 @@
 	(tags "capacitor")
 	(property "Reference" "C7"
 		(at 0 -1.68 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -3818,13 +3843,13 @@
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 39 "V33_ISO"))
 	(pad "2" smd roundrect
 		(at 0.95 0)
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 		(offset
@@ -3839,7 +3864,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "a5cf447e-b650-5f77-80f4-0bed6acf9855") (at 47.55 2.80 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "a5cf447e-b650-5f77-80f4-0bed6acf9855") (at 27.95 19.73 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -3848,7 +3873,7 @@
 	(tags "capacitor")
 	(property "Reference" "C8"
 		(at 0 -1.68 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -3972,13 +3997,13 @@
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 39 "V33_ISO"))
 	(pad "2" smd roundrect
 		(at 0.95 0)
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 		(offset
@@ -3993,7 +4018,7 @@
 	)
 
 )
-(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "2be9d8d8-d99d-5a29-95fc-822f3cd777cf") (at 53.55 2.80 0.0)
+(footprint "RM27:C_0805_2012Metric" (layer "F.Cu") (uuid "2be9d8d8-d99d-5a29-95fc-822f3cd777cf") (at 60.45 19.73 0.0)
   (property "LCSC" "C1711" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -4002,7 +4027,7 @@
 	(tags "capacitor")
 	(property "Reference" "C9"
 		(at 0 -1.68 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -4126,13 +4151,13 @@
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 18 "ISO_EN"))
 	(pad "2" smd roundrect
 		(at 0.95 0)
 		(size 1 1.45)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 		(offset
@@ -4147,7 +4172,7 @@
 	)
 
 )
-(footprint "RM27:D_SMB" (layer "F.Cu") (uuid "43222e8a-ae7a-5851-b452-fe7b53fa2c07") (at 37.50 44.00 0.0)
+(footprint "RM27:D_SMB" (layer "F.Cu") (uuid "43222e8a-ae7a-5851-b452-fe7b53fa2c07") (at 33.40 9.15 0.0)
   (property "LCSC" "C78409" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "pcbnew")
@@ -4157,7 +4182,7 @@
 	(tags "Diode SMB (DO-214AA)")
 	(property "Reference" "D1"
 		(at 0 -3 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(uuid "0a381748-ee7d-4f48-acbf-ca233b91d8a3")
 		(effects
 			(font
@@ -4391,14 +4416,14 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.1086956522)
 		(uuid "4c545c05-8272-419a-979f-2ddaea156b0f")
-	)
+	 (net 40 "VM"))
 	(pad "2" smd roundrect
 		(at 2.15 0)
 		(size 2.5 2.3)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.1086956522)
 		(uuid "5eaf5a49-7165-4f57-975c-242c3a4d2fd0")
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMB.step"
 		(offset
@@ -4416,7 +4441,7 @@
 (footprint "RM27:RM_M3_3p4" (layer "F.Cu") (uuid "7b2ae231-310e-58b2-9565-e6cb325f0c31") (at 8.00 5.00 0.0)
  (version 20241229) (generator "rm27") (layer "F.Cu")
  (descr "C08.1 M3 clearance hole with R4 keepout")
- (property "Reference" "H1" (at 0 -4.9) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))
+ (property "Reference" "H1" (at 0 -4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
  (property "Value" "M3-NPTH-3.4" (at 0 4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
  (attr exclude_from_pos_files exclude_from_bom)
  (fp_circle (center 0 0) (end 4 0) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
@@ -4428,7 +4453,7 @@
 (footprint "RM27:RM_M3_3p4" (layer "F.Cu") (uuid "79853b80-f306-553f-b244-093365aa39c7") (at 62.00 5.00 0.0)
  (version 20241229) (generator "rm27") (layer "F.Cu")
  (descr "C08.1 M3 clearance hole with R4 keepout")
- (property "Reference" "H2" (at 0 -4.9) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))
+ (property "Reference" "H2" (at 0 -4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
  (property "Value" "M3-NPTH-3.4" (at 0 4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
  (attr exclude_from_pos_files exclude_from_bom)
  (fp_circle (center 0 0) (end 4 0) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
@@ -4440,7 +4465,7 @@
 (footprint "RM27:RM_M3_3p4" (layer "F.Cu") (uuid "c16d84d2-3722-5db3-a5e1-f01f302f523f") (at 8.00 45.00 0.0)
  (version 20241229) (generator "rm27") (layer "F.Cu")
  (descr "C08.1 M3 clearance hole with R4 keepout")
- (property "Reference" "H3" (at 0 -4.9) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))
+ (property "Reference" "H3" (at 0 -4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
  (property "Value" "M3-NPTH-3.4" (at 0 4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
  (attr exclude_from_pos_files exclude_from_bom)
  (fp_circle (center 0 0) (end 4 0) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
@@ -4452,7 +4477,7 @@
 (footprint "RM27:RM_M3_3p4" (layer "F.Cu") (uuid "88346570-6cd3-516a-a260-23ef717a33be") (at 62.00 45.00 0.0)
  (version 20241229) (generator "rm27") (layer "F.Cu")
  (descr "C08.1 M3 clearance hole with R4 keepout")
- (property "Reference" "H4" (at 0 -4.9) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))
+ (property "Reference" "H4" (at 0 -4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
  (property "Value" "M3-NPTH-3.4" (at 0 4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
  (attr exclude_from_pos_files exclude_from_bom)
  (fp_circle (center 0 0) (end 4 0) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
@@ -4461,7 +4486,7 @@
 (pad "" np_thru_hole circle (at 0 0) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
 
 )
-(footprint "RM27:JST_PHD_B14B-PHDSS_2x07_P2.00mm_Vertical" (layer "F.Cu") (uuid "1741c862-a587-5408-927b-5651bb93ac69") (at 6.50 25.00 0.0)
+(footprint "RM27:JST_PHD_B14B-PHDSS_2x07_P2.00mm_Vertical" (layer "F.Cu") (uuid "1741c862-a587-5408-927b-5651bb93ac69") (at 7.50 31.00 90.0)
   (property "LCSC" "C471471" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -4470,7 +4495,7 @@
 	(tags "connector JST PHD vertical")
 	(property "Reference" "J1"
 		(at 6 -2.7 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -4803,98 +4828,98 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(roundrect_rratio 0.208333)
-	)
+	 (net 38 "V33_CTRL"))
 	(pad "2" thru_hole circle
 		(at 0 2)
 		(size 1.2 1.2)
 		(drill 0.75)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-	)
+	 (net 17 "GND_CTRL"))
 	(pad "3" thru_hole circle
 		(at 2 0)
 		(size 1.2 1.2)
 		(drill 0.75)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-	)
+	 (net 4 "FL_IN1_C"))
 	(pad "4" thru_hole circle
 		(at 2 2)
 		(size 1.2 1.2)
 		(drill 0.75)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-	)
+	 (net 6 "FL_IN2_C"))
 	(pad "5" thru_hole circle
 		(at 4 0)
 		(size 1.2 1.2)
 		(drill 0.75)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-	)
+	 (net 17 "GND_CTRL"))
 	(pad "6" thru_hole circle
 		(at 4 2)
 		(size 1.2 1.2)
 		(drill 0.75)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-	)
+	 (net 12 "FR_IN1_C"))
 	(pad "7" thru_hole circle
 		(at 6 0)
 		(size 1.2 1.2)
 		(drill 0.75)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-	)
+	 (net 14 "FR_IN2_C"))
 	(pad "8" thru_hole circle
 		(at 6 2)
 		(size 1.2 1.2)
 		(drill 0.75)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-	)
+	 (net 17 "GND_CTRL"))
 	(pad "9" thru_hole circle
 		(at 8 0)
 		(size 1.2 1.2)
 		(drill 0.75)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-	)
+	 (net 36 "RUN_HW_C"))
 	(pad "10" thru_hole circle
 		(at 8 2)
 		(size 1.2 1.2)
 		(drill 0.75)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-	)
+	 (net 23 "RL_IN1_C"))
 	(pad "11" thru_hole circle
 		(at 10 0)
 		(size 1.2 1.2)
 		(drill 0.75)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-	)
+	 (net 25 "RL_IN2_C"))
 	(pad "12" thru_hole circle
 		(at 10 2)
 		(size 1.2 1.2)
 		(drill 0.75)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-	)
+	 (net 17 "GND_CTRL"))
 	(pad "13" thru_hole circle
 		(at 12 0)
 		(size 1.2 1.2)
 		(drill 0.75)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-	)
+	 (net 31 "RR_IN1_C"))
 	(pad "14" thru_hole circle
 		(at 12 2)
 		(size 1.2 1.2)
 		(drill 0.75)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-	)
+	 (net 33 "RR_IN2_C"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Connector_JST.3dshapes/JST_PHD_B14B-PHDSS_2x07_P2.00mm_Vertical.step"
 		(offset
@@ -4909,7 +4934,7 @@
 	)
 
 )
-(footprint "RM27:JST_VH_B2P-VH_1x02_P3.96mm_Vertical" (layer "F.Cu") (uuid "666608ea-8802-598c-bc6c-e2413321c30f") (at 29.00 44.00 0.0)
+(footprint "RM27:JST_VH_B2P-VH_1x02_P3.96mm_Vertical" (layer "F.Cu") (uuid "666608ea-8802-598c-bc6c-e2413321c30f") (at 23.85 9.35 0.0)
   (property "LCSC" "C160315" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -4918,7 +4943,7 @@
 	(tags "connector JST VH vertical")
 	(property "Reference" "J2"
 		(at 1.98 -4.9 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -5170,14 +5195,14 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(roundrect_rratio 0.092593)
-	)
+	 (net 40 "VM"))
 	(pad "2" thru_hole circle
 		(at 3.96 0)
 		(size 2.7 2.7)
 		(drill 1.7)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Connector_JST.3dshapes/JST_VH_B2P-VH_1x02_P3.96mm_Vertical.step"
 		(offset
@@ -5192,7 +5217,7 @@
 	)
 
 )
-(footprint "RM27:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical" (layer "F.Cu") (uuid "2eb7b355-5e55-5d7c-9c24-10e96dd375b8") (at 52.00 7.00 0.0)
+(footprint "RM27:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical" (layer "F.Cu") (uuid "2eb7b355-5e55-5d7c-9c24-10e96dd375b8") (at 53.35 11.50 0.0)
   (property "LCSC" "C158012" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -5201,7 +5226,7 @@
 	(tags "connector JST XH vertical")
 	(property "Reference" "J3"
 		(at 1.25 -3.55 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -5543,14 +5568,14 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(roundrect_rratio 0.147059)
-	)
+	 (net 1 "FL_A"))
 	(pad "2" thru_hole oval
 		(at 2.5 0)
 		(size 1.7 2)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-	)
+	 (net 2 "FL_B"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Connector_JST.3dshapes/JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical.step"
 		(offset
@@ -5565,7 +5590,7 @@
 	)
 
 )
-(footprint "RM27:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical" (layer "F.Cu") (uuid "fdbf8cf4-7b6f-544b-a101-0007cbc55682") (at 63.00 16.00 90.0)
+(footprint "RM27:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical" (layer "F.Cu") (uuid "fdbf8cf4-7b6f-544b-a101-0007cbc55682") (at 23.35 12.50 0.0)
   (property "LCSC" "C158012" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -5574,7 +5599,7 @@
 	(tags "connector JST XH vertical")
 	(property "Reference" "J4"
 		(at 1.25 -3.55 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -5916,14 +5941,14 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(roundrect_rratio 0.147059)
-	)
+	 (net 9 "FR_A"))
 	(pad "2" thru_hole oval
 		(at 2.5 0)
 		(size 1.7 2)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-	)
+	 (net 10 "FR_B"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Connector_JST.3dshapes/JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical.step"
 		(offset
@@ -5938,7 +5963,7 @@
 	)
 
 )
-(footprint "RM27:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical" (layer "F.Cu") (uuid "a7fe2430-88f6-598a-b049-b4f2943f4258") (at 52.00 43.00 0.0)
+(footprint "RM27:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical" (layer "F.Cu") (uuid "a7fe2430-88f6-598a-b049-b4f2943f4258") (at 28.85 12.50 0.0)
   (property "LCSC" "C158012" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -5947,7 +5972,7 @@
 	(tags "connector JST XH vertical")
 	(property "Reference" "J5"
 		(at 1.25 -3.55 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -6289,14 +6314,14 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(roundrect_rratio 0.147059)
-	)
+	 (net 20 "RL_A"))
 	(pad "2" thru_hole oval
 		(at 2.5 0)
 		(size 1.7 2)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-	)
+	 (net 21 "RL_B"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Connector_JST.3dshapes/JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical.step"
 		(offset
@@ -6311,7 +6336,7 @@
 	)
 
 )
-(footprint "RM27:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical" (layer "F.Cu") (uuid "0232e1f5-47fc-5d25-8478-0438ef38d8da") (at 63.00 33.00 90.0)
+(footprint "RM27:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical" (layer "F.Cu") (uuid "0232e1f5-47fc-5d25-8478-0438ef38d8da") (at 33.85 12.50 0.0)
   (property "LCSC" "C158012" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -6320,7 +6345,7 @@
 	(tags "connector JST XH vertical")
 	(property "Reference" "J6"
 		(at 1.25 -3.55 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -6662,14 +6687,14 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(roundrect_rratio 0.147059)
-	)
+	 (net 28 "RR_A"))
 	(pad "2" thru_hole oval
 		(at 2.5 0)
 		(size 1.7 2)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-	)
+	 (net 29 "RR_B"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Connector_JST.3dshapes/JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical.step"
 		(offset
@@ -6684,7 +6709,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "c15739a2-1060-55a0-9f9d-b0e5c2288b9f") (at 6.05 12.80 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "c15739a2-1060-55a0-9f9d-b0e5c2288b9f") (at 2.92 8.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -6693,7 +6718,7 @@
 	(tags "resistor")
 	(property "Reference" "R1"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -6817,13 +6842,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 4 "FL_IN1_C"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 17 "GND_CTRL"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -6838,7 +6863,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "3a0bd5a7-a0e7-5c94-b33b-b1b22615888a") (at 50.55 2.80 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "3a0bd5a7-a0e7-5c94-b33b-b1b22615888a") (at 51.92 20.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -6847,7 +6872,7 @@
 	(tags "resistor")
 	(property "Reference" "R10"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -6971,13 +6996,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 18 "ISO_EN"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -6992,7 +7017,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "e88606d1-0a55-552b-80f5-dc19160bf3ba") (at 23.55 5.30 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "e88606d1-0a55-552b-80f5-dc19160bf3ba") (at 55.92 20.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -7001,7 +7026,7 @@
 	(tags "resistor")
 	(property "Reference" "R11"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -7125,13 +7150,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 3 "FL_IN1"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -7146,7 +7171,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "df39f8e9-0684-5b63-ae05-3b423f415a4c") (at 26.55 5.30 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "df39f8e9-0684-5b63-ae05-3b423f415a4c") (at 64.42 20.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -7155,7 +7180,7 @@
 	(tags "resistor")
 	(property "Reference" "R12"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -7279,13 +7304,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 5 "FL_IN2"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -7300,7 +7325,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "66b2cf8e-2314-5259-8dbe-c62ff4259869") (at 29.55 5.30 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "66b2cf8e-2314-5259-8dbe-c62ff4259869") (at 31.93 20.70 0.0)
   (property "LCSC" "C17560" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -7309,7 +7334,7 @@
 	(tags "resistor")
 	(property "Reference" "R13"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -7433,13 +7458,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 39 "V33_ISO"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 8 "FL_REF"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -7454,7 +7479,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "b3a2f2a0-305e-5cb0-8075-717cea8ed1f5") (at 32.55 5.30 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "b3a2f2a0-305e-5cb0-8075-717cea8ed1f5") (at 35.92 20.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -7463,7 +7488,7 @@
 	(tags "resistor")
 	(property "Reference" "R14"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -7587,13 +7612,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 8 "FL_REF"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -7608,7 +7633,7 @@
 	)
 
 )
-(footprint "RM27:R_2512_6332Metric" (layer "F.Cu") (uuid "d52a415a-87ea-5dc4-929e-6886013267e0") (at 36.00 21.50 0.0)
+(footprint "RM27:R_2512_6332Metric" (layer "F.Cu") (uuid "d52a415a-87ea-5dc4-929e-6886013267e0") (at 61.08 13.68 0.0)
   (property "LCSC" "C127698" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -7617,7 +7642,7 @@
 	(tags "resistor")
 	(property "Reference" "R15"
 		(at 0 -2.63 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -7741,13 +7766,13 @@
 		(size 1.225 3.35)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.204082)
-	)
+	 (net 7 "FL_IS"))
 	(pad "2" smd roundrect
 		(at 2.9625 0)
 		(size 1.225 3.35)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.204082)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
 		(offset
@@ -7762,7 +7787,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "a619145b-e52e-529e-b28e-9921d30caaae") (at 9.05 12.80 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "a619145b-e52e-529e-b28e-9921d30caaae") (at 11.93 9.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -7771,7 +7796,7 @@
 	(tags "resistor")
 	(property "Reference" "R2"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -7895,13 +7920,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 6 "FL_IN2_C"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 17 "GND_CTRL"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -7916,7 +7941,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "30c739a7-5280-59b7-9b39-cb9ada03e9ff") (at 41.55 5.30 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "30c739a7-5280-59b7-9b39-cb9ada03e9ff") (at 39.92 20.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -7925,7 +7950,7 @@
 	(tags "resistor")
 	(property "Reference" "R21"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -8049,13 +8074,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 11 "FR_IN1"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -8070,7 +8095,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "3cc64be2-58ac-59b0-90a7-611c0667cf93") (at 44.55 5.30 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "3cc64be2-58ac-59b0-90a7-611c0667cf93") (at 43.92 21.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -8079,7 +8104,7 @@
 	(tags "resistor")
 	(property "Reference" "R22"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -8203,13 +8228,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 13 "FR_IN2"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -8224,7 +8249,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "d133227b-f427-5f1e-a248-4156e0fee08e") (at 47.55 5.30 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "d133227b-f427-5f1e-a248-4156e0fee08e") (at 47.92 21.70 0.0)
   (property "LCSC" "C17560" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -8233,7 +8258,7 @@
 	(tags "resistor")
 	(property "Reference" "R23"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -8357,13 +8382,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 39 "V33_ISO"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 16 "FR_REF"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -8378,7 +8403,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "8372cfa0-7aaa-58cd-9d02-576842b78fb1") (at 55.05 5.30 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "8372cfa0-7aaa-58cd-9d02-576842b78fb1") (at 23.93 22.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -8387,7 +8412,7 @@
 	(tags "resistor")
 	(property "Reference" "R24"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -8511,13 +8536,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 16 "FR_REF"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -8532,7 +8557,7 @@
 	)
 
 )
-(footprint "RM27:R_2512_6332Metric" (layer "F.Cu") (uuid "bfd84a96-100b-517e-8537-08d5ceb67c20") (at 55.00 23.50 0.0)
+(footprint "RM27:R_2512_6332Metric" (layer "F.Cu") (uuid "bfd84a96-100b-517e-8537-08d5ceb67c20") (at 41.58 14.68 0.0)
   (property "LCSC" "C127698" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -8541,7 +8566,7 @@
 	(tags "resistor")
 	(property "Reference" "R25"
 		(at 0 -2.63 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -8665,13 +8690,13 @@
 		(size 1.225 3.35)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.204082)
-	)
+	 (net 15 "FR_IS"))
 	(pad "2" smd roundrect
 		(at 2.9625 0)
 		(size 1.225 3.35)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.204082)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
 		(offset
@@ -8686,7 +8711,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "306cee27-fbd7-5e23-bc05-9d74bb9a0ebe") (at 3.05 13.30 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "306cee27-fbd7-5e23-bc05-9d74bb9a0ebe") (at 6.92 10.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -8695,7 +8720,7 @@
 	(tags "resistor")
 	(property "Reference" "R3"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -8819,13 +8844,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 12 "FR_IN1_C"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 17 "GND_CTRL"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -8840,7 +8865,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "bb23e6a8-e9d6-5e65-a830-0ad6b1672613") (at 29.55 7.80 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "bb23e6a8-e9d6-5e65-a830-0ad6b1672613") (at 27.93 22.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -8849,7 +8874,7 @@
 	(tags "resistor")
 	(property "Reference" "R31"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -8973,13 +8998,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 22 "RL_IN1"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -8994,7 +9019,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "97fd3f25-f09f-5a34-acce-d55edf25055b") (at 32.55 7.80 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "97fd3f25-f09f-5a34-acce-d55edf25055b") (at 59.92 22.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -9003,7 +9028,7 @@
 	(tags "resistor")
 	(property "Reference" "R32"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -9127,13 +9152,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 24 "RL_IN2"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -9148,7 +9173,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "cb613aaa-8aed-5cf2-995e-aac8804891fc") (at 35.55 7.80 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "cb613aaa-8aed-5cf2-995e-aac8804891fc") (at 51.92 22.70 0.0)
   (property "LCSC" "C17560" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -9157,7 +9182,7 @@
 	(tags "resistor")
 	(property "Reference" "R33"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -9281,13 +9306,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 39 "V33_ISO"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 27 "RL_REF"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -9302,7 +9327,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "ccc38b90-50f0-5ba0-8682-29864e364e99") (at 38.55 7.80 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "ccc38b90-50f0-5ba0-8682-29864e364e99") (at 55.92 22.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -9311,7 +9336,7 @@
 	(tags "resistor")
 	(property "Reference" "R34"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -9435,13 +9460,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 27 "RL_REF"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -9456,7 +9481,7 @@
 	)
 
 )
-(footprint "RM27:R_2512_6332Metric" (layer "F.Cu") (uuid "4565ac3f-af21-5431-ae30-c4135710c6ad") (at 36.00 38.50 0.0)
+(footprint "RM27:R_2512_6332Metric" (layer "F.Cu") (uuid "4565ac3f-af21-5431-ae30-c4135710c6ad") (at 49.58 15.68 0.0)
   (property "LCSC" "C127698" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -9465,7 +9490,7 @@
 	(tags "resistor")
 	(property "Reference" "R35"
 		(at 0 -2.63 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -9589,13 +9614,13 @@
 		(size 1.225 3.35)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.204082)
-	)
+	 (net 26 "RL_IS"))
 	(pad "2" smd roundrect
 		(at 2.9625 0)
 		(size 1.225 3.35)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.204082)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
 		(offset
@@ -9610,7 +9635,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "ac37b2ea-2551-5e0a-91fa-8d1fb2febdd6") (at 12.05 13.80 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "ac37b2ea-2551-5e0a-91fa-8d1fb2febdd6") (at 2.92 11.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -9619,7 +9644,7 @@
 	(tags "resistor")
 	(property "Reference" "R4"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -9743,13 +9768,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 14 "FR_IN2_C"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 17 "GND_CTRL"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -9764,7 +9789,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "aac3c397-3a2c-5253-9543-8c80b9d240f1") (at 47.55 7.80 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "aac3c397-3a2c-5253-9543-8c80b9d240f1") (at 63.92 22.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -9773,7 +9798,7 @@
 	(tags "resistor")
 	(property "Reference" "R41"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -9897,13 +9922,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 30 "RR_IN1"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -9918,7 +9943,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "2c5a22fe-86fc-5c75-aa7d-d44915693222") (at 55.05 7.80 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "2c5a22fe-86fc-5c75-aa7d-d44915693222") (at 31.93 23.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -9927,7 +9952,7 @@
 	(tags "resistor")
 	(property "Reference" "R42"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -10051,13 +10076,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 32 "RR_IN2"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -10072,7 +10097,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "fc6593a0-6e88-53ae-837a-625051f81aac") (at 66.55 8.80 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "fc6593a0-6e88-53ae-837a-625051f81aac") (at 35.92 23.20 0.0)
   (property "LCSC" "C17560" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -10081,7 +10106,7 @@
 	(tags "resistor")
 	(property "Reference" "R43"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -10205,13 +10230,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 39 "V33_ISO"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 35 "RR_REF"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -10226,7 +10251,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "f68986b8-3ef2-5e6c-b362-f3f752bc55c7") (at 50.55 9.30 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "f68986b8-3ef2-5e6c-b362-f3f752bc55c7") (at 39.92 23.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -10235,7 +10260,7 @@
 	(tags "resistor")
 	(property "Reference" "R44"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -10359,13 +10384,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 35 "RR_REF"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -10380,7 +10405,7 @@
 	)
 
 )
-(footprint "RM27:R_2512_6332Metric" (layer "F.Cu") (uuid "f7d882f2-5d3d-5d10-8195-55fad89e646e") (at 45.50 39.50 0.0)
+(footprint "RM27:R_2512_6332Metric" (layer "F.Cu") (uuid "f7d882f2-5d3d-5d10-8195-55fad89e646e") (at 26.07 16.18 0.0)
   (property "LCSC" "C127698" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -10389,7 +10414,7 @@
 	(tags "resistor")
 	(property "Reference" "R45"
 		(at 0 -2.63 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -10513,13 +10538,13 @@
 		(size 1.225 3.35)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.204082)
-	)
+	 (net 34 "RR_IS"))
 	(pad "2" smd roundrect
 		(at 2.9625 0)
 		(size 1.225 3.35)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.204082)
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
 		(offset
@@ -10534,7 +10559,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "0136b793-20fc-56e3-ada1-59c4019f798a") (at 6.05 15.30 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "0136b793-20fc-56e3-ada1-59c4019f798a") (at 10.93 12.20 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -10543,7 +10568,7 @@
 	(tags "resistor")
 	(property "Reference" "R5"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -10667,13 +10692,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 23 "RL_IN1_C"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 17 "GND_CTRL"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -10688,7 +10713,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "e29cdd67-3a87-5452-8364-212fad1390a2") (at 9.05 15.30 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "e29cdd67-3a87-5452-8364-212fad1390a2") (at 6.92 12.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -10697,7 +10722,7 @@
 	(tags "resistor")
 	(property "Reference" "R6"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -10821,13 +10846,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 25 "RL_IN2_C"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 17 "GND_CTRL"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -10842,7 +10867,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "85434fca-8721-543c-865a-c463c6ac1d15") (at 35.55 2.80 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "85434fca-8721-543c-865a-c463c6ac1d15") (at 43.92 24.20 0.0)
   (property "LCSC" "C17544" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -10851,7 +10876,7 @@
 	(tags "resistor")
 	(property "Reference" "R60"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -10975,13 +11000,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 40 "VM"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 41 "VM_FILT"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -10996,7 +11021,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "225e7a53-89df-5fe6-9ebd-fe9d72fdd2fd") (at 3.05 15.80 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "225e7a53-89df-5fe6-9ebd-fe9d72fdd2fd") (at 2.92 13.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -11005,7 +11030,7 @@
 	(tags "resistor")
 	(property "Reference" "R7"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -11129,13 +11154,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 31 "RR_IN1_C"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 17 "GND_CTRL"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -11150,7 +11175,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "ea0b29d7-3fd4-5acd-8605-19f24f473dc5") (at 12.05 16.30 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "ea0b29d7-3fd4-5acd-8605-19f24f473dc5") (at 10.93 14.70 0.0)
   (property "LCSC" "C17414" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -11159,7 +11184,7 @@
 	(tags "resistor")
 	(property "Reference" "R8"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -11283,13 +11308,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 33 "RR_IN2_C"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 17 "GND_CTRL"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -11304,7 +11329,7 @@
 	)
 
 )
-(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "c0bfe477-3713-58c5-9049-a5909eae2584") (at 12.05 11.30 0.0)
+(footprint "RM27:R_0805_2012Metric" (layer "F.Cu") (uuid "c0bfe477-3713-58c5-9049-a5909eae2584") (at 6.92 15.20 0.0)
   (property "LCSC" "C17471" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -11313,7 +11338,7 @@
 	(tags "resistor")
 	(property "Reference" "R9"
 		(at 0 -1.65 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -11437,13 +11462,13 @@
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 36 "RUN_HW_C"))
 	(pad "2" smd roundrect
 		(at 0.9125 0)
 		(size 1.025 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.243902)
-	)
+	 (net 37 "RUN_LED_C"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
 		(offset
@@ -11458,7 +11483,7 @@
 	)
 
 )
-(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "F.Cu") (uuid "dc4af7d9-45fe-560a-a9fc-97b5384616a2") (at 26.55 2.80 0.0)
+(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "F.Cu") (uuid "dc4af7d9-45fe-560a-a9fc-97b5384616a2") (at 57.00 2.00 0.0)
 	(version 20241229)
 	(generator "pcbnew")
 	(generator_version "9.0")
@@ -11467,7 +11492,7 @@
 	(tags "test point SMD pad")
 	(property "Reference" "TP1"
 		(at 0 -1.448 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(uuid "ed08342a-eaee-43e9-b96e-1dd00b47763e")
 		(effects
 			(font
@@ -11552,11 +11577,11 @@
 		(size 1 1)
 		(layers "F.Cu" "F.Mask")
 		(uuid "bab732e9-e79a-410d-8a2b-e7d9e8d299bb")
-	)
+	 (net 40 "VM"))
 	(embedded_fonts no)
 
 )
-(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "F.Cu") (uuid "d9f25b8b-6259-5cc9-8851-c828b2977448") (at 9.05 10.30 0.0)
+(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "F.Cu") (uuid "d9f25b8b-6259-5cc9-8851-c828b2977448") (at 2.00 2.00 0.0)
 	(version 20241229)
 	(generator "pcbnew")
 	(generator_version "9.0")
@@ -11565,7 +11590,7 @@
 	(tags "test point SMD pad")
 	(property "Reference" "TP2"
 		(at 0 -1.448 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(uuid "ed08342a-eaee-43e9-b96e-1dd00b47763e")
 		(effects
 			(font
@@ -11650,11 +11675,11 @@
 		(size 1 1)
 		(layers "F.Cu" "F.Mask")
 		(uuid "bab732e9-e79a-410d-8a2b-e7d9e8d299bb")
-	)
+	 (net 38 "V33_CTRL"))
 	(embedded_fonts no)
 
 )
-(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "F.Cu") (uuid "c9f70f7d-6684-5de1-a460-66a76e358f2b") (at 3.05 10.80 0.0)
+(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "F.Cu") (uuid "c9f70f7d-6684-5de1-a460-66a76e358f2b") (at 2.00 4.00 0.0)
 	(version 20241229)
 	(generator "pcbnew")
 	(generator_version "9.0")
@@ -11663,7 +11688,7 @@
 	(tags "test point SMD pad")
 	(property "Reference" "TP3"
 		(at 0 -1.448 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(uuid "ed08342a-eaee-43e9-b96e-1dd00b47763e")
 		(effects
 			(font
@@ -11748,11 +11773,11 @@
 		(size 1 1)
 		(layers "F.Cu" "F.Mask")
 		(uuid "bab732e9-e79a-410d-8a2b-e7d9e8d299bb")
-	)
+	 (net 17 "GND_CTRL"))
 	(embedded_fonts no)
 
 )
-(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "F.Cu") (uuid "92d12e68-ac64-5548-941a-569df71b7d2e") (at 56.55 2.80 0.0)
+(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "F.Cu") (uuid "92d12e68-ac64-5548-941a-569df71b7d2e") (at 66.50 2.00 0.0)
 	(version 20241229)
 	(generator "pcbnew")
 	(generator_version "9.0")
@@ -11761,7 +11786,7 @@
 	(tags "test point SMD pad")
 	(property "Reference" "TP4"
 		(at 0 -1.448 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(uuid "ed08342a-eaee-43e9-b96e-1dd00b47763e")
 		(effects
 			(font
@@ -11846,11 +11871,11 @@
 		(size 1 1)
 		(layers "F.Cu" "F.Mask")
 		(uuid "bab732e9-e79a-410d-8a2b-e7d9e8d299bb")
-	)
+	 (net 18 "ISO_EN"))
 	(embedded_fonts no)
 
 )
-(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "F.Cu") (uuid "7ff7d328-9fb5-5441-89b9-2c310e868cfe") (at 29.55 2.80 0.0)
+(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "F.Cu") (uuid "7ff7d328-9fb5-5441-89b9-2c310e868cfe") (at 57.00 4.00 0.0)
 	(version 20241229)
 	(generator "pcbnew")
 	(generator_version "9.0")
@@ -11859,7 +11884,7 @@
 	(tags "test point SMD pad")
 	(property "Reference" "TP5"
 		(at 0 -1.448 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(uuid "ed08342a-eaee-43e9-b96e-1dd00b47763e")
 		(effects
 			(font
@@ -11944,11 +11969,11 @@
 		(size 1 1)
 		(layers "F.Cu" "F.Mask")
 		(uuid "bab732e9-e79a-410d-8a2b-e7d9e8d299bb")
-	)
+	 (net 19 "PGND"))
 	(embedded_fonts no)
 
 )
-(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "F.Cu") (uuid "36102eb8-e452-516a-92a1-d6a2e0d766ae") (at 32.55 2.80 0.0)
+(footprint "RM27:TestPoint_Pad_D1.0mm" (layer "F.Cu") (uuid "36102eb8-e452-516a-92a1-d6a2e0d766ae") (at 67.00 4.00 0.0)
 	(version 20241229)
 	(generator "pcbnew")
 	(generator_version "9.0")
@@ -11957,7 +11982,7 @@
 	(tags "test point SMD pad")
 	(property "Reference" "TP6"
 		(at 0 -1.448 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(uuid "ed08342a-eaee-43e9-b96e-1dd00b47763e")
 		(effects
 			(font
@@ -12042,15 +12067,15 @@
 		(size 1 1)
 		(layers "F.Cu" "F.Mask")
 		(uuid "bab732e9-e79a-410d-8a2b-e7d9e8d299bb")
-	)
+	 (net 39 "V33_ISO"))
 	(embedded_fonts no)
 
 )
-(footprint "RM27:RM_AT8236_ESOP8" (layer "F.Cu") (uuid "15663253-a4be-55fb-85a1-e1469818fba4") (at 36.00 14.00 0.0)
+(footprint "RM27:RM_AT8236_ESOP8" (layer "F.Cu") (uuid "15663253-a4be-55fb-85a1-e1469818fba4") (at 26.20 4.15 0.0)
   (property "LCSC" "C2827823" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
  (version 20241229) (generator "rm27") (layer "F.Cu")
  (descr "AT8236-S409-V1.1 p.10. ESOP8, EP2.40 x 3.30. Split stencil, no untented hole on land.")
- (property "Reference" "U1" (at 0 -4.9) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))
+ (property "Reference" "U1" (at 0 -4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
  (property "Value" "AT8236" (at 0 4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
  (attr smd)
  (fp_rect (start -3.95 -2.9) (end 3.95 2.9) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
@@ -12075,11 +12100,11 @@
 
 
 )
-(footprint "RM27:RM_AT8236_ESOP8" (layer "F.Cu") (uuid "ff2e993d-b0e0-5b57-aa15-4aa887af0684") (at 55.00 16.00 0.0)
+(footprint "RM27:RM_AT8236_ESOP8" (layer "F.Cu") (uuid "ff2e993d-b0e0-5b57-aa15-4aa887af0684") (at 34.70 4.15 0.0)
   (property "LCSC" "C2827823" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
  (version 20241229) (generator "rm27") (layer "F.Cu")
  (descr "AT8236-S409-V1.1 p.10. ESOP8, EP2.40 x 3.30. Split stencil, no untented hole on land.")
- (property "Reference" "U2" (at 0 -4.9) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))
+ (property "Reference" "U2" (at 0 -4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
  (property "Value" "AT8236" (at 0 4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
  (attr smd)
  (fp_rect (start -3.95 -2.9) (end 3.95 2.9) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
@@ -12104,11 +12129,11 @@
 
 
 )
-(footprint "RM27:RM_AT8236_ESOP8" (layer "F.Cu") (uuid "810ddbdd-a7e6-5a21-8503-0eb8a1131782") (at 36.00 31.00 0.0)
+(footprint "RM27:RM_AT8236_ESOP8" (layer "F.Cu") (uuid "810ddbdd-a7e6-5a21-8503-0eb8a1131782") (at 43.20 4.15 0.0)
   (property "LCSC" "C2827823" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
  (version 20241229) (generator "rm27") (layer "F.Cu")
  (descr "AT8236-S409-V1.1 p.10. ESOP8, EP2.40 x 3.30. Split stencil, no untented hole on land.")
- (property "Reference" "U3" (at 0 -4.9) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))
+ (property "Reference" "U3" (at 0 -4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
  (property "Value" "AT8236" (at 0 4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
  (attr smd)
  (fp_rect (start -3.95 -2.9) (end 3.95 2.9) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
@@ -12133,11 +12158,11 @@
 
 
 )
-(footprint "RM27:RM_AT8236_ESOP8" (layer "F.Cu") (uuid "db9a8f8f-db05-5a25-ab84-b9181b1946de") (at 55.00 33.00 0.0)
+(footprint "RM27:RM_AT8236_ESOP8" (layer "F.Cu") (uuid "db9a8f8f-db05-5a25-ab84-b9181b1946de") (at 51.70 4.15 0.0)
   (property "LCSC" "C2827823" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
  (version 20241229) (generator "rm27") (layer "F.Cu")
  (descr "AT8236-S409-V1.1 p.10. ESOP8, EP2.40 x 3.30. Split stencil, no untented hole on land.")
- (property "Reference" "U4" (at 0 -4.9) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))
+ (property "Reference" "U4" (at 0 -4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
  (property "Value" "AT8236" (at 0 4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
  (attr smd)
  (fp_rect (start -3.95 -2.9) (end 3.95 2.9) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
@@ -12162,11 +12187,11 @@
 
 
 )
-(footprint "RM27:RM_SSOP16_DBQ" (layer "F.Cu") (uuid "d37722db-07c0-5f8d-b3d5-42167a5e0d30") (at 18.00 16.00 0.0)
+(footprint "RM27:RM_SSOP16_DBQ" (layer "F.Cu") (uuid "d37722db-07c0-5f8d-b3d5-42167a5e0d30") (at 18.00 14.50 0.0)
   (property "LCSC" "C544482" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
  (version 20241229) (generator "rm27") (layer "F.Cu")
  (descr "TI DBQ SSOP-16-150mil (ISO7740FDBQR C544482) 0.635mm pitch, 3.0kVrms galvanic barrier")
- (property "Reference" "U5" (at 0 -4.9) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))
+ (property "Reference" "U5" (at 0 -4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
  (property "Value" "ISO7740FDBQR" (at 0 4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
  (attr smd)
  (fp_rect (start -3.6 -2.8) (end 3.6 2.8) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
@@ -12194,11 +12219,11 @@
 
 
 )
-(footprint "RM27:RM_SSOP16_DBQ" (layer "F.Cu") (uuid "54cd60a6-6086-5a0a-af68-84c5976c6314") (at 18.00 26.00 0.0)
+(footprint "RM27:RM_SSOP16_DBQ" (layer "F.Cu") (uuid "54cd60a6-6086-5a0a-af68-84c5976c6314") (at 18.00 25.00 0.0)
   (property "LCSC" "C544482" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
  (version 20241229) (generator "rm27") (layer "F.Cu")
  (descr "TI DBQ SSOP-16-150mil (ISO7740FDBQR C544482) 0.635mm pitch, 3.0kVrms galvanic barrier")
- (property "Reference" "U6" (at 0 -4.9) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))
+ (property "Reference" "U6" (at 0 -4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
  (property "Value" "ISO7740FDBQR" (at 0 4.9) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
  (attr smd)
  (fp_rect (start -3.6 -2.8) (end 3.6 2.8) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
@@ -12226,7 +12251,7 @@
 
 
 )
-(footprint "RM27:SO-4_4.4x3.9mm_P2.54mm" (layer "F.Cu") (uuid "8253b92d-2440-5b15-934e-6a8028919b2e") (at 18.00 36.00 0.0)
+(footprint "RM27:SO-4_4.4x3.9mm_P2.54mm" (layer "F.Cu") (uuid "8253b92d-2440-5b15-934e-6a8028919b2e") (at 18.00 35.50 0.0)
   (property "LCSC" "C10804" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -12235,7 +12260,7 @@
 	(tags "SO SO")
 	(property "Reference" "U7"
 		(at 0 -2.9 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -12507,25 +12532,25 @@
 		(size 1.8 0.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 37 "RUN_LED_C"))
 	(pad "2" smd roundrect
 		(at -3.15 1.27)
 		(size 1.8 0.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 17 "GND_CTRL"))
 	(pad "3" smd roundrect
 		(at 3.15 1.27)
 		(size 1.8 0.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 18 "ISO_EN"))
 	(pad "4" smd roundrect
 		(at 3.15 -1.27)
 		(size 1.8 0.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 39 "V33_ISO"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Package_SO.3dshapes/SO-4_4.4x3.9mm_P2.54mm.step"
 		(offset
@@ -12540,7 +12565,7 @@
 	)
 
 )
-(footprint "RM27:SOT-23-5" (layer "F.Cu") (uuid "5666ae0f-9fb9-540d-86fa-e8de131c660c") (at 27.50 14.00 0.0)
+(footprint "RM27:SOT-23-5" (layer "F.Cu") (uuid "5666ae0f-9fb9-540d-86fa-e8de131c660c") (at 49.80 11.75 0.0)
   (property "LCSC" "C89347" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "kicad-footprint-generator")
@@ -12549,7 +12574,7 @@
 	(tags "SOT TO_SOT_SMD")
 	(property "Reference" "U8"
 		(at 0 -2.4 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(effects
 			(font
 				(size 1 1)
@@ -12785,13 +12810,13 @@
 		(size 1.325 0.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 41 "VM_FILT"))
 	(pad "2" smd roundrect
 		(at -1.1375 0)
 		(size 1.325 0.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 19 "PGND"))
 	(pad "3" smd roundrect
 		(at -1.1375 0.95)
 		(size 1.325 0.6)
@@ -12809,7 +12834,7 @@
 		(size 1.325 0.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
-	)
+	 (net 39 "V33_ISO"))
 	(embedded_fonts no)
 	(model "${KICAD9_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
 		(offset

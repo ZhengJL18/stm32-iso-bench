@@ -53,11 +53,11 @@ def main():
     print(">>> [1/5] Hardware C18.1 schematics, BOM, ERC, 68 mutants, 4-layer PCBs & geometric DRC...")
     run([py, ROOT / "hardware/src/draw.py"], label="draw.py")
     out_rep = run([py, ROOT / "hardware/src/reports.py"], label="reports.py")
-    assert "68 of 68 negative mutations rejected" in out_rep
+    assert "69 of 69 negative mutations rejected" in out_rep
     run([py, ROOT / "hardware/src/c18_checks.py"], label="c18_checks.py")
     out_pcb = run([py, ROOT / "hardware/src/pcb_gen_c18_1.py"], label="pcb_gen_c18_1.py")
-    summary["hardware"] = {"status": "PASS", "mutants": "68/68", "pcb_drc": out_pcb.strip().splitlines()}
-    print("  [PASS] Hardware C18.1 3-board compiler + 68/68 mutants + 0 PCB overlap/keepout/moat!")
+    summary["hardware"] = {"status": "PASS", "mutants": "69/69", "pcb_drc": out_pcb.strip().splitlines()}
+    print("  [PASS] Hardware C18.1-AG-ISO7740 3-board compiler + 69/69 mutants + 0 PCB overlap/keepout/moat!")
 
     # === 2. SPICE C18.1 ===
     if ngspice:
