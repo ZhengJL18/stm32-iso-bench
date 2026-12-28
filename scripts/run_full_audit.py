@@ -9,7 +9,7 @@ Verifies EVERY engineering layer from scratch (hard-fails if any required toolch
        - arm.sh exact build (PT_GNU_STACK RW!) -> Renode PASS (0xC010600D / 0x00000000)
        - Negative control (selftest causes[1] mutated) -> Renode FAIL CAUGHT (0xC010BAAD / 0x00000029)
        - B1 & B3 C18.1 STM32F103RC bare-metal BSP -> Renode GPIO model and RCC/AFIO write checks (0xB501600D / 0x00000000)
-  5. Mechanics V2.2 + C09_v3.1: CAD presence, 0.0000 mm^3 feeder ledger, fixed-bisection gantry clearance, C18.1 PCB M3 hole alignment.
+  5. Mechanics V2.2 + C09_v3.1: OpenCascade STEP/STL, DXF contours and board mounts, feeder stroke, gantry samples.
 """
 import argparse, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -232,8 +232,11 @@ def main():
     # === 5. MECHANICS & 3-WAY CROSS-DOMAIN CONSISTENCY ===
     print(">>> [5/6] Mechanics V2.2 + C09_v3.1 + C18.1 PCB M3 mounting alignment...")
     run([py, ROOT / "mechanics/scripts/verify_mech_and_c18_1_mounts.py"], label="verify_mech")
-    summary["mechanics"] = {"status": "PASS"}
-    print("  [PASS] Mechanics CAD + C09_v3.1 + C18.1 M3 alignment!")
+    result = run([py, 'mechanics/scripts/cad_review.py'], timeout=900, label='CAD geometry')
+    print(result.splitlines()[-1])
+    summary['mechanics'] = json.loads((ROOT / 'build/mechanics/summary.json').read_bytes())
+    if summary['mechanics']['release'] != 'HOLD':
+        raise RuntimeError('The C19 mechanical variants require physical validation')
 
     print(">>> [6/6] Vector SVG PCB placement renderer, 5-gate cross-domain auditor & collab bulletin sync...")
     run([py, ROOT / 'hardware/src/pcb_gen_c18_1.py'], label='read PCB and compare CPL')

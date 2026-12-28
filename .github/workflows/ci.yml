@@ -83,6 +83,11 @@ jobs:
             build/full_audit_summary.json
             build/eda/*.json
             build/eda/C19_review.pdf
+            build/mechanics/*.json
+            build/mechanics/*.csv
+            build/mechanics/derived/*.stl
+            build/mechanics/mounts/*.step
+            build/mechanics/yaw/*
             build/spice/*.json
             build/spice/*.log
             build/arm/*.log

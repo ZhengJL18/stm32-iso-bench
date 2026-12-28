@@ -10,7 +10,7 @@
 - [原理图与四层 PCB](hardware/boards/)配套[布局源码和复算命令](hardware/layout/README.md)，[BOM/CPL](hardware/manufacturing/README.md)仅供装配核对。B1 端的两片 74HC4053 通过 PHD14 连接 B2。B2 用两片 ISO7740FDBQR 及一片 LTV-356T-B，不能混用旧版 PHD18 图纸、清单、固件或线束。
 - [35 个电路场景](hardware/spice/README.md)含成功复现的失效场景。B1/B3 D16 已换为 SMBJ22A，B2 D1 仍为 SMBJ15A。请对照[板外配电](docs/01_WIRING_AND_OFFBOARD_POWER.md)和实际器件曲线复核。
 - [C10.3.1 固件](firmware/README.md)含宿主机测试、77 个安全内核变异、36 个模块变异及 STM32F103RCT6 的 Renode 寄存器写入检查。板上电气行为另验。
-- [机械](mechanics/)包含 V2.2 整机 STEP、切割 DXF 与 C09_v3.1 供弹件。+16° 正向穿门架在点模型中干涉 10.11 mm，已列为反例。
+- [机械复核](mechanics/README.md)发现偏航从动齿轮 P18 与 W06 错孔 4.908 mm、P15 外环分离。新增保留木板的替换方案和 OpenCascade 实算。+16° 正向穿门架在点模型中干涉 10.11 mm，已列为反例。
 - [硬件检录核对表](docs/03_S57_100PT_CHECKLIST.md)及[协作留言板](collab/BULLETIN.md)。历史留言数值仅代表原提交。当前署名为 TBC，实际设计者和队员须据实确认。
 
 ## 三板审查图

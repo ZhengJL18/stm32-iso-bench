@@ -2,7 +2,7 @@
 
 ## 环境
 
-[CI 工作流](../.github/workflows/ci.yml)给出实际工具与版本。全量检查需要 Python 3.12、PyMuPDF 1.26.6、GCC、Make、NumPy、SciPy、ngspice 42、GNU Arm、Renode 1.17.1、KiCad 9 CLI 或 Docker。用 ROBOMINI_SCI_PYTHON 选择有科学计算依赖的 Python。请在干净检出中运行。比对原始字节，Git 的文本归一化可能掩盖行尾差异。任何 `python -O` 或 PYTHONOPTIMIZE 都不适用于审计。
+[CI 工作流](../.github/workflows/ci.yml)给出实际工具与版本。全量检查需要 Python 3.12、PyMuPDF 1.26.6、OpenCascade 7.8.1 的 Python 绑定（见 [CI 依赖](../scripts/requirements-review-linux.txt)）、GCC、Make、NumPy、SciPy、ngspice 42、GNU Arm、Renode 1.17.1、KiCad 9 CLI 或 Docker。用 ROBOMINI_SCI_PYTHON 选择有科学计算依赖的 Python。请在干净检出中运行。比对原始字节，Git 的文本归一化可能掩盖行尾差异。任何 `python -O` 或 PYTHONOPTIMIZE 都不适用于审计。
 
 ```sh
 python3 scripts/update_sha256sums.py --check
@@ -37,6 +37,7 @@ sh firmware/target/arm.sh
 
 # 机械、接口和留言板
 python3 mechanics/scripts/verify_mech_and_c18_1_mounts.py
+python3 mechanics/scripts/cad_review.py
 python3 scripts/cross_audit_all_domains.py
 python3 collab/tools/sync_bulletin.py --check
 ```
