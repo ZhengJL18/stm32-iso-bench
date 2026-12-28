@@ -88,6 +88,7 @@ jobs:
             build/mechanics/derived/*.stl
             build/mechanics/mounts/*.step
             build/mechanics/yaw/*
+            build/mechanics/c20_feeder/*
             build/spice/*.json
             build/spice/*.log
             build/arm/*.log

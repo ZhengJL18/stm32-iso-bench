@@ -88,34 +88,37 @@ def wheel(blank,mounts):
         gear.Reverse()
     gear=cut(gear,cylinder(0,0,-4,4.1,8))
     holes=[]
-    for i in range(6):
+    # C20 (#12): Remove the 4 bolt-circle lightening holes that left a 2.401 mm PLA thin wall;
+    # retain only the 2 orthogonal Ø14 mm cable/tool holes (web > 10 mm from every M3 seat!).
+    for i in (0,3):
         angle=math.radians(i*60)
-        radial,radius=(28.,7.) if i in (0,3) else (31.4,4.4)
+        radial,radius=28.,7.
         x,y=radial*math.cos(angle),radial*math.sin(angle)
         gear=cut(gear,cylinder(x,y,-4,radius,8))
         holes.append((x,y,radius))
     for x,y in mounts:
         gear=cut(gear,cylinder(x,y,-4,1.7,8))
-        # 90-degree seat, diameter 7.0 on bottom, recess from below.
-        countersink=BRepPrimAPI_MakeCone(axis(x,y,-3.25),4.,1.5,2.5).Shape()
-        gear=cut(gear,countersink)
+        # C20 (#12): Flat Ø6.5 mm counterbore (2.2 mm deep from bottom z=-2.75) for flat-head M3 SHCS / ISO 7380
+        # — eliminates 90° conical wedge radial stress that splits FDM PLA layers!
+        counterbore=cylinder(x,y,-3.25,3.25,2.7)
+        gear=cut(gear,counterbore)
     gear=refine(gear)
     need(valid(gear) and len(solids(gear))==1,'replacement P18 invalid')
     need(math.dist(box(gear),box(blank))<1e-5,'toothed perimeter changed')
     old_teeth={(x,y,z) for x,y,z in vertices(blank) if math.hypot(x,y)>38}
     new_teeth={(x,y,z) for x,y,z in vertices(gear) if math.hypot(x,y)>38}
     need(len(old_teeth)>100 and old_teeth==new_teeth,'tooth vertices changed')
-    web=min(math.dist((x,y),pt)-r-3.5 for x,y,r in holes for pt in mounts)
-    need(web>=2.,'lightening hole to seat clearance',web)
+    web=min(math.dist((x,y),pt)-r-3.25 for x,y,r in holes for pt in mounts)
+    need(web>=10.0,'lightening hole to seat clearance (C20 #12)',web)
     return gear,web
 
 
 def screw_space(x,y):
-    # Review assumption only. Max shank envelope Ø3, ideal 90° head Ø6.4,
-    # 14 mm overall. Washer/nut space Ø7x3 above W06. Not a supplier model.
-    head=BRepPrimAPI_MakeCone(axis(x,y,58.8),3.2,1.5,1.7).Shape()
+    # C20 (#12): Flat cylindrical M3 low-profile SHCS/button head (Ø6.0x2.0 mm in counterbore)
+    # + Ø9.0 mm large flat washer & nyloc nut above 4 mm W06 plywood to prevent crushing.
+    head=cylinder(x,y,58.7,3.0,2.0)
     shank=cylinder(x,y,60.5,1.5,12.3)
-    top=cylinder(x,y,68.,3.5,3.)
+    top=cylinder(x,y,68.,4.5,3.2)
     return refine(join(join(head,shank),top))
 
 

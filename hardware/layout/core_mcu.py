@@ -20,10 +20,10 @@ def place(s):
     q('C6',-3.13,-7.99)
     q('C7',.75,-7.99)
     q('C8',-8.75,5.22,180)
-    # C20 (#17-1): Place C11, R3, R16 directly under U1.7 (NRST) on B.Cu (<8mm NRST net!)
-    s.put('C11',ox-1.65,oy-0.75,180,True)
-    s.put('R3', ox-1.65,oy-2.75,0,True)
-    s.put('R16',ox-1.65,oy+1.25,180,True)
+    # C20 (#17-1): Place C11, R3, R16 under Y1 on B.Cu so NRST < 9 mm while keeping U1 B.Cu fanout open!
+    s.put('C11',ox-9.4375,oy-0.75,0,True)
+    s.put('R3', ox-9.40,  oy-2.75,180,True)
+    s.put('R16',ox-9.40,  oy+1.15,0,True)
 
 
 def power(s):
@@ -65,13 +65,7 @@ def power(s):
     tie(g,'C6.2',-2.18,-9.4)
     tie(v,'C7.1',-.2,-9.4)
     tie(g,'C7.2',1.7,-9.4)
-    # C20 (#17-1): Tight NRST star right beside U1.7 -> via -> B.Cu C11/R3/R16 (~7.1mm total!)
-    s.via('NRST',t(-4.20,-0.75),.55,.30)
-    w('NRST',.18,'U1.7',(-4.20,-0.75))
-    s.track('NRST',.18,t(-4.20,-0.75),'C11.1',layer=B)
-    s.track('NRST',.18,'C11.1','R3.2',layer=B)
-    s.track('NRST',.18,'C11.1','R16.1',layer=B)
-    s.via('GND',t(0.85,-0.75),.55,.30)
-    s.track('GND',.25,'C11.2',t(0.85,-0.75),layer=B)
-    s.via('V33',t(0.85,-2.75),.55,.30)
-    s.track('V33',.22,'R3.1',t(0.85,-2.75),layer=B)
+    # C20 (#17-1): Tight NRST star beside U1.7 -> via clear of HSE_OUT -> B.Cu R16/C11/R3 (~8.2mm total!)
+    s.via('NRST',t(-7.35,0.90),.55,.30)
+    w('NRST',.18,'U1.7',(-6.70,-0.75),(-7.35,-0.10),(-7.35,0.90))
+    s.track('NRST',.18,t(-7.35,0.90),t(-7.60,1.15),'R16.1','C11.1','R3.2',layer=B)

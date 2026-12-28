@@ -8,6 +8,7 @@ from verify_v22_strict import verify as verify_inventory, PLA
 from check_mounts import verify as verify_boards
 from check_feeder import verify as verify_motion, PARTS
 from build_yaw_c19 import trial
+from build_c20_feeder_kit import verify as verify_c20_feeder
 
 
 def combined_mass(models):
@@ -47,6 +48,7 @@ def main():
     boards=verify_boards(models)
     motion=verify_motion(models['launcher'])
     yaw=trial(models['launcher'])
+    c20_kit=verify_c20_feeder()
     weights=combined_mass(models)
     summary=dict(assembly_occurrences=v22['bom_occurrences'],pla_solid_g=weights,
                  net_wood_pct=[s['net_pct'] for s in v22['wood']],
@@ -54,7 +56,10 @@ def main():
                  feed_mesh_min_mm=motion['mesh']['minimum_mesh_mm'],
                  pitch_contact_bracket_deg=motion['clearance']['contact_bracket_deg'],
                  original_P18_miss_mm=yaw['old_hole_radial_miss_mm'],
-                 proposed_P18_DXF_delta_mm=yaw['dxf_max_error_mm'],release='HOLD')
+                 proposed_P18_DXF_delta_mm=yaw['dxf_max_error_mm'],
+                 p18_c20_web_mm=yaw['web_at_head_mm'],
+                 p27_c20_torque_transfer=c20_kit['p27_horn_pocket']['torque_transfer'],
+                 release='HOLD')
     target.write_bytes((json.dumps(summary,indent=2)+'\n').encode())
     print('Independent OpenCascade geometry',json.dumps(summary),flush=True)
 
