@@ -1,129 +1,245 @@
-"""An indexed Chinese review sheet followed by vector plots from KiCad."""
+"""Audit the actual KiCad plots and assemble a bookmarked, vector A3 review copy."""
+import hashlib
+import json
 from pathlib import Path
-import sys,fitz,json,math,itertools
-from parts import ROOT,HW,REPORT
-sys.path.insert(0,str(ROOT/'tools'))
-from pdftext import *
-from checknet import CFG
-from nets import allboards
+import re
+from xml.etree import ElementTree as ET
 
-if not __debug__:
-    raise RuntimeError("Verification requires assertions. Remove -O and PYTHONOPTIMIZE.")
+import pymupdf as pdf
 
-PLOTS=HW/'plots'
-FRONT=ROOT/'build/eda/cover.pdf'
-OUTPUT=PLOTS/'C18_三板原理图与断电审查.pdf'
-bms=[
-    ('B1','拾取车主控',['主控与启动','逻辑供电','急停和接触器','电压与通信','执行器信号','编码器与桥','重启锁存']),
-    ('B2','四路有刷驱动',['动力与禁能','方向与脉冲选择','前轴电桥','后轴电桥']),
-    ('B3','固定发射架主控',['主控与启动','逻辑供电','急停和接触器','电压与通信','执行器信号','供弹与传感','重启锁存'])]
-def cover():
-    p=Paper(420,297,'C18 | Electrical review')
-    p.rect(0,0,420,3,TEAL,0,TEAL)
-    p.label(17,15,'ROBOMINI     /     2027      +      ENGINEERING',10,TEAL,'DVB')
-    p.label(404,15,'C18     /     KiCad 9.0.2     /     2026.12.27',10,GRAY,'MOB','right')
-    p.text(16,32,'电气总图与断电审查',29,DARK,True)
-    p.text(245,29,'仅供复核　｜　禁止直接投产、上电或刷入旧固件',15,RUST,True,404)
-    p.line(16,39,404,39,DARK,.45)
-    p.text(16,49,'01　独立的逻辑支路与动力支路',16,TEAL,True)
-    p.text(149,49,'两套装置各用一套独立电源。图中单线表示供电关系，回线分别回到电池负端星点。',11.5,GRAY,limit=402)
-    def node(x,y,w,a,b,alert=False):
-        col=RUST if alert else DARK
-        p.rect(x,y,w,19,col,.27,'#FFF5EE' if alert else LIGHT)
-        p.text(x+3,y+7.3,a,12.5,col,True,x+w-1)
-        p.text(x+3,y+14.3,b,10.2,GRAY,limit=x+w-1)
-    def arrow(pts,c=TEAL,da=None):
-        for a,b in zip(pts,pts[1:]):p.line(*a,*b,c,.54,da)
-        x,y=pts[-1];x0,y0=pts[-2];arg=math.atan2(y-y0,x-x0)
-        for d in [arg+.45,arg-.45]:p.line(x,y,x-2.6*math.cos(d),y-2.6*math.sin(d),c,.52)
-    node(16,80,45,'正规 3S 电池','满电 12.6 V')
-    node(70,80,64,'就近保险与人工总断路','两条支路一起断开',True)
-    arrow([(61,89.5),(70,89.5)])
-    p.line(134,89.5,145,89.5,TEAL,.54);p.circle(145,89.5,.86,TEAL,0,TEAL)
-    node(156,57,66,'逻辑保险 → J10','反接保护后得到 VB')
-    node(236,57,77,'U2 降压 → R21 → U3','5 V 无线，3.3 V 逻辑')
-    node(327,57,77,'控制器与监测','断开 K 后保留母线回读')
-    arrow([(145,89.5),(145,66.5),(156,66.5)]);arrow([(222,66.5),(236,66.5)]);arrow([(313,66.5),(327,66.5)])
-    node(236,86,77,'急停常闭触点 → 线圈','J11.1 → J11.2 → K → J11.3',True)
-    node(327,86,77,'独立许可 → Q1','条件齐备后单次脉冲置位 U10')
-    arrow([(189,76),(189,95.5),(236,95.5)],RUST)
-    arrow([(365.5,76),(365.5,86)])
-    arrow([(327,95.5),(313,95.5)],RUST)
-    node(156,116,66,'动力保险','独立直流支路')
-    node(236,116,77,'K 常开主触点','额定分断能力与反馈待实测',True)
-    node(327,116,77,'带保险的动力分配','B2、电调、小舵机和大舵机 BEC')
-    arrow([(145,89.5),(145,125.5),(156,125.5)]);arrow([(222,125.5),(236,125.5)]);arrow([(313,125.5),(327,125.5)])
-    arrow([(274.5,105),(274.5,116)],RUST,[1.6,1.2])
-    p.text(16,112,'急停直接断开线圈，主触点切开动力支路。',11.3,RUST,True,139)
-    p.text(16,120,'K 熔焊时须用人工总断路器隔离。',11.3,DARK,limit=139)
-    p.text(16,128,'J11.4 仅接受控母线的小保险采样线。',11.3,DARK,limit=139)
-    p.text(16,140,'J13 改 XH7。1 为公共激励，3 接急停辅助，5 接钥匙，7 接 K 镜像常闭，2、4、6 接地。旧线束禁用。触点恢复后须重新授权，实物需测。',11,GRAY,limit=404)
-    p.line(16,146,404,146,SILVER,.3)
-    p.text(16,157,'02　最坏断电时间预算',16,TEAL,True)
-    p.text(146,157,'若最新的有效控制即将过期时主循环卡死，必须把各段延迟相加。以下仅为验收要求。',11.5,GRAY,limit=402)
-    t=CFG['safety_contract'];x=16;den=388/500
-    vals=[t[k] for k in ['frame_to_use_ms','last_fresh_to_inhibit_ms','max_control_gap_ms','watchdog_max_ms','coil_plus_discharge_ms']]
-    for i,(v,tt,c) in enumerate(zip(vals+[500-sum(vals)],['帧龄','有效控制期限','','外部监控','释放与放电','余量'],['#264C63','#326A78','#DC7336','#315E95','#077566','#DDECE8'])):
-        w=v*den;p.rect(x,164,w,13,c,0,c)
-        if i!=2:p.text(x+2.7,172.5,tt+'  '+str(v)+' ms',10.4 if i in (0,5) else 12.5,'#FFFFFF' if i<5 else TEAL,True,x+w)
+ROOT = Path(__file__).resolve().parents[2]
+WORK = ROOT / 'build/eda'
+PLOTS = WORK / 'plots'
+OUT = WORK / 'C19_review.pdf'
+CFG = json.loads((ROOT / 'config/rev_c18.json').read_bytes())
+POLICY = json.loads((ROOT / 'config/safety.json').read_bytes())
+SHEETS = {
+    'B1': ('拾取车主控', ['主控与时钟', '逻辑供电', '急停与接触器', '采样与通信', '执行器信号',
+                     '编码器与驱动接口', '重启锁存与诊断', '方向选择与断线保护']),
+    'B2': ('四路隔离驱动', ['配电与隔离侧供电', '控制侧隔离与使能', '前轴电桥', '后轴电桥']),
+    'B3': ('固定发射架主控', ['主控与时钟', '逻辑供电', '急停与接触器', '采样与通信', '执行器信号',
+                        '供弹与传感器', '重启锁存与诊断']),
+}
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def expected(bid):
+    base = ROOT / 'hardware/boards' / bid
+    files = [f'RM27_{bid}.kicad_sch'] + sorted(f.name for f in base.glob('[0-9][0-9]_*.kicad_sch'))
+    require(len(files) == 1 + len(SHEETS[bid][1]), f'{bid} missing schematic')
+    refs = {}
+    netlist = ET.parse(WORK / (bid + '.xml'))
+    for part in netlist.findall('.//components/comp'):
+        ref = part.get('ref')
+        sheet = part.find('sheetpath').get('names')
+        match = re.match(r'^/(\d{2})\s+-', sheet)
+        require(match and ref not in refs, f'{bid} bad XML sheet {ref}')
+        refs[ref] = int(match[1]) + 1
+    devices = json.loads((ROOT / f'hardware/reports/{bid}.json').read_bytes())['devices']
+    require(set(refs) == set(devices), f'{bid} XML/device reference mismatch')
+    return files, refs
+
+
+def inspect_plot(doc, bid, files, refs):
+    require(len(doc) == len(files), f'{bid} page count')
+    entries = [(ref, n) for level, ref, n in doc.get_toc() if level == 4]
+    require(len(entries) == len(refs) and dict(entries) == refs, f'{bid} symbol bookmarks vs XML')
+    text = []
+    for n, page in enumerate(doc, 1):
+        info = f'{bid} sheet {n}'
+        require(abs(page.rect.width - 1190.55) < .3 and abs(page.rect.height - 841.89) < .3,
+                info + ' page size')
+        line = ' '.join(page.get_text().split())
+        for word in (f'Id: {n}/{len(doc)}', f'Title: {bid} /', 'File: ' + files[n - 1],
+                     'Rev: ' + CFG['release'], 'Date: ' + CFG['local_design_date'],
+                     'DESIGN HOLD - NOT FOR FABRICATION'):
+            require(word in line, f'{info} missing {word}')
+        # Require visible marks, not just the hidden text layer used by KiCad.
+        pix = page.get_pixmap(matrix=pdf.Matrix(.5, .5), colorspace=pdf.csGRAY)
+        require(sum(v < 225 for v in pix.samples) > 1200, info + ' missing artwork')
+        text.append(line)
+    tokens = [set(s.split()) for s in text]
+    for ref, n in refs.items():
+        require(1 < n <= len(doc) and ref in tokens[n - 1], f'{bid} missing plotted {ref}')
+    return text
+
+
+def negative_controls(doc, files, refs):
+    # Use the shortest board. No changes to the original PDF, XML or PCB.
+    def reject(document, index, expected_message):
+        try:
+            inspect_plot(document, 'B2', files, index)
+        except ValueError as exc:
+            require(expected_message in str(exc), 'unrelated PDF fault ' + str(exc))
+            return
+        raise RuntimeError('PDF accepted ' + expected_message)
+    reject(doc, dict(refs, U1=1), 'symbol bookmarks')
+    with pdf.open(stream=doc.tobytes(), filetype='pdf') as broken:
+        broken[1].set_cropbox(pdf.Rect(0, 0, 800, 600))
+        reject(broken, refs, 'page size')
+        broken.delete_page(1)
+        reject(broken, refs, 'page count')
+
+
+def rgb(hexcode):
+    return tuple(v / 255 for v in bytes.fromhex(hexcode))
+
+
+def cover(doc, kicad, reports):
+    p = doc.new_page(width=1190.52, height=841.896)
+    cjk = pdf.Font('china-s')
+    p.insert_font(fontname='CJK', fontbuffer=cjk.buffer)
+    dark, teal, muted, hot = '12303E', '006D64', '496573', '9B3619'
+    links = []
+
+    def box(x, y, w, h, colour):
+        p.draw_rect(pdf.Rect(x, y, x+w, y+h), color=None, fill=rgb(colour))
+
+    def label(x, y, s, sz, colour=dark, end=1142, font='CJK'):
+        if font == 'CJK':
+            require(all(cjk.has_glyph(ord(ch)) for ch in s), 'missing glyph in ' + s)
+        width = cjk.text_length(s, fontsize=sz) if font == 'CJK' else pdf.get_text_length(s, font, sz)
+        require(x+width <= end+.1, f'cover overflow {x+width:.1f}>{end}: {s}')
+        p.insert_text((x, y), s, fontsize=sz, fontname=font, color=rgb(colour))
+
+    box(0, 0, 1191, 8, teal)
+    label(48, 48, 'ROBOMINI    /    2027        +        C19   ENGINEERING REVIEW', 14, teal, font='hebo')
+    label(884, 48, 'ROUTE A     /     '+CFG['release']+'     /     '+CFG['local_design_date'], 13, muted, font='hebo')
+    label(46, 105, '三板原理图与断电审查', 36)
+    label(728, 99, '仅供审查     禁止投产、上电或刷入测试程序', 19, hot)
+    box(48, 126, 1094, 1.5, dark)
+    label(48, 160, '01    点击板名进入目录，点击分图直接跳转', 18, teal)
+    label(516, 160, f'KiCad {kicad}  /  22 张原生 A3 图纸  /  473 个位号  /  1,325 个编号引脚，含 32 个 NC', 15, muted)
+    start = 1
+    for i, (bid, (name, sheets)) in enumerate(SHEETS.items()):
+        x = 48 + i*373
+        row = reports[bid]
+        box(x, 180, 348, 47, dark if i != 1 else teal)
+        label(x+14, 211, bid, 20, 'FFFFFF', font='hebo')
+        label(x+61, 210, name, 18, 'FFFFFF')
+        label(x+281, 209, f'P.{start+1:02d}  >', 14, 'FFFFFF', font='hebo')
+        links.append((pdf.Rect(x, 180, x+348, 227), start))
+        for j, title in enumerate(sheets, 1):
+            y = 228 + 26*(j-1)
+            label(x+14, y+19, f'{j:02d}', 13, teal, font='hebo')
+            label(x+53, y+19, title, 14, end=x+270)
+            label(x+296, y+19, f'{start+j+1:02d}', 13, muted, font='helv')
+            box(x, y+25, 348, .65, 'CEDADB')
+            links.append((pdf.Rect(x, y, x+348, y+25), start+j))
+        if bid == 'B2':
+            label(x+13, 375, 'PHD14    /    2 × ISO7740F    /    LTV-356T-B', 14, dark, end=x+343)
+            label(x+13, 401, '四层禁铜带 3.00 mm，铜边投影间距 3.10 mm。', 13.5, muted, x+348)
+            label(x+13, 425, '装配后须排查机架、编码器和仪器的跨地连接。', 13.5, muted, x+348)
+        label(x+12, 462, f'{row["refs"]} 位号      /      {row["pins_including_nc"]} 引脚      /      {row["nets"]} 个网络',
+              14, teal, x+348)
+        start += len(sheets)+1
+    box(48, 487, 1094, 1, 'B4C7CD')
+    t = CFG['safety_contract']
+    keys = ['frame_to_use_ms', 'last_fresh_to_inhibit_ms', 'max_control_gap_ms',
+            'watchdog_max_ms', 'coil_plus_discharge_ms']
+    values = [t[k] for k in keys]
+    limit = POLICY['rules']['loss_max_ms']
+    total = sum(values)
+    require(0 < total < limit and all(v > 0 for v in values), 'invalid power removal budget')
+    label(48, 523, '02    失联断电时间预算', 18, teal)
+    label(356, 523, f'分项要求合计 {total} ms，规则上限 {limit} ms。以下均为设计目标，缺少实测波形。', 16, dark)
+    x = 48
+    widths = [1094*ms/limit for ms in values + [limit-total]]
+    for j, (width, col, tag, val) in enumerate(zip(widths,
+            [dark, '38637A', 'DB6836', '255287', teal, 'D9EAE8'],
+            ['帧龄', '控制有效期', '', '独立看门狗', '接触器释放与放电', '余量'],
+            values + [limit-total])):
+        box(x, 544, width, 38, col)
+        if tag:
+            label(x+10, 569, f'{tag}  {val} ms', 14, 'FFFFFF' if j < 5 else teal, x+width)
         else:
-            p.line(x+.5*w,177,x+.5*w,181,RUST,.4)
-            p.text(x-6,186,'调度 6 ms',9.7,RUST,True)
-        x+=w
-    p.text(16,196,'436 ms 预算小于规范的 500 ms。还要实测 3S 与 5V 残压、触点熔焊、断电回灌、惯性停转和卡滞。实际堵转不得超过 2 秒。',12,DARK,True,404)
-    p.line(16,202,404,202,SILVER,.3)
-    p.text(16,213,'03　点击跳到对应的工程页',16,TEAL,True)
-    p.text(146,213,'21 张 A3 原理图　／　1,188 个接线端点与源表一致　／　8 组错误接线可通过 ERC，均被网表比对拦截',11.2,GRAY,limit=404)
-    links=[];n=1
-    for i,(id,name,ls) in enumerate(bms):
-        x=16+131*i
-        p.line(x,221,x+125,221,DARK,.54)
-        p.label(x,231,id,16,TEAL,'MOB')
-        p.text(x+15,231,name,14,DARK,True,x+95)
-        p.label(x+124,231,'P.%02d  >'%(n+1),11,TEAL,'MOB','right')
-        p.text(x,241,'　·　'.join(ls[:3]),11.3,DARK,limit=x+124)
-        p.text(x,249,'　·　'.join(ls[3:]),11.3,DARK,limit=x+124)
-        p.line(x,255,x+125,255,SILVER,.25)
-        links.append((fitz.Rect(x*mm,220*mm,(x+125)*mm,255*mm),n))
-        n+=len(ls)+1
-    p.text(16,269,'复核重点　　独立核对丝印署名、物料极性、真实封装、接触器和线束。电气规则检查不能证明器件参数、板上布局、机械行程或实物安全。',11.5,DARK,True,404)
-    p.text(16,280,'依据　《2027 年机甲杯机器人对抗赛制作规范》第 5 节与比赛规则第 5.7 节。文内 B1、B2、B3 分别指三份独立 KiCad 工程。',10.4,GRAY,limit=390)
-    p.label(404,280,'01 / 22',9,GRAY,'MO','right')
-    p.save(FRONT)
-    return links
+            box(x+width/2, 582, 1, 11, col)
+            label(x-28, 610, f'调度 {val} ms', 13, hot)
+        x += width
+    label(48, 652, '03    阻断项与反例', 18, hot)
+    label(356, 652, '原理图检查和电路模型无法证明实际断电性能。请保留以下两项失效记录。', 16, dark)
+    box(48, 675, 533, 92, 'FFF3E9')
+    box(608, 675, 534, 92, 'FFF3E9')
+    label(63, 702, '外设返回线   /   B1 J15、J18 及 B3 J15 至 J18 停用', 16, hot, 577)
+    label(63, 729, '主地断开时，100 Ω 电阻的模型功耗约 1.56 W，超过额定 1 W。', 14, dark, 577)
+    label(63, 752, '接收端地电位还会升高约 12.49 V，需复核接收端限值与钳流。', 14, dark, 577)
+    label(623, 702, '触点与泄放   /   不能只看 ADC 读数', 16, hot)
+    label(623, 729, '若释放耗时 40 ms，2,756 微法、15 Ω 模型在 140 ms 仍约 1.12 V。', 14)
+    label(623, 752, '另一个晚回生算例中，回读为 195 码，母线仍有 1.023 V。', 14)
+    label(48, 809, '核查路径     /     hardware/boards     +     hardware/spice     +     docs/02_BRINGUP_AND_BENCH_GATES.md', 13, muted)
+    label(1080, 809, '01  /  23', 13, teal, font='hebo')
+    return links, total
+
 
 def book():
-    links=cover()
-    toc=[[1,'C18 电气总图与断电审查',1]]
-    doc=fitz.open(FRONT)
-    for id,name,ls in bms:
-        p=fitz.open(PLOTS/(id+'_C18.pdf'))
-        assert len(p)==len(ls)+1
-        toc.append([1,id+'  '+name,len(doc)+1])
-        toc.extend([2,f'{i+1:02d}  {s}',len(doc)+i+2] for i,s in enumerate(ls))
-        start=len(doc)
-        doc.insert_pdf(p,links=False)
-        for i in range(len(ls)):
-            col,line=i%2,i//2
-            box=fitz.Rect((16+150*col)*1.27*mm,(30+39*line)*1.27*mm,(163+150*col)*1.27*mm,(66+39*line)*1.27*mm)
-            doc[start].insert_link({'kind':fitz.LINK_GOTO,'from':box,'page':start+i+1,'to':fitz.Point(0,0)})
-            back=fitz.Rect(16*1.27*mm,12*1.27*mm,150*1.27*mm,26*1.27*mm)
-            doc[start+i+1].insert_link({'kind':fitz.LINK_GOTO,'from':back,'page':start,'to':fitz.Point(0,0)})
-    for box,n in links:
-        doc[0].insert_link({'kind':fitz.LINK_GOTO,'from':box,'page':n,'to':fitz.Point(0,0)})
+    OUT.unlink(missing_ok=True)
+    report = WORK / 'pdf_summary.json'
+    report.unlink(missing_ok=True)
+    qa = json.loads((WORK / 'C18_verification.json').read_bytes())
+    by_board = {r['board']: r for r in qa['boards']}
+    require(list(by_board) == list(SHEETS) and len(qa['damaged_copies']) == 9, 'incomplete KiCad QA')
+    totals = [sum(row[k] for row in by_board.values())
+              for k in ('pages', 'refs', 'pins_including_nc', 'connected_pins', 'erc')]
+    require(totals == [22, 473, 1325, 1293, 0], 'unexpected schematic totals')
+    doc = pdf.open()
+    tabs, budget = cover(doc, qa['kicad'], by_board)
+    links = {0: tabs}
+    toc = [[1, 'C19  三板原理图与断电审查', 1]]
+    text = []
+    source = {}
+    for bid, (title, sheets) in SHEETS.items():
+        path = PLOTS / f'{bid}_C18.pdf'
+        source[bid] = digest(path)
+        require(source[bid] == by_board[bid]['sha256_pdf'], f'{bid} stale plot')
+        files, refs = expected(bid)
+        with pdf.open(path) as src:
+            text.extend(inspect_plot(src, bid, files, refs))
+            if bid == 'B2':
+                negative_controls(src, files, refs)
+            start = len(doc)
+            doc.insert_pdf(src, links=False, annots=False)
+        toc.append([1, bid + '  ' + title, start+1])
+        links[start] = [(pdf.Rect(56, 37, 518, 90), 0)]
+        for j, heading in enumerate(sheets, 1):
+            toc.append([2, f'{j:02d}  {heading}', start+j+1])
+            col, row = (j-1) % 2, (j-1) // 2
+            x, y = 60+540*col, 114+140.4*row
+            links[start].append((pdf.Rect(x, y, x+524, y+123), start+j))
+            links[start+j] = [(pdf.Rect(55, 34, 540, 88), start)]
+    for page, targets in links.items():
+        for rect, target in targets:
+            doc[page].insert_link(dict(kind=pdf.LINK_GOTO, **{'from': rect},
+                                       page=target, to=pdf.Point(0, 0)))
     doc.set_toc(toc)
-    doc.set_metadata({'title':'C18 三板原理图与断电审查','author':'ROBOMINI 2027'})
-    doc.save(OUTPUT,garbage=4,deflate=True)
-    x=fitz.open(OUTPUT)
-    assert len(x)==22 and len(x.get_toc())==22
-    assert [l['page'] for l in x[0].get_links()]==[1,9,14]
-    assert '436 ms' in x[0].get_text()
-    for n,count in [(1,7),(9,4),(14,7)]:
-        assert {l['page'] for l in x[n].get_links()}==set(range(n+1,n+count+1))
-        for j in range(n+1,n+count+1): assert x[j].get_links()[0]['page']==n
-    for p in x:
-        for l in p.get_links():
-            if l['kind']==fitz.LINK_GOTO:assert 0<=l['page']<len(x)
-    x[0].get_pixmap().save(str(FRONT.with_suffix('.png')))
-    print(OUTPUT.name,len(x),'pages',len(x.get_toc()),'bookmarks',sum(len(p.get_links()) for p in x),'links')
-if __name__=='__main__':book()
+    doc.set_metadata({'title': 'C19 三板原理图与断电审查', 'author': 'ROBOMINI 2027',
+                      'subject': 'Route A / HOLD / engineering review only'})
+    doc.save(OUT, garbage=4, deflate=True)
+    doc.close()
+    with pdf.open(OUT) as result:
+        require(len(result) == 23 and result.get_toc() == toc, 'page count or bookmarks')
+        require(f'{budget} ms' in result[0].get_text(), 'timing budget missing')
+        for i, page in enumerate(result):
+            expected_pages = sorted(t for _, t in links[i])
+            actual = page.get_links()
+            require(all(item['kind'] == pdf.LINK_GOTO for item in actual)
+                    and sorted(item['page'] for item in actual) == expected_pages, f'p{i+1} bad links')
+            if i:
+                require(' '.join(page.get_text().split()) == text[i-1], f'p{i+1} changed schematic')
+        result[0].get_pixmap().save(WORK / 'cover.png')
+    summary = dict(pages=len(toc), bookmarks=len(toc), links=sum(map(len, links.values())),
+                   refs=totals[1], pins=totals[2], budget_ms=budget, release='HOLD',
+                   negative_controls=3, sources=source, sha256=digest(OUT))
+    report.write_bytes((json.dumps(summary, indent=2)+'\n').encode('utf-8'))
+    print(OUT.name, json.dumps(summary))
+
+
+if __name__ == '__main__':
+    book()

@@ -246,6 +246,8 @@ def main():
 
     print(run([py, 'scripts/verify_kicad.py'], timeout=900, label='KiCad 9 ERC, netlist and PCB DRC'))
     summary["kicad"] = json.loads((ROOT / 'build/eda/kicad_summary.json').read_bytes())
+    print(run([py, 'hardware/src/review_pdf.py'], label='A3 PDF index, references and damaged copies'))
+    summary['pdf'] = json.loads((ROOT / 'build/eda/pdf_summary.json').read_bytes())
     summary["byte_identical_files"] = verify_files()
     (ROOT / "build" / "full_audit_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n")
     print("\n============================================================")

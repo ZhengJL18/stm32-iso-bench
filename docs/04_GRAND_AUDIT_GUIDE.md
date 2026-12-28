@@ -2,7 +2,7 @@
 
 ## 环境
 
-[CI 工作流](../.github/workflows/ci.yml)给出实际工具与版本。全量检查需要 Python 3.12、GCC、Make、NumPy、SciPy、ngspice 42、GNU Arm、Renode 1.17.1、KiCad 9 CLI 或 Docker。用 ROBOMINI_SCI_PYTHON 选择有科学计算依赖的 Python。请在干净检出中运行。比对原始字节，Git 的文本归一化可能掩盖行尾差异。任何 `python -O` 或 PYTHONOPTIMIZE 都不适用于审计。
+[CI 工作流](../.github/workflows/ci.yml)给出实际工具与版本。全量检查需要 Python 3.12、PyMuPDF 1.26.6、GCC、Make、NumPy、SciPy、ngspice 42、GNU Arm、Renode 1.17.1、KiCad 9 CLI 或 Docker。用 ROBOMINI_SCI_PYTHON 选择有科学计算依赖的 Python。请在干净检出中运行。比对原始字节，Git 的文本归一化可能掩盖行尾差异。任何 `python -O` 或 PYTHONOPTIMIZE 都不适用于审计。
 
 ```sh
 python3 scripts/update_sha256sums.py --check
@@ -28,6 +28,7 @@ python3 hardware/src/pcb_gen_c18_1.py
 python3 hardware/src/test_pcb_read.py
 python3 scripts/verify_kicad.py
 python3 hardware/src/render_pcb_previews.py
+python3 hardware/src/review_pdf.py  # build/eda/C19_review.pdf，须先完成 verify_kicad.py
 
 # 场景模型和程序
 python3 hardware/spice/run_c18_1_spice_suite.py
@@ -41,6 +42,12 @@ python3 collab/tools/sync_bulletin.py --check
 ```
 
 铜层重建单独使用 [pcbnew 9.0.2](../hardware/layout/README.md)，完整审计读取现有板并独立检查，无需重新布线。B1/B3 两面有元件，B2 只有正面有元件。禁铜带设计宽度为 3.00 mm，实际四层铜边投影间距为 3.10 mm。
+
+## Windows 与图纸
+
+在独立的干净检出中运行 `python scripts/check_regeneration.py`。种子 1 和 137 各跑一轮，分别调用六个写文件的入口。每一步都比对原始字节，防止早先覆盖布线或规则、稍后被另一脚本修回。此检查不要求在 Windows 安装 KiCad。
+
+CI 在 Linux 上使用固定摘要的 PyMuPDF 轮包，核对三份原始 PDF 的摘要、22 页 A3 图纸、每页的源文件名、版次和日期、可见墨迹及 473 个位号与 XML 图页的映射。审查册首页列出 436 ms 设计预算与两类失效算例。共 23 页、23 个书签、63 个内部链接。合并后再次核对文本和链接。检查另要求拒绝错位书签、裁切和缺页。原始 KiCad 图板仍是电气依据。
 
 ## 优先寻找的反例
 
