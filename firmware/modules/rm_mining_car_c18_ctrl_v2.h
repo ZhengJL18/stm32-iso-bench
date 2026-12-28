@@ -1,12 +1,9 @@
-/* Antigravity A23 — Hardened B1 Mining Car Controller v2 (`rm_mining_car_c18_ctrl_v2.h`)
- * Closes ALL N03 (C103-13, C103-14, C103-15) & N05 defects:
- *   - NaN / +-Inf safe: non-finite v_req/w_req -> 0.0f STOP (NEVER -0.90 m/s reverse runaway!);
- *     non-finite arm_req holds current arm; non-finite imu_pitch engages safe stop + gantry lock!
- *   - C103-13: Hard blocks forward velocity (v_req <= 0) when imu_pitch < -20 deg (30 deg nose-down)
- *   - C103-14: Disarm/E-stop (`!enabled`) immediately zeros v_cmd/w_cmd/pwm & clears slew state (0.000m surge on re-arm!)
- *   - C103-15: Hard locks chassis velocity to 0 whenever gantry_interlock_active && arm > +8.0 deg;
- *     adds 20ms H-bridge direction-reversal deadtime (`0` output before flipping sign)
- *   - N05: Clamps 30 deg reverse downhill braking deceleration to <= 1.15 m/s^2 (strictly inside Z3 Nf >= 6.5N!)
+/* A23 / N07 / C19. Candidate command shaper, not an actuator driver.
+ * Keep the safety kernel and independent hardware inhibit in series.
+ * Arm angle is the command estimate. Traversal and drop need a fresh
+ * independent observation. This code cannot prove actual stopping distance.
+ * 20 ms is the minimum reversal dead time. Deceleration limits shape
+ * requests only. Invalid input and gantry lock force zero at the output.
  */
 #ifndef RM_MINING_CAR_C18_CTRL_V2_H
 #define RM_MINING_CAR_C18_CTRL_V2_H
@@ -54,6 +51,11 @@ typedef struct {
     bool downhill_brake_clamped;
     bool steep_30deg_fwd_blocked;
     bool nonfinite_input_fault;
+    bool input_fault;
+    bool drop_ready;
+    bool arm_valid;
+    bool stopped;
+    float arm_measured_deg;
 } rm_cart_ctrl_v2_t;
 
 static inline bool rm_cart_isfinite(float x) {
@@ -95,7 +97,8 @@ static inline int16_t rm_apply_dir_deadtime(int16_t cmd, int8_t *prev_sign,
                                             uint32_t now_ms) {
     int8_t sgn = (cmd > 0) ? 1 : ((cmd < 0) ? -1 : 0);
     if (*dead_active) {
-        if ((int32_t)(*dead_until_ms - now_ms) > 0) {
+        const uint32_t remaining = *dead_until_ms - now_ms;
+        if (remaining != 0U && remaining < 0x80000000UL) {
             return 0;
         }
         *dead_active = false;
@@ -110,42 +113,55 @@ static inline int16_t rm_apply_dir_deadtime(int16_t cmd, int8_t *prev_sign,
     return cmd;
 }
 
+/* Consume this observation exactly once. Caller validates sensor freshness.
+ * No motion in a restricted area and no drop from open-loop angle estimates. */
+static inline void rm_cart_v2_observe(rm_cart_ctrl_v2_t *st, float measured_angle_deg, bool stopped) {
+    if (!st) return;
+    st->arm_valid = rm_cart_isfinite(measured_angle_deg) &&
+                     measured_angle_deg >= RM_CART_THETA_MIN_DEG && measured_angle_deg <= RM_CART_THETA_MAX_DEG;
+    st->arm_measured_deg = measured_angle_deg;
+    st->stopped = stopped;
+}
+
 static inline void rm_cart_v2_step(rm_cart_ctrl_v2_t *st, bool enabled, float dt_s,
                                    float v_req_mps, float w_req_rps, float arm_req_deg,
                                    float imu_pitch_deg, bool gantry_mode, bool hold_cmd,
                                    bool sync_drop_trig, uint32_t now_ms,
                                    int16_t pwm_out_4ch[4]) {
-    if (!st || !pwm_out_4ch) return;
+    if (!pwm_out_4ch) return;
     pwm_out_4ch[0] = pwm_out_4ch[1] = pwm_out_4ch[2] = pwm_out_4ch[3] = 0;
 
-    /* C103-14 + N07-02 FIX: Disarmed/E-stopped -> immediately zero motion, slew & drop state! */
-    if (!enabled) {
+    if (!st) return;
+    const bool arm_valid = st->arm_valid;
+    const bool stopped = st->stopped;
+    st->stopped = st->arm_valid = false;
+    st->nonfinite_input_fault = !rm_cart_isfinite(dt_s) || !rm_cart_isfinite(v_req_mps) ||
+        !rm_cart_isfinite(w_req_rps) || !rm_cart_isfinite(arm_req_deg) ||
+        !rm_cart_isfinite(imu_pitch_deg) || !rm_cart_isfinite(st->arm_theta_deg) ||
+        !rm_cart_isfinite(st->v_cmd_mps) || !rm_cart_isfinite(st->w_cmd_rps);
+    st->input_fault = st->nonfinite_input_fault || dt_s <= 0.0f || dt_s > 0.1f ||
+                      imu_pitch_deg < -89.0f || imu_pitch_deg > 89.0f;
+    if (!enabled || st->input_fault) {
         rm_cart_v2_reset_motion(st);
+        st->dead_active_l = st->dead_active_r = true;
+        st->dead_until_l_ms = st->dead_until_r_ms = now_ms + RM_CART_DIR_DEADTIME_MS;
+        st->drop_ready = false;
         st->grip_st = RM_GRIP2_IDLE;
-        st->grip_l_us = 1650U;
-        st->grip_r_us = 1650U;
-        st->gantry_chassis_locked = false;
+        st->grip_l_us = st->grip_r_us = 1650U;
+        st->gantry_chassis_locked = true;
+        st->gantry_interlock_active = true;
         st->downhill_brake_clamped = false;
         st->steep_30deg_fwd_blocked = false;
         return;
     }
 
-    const bool bad_in = !rm_cart_isfinite(dt_s) || !rm_cart_isfinite(v_req_mps) ||
-                        !rm_cart_isfinite(w_req_rps) || !rm_cart_isfinite(arm_req_deg) ||
-                        !rm_cart_isfinite(imu_pitch_deg);
-    st->nonfinite_input_fault = bad_in;
-
-    if (!rm_cart_isfinite(dt_s) || dt_s <= 0.0f || dt_s > 0.1f) dt_s = 0.01f;
-    const bool pitch_ok = rm_cart_isfinite(imu_pitch_deg);
-    const float pitch = pitch_ok ? rm_cart_clamp_safe(imu_pitch_deg, -89.0f, 89.0f, 0.0f) : 0.0f;
-
-    /* Non-finite v/w -> 0.0f STOP (NEVER -0.90 reverse!); non-finite arm -> hold current angle! */
+    const float pitch = imu_pitch_deg;
     float v_req = rm_cart_clamp_safe(v_req_mps, -RM_CART_V_MAX_MPS, RM_CART_V_MAX_MPS, 0.0f);
     float w_req = rm_cart_clamp_safe(w_req_rps, -3.0f, 3.0f, 0.0f);
     float th_target = rm_cart_clamp_safe(arm_req_deg, RM_CART_THETA_MIN_DEG, RM_CART_THETA_MAX_DEG, st->arm_theta_deg);
 
     /* 1. Dynamic ramp/gantry arm interlock (non-finite pitch also triggers safe lock!) */
-    const bool on_ramp = (!pitch_ok) || (pitch > 6.0f || pitch < -6.0f);
+    const bool on_ramp = (pitch > 6.0f || pitch < -6.0f);
     st->gantry_interlock_active = (gantry_mode || on_ramp);
     if (st->gantry_interlock_active && th_target > RM_CART_THETA_GANTRY_MAX_DEG) {
         th_target = RM_CART_THETA_GANTRY_SAFE_DEG;
@@ -154,14 +170,16 @@ static inline void rm_cart_v2_step(rm_cart_ctrl_v2_t *st, bool enabled, float dt
     st->arm_theta_deg += rm_cart_clamp_safe(th_target - st->arm_theta_deg, -max_dth, max_dth, 0.0f);
 
     /* C103-15 FIX: Hard lock chassis velocity to 0 until arm has actually lowered <= +8.0 deg! */
-    st->gantry_chassis_locked = (st->gantry_interlock_active && st->arm_theta_deg > RM_CART_THETA_GANTRY_MAX_DEG);
-    if (st->gantry_chassis_locked || !pitch_ok) {
+    st->gantry_chassis_locked = st->gantry_interlock_active &&
+        (!arm_valid || st->arm_measured_deg > RM_CART_THETA_GANTRY_MAX_DEG ||
+         st->arm_theta_deg > RM_CART_THETA_GANTRY_MAX_DEG);
+    if (st->gantry_chassis_locked) {
         v_req = 0.0f;
         w_req = 0.0f;
     }
 
     /* C103-13 FIX: Hard block forward motion on >= 20 deg nose-down steep slope (30 deg cliff!) */
-    st->steep_30deg_fwd_blocked = (pitch_ok && pitch < -20.0f);
+    st->steep_30deg_fwd_blocked = (pitch <= -20.0f);
     if (st->steep_30deg_fwd_blocked && v_req > 0.0f) {
         v_req = 0.0f;
     }
@@ -201,19 +219,24 @@ static inline void rm_cart_v2_step(rm_cart_ctrl_v2_t *st, bool enabled, float dt
     st->w_cmd_rps += rm_cart_clamp_safe(w_req - st->w_cmd_rps, -dw_max, dw_max, 0.0f);
 
     /* 3. Synchronized dual-gripper drop (N07-02: blocked during gantry/ramp interlock, non-finite IMU, or motion!) */
-    const bool drop_safe = pitch_ok && !st->gantry_interlock_active && !st->gantry_chassis_locked &&
-                           (st->v_cmd_mps > -0.05f && st->v_cmd_mps < 0.05f);
-    if (sync_drop_trig && drop_safe && st->arm_theta_deg >= 45.5f && st->arm_theta_deg <= 50.5f) {
-        st->grip_st = RM_GRIP2_SYNC_DROP_OPEN;
-        st->drop_start_ms = now_ms;
-        st->grip_l_us = 2050U;
-        st->grip_r_us = 2050U;
-    } else if (st->grip_st == RM_GRIP2_SYNC_DROP_OPEN) {
-        if ((uint32_t)(now_ms - st->drop_start_ms) >= 400U) {
+    const bool drop_safe = !st->gantry_interlock_active && stopped && arm_valid &&
+        st->arm_measured_deg >= 45.5f && st->arm_measured_deg <= 50.5f &&
+        st->arm_theta_deg >= 45.5f && st->arm_theta_deg <= 50.5f &&
+        v_req_mps == 0.0f && w_req_rps == 0.0f &&
+        st->v_cmd_mps == 0.0f && st->w_cmd_rps == 0.0f;
+    const bool edge = sync_drop_trig && st->drop_ready;
+    st->drop_ready = !sync_drop_trig;
+    if (st->grip_st == RM_GRIP2_SYNC_DROP_OPEN) {
+        if (!drop_safe || (uint32_t)(now_ms - st->drop_start_ms) >= 400U) {
             st->grip_st = RM_GRIP2_IDLE;
             st->grip_l_us = 1650U;
             st->grip_r_us = 1650U;
         }
+    } else if (edge && drop_safe) {
+        st->grip_st = RM_GRIP2_SYNC_DROP_OPEN;
+        st->drop_start_ms = now_ms;
+        st->grip_l_us = 2050U;
+        st->grip_r_us = 2050U;
     } else if (hold_cmd) {
         st->grip_st = RM_GRIP2_HOLDING;
         st->grip_l_us = 1150U;
@@ -225,8 +248,10 @@ static inline void rm_cart_v2_step(rm_cart_ctrl_v2_t *st, bool enabled, float dt
     }
 
     /* 4. 4WD skid-steer mix + C16 §6 20ms H-bridge reversal deadtime (N07-01 rollover-safe, N07-03 no-surge) */
-    if (!pitch_ok) {
+    if (st->gantry_chassis_locked) {
         rm_cart_v2_reset_motion(st);
+        st->dead_active_l = st->dead_active_r = true;
+        st->dead_until_l_ms = st->dead_until_r_ms = now_ms + RM_CART_DIR_DEADTIME_MS;
         return;
     }
     float v_l = (st->v_cmd_mps - 0.100f * st->w_cmd_rps) / RM_CART_V_MAX_MPS;

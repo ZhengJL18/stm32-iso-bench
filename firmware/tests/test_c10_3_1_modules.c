@@ -7,6 +7,9 @@
  *   4. rm_diag_v1.h (32B CRC16-CCITT binary telemetry encode/verify)
  *   5. esp32_c10_3_bridge.c wrapping rm_bridge.c + rm_frame.c end-to-end with rm_safe.c!
  */
+#ifdef NDEBUG
+#error "Module tests require active checks"
+#endif
 #include <assert.h>
 #include <math.h>
 #include <stdint.h>
@@ -109,7 +112,8 @@ int main(void) {
     df.board_id = RM_BOARD_B1_MINING; df.safety_state = RM_ACTIVE; df.v_bus_mv = 12450U; df.v_5m_mv = 4980U;
     uint8_t dwire[RM_DIAG_FRAME_LEN];
     rm_diag_pack(&df, dwire);
-    assert(dwire[0] == RM_DIAG_MAGIC_0 && dwire[1] == RM_DIAG_MAGIC_1 && dwire[2] == RM_DIAG_VER);
+    const uint8_t golden_v1[32]={82,77,1,1,0,2,0,0,0,0,162,48,116,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,229,234};
+    assert(memcmp(dwire,golden_v1,sizeof(golden_v1))==0);
 
     /* 5. ESP32 wrapper end-to-end wire roundtrip */
     rm_esp32_app_t app;

@@ -1,88 +1,75 @@
 #!/usr/bin/env python3
-"""Regression & negative-control tests for firmware/host/{bench_calibrate_launcher,rm_bringup_cli}.py (N08)."""
+"""N08/C19 regressions. Test_capture.py covers native cutoff, RPM and rollback."""
 import math
+from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from pathlib import Path
+import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "firmware" / "host"))
-
-import bench_calibrate_launcher as bcl  # noqa: E402
-import rm_bringup_cli as cli            # noqa: E402
-
-
-def mk_frame(up, flags, v5m, kopen, rpml, rpmr):
-    return {
-        "board_id": 3, "flags": flags, "safety_state": 1, "uptime_ms": up,
-        "v_bus_mv": 12000, "v_5m_mv": v5m, "i_feed_ma": 0, "k_open_adc": kopen,
-        "estop_adc": 1000, "wdi_toggles": 1, "rpm_l": rpml, "rpm_r": rpmr,
-        "imu_pitch_deg": 0.0, "aux_deg": 0.0,
-    }
+sys.path.insert(0, str(ROOT/'firmware/host'))
+import bench_calibrate_launcher as bcl
+from rm_lut_reference import at_x, DRAG
 
 
-def main():
-    # N08-01: Exact 4-stage RK4 matches fine-step reference within < 0.01 mm (was -0.474 mm)
-    z_fine = bcl.rk4_z(13.0, math.radians(27.53), 2.3, 0.1340, dt=0.00005)
-    z_std = bcl.rk4_z(13.0, math.radians(27.53), 2.3, 0.1340, dt=0.0005)
-    assert abs(z_std - z_fine) * 1000.0 < 0.01, f"RK4 error too large: {(z_std - z_fine)*1000:.4f} mm"
+class Calibration(unittest.TestCase):
+    def test_rk4(self):
+        for v, angle, x in [(13,27.53,2.3), (19,-4.37,1.5), (13,35.41,1.5)]:
+            reference, _ = at_x(v, angle, x, DRAG, 256)
+            z_std = bcl.rk4_z(v, math.radians(angle), x, DRAG)
+            z_fine = bcl.rk4_z(v, math.radians(angle), x, DRAG, dt=.00005)
+            self.assertLess(abs(z_std-z_fine)*1000, .01)
+            self.assertLess(abs(z_std-reference)*1000, .01)
+        for q in [(0,0,1,DRAG), (1,0,100,DRAG), (13,0,1,-1), (float('nan'),0,1,DRAG),
+                  (13,0,2,DRAG,0), (13,0,2,DRAG,1e-14)]:
+            with self.assertRaises(ValueError):
+                bcl.rk4_z(*q)
 
-    # N08-02: Emitted calibration header compiles cleanly with GCC against firmware/modules/
-    with tempfile.TemporaryDirectory() as td:
-        hdr = Path(td) / "rm_ballistics_cal_params.h"
-        bcl.emit_header({
-            "mode": "quick", "n_shots": 6, "rms_residual_mm": 1.2,
-            "eta_slip": 0.57, "pitch_zero_deg": 0.15, "yaw_zero_deg": -0.25,
-        }, hdr)
-        c_src = Path(td) / "check.c"
-        c_src.write_text('#include "rm_ballistics_cal_params.h"\nfloat f(void){return RM_BAL_CAL_ACTIVE.eta_slip;}\n')
-        subprocess.run(
-            ["gcc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-fsyntax-only",
-             f"-I{td}", f"-I{ROOT / 'firmware' / 'modules'}", str(c_src)],
-            check=True,
-        )
+    def test_header_compile(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td)/'rm_ballistics_cal_params.h'
+            fit = dict(mode='quick', n_shots=6, rms_residual_mm=1.2,
+                       eta_slip=.57, pitch_zero_deg=.15, yaw_zero_deg=-.25,
+                       wheel_r_m=.0281, k_drag_inv_m=DRAG)
+            bcl.emit_header(fit, path)
+            src = Path(td)/'check.c'
+            src.write_text('#include "rm_ballistics_cal_params.h"\n'
+                           'int main(void){return RM_BAL_CAL_ACTIVE.wheel_r_m != .0281f || '
+                           'RM_BAL_CAL_ACTIVE.k_drag_inv_m <= 0.f;}\n', encoding='utf-8', newline='\n')
+            exe = Path(td)/'test'
+            subprocess.run(['gcc','-std=c11','-Wall','-Wextra','-Werror','-I',
+                            str(ROOT/'firmware/modules'), str(src), '-lm','-o',str(exe)],check=True)
+            subprocess.run([exe], check=True)
+            with self.assertRaises(ValueError):
+                bcl.emit_header(dict(fit,warning='rank'),path)
 
-    # N08-03: Single-wheel failure (rpm_l=0, rpm_r=9000) MUST fail
-    r_fly = cli.audit_capture([mk_frame(10, 1, 5000, 1000, 0, 9000)])
-    assert not r_fly["pass"], "N08-03 failed to catch rpm_l=0, rpm_r=9000"
-
-    # N08-04a: Truncated post-cutoff capture before +140ms MUST fail
-    r_trunc = cli.audit_capture([
-        mk_frame(10, 1, 5000, 1000, 5000, 5000),
-        mk_frame(20, 0, 4950, 2000, 0, 0),
-        mk_frame(120, 0, 4900, 2000, 0, 0),
-    ])
-    assert not r_trunc["pass"], "N08-04a failed to catch truncated capture"
-
-    # N08-04b: 32-bit uptime_ms rollover MUST catch unbled V5M=4900mV at +166ms
-    r_wrap_bad = cli.audit_capture([
-        mk_frame(0xFFFFFFF0, 1, 5000, 1000, 5000, 5000),
-        mk_frame(0xFFFFFFFA, 0, 4950, 2000, 0, 0),
-        mk_frame(160, 0, 4900, 2000, 0, 0),
-    ])
-    assert not r_wrap_bad["pass"], "N08-04b failed to catch unbled V5M across 32-bit wrap"
-
-    r_wrap_ok = cli.audit_capture([
-        mk_frame(0xFFFFFFF0, 1, 5000, 1000, 5000, 5000),
-        mk_frame(0xFFFFFFFA, 0, 4950, 2000, 0, 0),
-        mk_frame(160, 0, 350, 2000, 0, 0),
-    ])
-    assert r_wrap_ok["pass"] and r_wrap_ok["contactor_release_ms"] == 0 and r_wrap_ok["v5m_at_140ms_mv"] == 350
-
-    # N08-05: 2nd cutoff welded contactor + unbled V5M MUST fail even when 1st cutoff passed
-    r_multi = cli.audit_capture([
-        mk_frame(10, 1, 5000, 1000, 5000, 5000),
-        mk_frame(20, 0, 4000, 2000, 0, 0),
-        mk_frame(170, 0, 400, 2000, 0, 0),
-        mk_frame(200, 1, 5000, 1000, 5000, 5000),
-        mk_frame(210, 0, 5000, 1000, 0, 0),
-        mk_frame(400, 0, 5000, 1000, 0, 0),
-    ])
-    assert not r_multi["pass"] and r_multi["cutoffs_checked"] == 2, "N08-05 missed 2nd cutoff fault"
-
-    print("PASS test_host_tools (N08-01..05 RK4, emitted C header compile, flywheel, wrap, truncation, multi-cutoff)")
+    def test_synthetic_fit(self):
+        # Known inputs, not measured shots. No shared integrator or interpolation.
+        shots = []
+        for x in (1.5,1.9,2.3):
+            for rpm, angle in [(8200,14),(9600,18),(10900,10),(9000,26)]:
+                z, _ = at_x(.574*rpm*math.pi/30*.0281,angle+.4,x)
+                shots.append(dict(rpm=rpm, pitch_cmd_deg=angle, x_m=x, dz_m=.4,
+                                  hit_dx_mm=x*math.tan(math.radians(-.35))*1000,
+                                  hit_dy_mm=(z-.4)*1000))
+        for mode in ('quick','full'):
+            result = bcl.calibrate(shots,mode,r_wheel=.0281)
+            self.assertAlmostEqual(result['eta_slip'],.574,places=4)
+            self.assertAlmostEqual(result['pitch_zero_deg'],.4,places=3)
+            self.assertAlmostEqual(result['yaw_zero_deg'],-.35,places=3)
+            self.assertAlmostEqual(result['k_drag_inv_m'],DRAG,places=4)
+            self.assertLess(result['rms_residual_mm'],.01)
+            if mode == 'full':
+                self.assertGreater(result['jacobian_cond'],40)
+                self.assertIsNotNone(result['warning'])
+            else:
+                self.assertIsNone(result['warning'])
+            print('synthetic fit',mode,result)
+        for bad in ([], shots[:1], [shots[0]]*5, shots+[dict(shots[1],rpm=float('nan'))]):
+            with self.assertRaises(ValueError):
+                bcl.calibrate(bad)
 
 
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__':
+    unittest.main()

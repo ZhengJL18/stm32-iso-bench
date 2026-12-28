@@ -1,17 +1,35 @@
 {
   "v2_2_cad_present": true,
   "laser_dxf_count": 16,
-  "c09_v3_1_individual_pieces_verified": 10,
-  "c09_v3_1_feeder_summary": {
+  "c09_v3_1_individual_files_present": 10,
+  "c09_v3_1_step_stl_pairs": 5,
+  "c09_v3_1_imported_claims": {
     "all_gates_pass": true,
     "mesh_41step_max_overlap_mm3": 0.0,
     "guide_interference_0_to_43p4mm_mm3": 0.0,
-    "p26_pitch_45deg_clearance_mm": 13.8,
+    "p26_pitch_45deg_clearance_mm": 13.8
+  },
+  "command_envelope": {
+    "gantry_arm_max_deg": 8.0,
+    "gantry_boundary": "Point samples only. +16 deg forward is a forbidden interference example.",
     "jq03_operating_pitch_cap_deg": 45.0,
-    "jq03_physical_contact_deg": 52.7428,
-    "ballistic_lut_max_pitch_deg": 19.0
+    "ballistic_lut_nodes": 540,
+    "ballistic_lut_min_pitch_deg": -4.37,
+    "ballistic_lut_max_pitch_deg": 35.41
   },
   "gantry_15p13deg_clearance_mm": {
+    "-22deg": {
+      "fwd_mm": 70.0,
+      "rev_mm": 70.46
+    },
+    "-16deg": {
+      "fwd_mm": 70.0,
+      "rev_mm": 70.46
+    },
+    "-8deg": {
+      "fwd_mm": 70.0,
+      "rev_mm": 70.46
+    },
     "+0deg": {
       "fwd_mm": 59.46,
       "rev_mm": 70.46

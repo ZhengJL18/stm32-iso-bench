@@ -12,6 +12,8 @@ permissions:
 jobs:
   full-audit:
     runs-on: ubuntu-24.04
+    env:
+      ROBOMINI_SCI_PYTHON: /usr/bin/python3
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -28,7 +30,7 @@ jobs:
       - name: Install compiler and circuit simulator on the disposable CI runner
         run: |
           sudo apt-get update
-          sudo apt-get install -y gcc gcc-arm-none-eabi binutils-arm-none-eabi ngspice
+          sudo apt-get install -y gcc gcc-arm-none-eabi binutils-arm-none-eabi ngspice python3-numpy python3-scipy
           ngspice --version
           arm-none-eabi-gcc --version
       - name: Verify Renode 1.17.1 portable release before extraction
@@ -67,5 +69,6 @@ jobs:
             build/spice/*.json
             build/spice/*.log
             build/arm/*.log
+            build/fw/module_mutations.log
           if-no-files-found: warn
           retention-days: 10

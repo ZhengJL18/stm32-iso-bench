@@ -1,6 +1,6 @@
 /* Antigravity A17 — Zero-Heap Cortex-M3 Binary Bringup & Telemetry Protocol (`rm_diag_v1.h`)
  * Fixed 32-byte little-endian frame over B1 J3 / B3 J4 UART (115200 8N1) with CRC16-CCITT (0x1021).
- * Designed for automated post-Jan-12 smoke testing & §5.7 / 0.5s / 2.0s / V5M / K_OPEN regression logging.
+ * Legacy two-ADC fixture only. Route A uses digital K_IN / ESTOP_IN, see rm_diag_c18.h.
  */
 #ifndef RM_DIAG_V1_H
 #define RM_DIAG_V1_H

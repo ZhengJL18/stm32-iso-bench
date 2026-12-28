@@ -62,6 +62,14 @@ def check_host(py, gcc, env, core):
          "-Ifirmware/include", "-Ifirmware/modules", "firmware/tests/test_c10_3_1_modules.c", *core,
          "-o", bld / f"test_modules{ext}", "-lm"], label="cc_modules")
     tm_out = run([bld / f"test_modules{ext}"], label="run_modules")
+    for test in ('test_diag', 'test_capture', 'test_lut', 'test_host_tools'):
+        interpreter = os.environ.get("ROBOMINI_SCI_PYTHON", py) if test == 'test_host_tools' else py
+        print(run([interpreter, f"firmware/tests/{test}.py"], label=test).strip())
+    mm = run([py, 'firmware/tests/mutate_modules.py'], label='module boundaries and mutations')
+    if mm.splitlines()[-1:] != ['Module mutations caught: 36/36']:
+        raise RuntimeError('Incomplete module mutation evidence')
+    (bld / 'module_mutations.log').write_text(mm, encoding='utf-8', newline='\n')
+    print(mm.splitlines()[-1])
     return {key: check_result(key, raw) for key, raw in
             [('selftest', st_out), ('test_safe', ts_out), ('test_wire', tw_out), ('modules', tm_out)]}
 
@@ -116,6 +124,7 @@ def main():
         raise RuntimeError("ngspice required for full audit")
 
     summary["firmware_host"] = check_host(py, gcc, env, core)
+    summary['module_checks'] = ['36/36', 'diag', 'capture', 'lut', 'host_tools']
     print("  [PASS] Host 4,535,057 ticks, 40,874,989 checks, 45k wire, 100k module inputs")
     ext = ".exe" if os.name == "nt" else ""
 
@@ -209,7 +218,7 @@ def main():
                 "status": "PASS", "gnu_stack_rw": True,
                 "pos": f"{hex(w0)}/{hex(w1)}", "neg_ctrl": f"{hex(nw0)}/{hex(nw1)}", "bsp_registers": bsp_res,
             }
-            print(f"  [PASS] Renode Cortex-M3 HIL: pos={hex(w0)}/0, neg={hex(nw0)}/{nw1}, BSP={bsp_res}, GNU_STACK=RW!")
+            print(f"  [PASS] Renode Cortex-M3 emulation: pos={hex(w0)}/0, neg={hex(nw0)}/{nw1}, BSP={bsp_res}, GNU_STACK=RW!")
         elif args.allow_skip_renode:
             summary["firmware_arm_renode"] = {"status": "ARM_BUILD_PASS_RENODE_SKIPPED", "gnu_stack_rw": True}
             print("  [WARN] Renode not found; skipped HIL only because --allow-skip-renode was passed.")
