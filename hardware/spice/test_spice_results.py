@@ -1,0 +1,38 @@
+"""Negative controls for the measured SPICE cases. Run after the suite."""
+import copy
+import json
+import unittest
+
+from run_c18_1_spice_suite import REPORT, read_values, verify
+
+
+class NegativeControls(unittest.TestCase):
+    def test_logs(self):
+        text = 'v(run_local) = 0.2522\nv(coil_g) = 0.2497\ni(vam_sh) = 1.014e-2\n'
+        read_values('r97', text)
+        for altered in ['', text + text, text + 'Error: failure\n', text[:-15],
+                        *(text.replace('0.2497',v) for v in ['nan','1e309','0.2497v','0.2497 V'])]:
+            with self.assertRaises(RuntimeError):
+                read_values('r97', altered)
+
+    def test_counterexamples_must_be_observed(self):
+        original = json.loads(REPORT.read_bytes())['measurements']
+        verify(original)
+        for case, field, replacement in [
+                ('unplugged', 'i(vam)', 5e-7),
+                ('wire', 'i(vam)', .5), ('wire_open', 'i(vam)', .99),
+                ('guard_open', 'v(esc_gnd,b3_gnd)', 0),
+                ('coil_old', 'backup_a', 0),
+                ('en_stuck_high_suffix', 'v(fl_in1)', 0),
+                ('esc_direct_open_disabled', 'v(esc_l_5,b3_gnd)', 5),
+                ('regen_late', 'adc_140', .17),
+                ('dump_legacy_limit', 'bus_140', .95),
+                ('iso_bridge_100m', 'i(vam)', 0)]:
+            data = copy.deepcopy(original)
+            data[case][field] = replacement
+            with self.subTest(case=case), self.assertRaises(RuntimeError):
+                verify(data)
+
+
+if __name__ == '__main__':
+    unittest.main()

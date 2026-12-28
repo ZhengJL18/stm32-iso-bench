@@ -1,0 +1,24 @@
+* C19 ESC input low-side clamp case. Optical input only = 1
+Vbat vbat 0 12.6
+Resc_load vbat esc_gnd 0.875
+Rmain_gnd esc_gnd 0 0.025
+Vdrive drv b3_gnd 0
+Rout drv esc_l_5 1G
+Vsig esc_l_5 meter 0
+R58 meter sig 220
+R62 sig b3_gnd 10k
+Rled sig an 440
+Dled an cath diode
+.model diode D(Is=1e-20 N=1.5 Rs=25)
+Vret cath return 0
+Riso esc_gnd cath 10G
+Vremote pin esc_gnd 0
+Rzh return rtn_n 0.050
+R67 rtn_n b3_gnd 100
+Rj10 b3_gnd 0 0.040
+.op
+.control
+run
+print i(Vsig) i(Vret) v(esc_gnd,b3_gnd) v(pin,esc_gnd) v(sig,b3_gnd) v(esc_l_5,b3_gnd)
+.endc
+.end

@@ -8,7 +8,7 @@ R79 fet_low feed_g 2.2k
 R74 sh_low feed_g 4.7k
 C6669 sh_low feed_g 3.2u IC=3.55
 C65 feed_g feed5 100n IC=-3.55
-* Real SPICE PMOS model for AO3401A (VTO=-0.9V worst-case hot slow turn-off!)
+* Generic PMOS proxy, VTO=-0.9V imposed for sensitivity only
 Mq5 feed5 feed_g sh_low sh_low PMOS_AO3401A
 .model PMOS_AO3401A PMOS(VTO=-0.9 KP=16.0 RD=0.04 RS=0.04)
 R75 feed5 0 100.0

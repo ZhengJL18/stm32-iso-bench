@@ -7,13 +7,13 @@ Vam pgnd iso_m 0
 Riso iso_m 0 10G
 R60 vm vm_filt 20
 Bldo v33_iso pgnd V = (v(vm_filt,pgnd) > 3.6) ? 3.30 : max(0, v(vm_filt,pgnd) - 0.3)
-* B1 R97=330R + B2 R9=150R driving LTV-356T-B LED (Vf=1.2V)
+* B1 R97=330R + B2 R9=150R driving LTV-356T-B generic LED
 Vrun run_local 0 3.25
 R97 run_local run_hw 330
 R9  run_hw run_led 150
 Dled run_led 0 DLED
 .model DLED D(Is=1e-18 N=1.5 Rs=5)
-* LTV-356T-B emitter-follower -> ISO_EN (CTR_min=50%)
+* LTV-356T-B emitter-follower -> ISO_EN (2mA behavioral trip, no CTR model)
 Bopto en_drv pgnd V = (i(Vrun) < -0.002 && v(v33_iso,pgnd) > 2.0) ? (v(v33_iso,pgnd) - 0.15) : 0
 Rop en_drv iso_en 50
 R10 iso_en pgnd 10k

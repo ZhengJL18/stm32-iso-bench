@@ -3,7 +3,7 @@
 ROBOMINI 2027 — Unified One-Command Grand Audit Runner (`scripts/run_full_audit.py`).
 Verifies EVERY engineering layer from scratch (hard-fails if any required toolchain is missing):
   1. Hardware C18.1: draw.py -> reports.py (73/73 negative mutations + BFS galvanic isolation) -> c18_checks.py -> tracked boards (checked in KiCad, never replaced by placement templates)
-  2. Hardware SPICE: ngspice-41 C18.1 11-case suite (B2 isolation, R97 short, B3 ESC 100R return guard, K-open V33_ISO collapse, FEED5 90ms)
+  2. Hardware SPICE: 35 ngspice regression cases including known hazards. Device and release tests are separate.
   3. Firmware C10.3.1 Host (GCC -Werror): selftest (44k), test_safe (4.54M ticks / 40.9M assertions), test_wire.py (45k), test_c10_3_1_modules (100k fuzz + ESP32 wrapper)
   4. Firmware C10.3.1 Cortex-M3 (GNU Arm + Renode):
        - arm.sh exact build (PT_GNU_STACK RW!) -> Renode PASS (0xC010600D / 0x00000000)
@@ -114,14 +114,16 @@ def main():
     summary["hardware"] = {"status": "PASS", "mutants": "73/73"}
     print("  [PASS] Hardware C18.1-AG-ISO7740 3-board compiler + 73/73 mutants")
 
-    # === 2. SPICE C18.1 ===
-    if ngspice:
-        print(">>> [2/6] Hardware C18.1 ngspice-41 verification suite...")
-        run([py, ROOT / "hardware/spice/run_c18_1_spice_suite.py"], label="ngspice_suite")
-        summary["spice"] = {"status": "PASS", "tool": str(ngspice.name)}
-        print("  [PASS] ngspice-41 11/11 C18.1 scenarios!")
-    else:
-        raise RuntimeError("ngspice required for full audit")
+    # === 2. SPICE C18.1 and C19 fault witnesses ===
+    print(">>> [2/6] Reproducing SPICE scenarios including expected hazards...")
+    run([py, ROOT / "hardware/spice/run_c18_1_spice_suite.py"]
+        + (["--ci"] if args.ci else []) + (["--exe", ngspice] if ngspice else []), label="ngspice_suite")
+    run([py, ROOT / "hardware/spice/test_spice_results.py"], label="ngspice_controls")
+    report = json.loads((ROOT / 'build/spice/report.json').read_bytes())
+    if report['cases'] != 35 or report['metrics']['hardware_release'] != 'HOLD':
+        raise RuntimeError("incomplete fault regression")
+    summary['spice'] = {k:report[k] for k in ['cases','metrics','driver','ngspice']}
+    print("  Reproduced", summary['spice'])
 
     summary["firmware_host"] = check_host(py, gcc, env, core)
     summary['module_checks'] = ['36/36', 'diag', 'capture', 'lut', 'host_tools']
