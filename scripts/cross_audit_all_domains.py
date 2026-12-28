@@ -7,7 +7,7 @@ Mechanics (V2.2 + C09_v3.1), and Repository Hygiene:
   B. Banned-part zero-occurrence sweep (C529547, C2868628, C2938773; Q1 != AO3400A) & mandatory C18.1 SKU lock.
   C. Hardware pinmap (`B1_map.h`, `B3_map.h`) <-> STM32F103RC BSP (`bsp_c18_1.c`) & `safety.json` <-> `rm_limits.h`.
   D. Hardware PCB (`RM27_B*.kicad_pcb`) <-> Manifest (`B*.json`) <-> DRC JSON M3 mounting coordinates & board outline.
-  E. Heuristic scan of tracked textual files for home paths, emails and token patterns.
+  E. Heuristic scan of tracked bytes and first-level ZIP members for home paths, emails and token patterns.
 """
 import csv, json, re, sys
 from pathlib import Path
@@ -177,28 +177,13 @@ def check_gate_d():
 
 
 def check_gate_e():
-    bad_patterns = [
-        (r"C:\\Users\\[A-Za-z0-9_.-]+", "Windows personal home path"),
-        (r"C:/Users/[A-Za-z0-9_.-]+", "Windows personal home path (POSIX slash)"),
-        (r"\b[A-Za-z0-9._%+-]+@(?:gmail|qq|163|outlook|hotmail)\.com\b", "personal email"),
-        (r"\b(?:ghp|github_pat|gho|AIza)[A-Za-z0-9_-]{16,}\b", "credential/API token"),
-    ]
-    checked = 0
-    for p in ROOT.rglob("*"):
-        if not p.is_file(): continue
-        rel = p.relative_to(ROOT).as_posix()
-        if rel.startswith((".git/", "build/", "hardware/jlc_eda_pro/")): continue
-        if p.suffix.lower() not in (".py", ".c", ".h", ".s", ".ld", ".sh", ".yml", ".yaml", ".md", ".json", ".csv", ".txt", ".cir", ".repl", ".svg"):
-            continue
-        if p.name == "cross_audit_all_domains.py" or rel == "hardware/boards/KiCad-footprints-LICENSE.txt":
-            continue
-        txt = p.read_text(encoding="utf-8", errors="ignore")
-        checked += 1
-        for pat, desc in bad_patterns:
-            m = re.search(pat, txt)
-            if m:
-                fail(f"Hygiene violation ({desc}) in {rel}: {m.group(0)!r}")
-    print(f"  [PASS] Gate E: Repo hygiene clean across {checked} source/doc/config files (0 personal paths/emails/tokens)")
+    from repo_hygiene import verify
+    try:
+        files, members = verify()
+    except ValueError as exc:
+        fail(f'Gate E. {exc}')
+    print(f'  [PASS] Gate E. Heuristic identifier check on {files} files and {members} ZIP entries.')
+
 
 if __name__ == "__main__":
     print(">>> Running ROBOMINI 2027 3-Way Cross-Domain Consistency & Hygiene Audit...")
