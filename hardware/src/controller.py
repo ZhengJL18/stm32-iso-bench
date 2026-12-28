@@ -163,17 +163,17 @@ def actuators(b):
             p.tie('R'+str(60+i)+'.1',(x+37,155));p.junction((x+37,155))
             p.tie('R'+str(60+i)+'.2',(x+37,176),(x+47,176),label=0)
         elif n.startswith('ESC'):
-            p.put('R'+str(52+i),x+14,139);p.put('R'+str(60+i),x+34,139);p.put('C'+str(97+2*esc_idx),x+54,139)
-            p.put('U'+str(20+esc_idx),x+22,157)
-            p.put('R'+str(56+i),x+42,151);p.put('R'+str(124+esc_idx),x+42,163);p.put('C'+str(98+2*esc_idx),x+42,175)
-            p.put(jack,x+64,160)
+            p.put('R'+str(52+i),x+14,137);p.put('R'+str(60+i),x+36,137);p.put('C'+str(97+2*esc_idx),x+58,137)
+            p.put('U'+str(20+esc_idx),x+17,157)
+            p.put('R'+str(56+i),x+46,151);p.put('R'+str(124+esc_idx),x+46,163);p.put('C'+str(98+2*esc_idx),x+46,175)
+            p.put(jack,x+68,160)
             esc_idx+=1
         else:
             uref='U'+str((20 if b.id=='B1' else 22)+opto_idx)
-            p.put('R'+str(52+i),x+14,139);p.put('R'+str(60+i),x+34,139);p.put('R'+str(56+i),x+54,139)
-            p.put(uref,x+22,160)
-            p.put('R'+str(120+2*opto_idx),x+44,152);p.put('R'+str(121+2*opto_idx),x+44,168)
-            p.put(jack,x+64,160)
+            p.put('R'+str(52+i),x+14,137);p.put('R'+str(60+i),x+36,137);p.put('R'+str(56+i),x+58,137)
+            p.put(uref,x+18,160)
+            p.put('R'+str(120+2*opto_idx),x+46,152);p.put('R'+str(121+2*opto_idx),x+46,168)
+            p.put(jack,x+68,160)
             opto_idx+=1
     p.foot('C20 split-domain isolation     /     6V servos use LTV-356T-B (1k/2k -> 3.87V); 5V ESCs use default-LOW ISO6720FBDR.',
         'Each external 3-pin socket takes SIG_ISO / EXT_BEC / EXT_GND from its own dedicated BEC; >=1.5mm moat isolates every secondary.',
