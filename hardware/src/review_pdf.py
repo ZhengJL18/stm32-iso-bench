@@ -6,6 +6,10 @@ sys.path.insert(0,str(ROOT/'tools'))
 from pdftext import *
 from checknet import CFG
 from nets import allboards
+
+if not __debug__:
+    raise RuntimeError("Verification requires assertions. Remove -O and PYTHONOPTIMIZE.")
+
 PLOTS=HW/'plots'
 FRONT=ROOT/'build/eda/cover.pdf'
 OUTPUT=PLOTS/'C18_三板原理图与断电审查.pdf'

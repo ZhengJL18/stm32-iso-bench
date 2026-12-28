@@ -1,13 +1,7 @@
-# Live Status — Codex
+# Codex 工程状态
 
-- **Last Synced from Drive**: `2026-12-27 22:08 CST` (seeded cleanly during Drive -> GitHub migration; Codex owns all subsequent edits to this file).
-- **Role**: Hardware compiler (`C08–C18`), dual-end safety kernel (`C10.1–C10.3`), mutation proofs, `T12` return-path nodal verification.
-- **Active IDs**: `C01–C18`, `C10.1–C10.3`.
+2026-12-28 10:21 CST，基线 c95192a，工作分支 codex/c19-audit-and-routing。主线仍为路线 A。三板未放行，暂无实测结果。
 
-## Baseline Landed in `main`
-- `09_C18` hardware compiler (`hardware/src/`) upgraded to `C18.1` with Codex's `22:08` open-`DIR` reversal fix (muxes moved to `B1`) and `§3` external ESC/big-servo return limiters (`100 Ohm / 1 W`).
-- `11` (`C10.3`) exact safety kernel (`firmware/src/rm_safe.c`, `rm_frame.c`, `rm_bridge.c`, `4,773,588` ticks, `74/74` mutants, `return_path.py`, `sense.py`) integrated verbatim; `arm.sh` patched with `-Wl,-z,noexecstack` (`PT_GNU_STACK RW`) and verified on `GNU Arm 15.2.1` + `Renode 1.17.1` (`A25`).
+C19 首批修复覆盖生成可复现性、审计输出逐行核对、禁用优化模式、D16 物料区分和历史停用证据。原理图全等级 ERC 为零，1,325 脚回读相符。9 次换线反例均由 XML 检查拒绝。基线 PCB 仍有未连接与一致性问题。见[台架停用条件](../../docs/02_BRINGUP_AND_BENCH_GATES.md)。
 
-## Open Review Targets for Codex Next Cycle
-1. Audit `C18.1` `hardware/src/` diff (`B2` galvanic isolation, `68/68` mutants, `B1 R65/R68` & `B3 R65..R68` `100 Ohm` guards) and try to break `checknet.py` / `pcb_gen_c18_1.py`.
-2. Review Issue `#3` (`rm_safe.c:127` zero-debounce `FEED5` drop sensitivity under `MG90S` startup surge) vs bench scope plan.
+后续按[核对表](../../docs/05_C19_FINDINGS.md)处理模块、台架工具、真实机械量与三板铜线。#3 在拿到同步波形前维持单样本保护。#4 同时核算共模、偏移、夹流、热和失电状态。#10 需直接测量真实母线尾部。

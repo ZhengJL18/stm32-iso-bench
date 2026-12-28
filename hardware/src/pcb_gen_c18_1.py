@@ -16,6 +16,10 @@ Hardened per real KiCad 9.0.9 DRC + 6.3-Teammate JS03 & JP02:
 import csv, hashlib, json, math, re, uuid
 from pathlib import Path
 
+if not __debug__:
+    raise RuntimeError("Verification requires assertions. Remove -O and PYTHONOPTIMIZE.")
+
+
 ROOT = Path(__file__).resolve().parents[2]
 HW   = ROOT / "hardware"
 REP  = HW / "reports"
@@ -444,37 +448,9 @@ def generate_board_pcb(board_id: str):
     pro_path = BRDS / board_id / f"RM27_{board_id}.kicad_pro"
     if pro_path.is_file():
         pro = json.loads(pro_path.read_text(encoding="utf-8"))
-        pro.setdefault("board", {}).setdefault("design_settings", {})["rules"] = {
-            "min_clearance": 0.15,
-            "min_copper_edge_clearance": 0.3,
-            "min_hole_clearance": 0.25,
-            "min_hole_to_hole": 0.25,
-            "min_silk_clearance": 0.1,
-            "min_track_width": 0.15,
-            "min_via_annular_width": 0.125,
-            "min_via_diameter": 0.45,
-        }
-        pro["net_settings"] = {
-            "classes": [{
-                "bus_width": 12.0,
-                "clearance": 0.15,
-                "diff_pair_gap": 0.25,
-                "diff_pair_via_gap": 0.25,
-                "diff_pair_width": 0.2,
-                "line_style": 0,
-                "microvia_diameter": 0.3,
-                "microvia_drill": 0.1,
-                "name": "Default",
-                "pcb_color": "rgba(0, 0, 0, 0.000)",
-                "priority": 2147483647,
-                "schematic_color": "rgba(0, 0, 0, 0.000)",
-                "track_width": 0.2,
-                "via_diameter": 0.6,
-                "via_drill": 0.3,
-                "wire_width": 6.0,
-            }],
-            "meta": {"version": 4},
-        }
+        policy = json.loads((ROOT / "config/kicad9_rules.json").read_text(encoding="utf-8"))
+        pro["board"]["design_settings"]["rules"] = policy["rules"]
+        pro["net_settings"] = policy["net_settings"]
         pro_path.write_text(json.dumps(pro, indent=2) + "\n", encoding="utf-8", newline="\n")
     drc["pcb_file"] = str(pcb_path.relative_to(ROOT).as_posix())
     drc["pcb_bytes"] = pcb_path.stat().st_size
@@ -490,7 +466,7 @@ def generate_board_pcb(board_id: str):
     for (code, val, pat, mpn), refs in sorted(by_sku.items()):
         bom_rows.append([val, ",".join(refs), pat, code, mpn, len(refs)])
     with (MFG / f"{board_id}_C18_1_JLC_BOM.csv").open("w", encoding="utf-8-sig", newline="") as f:
-        csv.writer(f).writerows(bom_rows)
+        csv.writer(f,lineterminator="\n").writerows(bom_rows)
 
     cpl_rows = [["Designator", "Val", "Package", "Mid X", "Mid Y", "Rotation", "Layer"]]
     for ref, d in sorted(devs.items()):
@@ -498,7 +474,7 @@ def generate_board_pcb(board_id: str):
         ox, oy, cx, cy, prot, pside, _ = placed[ref]
         cpl_rows.append([ref, d["value"], d["pattern"], f"{cx:.2f}mm", f"{cy:.2f}mm", f"{prot:.1f}", "top" if pside == "F.Cu" else "bottom"])
     with (MFG / f"{board_id}_C18_1_JLC_CPL.csv").open("w", encoding="utf-8-sig", newline="") as f:
-        csv.writer(f).writerows(cpl_rows)
+        csv.writer(f,lineterminator="\n").writerows(cpl_rows)
 
     drc["bom_unique_skus"] = len(bom_rows) - 1
     drc["cpl_fitted_parts"] = len(cpl_rows) - 1

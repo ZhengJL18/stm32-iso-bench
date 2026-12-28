@@ -10,6 +10,10 @@ Mechanics & C18.1-AG-ISO7740 PCB Mounting Alignment Verifier (Hardened per JQ01 
 import json, math, re
 from pathlib import Path
 
+if not __debug__:
+    raise RuntimeError("Verification requires assertions. Remove -O and PYTHONOPTIMIZE.")
+
+
 ROOT = Path(__file__).resolve().parents[2]
 MECH = ROOT / "mechanics"
 CFG  = json.loads((ROOT / "config" / "board_mounts.json").read_text(encoding="utf-8"))
@@ -126,6 +130,6 @@ out = {
     "gantry_15p13deg_clearance_mm": gantry,
     "c18_1_pcb_mount_alignment": pcb_mount_check,
 }
-(MECH / "reports" / "mech_audit_report.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+(MECH / "reports" / "mech_audit_report.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8", newline="\n")
 print(json.dumps(out, indent=2))
 print("ALL STRICT MECHANICS, C09_v3.1 (10 PIECES + JQ01/JQ03) & PCB MOUNT CHECKS PASSED!")

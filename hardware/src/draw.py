@@ -154,7 +154,7 @@ def project(b,pages):
     for p in pages:p.finish();p.save(target)
     labs=sum((p.lab for p in pages),Counter())
     print(b.id,len(pages)+1,'sheets',len(counts),'symbols','lonely labels',[k for k,v in labs.items() if v==1],'unnamed',set(b.net)-set(labs))
-    (target/(fname+'.kicad_sch')).write_text(main_page(b,pages))
+    (target/(fname+'.kicad_sch')).write_text(main_page(b,pages), encoding="utf-8", newline="\n")
     cfg={'board':{'design_settings':{'defaults':{},'drc_exclusions':[],'rules':{},'track_widths':[],'via_dimensions':[]}},
        'libraries':{'pinned_footprint_libs':['RM27'],'pinned_symbol_libs':['RM27']},
        'meta':{'filename':fname+'.kicad_pro','version':1},
@@ -162,9 +162,12 @@ def project(b,pages):
        'pcbnew':{'page_layout_descr_file':''},
        'sheets':[[uid(b.id+'/root'),'Root']]+[[uid(b.id+'/'+p.key),p.title] for p in pages],
        'text_variables':{}}
-    (target/(fname+'.kicad_pro')).write_text(json.dumps(cfg,indent=2)+'\n')
+    policy=json.loads((ROOT/'config/kicad9_rules.json').read_text(encoding='utf-8'))
+    cfg['board']['design_settings']['rules']=policy['rules']
+    cfg['net_settings']=policy['net_settings']
+    (target/(fname+'.kicad_pro')).write_text(json.dumps(cfg,indent=2)+'\n', encoding="utf-8", newline="\n")
     sheetref={r:path_for(b,p.key,r) for p in pages for r in p.placed if not r.startswith('#')}
-    (target/'paths.json').write_text(json.dumps(sheetref,indent=2,sort_keys=True)+'\n')
+    (target/'paths.json').write_text(json.dumps(sheetref,indent=2,sort_keys=True)+'\n', encoding="utf-8", newline="\n")
 def draw(b):
     if b.id=='B2':
         pages=[driver_entry(b),driver_select(b),driver_bridges(b,0),driver_bridges(b,1)]

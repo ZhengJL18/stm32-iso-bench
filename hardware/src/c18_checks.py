@@ -9,7 +9,7 @@ from nets import allboards,REPORT
 
 def logic():
     # WD_OK is treated as unconstrained. It may go high on release of /CLR.
-    exhaustive=0;restore=0;legacy=0;unclocked=0
+    exhaustive=0;restore=0;legacy=0;unclocked=0;restarts=0
     for prev_q,prev_clk in product(range(2),repeat=2):
         for wd,key,stop,coil,arm,clk in product(range(2),repeat=6):
             path=wd & key & stop
@@ -23,13 +23,13 @@ def logic():
                     # Hold all restored conditions high. Only a new rising edge may set Q.
                     restored=1 if next_clk and not clk else q
                     if not (next_clk and not clk):
-                        require(restored==0,'automatic restore')
+                        restarts+=int(bool(restored))
                         if path==0:legacy+=1 # C17 combinational drive will return to 1
                         unclocked+=1
                     restore+=1
-    require(exhaustive==256 and legacy>0)
-    return dict(all_transitions=exhaustive,clear_and_restore_cases=restore,
-                recoveries_without_new_edge=unclocked,restarts_without_edge=0,
+    require(exhaustive==256 and legacy>0 and unclocked>0 and restarts==0,'automatic restore',restarts)
+    return dict(input_and_prior_state_combinations=exhaustive,clear_and_restore_cases=restore,
+                recoveries_without_new_edge=unclocked,restarts_without_edge=restarts,
                 old_combinational_counterexamples=legacy,
                 assumptions='Ideal logic, valid rail, specified pulse widths, independent WD_OK. No proof for metastability, startup ramps or an unwanted clock during recovery.')
 def contacts(board):
@@ -92,11 +92,12 @@ def envelope():
     logrow('opto_if_min',(8.0-1.5)/(1360*1.01)*1e3,'mA','8 V minimum after NC, LED Vf high 1.5 V. Need CTR, temperature and response tests.')
     logrow('opto_if_max',(12.6-1.0)/(1360*.99)*1e3,'mA','3S max, Vf low 1.0 V. Excludes transient.')
     logrow('R94_or_R95_peak',((12.6-1)/(1360*.99))**2*680*1.01*1000,'mW','Steady DC only. Verify ratings under continuous supply and coil transients.')
-    logrow('Q1_drain_clamp',min(12.6+12+1,24.4),'V','Catalog single pulse data only, D16 backs up D13+D15. No transient layout inductance margin included. Measure VDS with short ground spring. Absolute max 30 V.')
+    logrow('Q1_drain_clamp',12.6+12+1,'V','Example upper sum for D13 + D15 with a stiff 12.6 V rail. Not a measured peak or an assertion that D16 never conducts.')
+    logrow('Q1_backup_catalog',35.5,'V','B1/B3 D16 SMBJ22A single pulse at rated test current. Q1 AO3422 absolute max 55 V. Check real VDS overshoot, repetition and release time. B2 D1 stays SMBJ15A.')
     logrow('coil_decay_example',1/48*log(1+48*.25/7)*1000,'ms','Example L=1 H, R=48 ohm, I0=0.25 A, effective clamp=7 V. Parallel clamp and opto can change actual decay. No mechanical release time.')
     logrow('coil_energy_example',.5*1*.25**2*1000,'mJ','Same example. Verify pulse SOA and repetition with actual coil.')
-    logrow('on_link_min',((3.0-.25)*9900/(9900+1010)),'V','3 V source high relative to B1 GND, B2 GND 250 mV high. Verify ST input VIH across V33. Does not bound cable noise.')
-    logrow('R97_source_fault',12.6**2/990*1000,'mW','Full fault voltage across R97. This does NOT qualify U10, U7 or powered-off injection against a 3S wiring error.')
+    logrow('run_led_if_example',(3.0-.25-1.5)/(480*1.01)*1000,'mA','R97 330R and R9 150R. Assumed VOH 3 V, 250 mV return rise, Vf 1.5 V. Verify U7 CTR at this current, both EN2 inputs and timing on bench.')
+    logrow('R97_source_fault',12.6**2/(330*.99)*1000,'mW','Fault voltage across 330 ohm R97 exceeds 125 mW. Reject off-rail wiring faults. This does NOT qualify U10, U7 or powered-off injection against a 3S wiring error.')
     logrow('R64_power',5.25**2/(100*.99)*1e3,'mW','Continuous at high end. Confirm thermal derating.')
     logrow('V5M_decay',100*1.01*120.4e-6*log(5.25/1)*1e3,'ms','After BEC truly stops sourcing. C50 +20% and up to 0.4 uF onboard bypass. Excludes BEC, signal feedback, servos and wiring.')
     logrow('V5M_source_stop_latest',t['coil_plus_discharge_ms']-x['V5M_decay']['value'],'ms','From inhibit for this example. A bus-only measurement is insufficient.')

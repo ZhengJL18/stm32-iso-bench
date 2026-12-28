@@ -6,11 +6,11 @@ import re,json,csv,math,itertools,sys
 from xml.etree import ElementTree as ET
 from parts import ROOT,REF,REPORT,CAT,SpecError,require
 from nets import build,allboards
-CFG=json.loads((ROOT/'config/rev_c18.json').read_text())
+CFG=json.loads((ROOT/'config/rev_c18.json').read_text(encoding="utf-8"))
 def retail(code):
     if code=='C45889':return {}
-    return json.loads((REF/'catalog'/(code+'.json')).read_text())
-def jlc(code):return json.loads((REF/'jlc'/(code+'.json')).read_text())
+    return json.loads((REF/'catalog'/(code+'.json')).read_text(encoding="utf-8"))
+def jlc(code):return json.loads((REF/'jlc'/(code+'.json')).read_text(encoding="utf-8"))
 def number(s,unit):
     m=re.fullmatch(r'([.0-9]+)([pnumkM]?)'+unit,s)
     require(m,s,unit)
@@ -50,7 +50,7 @@ def validate_part(p):
         if p.key=='WD':pn=[v.replace('REXT/CEXT','RC') for v in pn]
         if p.key=='BUS_TVS':pn=[v if v!='C' else 'K' for v in pn]
         if p.key=='RED':pn=[{'-':'K','+':'A'}.get(v,v) for v in pn]
-        if pn and p.kind=='SMD' and (len(pn)>2 or p.key in ['RED','SS14','SS34','TVS','BUS_TVS','COIL_TVS']):
+        if pn and p.kind=='SMD' and (len(pn)>2 or p.key in ['RED','SS14','SS34','TVS','BUS_TVS','COIL_TVS','DCLAMP']):
             require([plain(v) for v in pn]==[plain(n) for n,t in p.pins],p.key,'source pin mismatch',pn,p.pins)
             return 'symbol'
     # Published IC pin tables checked explicitly even when distributor symbol is absent.
@@ -113,10 +113,14 @@ def validate(d):
         row(r,a+' '+b,k)
     for r,m in a.items():
         p=CAT[m['part']]
+        # Independent constraints before the fallback catalogue equality check.
+        require(m['code'] not in BANNED_CODES,id,r,'banned SKU',m['code'])
+        if p.key in CRITICAL_SKU:
+            require(m['code']==CRITICAL_SKU[p.key],id,r,'electrical requirement',p.key,CRITICAL_SKU[p.key])
         require((p.code,p.mpn,p.value,p.lib)==(m['code'],m['mpn'],m['value'],m['pattern']),id,r,'BOM drift')
-        if p.key in ('TVS','COIL_TVS','BUS_TVS'):
+        if p.key in ('DCLAMP','TVS','COIL_TVS','BUS_TVS'):
             sp=retail(p.code)['specs']
-            ratings={'TVS':('13V','21.5V'),'COIL_TVS':('7V','12V'),'BUS_TVS':('15V','24.4V')}
+            ratings={'DCLAMP':('22V','35.5V'),'TVS':('13V','21.5V'),'COIL_TVS':('7V','12V'),'BUS_TVS':('15V','24.4V')}
             require(sp['Polarity']=='Unidirectional' and (sp['Reverse Stand-Off Voltage (Vrwm)'],sp['Clamping Voltage'])==ratings[p.key],id,r,'TVS polarity/ratings')
         if re.match(r'C[0-9]',p.key):
             vmax=max({'VB':21.5,'BUS':21.5,'VM':24.4,'VM_FILT':24.4,'V5M':5.25,'V5L':5.5,'V33':3.6,'V33_CTRL':3.6,'V33_ISO':3.6,'SW':24}.get(n,5.5) for n in m['nets'])
@@ -142,7 +146,7 @@ def validate(d):
             for nxt in adj.get(cur,()):
                 if nxt not in seen: seen.add(nxt); q.append(nxt)
         leak=seen & pwr_nets
-        require(not leak,'B2 GALVANIC BARRIER VIOLATION: CTRL reaches PWR nets',leak)
+        require(not leak,'B2 GALVANIC BARRIER VIOLATION: CTRL reaches PWR nets',sorted(leak))
         row('J1','V33_CTRL GND_CTRL FL_IN1_C FL_IN2_C GND_CTRL FR_IN1_C FR_IN2_C GND_CTRL RUN_HW_C RL_IN1_C RL_IN2_C GND_CTRL RR_IN1_C RR_IN2_C','PHD14')
         row('J2','VM PGND','VH2');row('D1','VM PGND','BUS_TVS');row('C1','VM PGND','C10HV')
         row('R60','VM VM_FILT','R20');row('C6','VM_FILT PGND','C10HV')
@@ -188,7 +192,7 @@ def validate(d):
         for r,pair in [(90,'STOP_BUF ESTOP_IN'),(91,'KEY_BUF KEY_IN'),(92,'K_OPEN K_IN'),
                        (14,'DBG_TX_M DBG_TX'),(15,'DBG_RX DBG_RX_M'),(5,'RF_TX RF_T'),(6,'RF_R RF_RX')]:
             row('R'+str(r),pair,'R2k')
-        row('Q1','COIL_G GND COIL_N','AO3422');row('D13','FLY COIL_N','SS14');row('D15','FLY COIL_P','COIL_TVS');row('D16','COIL_N GND','BUS_TVS')
+        row('Q1','COIL_G GND COIL_N','AO3422');row('D13','FLY COIL_N','SS14');row('D15','FLY COIL_P','COIL_TVS');row('D16','COIL_N GND','DCLAMP')
         row('Q2','GND BEC_F V5M','RP');row('Q3','RUN_LOCAL GND EN_RAW','AO3400A')
         row('C40','WD_RC WD_C','C1u')
         require(sum(x['nets'].count('WD_C') for x in a.values())==2,id,'Cext floats')
@@ -244,6 +248,14 @@ def validate(d):
         row('J24','V33 GND FL_IN1 FL_IN2 GND FR_IN1 FR_IN2 GND RUN_HW RL_IN1 RL_IN2 GND RR_IN1 RR_IN2','PHD14')
     return True
 
+BANNED_CODES={'C529547','C2868628','C2938773'}
+# A changed catalogue must not silently redefine these approved part numbers.
+# AO3400A is allowed on Q4 but cannot be used in the 55 V Q1 position.
+CRITICAL_SKU={'C22u':'C12891','C100u':'C454360','WD':'C123302','AND3':'C22046',
+              'AT':'C2827823','SHUNT':'C127698','INA':'C122228','R47k':'C17713',
+              'R10k':'C17414','C27p':'C1808','ISO4':'C544482','AO3422':'C37130',
+              'BUS_TVS':'C78409','DCLAMP':'C113993'}
+
 MUTANTS=[
  ('B3','U1',25,'WDI'),('B1','U1',36,'BAT_ADC'),('B3','U1',58,'PITCH'),('B1','U1',59,'RL_A'),
  ('B3','U4',6,'WD_RC'),('B1','U5',1,'WDI'),('B3','R44',2,'V33'),('B1','Q1',2,'COIL_N'),
@@ -257,7 +269,7 @@ MUTANTS=[
  ('B3','R88',1,'V5M'),('B3','R79',1,'GND'),('B3','C66',1,'GND'),('B1','R64',1,'V5L'),
  ('B1','R15',1,'V33'),('B3','R87',2,'V33'),('B3','U13',1,'V33'),('B1','U13',6,'ESTOP_OK'),('B1','U16',5,'RR_A'),
  ('B1','U14',2,'GND'),('B2','U7',3,'V33_CTRL'),('B2','U8',3,'VM_FILT'),('B1','R28',2,'VB'),('B3','R28',2,'VB'),('B1','R90',1,'ESTOP_OK'),('B1','R98',1,'V33'),('B3','R75',1,'V5M'),('B3','C69',2,'GND')]
-BAD_CODES=[('B1','C21','C5674'),('B1','C20','C134738'),('B1','U4','C104218'),('B1','U5','C7828'),
+BAD_CODES=[('B1','D16','C78409'),('B3','D16','C78409'),('B1','C21','C5674'),('B1','C20','C134738'),('B1','U4','C104218'),('B1','U5','C7828'),
            ('B2','U1','C91964'),('B2','R15','C25387'),('B3','U7','C189677'),('B3','R70','C25457'),
            ('B3','R32','C17471'),('B3','R33','C17622'),('B1','C9','C1804'),
            ('B2','U5','C529547'),('B2','U6','C2868628'),('B2','C13','C2938773'),('B1','Q1','C20917'),('B3','Q1','C20917')]
@@ -273,9 +285,13 @@ def test():
         else:
             nets=list(m['nets']);require(nets[n-1]!=v,'mutation did not change a pin',id,r,n,v);nets[n-1]=v;m['nets']=nets
         try:validate(s)
-        except SpecError as e:report.append([id,r,n,v,'rejected',str(e)[:90]])
+        except SpecError as e:
+            if n=='code':
+                expected='banned SKU' if v in BANNED_CODES else 'electrical requirement'
+                require(expected in e.args,'wrong rejection path',id,r,v,e.args)
+            report.append([id,r,n,v,'rejected',str(e)])
         else:raise ValueError((id,r,n,v,'mutant escaped'))
     with (REPORT/'negative_net_tests.csv').open('w',encoding='utf-8-sig',newline='') as f:
-        csv.writer(f).writerows([['Board','Ref','Pin or field','Injected value','Result','Evidence']]+report)
+        csv.writer(f,lineterminator="\n").writerows([['Board','Ref','Pin or field','Injected value','Result','Evidence']]+report)
     print(len(report),'of',len(MUTANTS)+len(BAD_CODES),'negative mutations rejected')
 if __name__=='__main__':test()

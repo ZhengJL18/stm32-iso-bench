@@ -1,6 +1,6 @@
 {
   "latch": {
-    "all_transitions": 256,
+    "input_and_prior_state_combinations": 256,
     "clear_and_restore_cases": 496,
     "recoveries_without_new_edge": 372,
     "restarts_without_edge": 0,
@@ -40,9 +40,14 @@
       "assumptions": "Steady DC only. Verify ratings under continuous supply and coil transients."
     },
     "Q1_drain_clamp": {
-      "value": 24.4,
+      "value": 25.6,
       "unit": "V",
-      "assumptions": "Catalog single pulse data only, D16 backs up D13+D15. No transient layout inductance margin included. Measure VDS with short ground spring. Absolute max 30 V."
+      "assumptions": "Example upper sum for D13 + D15 with a stiff 12.6 V rail. Not a measured peak or an assertion that D16 never conducts."
+    },
+    "Q1_backup_catalog": {
+      "value": 35.5,
+      "unit": "V",
+      "assumptions": "B1/B3 D16 SMBJ22A single pulse at rated test current. Q1 AO3422 absolute max 55 V. Check real VDS overshoot, repetition and release time. B2 D1 stays SMBJ15A."
     },
     "coil_decay_example": {
       "value": 20.802684,
@@ -54,15 +59,15 @@
       "unit": "mJ",
       "assumptions": "Same example. Verify pulse SOA and repetition with actual coil."
     },
-    "on_link_min": {
-      "value": 2.495417,
-      "unit": "V",
-      "assumptions": "3 V source high relative to B1 GND, B2 GND 250 mV high. Verify ST input VIH across V33. Does not bound cable noise."
+    "run_led_if_example": {
+      "value": 2.578383,
+      "unit": "mA",
+      "assumptions": "R97 330R and R9 150R. Assumed VOH 3 V, 250 mV return rise, Vf 1.5 V. Verify U7 CTR at this current, both EN2 inputs and timing on bench."
     },
     "R97_source_fault": {
-      "value": 160.363636,
+      "value": 485.950413,
       "unit": "mW",
-      "assumptions": "Full fault voltage across R97. This does NOT qualify U10, U7 or powered-off injection against a 3S wiring error."
+      "assumptions": "Fault voltage across 330 ohm R97 exceeds 125 mW. Reject off-rail wiring faults. This does NOT qualify U10, U7 or powered-off injection against a 3S wiring error."
     },
     "R64_power": {
       "value": 278.409091,

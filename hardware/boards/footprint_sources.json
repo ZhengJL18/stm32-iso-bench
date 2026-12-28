@@ -133,27 +133,27 @@
   },
   "RM_AT8236_ESOP8": {
     "original": "RM_AT8236_ESOP8",
-    "sha256": "210a32808b27d77fa4a48f11a35dd63fc3f9a2a5288e2aa656e30e5cbe808530"
+    "sha256": "e94d919ea94772d9d9dac5ac26a3b0627cfd08f7113f2cfb499851cd20225a58"
   },
   "RM_CP_D8_6p3x7p7": {
     "original": "RM_CP_D8_6p3x7p7",
-    "sha256": "29ef6eb4804729f7d7c96ad08ff09b2420bc79be8795ba551f0c2e7449c997a2"
+    "sha256": "766ee24e2d0fd08044e725a791e93b948cb65f297815aced38a73d850145c015"
   },
   "RM_DCT0008": {
     "original": "RM_DCT0008",
-    "sha256": "0d2c4eee1529bb8eb055ccf8822c1eedd11c5811a20553770d3fdcaa5f261531"
+    "sha256": "f5f4ce9daa1d2813df7e70ada5b121f9f6c15222e1c1310266f0fc5410dbbfbe"
   },
   "RM_M3_3p4": {
     "original": "RM_M3_3p4",
-    "sha256": "941d3ded4a3d7e0917b5c570ef2724cbfae330ece877aad8535098a78dc8f820"
+    "sha256": "5ae11f5508490796f3835d28c12693cd3f1fa92b8bd3f9006f668bff7a3739c2"
   },
   "RM_MHCI06030": {
     "original": "RM_MHCI06030",
-    "sha256": "9277051fb14d02a07ea214916a2d44a3e7a6a87e8a5b252c4aa175ad0abc6ab2"
+    "sha256": "4009cdab938737df958ddf261bda59e517da703cf77b67c0b067953a3470a954"
   },
   "RM_SSOP16_DBQ": {
     "original": "RM_SSOP16_DBQ",
-    "sha256": "728417aacc3f355bf689da4bc3be230b32bc90dac7757a3458b591fd769d5331"
+    "sha256": "853506237cddd3c523696760b882d88bb30ea8d90158973fb0c461cf3d994bf4"
   },
   "R_0805_2012Metric": {
     "original": "Resistor_SMD:R_0805_2012Metric",

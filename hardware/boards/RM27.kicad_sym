@@ -233,6 +233,19 @@
 (property "LCSC" "C138782" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (symbol "COIL_TVS_0_1" (polyline (pts (xy -2.54 0) (xy -1.27 0)) (stroke (width 0.2) (type default)) (fill (type none))) (polyline (pts (xy 1.27 0) (xy 2.54 0)) (stroke (width 0.2) (type default)) (fill (type none))) (polyline (pts (xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)) (stroke (width 0.2) (type default)) (fill (type outline))) (polyline (pts (xy -2.032 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.508 -1.27)) (stroke (width 0.22) (type default)) (fill (type none))))
 (symbol "COIL_TVS_1_1" (pin passive line (at -5.08 0 0) (length 2.54) (name "K" (effects (font (size 1.13 1.13)))) (number "1" (effects (font (size 1.02 1.02))))) (pin passive line (at 5.08 0 180) (length 2.54) (name "A" (effects (font (size 1.13 1.13)))) (number "2" (effects (font (size 1.02 1.02)))))))
+(symbol "DCLAMP"
+
+(pin_numbers (hide yes))
+(pin_names (offset 0.76) (hide yes))
+(exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "D" (at 0 3.937 0) (effects (font (size 1.27 1.27))))
+(property "Value" "SMBJ22A" (at 0 -3.429 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "RM27:D_SMB" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://jlcpcb.com/partdetail/C113993" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "SMBJ22A" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "LCSC" "C113993" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "DCLAMP_0_1" (polyline (pts (xy -2.54 0) (xy -1.27 0)) (stroke (width 0.2) (type default)) (fill (type none))) (polyline (pts (xy 1.27 0) (xy 2.54 0)) (stroke (width 0.2) (type default)) (fill (type none))) (polyline (pts (xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)) (stroke (width 0.2) (type default)) (fill (type outline))) (polyline (pts (xy -2.032 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.508 -1.27)) (stroke (width 0.22) (type default)) (fill (type none))))
+(symbol "DCLAMP_1_1" (pin passive line (at -5.08 0 0) (length 2.54) (name "K" (effects (font (size 1.13 1.13)))) (number "1" (effects (font (size 1.02 1.02))))) (pin passive line (at 5.08 0 180) (length 2.54) (name "A" (effects (font (size 1.13 1.13)))) (number "2" (effects (font (size 1.02 1.02)))))))
 (symbol "DF"
 
 

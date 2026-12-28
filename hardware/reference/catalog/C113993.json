@@ -1,0 +1,71 @@
+{
+  "id": "C113993",
+  "source": "https://www.lcsc.com/product-detail/C113993.html",
+  "accessed": "2026-12-27T13:42:42.567099+00:00",
+  "sha256_raw": "321cbdf0b44ed16522a34af65ca35e9b500aae022e0ac0f6b928cc0cf48f58f7",
+  "mpn": "SMBJ22A",
+  "brand": "MDD(Microdiode Semiconductor)",
+  "description": "35.5VC Clamp 16.9A@10/1000us Ipp TVS DIODE DO-214AA(SMB)",
+  "specs": {
+    "Package": "DO-214AA(SMB)",
+    "Clamping Voltage": "35.5V",
+    "Operating Temperature": "-65℃~+150℃",
+    "Peak Pulse Current (Ipp)": "16.9A@10/1000us",
+    "Peak Pulse Power Dissipation (Ppp)": "600W@10/1000us",
+    "Number of Channels": "Single-channel",
+    "Voltage - Breakdown": "26.9V",
+    "type": "TVS",
+    "Polarity": "Unidirectional",
+    "Reverse Leakage Current (Ir)": "1uA",
+    "Reverse Stand-Off Voltage (Vrwm)": "22V"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.027,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 1800
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/2fdb55289569ebfc0bc21eab3853afe6.pdf?productCode=C113993"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C113993/components?version=6.4.19.5",
+    "sha256_raw": "3c690f18b02cf14343c0d969c0e819125311352a730f38a93a94852b399bb07c",
+    "accessed": "2026-12-27T13:42:42.982675+00:00",
+    "title": "SMBJ22A_C113993",
+    "package": "SMB_L4.6-W3.6-LS5.3-RD",
+    "pins": [
+      [
+        "2",
+        "A"
+      ],
+      [
+        "1",
+        "K"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "2",
+        "x": "4009.294",
+        "y": "3000",
+        "w": "8.061",
+        "h": "8.6315",
+        "shape": "RECT",
+        "rotation": "0"
+      },
+      {
+        "num": "1",
+        "x": "3990.706",
+        "y": "3000",
+        "w": "8.061",
+        "h": "8.6315",
+        "shape": "RECT",
+        "rotation": "0"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

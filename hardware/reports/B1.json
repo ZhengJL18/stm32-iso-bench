@@ -1849,11 +1849,11 @@
       ]
     },
     "D16": {
-      "part": "BUS_TVS",
-      "value": "SMBJ15A",
+      "part": "DCLAMP",
+      "value": "SMBJ22A",
       "pattern": "D_SMB",
-      "code": "C78409",
-      "mpn": "SMBJ15A/TR13",
+      "code": "C113993",
+      "mpn": "SMBJ22A",
       "group": "Hard inhibit",
       "note": "Q1 backup clamp",
       "nets": [

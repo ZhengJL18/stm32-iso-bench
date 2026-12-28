@@ -38,8 +38,8 @@ def new(k,v,c,pattern,pins='1 2',types='pp',expect=None,kind='SMD'):
     if c:
         c='C'+str(c)
         a,b=[REF/d/(c+'.json') for d in ('catalog','jlc')]
-        retail=json.loads(a.read_text()) if a.is_file() else {}
-        jlc=json.loads(b.read_text()) if b.is_file() else {}
+        retail=json.loads(a.read_text(encoding="utf-8")) if a.is_file() else {}
+        jlc=json.loads(b.read_text(encoding="utf-8")) if b.is_file() else {}
         require(jlc.get('id')==c and jlc.get('mpn'),c,'JLCPCB verification missing')
         require(retail.get('mpn')==jlc['mpn'] or (c=='C45889' and not retail),c,'MPN disagreement')
         mpn=jlc['mpn']
@@ -69,6 +69,7 @@ new('BLEED','100R/1W',35218,'Resistor_SMD:R_2512_6332Metric',expect='25121WF1000
 new('ISO','1k/250mW',4410,'Resistor_SMD:R_1206_3216Metric',expect='1206W4F1001T5E')
 new('C10HV','10u/50V',89632,'Capacitor_SMD:C_1206_3216Metric',expect='CL31B106KBHNNNE')
 new('BUS_TVS','SMBJ15A',78409,'Diode_SMD:D_SMB','K A',expect='SMBJ15A/TR13')
+new('DCLAMP','SMBJ22A',113993,'Diode_SMD:D_SMB','K A',expect='SMBJ22A')
 new('COIL_TVS','SMAJ7.0A',138782,'Diode_SMD:D_SMA','K A',expect='SMAJ7.0A')
 new('LINK','0R/1206',17888,'Resistor_SMD:R_1206_3216Metric')
 new('SHUNT','50mR/1W',127698,'Resistor_SMD:R_2512_6332Metric',expect='25121WF500MT4E')

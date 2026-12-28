@@ -112,7 +112,7 @@ class Symbol:
             for a in (-.38,.38):self.draw.append(poly([(a,1.12),(a,-1.12)],.4))
             if k=='C100u':
                 self.draw.extend([line((-1.95,.84),(-1.03,.84)),line((-1.49,.38),(-1.49,1.30))])
-        elif k in ('RED','TVS','BUS_TVS','COIL_TVS','SS34','SS14'):
+        elif k in ('RED','TVS','BUS_TVS','COIL_TVS','DCLAMP','SS34','SS14'):
             self.prefix='D';self.top=1.4
             self.draw=[line((-2,0),(-1,0)),line((1,0),(2,0)),poly([(1,1),(1,-1),(-1,0),(1,1)],.2,'outline')]
             self.draw.append(poly([(-1,1),(-1,-1)],.24) if k=='RED' else poly([(-1.6,1),(-1,1),(-1,-1),(-.4,-1)],.22))
@@ -148,7 +148,7 @@ LIB={k:Symbol(p) for k,p in CAT.items()}
 def write_library():
     used=sorted({d.part for b in allboards() for d in b.devices.values()}|{'FLAG'})
     (OUT/'RM27.kicad_sym').write_text('(kicad_symbol_lib (version 20241209) (generator "rm27")\n'+
-        ''.join(LIB[k].definition(False) for k in used)+')\n')
+        ''.join(LIB[k].definition(False) for k in used)+')\n', encoding="utf-8", newline="\n")
 def project_id(b):return 'RM27_'+b.id
 def path_for(b,sheet,ref):return '/'+uid(b.id+'/'+sheet)+'/'+uid(b.id+'/'+ref)
 def title_block(b,title):
@@ -295,4 +295,4 @@ class Page:
     def save(self,directory):
         data=[header(self.b,self.key+'_doc',self.title),'(lib_symbols']
         data.extend(LIB[p].definition() for p in sorted(self.used));data+=[')',*self.items,'(embedded_fonts no))\n']
-        (directory/(self.key+'.kicad_sch')).write_text('\n'.join(data))
+        (directory/(self.key+'.kicad_sch')).write_text('\n'.join(data), encoding="utf-8", newline="\n")

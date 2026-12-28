@@ -8870,7 +8870,7 @@
 
 )
 (footprint "RM27:D_SMB" (layer "F.Cu") (uuid "04e7eb15-edd4-5071-a4fd-8ca92b2a1dc1") (at 24.40 29.50 0.0)
-  (property "LCSC" "C78409" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
+  (property "LCSC" "C113993" (at 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(version 20241229)
 	(generator "pcbnew")
 	(generator_version "9.0")
@@ -8888,7 +8888,7 @@
 			)
 		)
 	)
-	(property "Value" "SMBJ15A"
+	(property "Value" "SMBJ22A"
 		(at 0 3.1 0)
 		(layer "F.Fab")
 		(uuid "7727a218-ca3c-4269-b949-ab7350514012")

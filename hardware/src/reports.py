@@ -9,9 +9,9 @@ from checknet import CFG,retail,jlc,validate_part,validate,test as contrasts
 
 def csvout(name,rows):
     p=REPORT/name
-    with p.open('w',encoding='utf-8-sig',newline='') as f:csv.writer(f).writerows(rows)
+    with p.open('w',encoding='utf-8-sig',newline='') as f:csv.writer(f,lineterminator="\n").writerows(rows)
     return p
-def jsonout(name,data): (REPORT/name).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+def jsonout(name,data): (REPORT/name).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n', encoding="utf-8", newline="\n")
 def rkey(ref):
     m=re.fullmatch(r'([A-Z]+)(\d+)',ref)
     return m[1],int(m[2])
@@ -20,12 +20,12 @@ def emit(boards):
     conn=[['板','接口','功能','插座型号','脚号','网络','电气说明']]
     io=[['板','管脚号','端口','网络','外设或模式']]
     dist=defaultdict(lambda:[[],[],[]])
-    notes={'WD':'零售缺货，另查 C354447 的小卷装和库存','INA':'零售缺货，核 C122228 的可贴数量','BUCK':'老型号。仅已核贴片目录，缺料禁盲代。可隔离 R21 作 5V 台架测试',
+    notes={'WD':'零售缺货，另查 C354447 的小卷装和库存','INA':'C122228 与 C2057273 零售快照均缺货。核实原料和手焊可得性，不承诺可采购','BUCK':'老型号。仅已核贴片目录，缺料禁盲代。可隔离 R21 作 5V 台架测试',
       'AT':'需核 EP 焊接及热阻，2.06A 是名义斩波值','C100u':'纹波与 ESR 待原厂曲线和实测，非认可负载寿命',
       'RED':'1 = 阴极，2 = 阳极。核对料带方向','LINK':'逻辑总电流限制 1A，确认跳线额定电流','MCU':'LQFP64，核对 1 脚与顶标方向',
       'SHUNT':'50mΩ，1W，±1%，温漂按 800ppm/℃ 检查，电流路径需实测','L68':'6.8uH，DCR 和温升仍需验证',
       'XTAL':'先以 27pF 起步，寄生与实际负载需量测','TVS':'13V 单向，1K 2A，禁止用作长期回生耗能',
-      'LEVEL':'电源 5V_M，输入 3.3V。OE 高禁止，断电检查回灌','OP':'核对光耦 CTR、COIL_P 负压钳位和断续响应','BLEED':'散热电阻，100 Ω 1 W。满压时耗散约 0.28 W，工作温度须实测','STI':'输入 RUN_HW，低或断开时输出高以禁能。新 B2 无 Q1','ST1':'零售缺货。核对 C7836 贴片数量与 NC 脚','ST3':'DCU 0.50 mm 间距，禁止误装 DCT 0.65 mm','DF':'1 CLK 2 D 3 Q反 4 地 5 Q 6 清零 7 置位 8 电源','COIL_TVS':'同 D13 共阴极，单向，不可换成双向型号','MUX':'E 为高时关断。不得按 E# 误接',
+      'LEVEL':'电源 5V_M，输入 3.3V。OE 高禁止，断电检查回灌','OP':'核对光耦 CTR、COIL_P 负压钳位和断续响应','BLEED':'散热电阻，100 Ω 1 W。满压时耗散约 0.28 W，工作温度须实测','STI':'输入 RUN_LOCAL，低时拉高 B1 复用器的禁能脚','DCLAMP':'仅 B1/B3 D16。22 V 备用钳位，禁止与 B2 D1 的 15 V 器件互换','ST1':'C7836 零售缺货。C2862344 有零售快照，替换前复核封装、引脚与库存','ST3':'DCU 0.50 mm 间距，禁止误装 DCT 0.65 mm','DF':'1 CLK 2 D 3 Q反 4 地 5 Q 6 清零 7 置位 8 电源','COIL_TVS':'同 D13 共阴极，单向，不可换成双向型号','MUX':'E 为高时关断。不得按 E# 误接',
       'RP':'1 栅 2 漏 3 源。输入接漏极，负载接源极'}
     hints={'V33':'3.3V。SWD 仅作电压参考','GND':'参考地','V5L':'逻辑 5V。J12 必须先拆 R21 再注入',
            'V5M':'急停后小舵机 5V','VB':'保护后 3S 线圈电源','VM':'受控 3S 动力输入','BATT_F':'有保险的 3S 逻辑输入',
@@ -72,7 +72,7 @@ def emit(boards):
             if p[0]!='P':continue
             n=r['net'];port=ord(p[1])-65;bit=int(p[2:])
             hd.extend([f'/* {p}  LQFP {r["pin"]}  {r["function"]} */',f'#define RM_{n}_PORT {port}u',f'#define RM_{n}_BIT {bit}u'])
-        (REPORT/(b.id+'_map.h')).write_text('\n'.join(hd)+'\n')
+        (REPORT/(b.id+'_map.h')).write_text('\n'.join(hd)+'\n', encoding="utf-8", newline="\n")
 
 def compare_bom(path,boards):
     with path.open(encoding='utf-8-sig') as f:data=list(csv.reader(f))[1:]

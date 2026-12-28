@@ -1,19 +1,23 @@
-# 03 — Rulebook §5.7 Hardware Bonus 100-Point Inspection Checklist (`= 10 Starting Balls`)
+# §5.7 硬件加分申报核对表
 
-Per official Rulebook V1.0 §5.7 (max `100 pts` hardware bonus = `10` starting ping-pong balls):
+依据《机器人对抗赛规则》V1.0 第 15 页 §5.7 和表 5-3。**当前未检录，已确认得分为零。** 队伍须自行绘制、焊接、理解并使用实际申报的板。现有设计和代贴清单只供工程审查，不能替代队员工作或协会的认定。使用辅助工具或代贴前，先向协会确认认定范围，按实际贡献署名，保存设计迭代及焊接证据。
 
-| Bonus Item | Points | Verification Requirement | Repo Asset & Status |
-| :--- | :---: | :--- | :--- |
-| **Custom Main Controller PCB (`B1` / `B3`)** | `+60` | Self-designed STM32F103RCT6 mainboard, not commercial off-the-shelf dev board | `hardware/boards/{B1,B3}/` + `hardware/jlc_eda_pro/ROBOMINI2027-C181/` |
-| **Custom Motor Driver PCB (`B2`)** | `+20` | Self-designed galvanically isolated 4-ch `AT8236` bridge board | `hardware/boards/B2/` + `hardware/jlc_eda_pro/ROBOMINI2027-C181/` |
-| **Custom Power / Safety / Interlock Module** | `+10` | Integrated `MP2315` + `TLV75533` + `SN74LVC1G123` WDT + `SN74LVC1G74` restart latch | Integrated on `B1` & `B3` (`02_supply`, `03_interlock`, `07_permit`) |
-| **MPS Sponsor Chip Bonus** | `+10` | Genuine **`MP2315GJ-Z` (`C45889`)** visibly mounted & functional on PCB | Fitted as `U2` on both `B1` & `B3` (live-verified LCSC `C45889`) |
-| **TOTAL** | **`100`** | **Capped at 100 pts = 10 extra starting balls** | **All 4 categories covered** |
+| 申报项 | 上限 | 现场应备证据 | 状态 |
+|---|---:|---|---|
+| 单片机最小系统 | 10 | 主报一块主控，U1、启动脚、复位、时钟与 SWD 的原理图和实测 | 待验 |
+| DCDC / LDO | 10 | U2、U3，示波器电源曲线、满载与温升 | 待验 |
+| 板上外设 | 10 | 轮速或发射架传感器，现场输入与回读 | 待验 |
+| 保护电路 | 10 | 看门狗、急停、接触器与解除后不自动重启 | 待验 |
+| 线束整洁与可靠性 | 10 | 整机布线、端子固定、应力释放、易错插接头的核查 | 待验 |
+| 创新设计 | 10 | 现场解释隔离和防重启的设计取舍，出示真实故障记录 | 待评 |
+| 其他自制模块 | 合计 40 | B2 四路驱动和另一块按专用外设设计的控制板可分项说明差异。按实际功能及集成程度，由硬件负责人按 10 分整数倍评定 | 待评 |
+| MPS 芯源 | 额外 10，仅一次 | 核实 U2 的 MP2315 料号、实装与工作记录 | 待验 |
 
-## Mandatory Inspection Anti-Disqualification Gates
-1. **Board Silkscreen (NON-NEGOTIABLE)**: Before sending Gerbers to fab, replace `TEAM:TBC | DRAWN:TBC` on `B1`, `B2`, and `B3` silkscreen with the **exact registered Team Name, Designer Real Name, and Design Date** (visible on the assembled PCB without removing components!).
-2. **Live EDA Opening at Inspection**: Judges require opening the **native Schematic & PCB project live on a laptop** (`JLCEDA Pro 4.1.117`: `hardware/jlc_eda_pro/ROBOMINI2027-C181/`, or `KiCad 9`: `hardware/boards/{B1,B2,B3}/RM27_*.kicad_pro`). Confirm all 3 boards open cleanly offline before arriving at the venue.
-3. **Physical Envelope & Weight**:
-   - Mining Car (`磐石-双翼 V2.2`): `< 350 x 350 x 400 mm` (CAD verified `341.0 x 265.6 x 390.3 mm`), `<= 15 kg` (`~3.1 kg`).
-   - Fixed Launcher (`雷隼-MK1 V2.2 + C09_v3.1`): `< 300 x 300 x 300 mm`.
-   - 3S LiPo `<= 16.8 V`, E-stop / loss-of-control cutoff `<= 0.5 s` (`437 ms` budget), feeder jam cutoff `<= 2.0 s` (`1.386 s` budget).
+同一功能不能重复计分。芯片奖励计入后，硬件合计仍以 100 分为上限。分数优先路线直接计分。弹丸优先路线每 10 分换 1 颗开局弹丸，最多 10 颗。两种收益只能取一种。
+
+## 每块拟申报板都要过的检查
+
+- [ ] 在实际丝印层放上真实队名、绘制者姓名和绘制时间。占位符不合格。检查装配后可读性、阻焊开窗与过孔遮挡。
+- [ ] 离线打开 KiCad 9 的 [B1](../hardware/boards/B1/RM27_B1.kicad_pro)、[B2](../hardware/boards/B2/RM27_B2.kicad_pro)、[B3](../hardware/boards/B3/RM27_B3.kicad_pro)，分别展示原理图和 PCB。保留库、检录版本提交号、装配照片。
+- [ ] 检录完成文件审查和对应设备的基本功能演示。事先完成[台架安全检查](02_BRINGUP_AND_BENCH_GATES.md)。
+- [ ] 核实实际参赛设备使用同版板卡。备用、展示和未上场的模块不计。

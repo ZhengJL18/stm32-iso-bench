@@ -88,7 +88,7 @@ def cp_d8():
 def write_footprints():
     PRETTY.mkdir(exist_ok=True,parents=True)
     for name,s in [chips(0),chips(1),ind(),hole(),ssop16_dbq(),cp_d8()]:
-        (PRETTY/(name+'.kicad_mod')).write_text(s)
+        (PRETTY/(name+'.kicad_mod')).write_text(s, encoding="utf-8", newline="\n")
     used={d.spec.pattern for b in allboards() for d in b.devices.values()}
     ledger={}
     for pattern in sorted(used):
@@ -96,12 +96,12 @@ def write_footprints():
         p=PRETTY/(key+'.kicad_mod')
         if ':' in pattern:
             f=STOCK/(pattern.split(':')[0]+'.pretty')/p.name
-            if f.is_file():shutil.copyfile(f,p)
+            if not p.exists() and f.is_file():shutil.copyfile(f,p)
         require(p.is_file(),p)
         ledger[key]={'original':pattern,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
-    (OUT/'footprint_sources.json').write_text(json.dumps(ledger,indent=2)+'\n')
+    (OUT/'footprint_sources.json').write_text(json.dumps(ledger,indent=2)+'\n', encoding="utf-8", newline="\n")
     lic=Path('/usr/share/doc/kicad-footprints/copyright')
-    if lic.is_file():shutil.copyfile(lic,OUT/'KiCad-footprints-LICENSE.txt')
+    if not (OUT/'KiCad-footprints-LICENSE.txt').exists() and lic.is_file():shutil.copyfile(lic,OUT/'KiCad-footprints-LICENSE.txt')
     require((OUT/'KiCad-footprints-LICENSE.txt').is_file(),'KiCad library license missing')
     for board in BOARDS:
         d=OUT/board;d.mkdir(exist_ok=True)
@@ -111,6 +111,6 @@ def write_footprints():
  (version 7)
  (lib (name "RM27")(type "KiCad")(uri "${{KIPRJMOD}}/../RM27.{suffix}")(options "")(descr "RM27 locked local library"))
 )
-''')
+''', encoding="utf-8", newline="\n")
     print('Self-contained RM27.pretty',len(ledger),'unique patterns')
 if __name__=='__main__':write_footprints()

@@ -6,7 +6,7 @@ from dataclasses import dataclass
 import json,sys
 from parts import CAT,PADS,ROOT,HW,OUT,REPORT,require
 
-BOARDS=json.loads((ROOT/'config/board_mounts.json').read_text())['boards']
+BOARDS=json.loads((ROOT/'config/board_mounts.json').read_text(encoding="utf-8"))['boards']
 G='GND'; V='V33'; L='V5L'; M='V5M'
 CHANNELS=('FL','FR','RL','RR')
 # C18.1: Mutually-exclusive IN1/IN2 pairs across PHD-14 -> open wire = 0V safe coast (never reverses!)
@@ -273,7 +273,7 @@ def safety(b):
     b.add('Q1','AO3422','COIL_G GND COIL_N','55V T14/A22 upgrade')
     b.add('D13','SS14','FLY COIL_N','Flyback series diode')
     b.add('D15','COIL_TVS','FLY COIL_P','Fast release clamp')
-    b.add('D16','BUS_TVS','COIL_N GND','Q1 backup clamp')
+    b.add('D16','DCLAMP','COIL_N GND','Q1 backup clamp')
     b.r(49,'1k','RUN_LOCAL','RUN_A')
     b.add('D14','RED','GND RUN_A')
     b.tp(7,'RUN_LOCAL');b.tp(8,'WD_OK');b.tp(9,'WDI');b.tp(10,'ARM_REQ')
@@ -459,5 +459,5 @@ def allboards():
 if __name__=='__main__':
     REPORT.mkdir(exist_ok=True)
     for b in allboards():
-        (REPORT/(b.id+'.json')).write_text(json.dumps(b.manifest(),ensure_ascii=False,indent=2)+'\n')
+        (REPORT/(b.id+'.json')).write_text(json.dumps(b.manifest(),ensure_ascii=False,indent=2)+'\n', encoding="utf-8", newline="\n")
         print(b.id,len(b.devices),'items',len(b.net),'nets',sum(len(n) for n in b.net.values()),'endpoints',len(b.pins),'MCU pins',len(b.ports),'ports')

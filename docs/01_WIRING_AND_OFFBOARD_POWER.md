@@ -14,7 +14,7 @@
 | **Switched `V5M` BEC** | `5 V / >= 3 A` BEC downstream of contactor `K` -> `J14.1` (`BEC_F`) | Powers ONLY `B1` wing `MG90S` (`J16/J17`) and `B3` feeder `MG90S` (`J19` via `Q5`) |
 | **Miner Motors (`A20`)** | 4× `MG513 / JGB37-520` (`12 V` Hall encoder, `1:30` or `1:50`) | Verified mechanical & `AT8236` current margin |
 
-## 2. `C18.1` Galvanic & Ground-Return Isolation Rules (Closes `T12` & Codex `22:08 §3`)
+## 2. `C18.1` Galvanic & Ground-Return Isolation Rules (T12 and external interface limitations)
 
 1. **`B2` Strict Two-Domain Isolation**:
    - `B1 J24 <-> B2 J1` (`PHD-14`, pin-for-pin): carries ONLY `V33_CTRL`, `4x GND_CTRL`, `8x` mutually-exclusive `(IN1, IN2)`, and `RUN_HW`.
@@ -24,5 +24,6 @@
 2. **`B1/B3` External ESC & Big-Servo Signal-Return Limiters (`B1 R65/R68`, `B3 R65..R68` = `100 Ohm / 1 W C35218`)**:
    - `B1 J15 (LIFT)`, `J18 (AUX)` and `B3 J15 (YAW)`, `J16 (PITCH)`, `J17 (ESC_L)`, `J18 (ESC_R)` are 2-pin `SIG + RTN` sockets with **`100 Ohm / 1 W`** between pin 2 and controller `GND`.
    - `ngspice-41` verified: intact `14 A` ESC detour drops `2.82 A -> 3.5 mA` (`804x` reduction); open ESC main `-` is clamped `12.92 A -> 124.8 mA` (`< 1 A` `ZH-02` limit).
+   - **HOLD all six external signal ports.** In this model 124.86 mA through 100 Ω dissipates about 1.56 W in a 1 W device. The receiver ground rises by 12.49 V, exceeding ordinary input margins even for a 5 V drive. The normal-load shift is 0.35 V. Clamp currents through SIG are missing from the simple return model. Connector-current reduction alone does not qualify the interface. See [Gate 0](02_BRINGUP_AND_BENCH_GATES.md).
    - **NEVER connect ESC BEC red wires** to `B3`.
 3. **Never tie PCB mounting holes (`H1..H4`, NPTH 3.4 mm) to metal standoffs bridging power & logic frames**. Use nylon spacers or verify isolated wood/FR4 plates.

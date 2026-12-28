@@ -38,7 +38,7 @@ typedef struct {
     uint16_t rpm_r;           /* B3 right flywheel RPM (0 on B1) */
     int16_t  imu_pitch_cdeg;  /* Chassis/turret pitch in 0.01 deg */
     int16_t  arm_or_yaw_cdeg; /* B1 arm angle or B3 yaw in 0.01 deg */
-    uint8_t  safety_state;    /* 0=OFF, 1=ARMED, 2=LOCKED */
+    uint8_t  safety_state;    /* rm_phase: 0=OFF, 1=STARTING, 2=ACTIVE, 3=LOCKED */
 } rm_diag_sample_t;
 
 static inline uint16_t rm_diag_crc16(const uint8_t *buf, size_t len) {

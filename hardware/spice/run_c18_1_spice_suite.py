@@ -12,6 +12,10 @@ ROBOMINI 2027 — C18.1 Full ngspice-41 Hardware Verification Suite:
 import json, os, re, shutil, subprocess
 from pathlib import Path
 
+if not __debug__:
+    raise RuntimeError("Verification requires assertions. Remove -O and PYTHONOPTIMIZE.")
+
+
 ROOT   = Path(__file__).resolve().parents[2]
 SP_DIR = ROOT / "hardware" / "spice" / "runs"
 SP_DIR.mkdir(parents=True, exist_ok=True)
@@ -20,8 +24,8 @@ REPORT = ROOT / "hardware" / "reports" / "C18_1_spice_verification.json"
 def find_ngspice():
     w = shutil.which("ngspice") or shutil.which("ngspice_con")
     if w: return Path(w)
-    env_tools = Path(os.environ["ROBOMINI_TOOLS_DIR"]) if "ROBOMINI_TOOLS_DIR" in os.environ else (ROOT.parent / "robomini2027_antigravity" / "tools")
-    if env_tools.exists():
+    env_tools = Path(os.environ["ROBOMINI_TOOLS_DIR"]) if "ROBOMINI_TOOLS_DIR" in os.environ else None
+    if env_tools and env_tools.exists():
         found = list(env_tools.rglob("ngspice_con.exe"))
         if found: return found[0]
     raise RuntimeError("ngspice not found in PATH or local tools")
@@ -30,10 +34,10 @@ NGSPICE = find_ngspice()
 
 def run_cir(name: str, netlist: str):
     cir = SP_DIR / f"{name}.cir"
-    cir.write_text(netlist, encoding="utf-8")
+    cir.write_text(netlist, encoding="utf-8", newline="\n")
     p = subprocess.run([str(NGSPICE), "-b", str(cir)], capture_output=True, text=True, timeout=60)
     log = p.stdout + "\n" + p.stderr
-    (SP_DIR / f"{name}.log").write_text(log, encoding="utf-8")
+    (SP_DIR / f"{name}.log").write_text(log, encoding="utf-8", newline="\n")
     if p.returncode != 0:
         raise RuntimeError(f"ngspice error in {name}:\n{log[-1200:]}")
     vals = {}
@@ -218,6 +222,6 @@ out["b3_feed5_90ms_worst_232uF"] = {
 }
 assert out["b3_feed5_90ms_worst_232uF"]["pass"]
 
-REPORT.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+REPORT.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8", newline="\n")
 print(json.dumps(out, indent=2))
 print("ALL C18.1 ngspice-41 VERIFICATION GATES PASSED!")

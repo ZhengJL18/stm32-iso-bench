@@ -34,20 +34,6 @@
 (symbol "AO3422_0_1" (rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.22) (type default)) (fill (type background))) (polyline (pts (xy -1.905 -2.032) (xy -1.905 2.032)) (stroke (width 0.22) (type default)) (fill (type none))) (polyline (pts (xy -3.81 0) (xy -1.905 0)) (stroke (width 0.22) (type default)) (fill (type none))) (polyline (pts (xy -1.0795 -2.032) (xy -1.0795 2.032)) (stroke (width 0.32) (type default)) (fill (type none))) (polyline (pts (xy -1.0795 1.524) (xy 2.159 1.524)) (stroke (width 0.2) (type default)) (fill (type none))) (polyline (pts (xy -1.0795 -1.524) (xy 2.159 -1.524)) (stroke (width 0.2) (type default)) (fill (type none))) (polyline (pts (xy 0.635 0) (xy -0.6985 0.5715) (xy -0.6985 -0.5715) (xy 0.635 0)) (stroke (width 0.15) (type default)) (fill (type outline))))
 (symbol "AO3422_1_1" (pin input line (at -11.43 0 0) (length 3.81) (name "G" (effects (font (size 1.13 1.13)))) (number "1" (effects (font (size 1.02 1.02))))) (pin passive line (at 11.43 2.54 180) (length 3.81) (name "D" (effects (font (size 1.13 1.13)))) (number "3" (effects (font (size 1.02 1.02))))) (pin passive line (at 11.43 -2.54 180) (length 3.81) (name "S" (effects (font (size 1.13 1.13)))) (number "2" (effects (font (size 1.02 1.02)))))))
 
-(symbol "RM27:BUS_TVS"
-
-(pin_numbers (hide yes))
-(pin_names (offset 0.76) (hide yes))
-(exclude_from_sim no) (in_bom yes) (on_board yes)
-(property "Reference" "D" (at 0 3.937 0) (effects (font (size 1.27 1.27))))
-(property "Value" "SMBJ15A" (at 0 -3.429 0) (effects (font (size 1.27 1.27))))
-(property "Footprint" "RM27:D_SMB" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Datasheet" "https://jlcpcb.com/partdetail/C78409" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Description" "SMBJ15A/TR13" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "LCSC" "C78409" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(symbol "BUS_TVS_0_1" (polyline (pts (xy -2.54 0) (xy -1.27 0)) (stroke (width 0.2) (type default)) (fill (type none))) (polyline (pts (xy 1.27 0) (xy 2.54 0)) (stroke (width 0.2) (type default)) (fill (type none))) (polyline (pts (xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)) (stroke (width 0.2) (type default)) (fill (type outline))) (polyline (pts (xy -2.032 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.508 -1.27)) (stroke (width 0.22) (type default)) (fill (type none))))
-(symbol "BUS_TVS_1_1" (pin passive line (at -5.08 0 0) (length 2.54) (name "K" (effects (font (size 1.13 1.13)))) (number "1" (effects (font (size 1.02 1.02))))) (pin passive line (at 5.08 0 180) (length 2.54) (name "A" (effects (font (size 1.13 1.13)))) (number "2" (effects (font (size 1.02 1.02)))))))
-
 (symbol "RM27:C100n"
 
 (pin_numbers (hide yes))
@@ -89,6 +75,20 @@
 (property "LCSC" "C138782" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (symbol "COIL_TVS_0_1" (polyline (pts (xy -2.54 0) (xy -1.27 0)) (stroke (width 0.2) (type default)) (fill (type none))) (polyline (pts (xy 1.27 0) (xy 2.54 0)) (stroke (width 0.2) (type default)) (fill (type none))) (polyline (pts (xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)) (stroke (width 0.2) (type default)) (fill (type outline))) (polyline (pts (xy -2.032 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.508 -1.27)) (stroke (width 0.22) (type default)) (fill (type none))))
 (symbol "COIL_TVS_1_1" (pin passive line (at -5.08 0 0) (length 2.54) (name "K" (effects (font (size 1.13 1.13)))) (number "1" (effects (font (size 1.02 1.02))))) (pin passive line (at 5.08 0 180) (length 2.54) (name "A" (effects (font (size 1.13 1.13)))) (number "2" (effects (font (size 1.02 1.02)))))))
+
+(symbol "RM27:DCLAMP"
+
+(pin_numbers (hide yes))
+(pin_names (offset 0.76) (hide yes))
+(exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "D" (at 0 3.937 0) (effects (font (size 1.27 1.27))))
+(property "Value" "SMBJ22A" (at 0 -3.429 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "RM27:D_SMB" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://jlcpcb.com/partdetail/C113993" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "SMBJ22A" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "LCSC" "C113993" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "DCLAMP_0_1" (polyline (pts (xy -2.54 0) (xy -1.27 0)) (stroke (width 0.2) (type default)) (fill (type none))) (polyline (pts (xy 1.27 0) (xy 2.54 0)) (stroke (width 0.2) (type default)) (fill (type none))) (polyline (pts (xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)) (stroke (width 0.2) (type default)) (fill (type outline))) (polyline (pts (xy -2.032 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.508 -1.27)) (stroke (width 0.22) (type default)) (fill (type none))))
+(symbol "DCLAMP_1_1" (pin passive line (at -5.08 0 0) (length 2.54) (name "K" (effects (font (size 1.13 1.13)))) (number "1" (effects (font (size 1.02 1.02))))) (pin passive line (at 5.08 0 180) (length 2.54) (name "A" (effects (font (size 1.13 1.13)))) (number "2" (effects (font (size 1.02 1.02)))))))
 
 (symbol "RM27:R100"
 
@@ -561,14 +561,14 @@
 (pin "2" (uuid "6777b314-69c4-5953-a93f-41ebd19ec7fc"))
 (instances (project "RM27_B1" (path "/07955b41-9849-5bf3-8132-79c9d1662d1f/a8a0a619-bf75-5b29-a7a9-03b7d8353d5a" (reference "D15") (unit 1)))) )
 
-(symbol (lib_id "RM27:BUS_TVS") (at 246.38 209.55 270) (unit 1)
+(symbol (lib_id "RM27:DCLAMP") (at 246.38 209.55 270) (unit 1)
 (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "15fd3c58-36bf-58d7-b54f-976dfcaa0636")
 (property "Reference" "D16" (at 249.4915 208.28 90) (effects (font (size 1.23 1.23) (bold yes)) (justify left)))
-(property "Value" "SMBJ15A" (at 249.4915 210.82 90) (effects (font (size 1.14 1.14)) (justify left)))
+(property "Value" "SMBJ22A" (at 249.4915 210.82 90) (effects (font (size 1.14 1.14)) (justify left)))
 (property "Footprint" "RM27:D_SMB" (at 246.38 209.55 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Datasheet" "https://jlcpcb.com/partdetail/C78409" (at 246.38 209.55 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Description" "SMBJ15A/TR13" (at 246.38 209.55 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "LCSC" "C78409" (at 246.38 209.55 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://jlcpcb.com/partdetail/C113993" (at 246.38 209.55 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "SMBJ22A" (at 246.38 209.55 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "LCSC" "C113993" (at 246.38 209.55 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Purpose" "Q1 backup clamp" (at 246.38 209.55 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "99ffaae8-0cb2-5434-88b6-b75712083ed0"))
 (pin "2" (uuid "45a4f1be-29c8-5979-9898-a1ff73b3e994"))

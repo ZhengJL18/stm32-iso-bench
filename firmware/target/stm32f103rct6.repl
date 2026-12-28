@@ -12,13 +12,15 @@ flash: Memory.MappedMemory @ sysbus 0x08000000
 sram: Memory.MappedMemory @ sysbus 0x20000000
     size: 0x0000C000
 
-/* Real STM32F103 GPIO Ports (real BSRR/BRR -> ODR hardware behavior!) */
+/* STM32F1 GPIO model. Does not prove reset glitches or physical pads. */
 gpioPortA: GPIOPort.STM32F1GPIOPort @ sysbus <0x40010800, +0x400>
 gpioPortB: GPIOPort.STM32F1GPIOPort @ sysbus <0x40010C00, +0x400>
 gpioPortC: GPIOPort.STM32F1GPIOPort @ sysbus <0x40011000, +0x400>
 gpioPortD: GPIOPort.STM32F1GPIOPort @ sysbus <0x40011400, +0x400>
 
-/* Memory-mapped register banks for TIM/AFIO/RCC/FLASH/ADC/USART verification */
+/* Register shadows, not peripheral models. APB2ENR is at 0x40021018 inside
+   ahb_regs. AFIO MAPR is readable here even for silicon write-only SWJ bits.
+   No clock gating, PLL, remap fabric, timing or JTAG/SWD pad verification. */
 apb1_regs: Memory.MappedMemory @ sysbus 0x40000000
     size: 0x00008000
 

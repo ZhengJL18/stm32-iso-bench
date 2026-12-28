@@ -22,7 +22,7 @@ def calculate(data):
     parts=[]
     for role in ['shunt','amplifier']:
         cid=s[role+'_part']
-        d=json.loads((CAT/(cid+'.json')).read_text())
+        d=json.loads((CAT/(cid+'.json')).read_text(encoding="utf-8"))
         need(d['id']==cid and d['mpn']==s[role+'_mpn'],f'{role} MPN disagrees with catalog')
         need(d['symbol']['title']==d['mpn'],f'{role} symbol and part differ')
         spec=d['specs']
@@ -69,7 +69,7 @@ def calculate(data):
     need(t['feeder_home_stable_ms']>=2*t['tick_max_ms'],'home time')
     need(t['overcurrent_ms']<t['feeder_forward_ms'],'overcurrent budget')
     need(data['revision']=='C10.3','incorrect policy revision')
-    contract=json.loads((ROOT/'config/rev_c18.json').read_text())['safety_contract']
+    contract=json.loads((ROOT/'config/rev_c18.json').read_text(encoding="utf-8"))['safety_contract']
     mapping={'tick_max_ms':'max_control_gap_ms','link_ms':'last_fresh_to_inhibit_ms','motion_ms':'motion_stale_ms',
         'frame_age_ms':'frame_to_use_ms','power_fall_ms':'coil_plus_discharge_ms','watchdog_toggle_ms':'watchdog_toggle_ms',
         'watchdog_min_ms':'watchdog_min_ms','watchdog_max_ms':'watchdog_max_ms','feeder_max_ms':'stroke_absolute_ms',
@@ -124,21 +124,25 @@ def calculate(data):
 def main():
     arg=argparse.ArgumentParser()
     arg.add_argument('--generate',action='store_true');ns=arg.parse_args()
-    data=json.loads(SPEC.read_text()); h,rows,report=calculate(data)
+    data=json.loads(SPEC.read_text(encoding="utf-8")); h,rows,report=calculate(data)
     print(json.dumps(report,ensure_ascii=False,indent=2))
+    rejected=0
     for k,v in [('shunt_part','C105144'),('shunt_mohm',20),('gain',50),('nbits',10),('vdda_nominal_mV',5000),('link_ms',490),('feeder_max_ms',1990),('watchdog_max_ms',220),('watchdog_toggle_ms',25),('home_invalid_ms',1),('echo_guard_ms',2),('feed_fall_ms',95),('rtt_max_ms',51)]:
         corrupt=deepcopy(data)
         corrupt['timing' if k.endswith('_ms') else 'sense'][k]=v
         try:calculate(corrupt)
-        except ValueError as e:print('NEGATIVE TEST blocked',k,v,str(e))
+        except ValueError as e:
+            rejected+=1
+            print('NEGATIVE TEST blocked',k,v,str(e))
         else:raise SystemExit('unsafe configuration accepted '+k)
     rows.insert(0,['role','LCSC','manufacturer_part','value','footprint','source'])
     if ns.generate:
-        HEADER.write_text(h)
-        with BOM.open('w',encoding='utf-8-sig',newline='') as f:csv.writer(f).writerows(rows)
-        DATA.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
-    need(HEADER.read_text()==h,'stale safety header')
+        HEADER.write_text(h, encoding="utf-8", newline="\n")
+        with BOM.open('w',encoding='utf-8-sig',newline='') as f:csv.writer(f,lineterminator="\n").writerows(rows)
+        DATA.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n', encoding="utf-8", newline="\n")
+    need(HEADER.read_text(encoding="utf-8")==h,'stale safety header')
     with BOM.open(encoding='utf-8-sig',newline='') as f:need(list(csv.reader(f))==rows,'BOM drift')
-    need(json.loads(DATA.read_text())==report,'stale worst-case report')
-    print('PASS part catalog + frozen header + BOM + corner enumeration + twelve fault injections')
+    need(json.loads(DATA.read_text(encoding="utf-8"))==report,'stale worst-case report')
+    need(rejected==13,'fault count')
+    print(f'PASS part catalog + frozen header + BOM + corner enumeration + {rejected} fault injections')
 if __name__=='__main__':main()

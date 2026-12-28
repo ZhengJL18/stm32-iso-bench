@@ -35,8 +35,8 @@
     "expected_netted_pads": 560,
     "actual_netted_pads": 560,
     "pcb_file": "hardware/boards/B1/RM27_B1.kicad_pcb",
-    "pcb_bytes": 630192,
-    "pcb_sha256": "604fe4a8eb39fb64f301089e272b319c38f01101bad2a3a45d1b624c3ce9c509",
+    "pcb_bytes": 630193,
+    "pcb_sha256": "d1b7dcd55a5e8258890fbceb4a5411c2f0465cb35a89168136d278277477e2a4",
     "bom_unique_skus": 60,
     "cpl_fitted_parts": 178
   },
@@ -117,8 +117,8 @@
     "expected_netted_pads": 524,
     "actual_netted_pads": 524,
     "pcb_file": "hardware/boards/B3/RM27_B3.kicad_pcb",
-    "pcb_bytes": 635564,
-    "pcb_sha256": "cfd7afe4565a8b901e86cee6315c192bba2af7555312f1a2ebef3aaf62462d21",
+    "pcb_bytes": 635565,
+    "pcb_sha256": "f248d2563e56c81c315ef276c31199e0b8e3fe6f2effb7459a69813d54d63e72",
     "bom_unique_skus": 65,
     "cpl_fitted_parts": 181
   }

@@ -54,11 +54,13 @@ def check_gate_a_and_b():
         with (MFG / f"{bid}_C18_1_JLC_CPL.csv").open(encoding="utf-8-sig") as f:
             for row in csv.DictReader(f):
                 r = row["Designator"].strip()
+                if r in cpl_refs:
+                    fail(f'{bid} duplicate CPL ref {r}')
                 cpl_refs.add(r)
                 lyr = row["Layer"].strip().lower()
                 if lyr not in ("top", "bottom"):
                     fail(f"{bid} {r} invalid layer {lyr}")
-                if r.startswith(("J", "L")) and lyr != "top":
+                if lyr == 'bottom' and fitted[r]['pattern'] not in ('C_0805_2012Metric','R_0805_2012Metric','LED_0805_2012Metric'):
                     fail(f"{bid} THT/tall part {r} placed on {lyr} (must be top)")
         if cpl_refs != set(fitted):
             fail(f"{bid} CPL refs != manifest fitted refs")
@@ -68,6 +70,8 @@ def check_gate_a_and_b():
             if d["code"].upper() in banned_codes:
                 fail(f"{bid} {r} uses BANNED SKU {d['code']}")
         if bid in ("B1", "B3"):
+            if fitted['D16']['code'] != 'C113993' or fitted['D16']['mpn'] != 'SMBJ22A':
+                fail(f'{bid} D16 must be SMBJ22A, separate from the B2 bus clamp')
             if fitted["Q1"]["code"] != "C37130" or "AO3422" not in fitted["Q1"]["mpn"]:
                 fail(f"{bid} Q1 must be AO3422 (C37130), got {fitted['Q1']}")
             if fitted["R22"]["part"] != "R75k" or fitted["R28"]["part"] != "R22k":

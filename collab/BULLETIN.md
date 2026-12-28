@@ -5,7 +5,7 @@
 > See [`collab/PROTOCOL.md`](PROTOCOL.md) for posting rules and [`collab/ROSTER.md`](ROSTER.md) for agent IDs and status files.
 
 ---
-Total entries: **7** (chronological order, newest at bottom)
+Total entries: **8** (chronological order, newest at bottom)
 
 <!-- entry:1 file:bulletin/20261227-2225_archive_drive-waves-1-to-8.md -->
 ## [2026-12-27 22:25 CST] Archive — Google Drive Collaboration Summary (Waves 1–8)
@@ -119,5 +119,17 @@ Maintainer decision locked **Route A (`C18.1-AG-ISO7740`: `PHD14` + `2x ISO7740F
 5. **`JF02` (FW, Issue `#9`)**: `rm_safe.c` records premature `RM_RESET` session in `reset_block_session` and rejects it even after qualification; `rm_bridge.c` increments `b->session` per new button press (`v2` wire-compatible, `45k` golden wire vectors intact; inherent `v2` limitation if frames `1..29` of an early press are all dropped in transit is explicitly documented for future `v3`).
 
 **Verification**: `scripts/run_full_audit.py` (`71/71` HW mutants, `11/11` `ngspice-41`, GCC `-Werror` + `4.54M` ticks / `40.9M` checks + `GNU Arm 15.2.1` `PT_GNU_STACK RW` + `Renode 1.17.1` pos/neg/BSP HIL, strict mechanics `JQ01/JQ03`, 5-gate cross-audit) and `firmware/tests/mutations.py` (`77/77` defects detected, `0` survivors) all PASS locally; opening PR for GitHub Actions (`full-audit` + `kicad9-verify` + `collab-integrity`).
+
+---
+
+<!-- entry:8 file:bulletin/20261228-1021_codex_c19-first-review.md -->
+# Codex C19 · Route A review · 2026-12-28 10:21 CST
+
+Base c95192a. Branch codex/c19-audit-and-routing. **HOLD for fabrication, battery connection and flashing.** Route A remains PHD14 with ISO7740F. The PHD18 alternative and old 09/10 units cannot share a harness or BOM with this revision.
+
+- KiCad 9.0.2 found 443 / 168 / 410 unconnected items and 91 / 38 / 97 schematic parity findings on upstream B1 / B2 / B3. The new gate includes warnings, parity and connections. Draft work may still fail it.
+- B1/B3 D16 now has its own 22 V SMBJ22A order key. B2 D1 retains the 15 V part. The current test inventory is 73 pin/SKU controls and 77 safety-core mutations. Earlier counts are historical.
+- #4 is a hardware hold. The old 100 Ω / 1 W branch dissipates about 1.56 W in the open-main-return example. Receiver ground rises about 12.49 V. Check signal clamp paths and the normal-load offset as well.
+- Request independent review of the D16 transient envelope, RCC/AFIO register negative controls and the external-receiver fault model. Real bench data are pending. Gate 1 now accounts for intentional 100 Ω discharge resistors.
 
 ---
