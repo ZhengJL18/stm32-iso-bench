@@ -1,7 +1,7 @@
 (kicad_sch (version 20250114) (generator "rm27") (generator_version "1.0")
     (uuid "c30b17a3-3ed4-55cc-9de6-71c4c19b805c")
     (paper "A3")
-    (title_block (title "B3    /    Feeder and interlocked sensors") (date "2026-12-27") (rev "C18.1")
+    (title_block (title "B3    /    Feeder and interlocked sensors") (date "2026-12-28") (rev "C18.1")
        (company "ROBOMINI   /   2027     +     ENGINEERING REVIEW")
        (comment 1 "SCUT    /    DESIGN HOLD      -      NOT FOR FABRICATION")
        (comment 2 "C18 interfaces    /    C08.1 mechanical datums"))

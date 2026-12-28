@@ -403,7 +403,7 @@ def feeder(b):
 
 def driver(b):
     G_C='GND_CTRL'; V_C='V33_CTRL'; G_P='PGND'; V_P='V33_ISO'
-    b.section('Distribution','C18.1 Galvanically Isolated B2: >=2.0mm 4-layer moat separates CTRL (J1) from PWR (J2/VM/PGND). Zero ohmic bridge between domains.')
+    b.section('Distribution','C18.1 Galvanically Isolated B2: >=3.0mm 4-layer moat separates CTRL (J1) from PWR (J2/VM/PGND). Zero ohmic bridge between domains.')
     b.conn(1,'PHD',LINK_B2,'From B1 / J24 (CTRL domain only)')
     b.conn(2,'VH',['VM',G_P],'Switched 3S (PWR domain only)')
     b.add('D1','BUS_TVS',['VM',G_P])

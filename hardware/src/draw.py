@@ -57,7 +57,7 @@ def main_page(b,pages):
     return header(b,'root',TITLES[b.id]+' / Index')+'\n(lib_symbols)\n'+'\n'.join(p.items)+'\n(sheet_instances (path "/" (page "1")))\n(embedded_fonts no))\n'
 def driver_entry(b):
     p=Page(b,'01_distribution','C18.1 Galvanically Isolated Distribution & V33_ISO',
-       'STRICT 2.0mm GALVANIC MOAT: J1 CTRL domain (V33_CTRL/GND_CTRL) has ZERO ohmic connection to J2 PWR domain (VM/PGND/V33_ISO).')
+       'STRICT 3.0mm GALVANIC MOAT: J1 CTRL domain (V33_CTRL/GND_CTRL) has ZERO ohmic connection to J2 PWR domain (VM/PGND/V33_ISO).')
     p.box(16,30,87,154,'01    /    CTRL Domain (J1 from B1 J24)')
     p.put('J1',62,79)
     p.text(21,114,'CTRL DOMAIN ONLY  /  PHD 2x7',1.30,True)
@@ -77,7 +77,7 @@ def driver_entry(b):
     p.put('TP6',296,76)
     p.box(106,122,104,62,'04    /    Isolated domain power flags')
     fuses(p,['V33_CTRL','GND_CTRL','VM','PGND','VM_FILT'],116,149,19)
-    p.text(111,170,'Two disjoint ground domains separated by >=2.0mm moat.')
+    p.text(111,170,'Two disjoint ground domains separated by >=3.0mm moat.')
     p.box(213,122,101,62,'05    /    Mechanical clearance (NPTH)')
     holes(p,234,150)
     p.text(218,171,'M3 NPTH R4mm keepout. No frame ground strap.')

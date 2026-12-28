@@ -1,43 +1,51 @@
-# 04 — Grand Audit Guide ("大审计时代" Multi-Agent & Peer Review Protocol)
+# 04 · 审计复跑与反例征集
 
-This repository is structured so **any external human engineer or AI auditor (Codex, Claude, Gemini, etc.)** can clone it, reproduce every proof in one command, and try to break every layer.
+## 环境
 
-## 1. One-Command Full Reproduction
+[CI 工作流](../.github/workflows/ci.yml)给出实际工具与版本。全量检查需要 Python 3.12、GCC、Make、NumPy、SciPy、ngspice 42、GNU Arm、Renode 1.17.1、KiCad 9 CLI 或 Docker。用 ROBOMINI_SCI_PYTHON 选择有科学计算依赖的 Python。请在干净检出中运行。比对原始字节，Git 的文本归一化可能掩盖行尾差异。任何 `python -O` 或 PYTHONOPTIMIZE 都不适用于审计。
 
-```bash
-python3 scripts/run_full_audit.py          # Full local audit (requires GCC, arm-none-eabi-gcc, ngspice, Renode)
-python3 scripts/run_full_audit.py --ci     # Strict CI mode (requires GCC, arm-none-eabi-gcc, ngspice, Renode)
+```sh
+python3 scripts/update_sha256sums.py --check
+python3 scripts/run_full_audit.py --ci
+make -f firmware/Makefile check sanitize analyze mutants
+python3 hardware/scripts/return_path.py
+sha256sum -c SHA256SUMS --quiet
+git diff --exit-code --stat
 ```
 
-Individual layer commands:
-- **Hardware `C18.1` compiler + 71 negative mutations + BFS galvanic isolation**:
-  ```bash
-  python3 hardware/src/draw.py
-  python3 hardware/src/reports.py
-  python3 hardware/src/c18_checks.py
-  python3 hardware/src/pcb_gen_c18_1.py
-  ```
-- **Hardware `ngspice-41` 11-scenario suite**:
-  ```bash
-  python3 hardware/spice/run_c18_1_spice_suite.py
-  ```
-- **Firmware `C10.3.1` host + ASan/UBSan + `-fanalyzer` + 77/77 mutants + ARM15**:
-  ```bash
-  make -f firmware/Makefile check sanitize analyze mutants
-  sh firmware/target/arm.sh
-  ```
-- **Mechanics `V2.2` + `C09_v3.1` + `C18.1` PCB mounting holes & 5-Gate Cross-Domain Auditor**:
-  ```bash
-  python3 mechanics/scripts/verify_mech_and_c18_1_mounts.py
-  python3 hardware/src/render_pcb_previews.py
-  python3 scripts/cross_audit_all_domains.py
-  sha256sum -c SHA256SUMS
-  ```
+## 按范围单跑
 
-## 2. Explicit Open Audit Targets (Where We Actively Invite Counterexamples!)
+以下命令均从仓库根目录执行。局部结果只说明实际执行的检查。电路回归包括多项预期失败的设计，结果通过表示复现了这些风险。
 
-1. **Final Copper Routing & Live KiCad 9 DRC**: `hardware/boards/{B1,B2,B3}/RM27_{B1,B2,B3}.kicad_pcb` (the sole ECAD SSOT — parallel `.eprj3` trees are intentionally banned by CI) currently have verified single-sided placement, 4-layer stackups, `B2` `2.5 mm` split galvanic moat planes, exact `C08.1` holes, BOM, and CPL — **final signal trace routing and live KiCad 9 DRC = 0 / Gerber export is the remaining pre-fab human step**.
-2. **`B3` `FEED5` Drop Sensitivity (`firmware/src/rm_safe.c:127`)**: `C10.3` enforces strict 0 ms single-sample drop lockout once `feed_seen = true` (tested by `test_safe.c` and `77/77` mutants). Hardware bench measurement must confirm `MG90S` `1.2-1.5 A` acceleration inrush does not dip `PA5` below `2628` (`4.10 V`), or add an explicit hardware RC / agreed firmware glitch window with updated mutants.
-3. **`B1/B3` `100 Ohm / 1 W` External Return Limiters (`B1 R65/R68`, `B3 R65..R68`)**: Verify with actual `DS3225` servo & `Hobbywing 30A ESC` units that `100 Ohm` on signal return introduces zero PWM jitter across full `14 A` flywheel spin-up.
-4. **External Chassis / Encoder / Oscilloscope Sneak-Path Grounding (`T12`)**: Physical bench verification per `docs/01_WIRING_AND_OFFBOARD_POWER.md` (`>= 10 MOhm` between `B2 TP3` and `TP5` on assembled robot).
-5. **Thermal Soak, Braking Regen (`JE01/JE02`) & Real Mechanical Friction**: Measure actual `VB` and `VM` peak overshoot under worst-case flywheel spin-down / full-speed braking regen with real motors (Issue `#10`), `AT8236` `50 mOhm` Kelvin shunt heating under `MG513/JGB37-520` 30° ramp climb, `B3` `TLV75533` junction temperature, and `C09_v3.1` printed PLA gear backlash under 100+ rapid shots.
+```sh
+# 原理图、物料、电气约束和负例
+python3 hardware/src/draw.py
+python3 hardware/src/reports.py
+python3 hardware/src/c18_checks.py
+
+# 已布线的三板、原始 XML、全等级 ERC、DRC、图板差异和断线临时副本
+python3 hardware/src/pcb_gen_c18_1.py
+python3 hardware/src/test_pcb_read.py
+python3 scripts/verify_kicad.py
+python3 hardware/src/render_pcb_previews.py
+
+# 场景模型和程序
+python3 hardware/spice/run_c18_1_spice_suite.py
+python3 scripts/run_full_audit.py --host-only
+sh firmware/target/arm.sh
+
+# 机械、接口和留言板
+python3 mechanics/scripts/verify_mech_and_c18_1_mounts.py
+python3 scripts/cross_audit_all_domains.py
+python3 collab/tools/sync_bulletin.py --check
+```
+
+铜层重建单独使用 [pcbnew 9.0.2](../hardware/layout/README.md)，完整审计读取现有板并独立检查，无需重新布线。B1/B3 两面有元件，B2 只有正面有元件。禁铜带设计宽度为 3.00 mm，实际四层铜边投影间距为 3.10 mm。
+
+## 优先寻找的反例
+
+1. B1/B3 的六路外设返回断线会使 1 W 电阻过载并使接收端过压。请先复核[故障模型](../hardware/spice/README.md)与独立隔离方案，不要用实机通电尝试复现。
+2. B3 的 FEED5 反馈在 feed_seen 后单次跌落会锁止。检查 PA5、回读时延、阈值、负载建立时间、回生与接触器松开时序，保留反例，避免为消除误触发而静默放宽保护。
+3. B2 板外的机架、编码器壳体、BEC、示波器地夹是否间接跨接两域。B2 高电流回路、分流电阻取样、地平面与过孔温升需另验。
+4. 在机械实体上复核双向门架扫掠、轮位与臂角反馈、插头及线束的动态空间、供弹件运动和公差。请将 STEP 实算、台账和实物分开记录。
+5. 反馈请注明提交号、文件路径、命令、版本、最小改动、期望与实测。历史留言保留，以新帖更正。

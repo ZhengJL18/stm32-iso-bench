@@ -1,7 +1,7 @@
 (kicad_sch (version 20250114) (generator "rm27") (generator_version "1.0")
     (uuid "a75dcb73-7f9d-554f-891f-58a17df1d602")
     (paper "A3")
-    (title_block (title "B2    /    C18.1 Galvanic Isolation Barrier (2x ISO7740F + LTV-356T-B)") (date "2026-12-27") (rev "C18.1")
+    (title_block (title "B2    /    C18.1 Galvanic Isolation Barrier (2x ISO7740F + LTV-356T-B)") (date "2026-12-28") (rev "C18.1")
        (company "ROBOMINI   /   2027     +     ENGINEERING REVIEW")
        (comment 1 "SCUT    /    DESIGN HOLD      -      NOT FOR FABRICATION")
        (comment 2 "C18 interfaces    /    C08.1 mechanical datums"))

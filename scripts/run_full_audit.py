@@ -236,6 +236,8 @@ def main():
     print("  [PASS] Mechanics CAD + C09_v3.1 + C18.1 M3 alignment!")
 
     print(">>> [6/6] Vector SVG PCB placement renderer, 5-gate cross-domain auditor & collab bulletin sync...")
+    run([py, ROOT / 'hardware/src/pcb_gen_c18_1.py'], label='read PCB and compare CPL')
+    run([py, ROOT / 'hardware/src/test_pcb_read.py'],label='PCB negative controls')
     run([py, ROOT / "hardware/src/render_pcb_previews.py"], label="render_svg")
     run([py, ROOT / "scripts/cross_audit_all_domains.py"], label="cross_audit")
     run([py, ROOT / "collab/tools/sync_bulletin.py", "--check"], label="collab_bulletin")
@@ -250,7 +252,7 @@ def main():
     if summary["firmware_arm_renode"].get("status") != "PASS":
         print("LOCAL AUDIT PASSED WITH --allow-skip-renode (RENODE EMULATION NOT RUN)!")
     else:
-        print("ALL ROBOMINI 2027 GRAND AUDIT GATES PASSED!")
+        print("REPOSITORY CHECKS PASSED. Physical release HOLD. See docs/02.")
     print("============================================================")
 
 if __name__ == "__main__":

@@ -19,7 +19,7 @@
 1. **`B2` Strict Two-Domain Isolation**:
    - `B1 J24 <-> B2 J1` (`PHD-14`, pin-for-pin): carries ONLY `V33_CTRL`, `4x GND_CTRL`, `8x` mutually-exclusive `(IN1, IN2)`, and `RUN_HW`.
    - `B2 J2` (`VH-02`): carries switched `3S VM` (pin 1) and **`PGND`** (pin 2).
-   - **ZERO ohmic bridge** between `GND_CTRL` (`TP3`) and `PGND` (`TP5`) on `B2` (`>= 2.5 mm` 4-layer copper-free moat).
+   - **ZERO ohmic bridge** between `GND_CTRL` (`TP3`) and `PGND` (`TP5`) on `B2` (`>= 3.0 mm` four-layer copper-free strip, x = 16.5–19.5 mm. The C19 B2 version has a 3.10 mm projected gap between copper domains. No insulation rating is claimed).
    - **Off-board sneak-path check (MANDATORY before power-on!)**: Codex `return_path.py` proved that even with an isolated `B2`, an accidental `0.10 Ohm` chassis/encoder-shell/BEC/oscilloscope ground clip bridging `B1 GND` to `B2 PGND` diverts **`7.307 A`** when `J2.2` opens! Disconnect battery star ground and confirm **`>= 10 MOhm`** DC resistance between `B2 TP3 (GND_CTRL)` and `B2 TP5 (PGND)` after attaching encoders, motor housings, standoffs, and BECs!
 2. **`B1/B3` External ESC & Big-Servo Signal-Return Limiters (`B1 R65/R68`, `B3 R65..R68` = `100 Ohm / 1 W C35218`)**:
    - `B1 J15 (LIFT)`, `J18 (AUX)` and `B3 J15 (YAW)`, `J16 (PITCH)`, `J17 (ESC_L)`, `J18 (ESC_R)` are 2-pin `SIG + RTN` sockets with **`100 Ohm / 1 W`** between pin 2 and controller `GND`.

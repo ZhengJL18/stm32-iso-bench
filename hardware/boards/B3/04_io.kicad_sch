@@ -1,7 +1,7 @@
 (kicad_sch (version 20250114) (generator "rm27") (generator_version "1.0")
     (uuid "21ef6cc1-fba7-5453-9faf-8abf19f79276")
     (paper "A3")
-    (title_block (title "B3    /    Measurements and data links") (date "2026-12-27") (rev "C18.1")
+    (title_block (title "B3    /    Measurements and data links") (date "2026-12-28") (rev "C18.1")
        (company "ROBOMINI   /   2027     +     ENGINEERING REVIEW")
        (comment 1 "SCUT    /    DESIGN HOLD      -      NOT FOR FABRICATION")
        (comment 2 "C18 interfaces    /    C08.1 mechanical datums"))

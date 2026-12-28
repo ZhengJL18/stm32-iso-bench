@@ -120,18 +120,15 @@ matched_pairs = {p.stem for p in cad_files if p.suffix == '.step'}
 if not matched_pairs or matched_pairs != {p.stem for p in cad_files if p.suffix == '.stl'}:
     raise ValueError('Incomplete feeder STEP/STL pairs')
 
-# 5. Verify PCB mounting holes & outlines match config/board_mounts.json to 0.01 mm!
+# 5. Read parent-child S-expressions, not formatting or unrelated coordinates.
+import sys
+sys.path.insert(0,str(ROOT/'hardware/src'))
+from pcb_read import mounting, read, BOARDS
 pcb_mount_check = {}
-for bid, meta in CFG["boards"].items():
-    pcb = (ROOT / "hardware" / "boards" / bid / f"RM27_{bid}.kicad_pcb").read_text(encoding="utf-8")
-    W, H = meta["wh"]
-    assert f"(gr_rect (start 0 0) (end {W} {H})" in pcb, f"{bid} outline mismatch"
-    hu, hv = meta["hole_u"], meta["hole_v"]
-    exp_holes = [(float(hu[0]), float(hv[0])), (float(hu[1]), float(hv[0])), (float(hu[0]), float(hv[1])), (float(hu[1]), float(hv[1]))]
-    for i, (ex, ey) in enumerate(exp_holes, 1):
-        pat = rf'\(footprint "RM27:RM_M3_3p4"[^\n]*\(at\s+{ex:.2f}\s+{ey:.2f}\s+0\.0\).*?\(property "Reference" "H{i}"'
-        assert re.search(pat, pcb, re.S), f"{bid} missing H{i} at ({ex:.2f},{ey:.2f})"
-    pcb_mount_check[bid] = {"wh_mm": [W, H], "holes_verified": [list(h) for h in exp_holes], "pass": True}
+for bid,meta in CFG['boards'].items():
+    pcb=read(BOARDS/bid/f'RM27_{bid}.kicad_pcb')
+    holes=mounting(pcb,bid)
+    pcb_mount_check[bid]={'wh_mm':meta['wh'],'holes_verified':[list(map(float,xy)) for xy in holes],'pass':True}
 
 out = {
     "v2_2_cad_present": True,

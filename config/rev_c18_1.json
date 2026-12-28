@@ -4,6 +4,6 @@
   "firmware_revision": "C10.3.1",
   "mechanics_revision": "V2.2 + C09_v3.1",
   "ecad_ssot": "KiCad 9 only (hardware/boards/{B1,B2,B3}/; parallel .eprj3 banned by CI)",
-  "status": "PRE_FAB_GRAND_AUDIT_CANDIDATE_UNROUTED_UNMEASURED",
-  "updated_cst": "2026-12-27 23:52 CST"
+  "status": "C19_ROUTED_REVIEW_HOLD_UNMEASURED",
+  "updated_cst": "2026-12-28 17:01 CST"
 }

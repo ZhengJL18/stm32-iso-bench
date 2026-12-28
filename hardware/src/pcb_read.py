@@ -1,0 +1,394 @@
+"""Independent read-only checks on KiCad 9 board files, with the Python standard library.
+
+A board is either the reviewed C19 route or it must fail review. KiCad is still
+required to check connectivity, rule compliance and schematic parity. This
+module never writes the layout, changes design rules, or runs a router.
+"""
+from collections import Counter, defaultdict
+from itertools import product
+from pathlib import Path
+import hashlib
+import json
+import math
+import re
+
+ROOT = Path(__file__).resolve().parents[2]
+BOARDS = ROOT/'hardware/boards'
+REP = ROOT/'hardware/reports'
+MOUNTS = json.loads((ROOT/'config/board_mounts.json').read_bytes())
+LAYERS = ('F.Cu','In1.Cu','In2.Cu','B.Cu')
+CTRL = {'GND_CTRL','V33_CTRL','RUN_HW_C','RUN_LED_C'} | {
+    f'{axle}_IN{i}_C' for axle in ('FL','FR','RL','RR') for i in (1,2)}
+BACK = {'R_0805_2012Metric','C_0805_2012Metric','LED_0805_2012Metric'}
+TOKEN = re.compile(r'\s+|[()]|"(?:\\.|[^"\\])*"|[^\s()"]+')
+
+
+def need(condition,*detail):
+    if not condition:
+        raise ValueError(' '.join(map(str,detail)))
+
+
+def parse(source):
+    stack=[[]]
+    at=0
+    for m in TOKEN.finditer(source):
+        need(m.start()==at, 'invalid S-expression at byte',at)
+        at=m.end()
+        tok=m.group()
+        if tok.isspace():continue
+        if tok=='(':
+            sub=[]
+            stack[-1].append(sub)
+            stack.append(sub)
+        elif tok==')':
+            need(len(stack)>1 and stack[-1],'unmatched close',at)
+            stack.pop()
+        else:
+            stack[-1].append(json.loads(tok) if tok.startswith('"') else tok)
+    need(at==len(source) and len(stack)==1 and len(stack[0])==1,'incomplete PCB')
+    return stack[0][0]
+
+
+def many(node,key):
+    return [c for c in node[1:] if isinstance(c,list) and c[0]==key]
+
+
+def one(node,key):
+    choices=many(node,key)
+    need(len(choices)==1, node[0],key,'count',len(choices))
+    return choices[0]
+
+
+def attr(node,key):
+    return one(node,key)[1]
+
+
+def props(fp):
+    entries=many(fp,'property')
+    d={p[1]:p[2] for p in entries}
+    need(len(d)==len(entries),'duplicate footprint property')
+    return d
+
+
+def index(node,tag,fn):
+    seq=many(node,tag)
+    d={fn(v):v for v in seq}
+    need(len(d)==len(seq),'duplicate',tag)
+    return d
+
+
+def read(file):
+    board=parse(Path(file).read_text(encoding='utf-8'))
+    need(board[0]=='kicad_pcb' and attr(board,'version')=='20241229','KiCad 9 required')
+    return board
+
+
+def numeric(x):
+    f=float(x)
+    need(math.isfinite(f),'non-finite PCB input')
+    return f
+
+
+def xy(node,key='at'):
+    a=one(node,key)
+    return numeric(a[1]),numeric(a[2])
+
+
+def angle(node):
+    a=one(node,'at')
+    deg=numeric(a[3]) if len(a)>3 else 0
+    need(deg%90==0,'non-orthogonal component or pad',node[0],deg)
+    return int(deg)%360
+
+
+def absolute(fp,local):
+    x,y=xy(fp)
+    u,v=local
+    # Local pads in a serialized flipped footprint are already reflected.
+    dx,dy=((u,v),(v,-u),(-u,-v),(-v,u))[angle(fp)//90]
+    return round(x+dx,6),round(y+dy,6)
+
+
+def pad_box(fp,pad):
+    x,y=absolute(fp,xy(pad))
+    w,h=xy(pad,'size')
+    if angle(pad)%180:w,h=h,w
+    need(w>0 and h>0,'pad size')
+    return x-w/2,y-h/2,x+w/2,y+h/2
+
+
+def court(fp):
+    """Return the actual serialized courtyard extent, ignoring stroke width."""
+    layer=attr(fp,'layer')[0]+'.CrtYd'
+    coords=[]
+    for e in fp[1:]:
+        if not isinstance(e,list) or not e[0].startswith('fp_') or not many(e,'layer'):
+            continue
+        if attr(e,'layer')!=layer:continue
+        if e[0]=='fp_circle':
+            x,y=xy(e,'center')
+            radius=math.dist((x,y),xy(e,'end'))
+            coords.extend([(x-radius,y-radius),(x+radius,y+radius)])
+        else:
+            for k in ('start','end','mid'):
+                if many(e,k):coords.append(xy(e,k))
+            for pts in many(e,'pts'):coords.extend(points(pts))
+    need(coords,'missing courtyard',props(fp)['Reference'])
+    xs,ys=zip(*(absolute(fp,pt) for pt in coords))
+    return min(xs),min(ys),max(xs),max(ys)
+
+
+def points(pts):
+    return [(numeric(p[1]),numeric(p[2])) for p in many(pts,'xy')]
+
+
+def distance_to_box(p,b):
+    x,y=p
+    return math.hypot(max(b[0]-x,x-b[2],0),max(b[1]-y,y-b[3],0))
+
+
+def distance_to_segment(p,a,b):
+    x,y=p
+    u,v=a
+    dx=b[0]-u
+    dy=b[1]-v
+    t=max(0,min(1,((x-u)*dx+(y-v)*dy)/(dx*dx+dy*dy or 1)))
+    return math.hypot(x-u-t*dx,y-v-t*dy)
+
+
+def polygon_size(pts):
+    need(len(pts)>=3,'empty polygon')
+    return abs(sum(p[0]*q[1]-q[0]*p[1] for p,q in zip(pts,pts[1:]+pts[:1]))/2)
+
+
+def check_ring(pts,center,r):
+    need(len(pts)==96,'ring point count')
+    # Check angular coverage as well as radius to exclude a folded or gapped ring.
+    expected={(round(center[0]+r*math.cos(i*math.pi/48),6),
+               round(center[1]+r*math.sin(i*math.pi/48),6)) for i in range(96)}
+    need(set(pts)==expected,center,r,'M3 keepout geometry')
+
+
+def mounting(board,bid):
+    m=MOUNTS['boards'][bid]
+    w,h=m['wh']
+    need(numeric(attr(one(board,'general'),'thickness'))==MOUNTS['nominal_thickness'],'board thickness')
+    edges=[e for e in board[1:] if isinstance(e,list) and e[0].startswith('gr_') and
+           many(e,'layer') and attr(e,'layer')=='Edge.Cuts']
+    need(len(edges)==1 and edges[0][0]=='gr_rect' and xy(edges[0],'start')==(0,0)
+         and xy(edges[0],'end')==(w,h),bid,'outline')
+    fps=index(board,'footprint',lambda f:props(f)['Reference'])
+    holes=[(x,y) for y,x in product(m['hole_v'],m['hole_u'])]
+    for i,center in enumerate(holes,1):
+        f=fps['H'+str(i)]
+        pad=one(f,'pad')
+        need(f[1]=='RM27:RM_M3_3p4' and pad[2]=='np_thru_hole' and pad[3]=='circle'
+             and numeric(attr(pad,'drill'))==MOUNTS['hole_diameter']
+             and xy(pad,'size')==(MOUNTS['hole_diameter'],)*2 and absolute(f,xy(pad))==center,
+             bid,'H'+str(i),'NPTH geometry')
+    return holes
+
+
+def inspect_regions(board,bid,holes,nets):
+    w,h=MOUNTS['boards'][bid]['wh']
+    keepouts=set()
+    areas={}
+    gap=defaultdict(list)
+    expected={'KO1','KO2','KO3','KO4'}
+    if bid=='B2':expected.add('GALVANIC_MOAT_3MM')
+
+    def barrier(label,n,x0,x1):
+        need(n and not n.startswith('unconnected-'),label,'unassigned copper')
+        if bid!='B2':return
+        if n in CTRL:
+            need(x1<=16.5,label,n,'control copper crosses isolation',x1)
+            gap['left'].append((x1,label))
+        else:
+            need(x0>=19.5,label,n,'power copper crosses isolation',x0)
+            gap['right'].append((x0,label))
+
+    for tag,z in index(board,'zone',lambda x:attr(x,'name')).items():
+        if many(z,'keepout'):
+            ko=one(z,'keepout')
+            for kind in ['tracks','vias','pads','copperpour']:
+                need(attr(ko,kind)=='not_allowed',tag,'weakened rule',kind)
+            need(set(one(z,'layers')[1:])==set(LAYERS),tag,'wrong keepout layers')
+            polygons=[points(one(c,'pts')) for c in many(z,'polygon')]
+            if tag.startswith('KO'):
+                need(tag in expected and len(polygons)==2,tag,'rings')
+                for pts,r in zip(polygons,(4.05,1.78)):
+                    check_ring(pts,holes[int(tag[2])-1],r)
+            else:
+                need(len(polygons)==1 and len(polygons[0])==4 and
+                     set(polygons[0])==set(product((16.5,19.5),(0,h))),tag,'moat geometry')
+            keepouts.add(tag)
+            continue
+        layer=attr(z,'layer')
+        n=nets[attr(z,'net')].split('/')[-1]
+        need(n==attr(z,'net_name').split('/')[-1],tag,'zone net')
+        fills=many(z,'filled_polygon')
+        need(fills and attr(z,'fill')=='yes',tag,'unfilled zone')
+        area=0
+        for poly in fills:
+            need(attr(poly,'layer')==layer,tag,'wrong filled layer')
+            pts=points(one(poly,'pts'))
+            area+=polygon_size(pts)
+            barrier(tag,n,min(p[0] for p in pts),max(p[0] for p in pts))
+            for p,q in zip(pts,pts[1:]+pts[:1]):
+                for center in holes:
+                    if (min(p[0],q[0])-4<=center[0]<=max(p[0],q[0])+4 and
+                        min(p[1],q[1])-4<=center[1]<=max(p[1],q[1])+4):
+                        need(distance_to_segment(center,p,q)>=4,tag,'R4 incursion',center)
+        areas[tag]=[layer,n,round(area,3),len(fills)]
+    need(keepouts==expected,'keepouts',keepouts,expected)
+    if bid=='B2':
+        required=[('GND_CTRL',1,16.5),('PGND',1,w-19.5),('V33_CTRL',2,16.5),('VM',2,w-19.5)]
+    else:
+        required=[('GND',1,w),('V33',2,w)]
+    for n,l,width in required:
+        a=areas['PLANE_'+n]
+        need((a[0],a[1])==(LAYERS[l],n) and a[2]>.60*width*h and a[3]==1,n,'plane discontinuity',a)
+    return areas,gap,barrier
+
+def inspect(bid,file=None,root=None):
+    file=Path(file or BOARDS/bid/f'RM27_{bid}.kicad_pcb')
+    board=root if root is not None else read(file)
+    pro=json.loads(file.with_suffix('.kicad_pro').read_bytes())
+    rules=json.loads((ROOT/'config/kicad9_rules.json').read_bytes())
+    ds=pro['board']['design_settings']
+    need(not ds['drc_exclusions'] and ds['rules']==rules['rules']
+         and pro['net_settings']==rules['net_settings'] and not ds.get('rule_severities'),
+         bid,'DRC policy drift')
+    need(not file.with_suffix('.kicad_dru').exists(),bid,'unreviewed local rules')
+    holes=mounting(board,bid)
+    w,h=MOUNTS['boards'][bid]['wh']
+    layers=[l[1] for l in one(board,'layers')[1:] if l[1].endswith('.Cu')]
+    need(tuple(layers)==LAYERS,bid,'copper stack')
+    nets={k:c[2] for k,c in index(board,'net',lambda n:n[1]).items()}
+    need(len(set(nets.values()))==len(nets),bid,'duplicate net name')
+    areas,gap,barrier=inspect_regions(board,bid,holes,nets)
+    manifest=json.loads((REP/(bid+'.json')).read_bytes())
+    need(manifest['mount']==MOUNTS['boards'][bid],bid,'mount data')
+    devices=manifest['devices']
+    paths=json.loads((BOARDS/bid/'paths.json').read_bytes())
+    fps=index(board,'footprint',lambda f:props(f)['Reference'])
+    need(set(fps)==set(devices)==set(paths),bid,'PCB references')
+    pads=[]
+    surfaces=Counter()
+    centres={}
+    connected=0
+    nc=0
+    used=set()
+    for ref in sorted(fps):
+        f=fps[ref]
+        part=devices[ref]
+        pr=props(f)
+        layer=attr(f,'layer')
+        need(f[1]=='RM27:'+part['pattern'] and pr['Value']==part['value'] and
+             pr['LCSC']==part['code'] and attr(f,'path')==paths[ref],bid,ref,'part identity')
+        need(layer in ('F.Cu','B.Cu'),bid,ref,'assembly side')
+        if layer=='B.Cu':
+            need(bid!='B2' and part['pattern'] in BACK and all(p[2]=='smd' for p in many(f,'pad')),
+                 bid,ref,'bottom height not approved')
+        surfaces[layer]+=1
+        bb=court(f)
+        need(bb[0]>=0 and bb[1]>=0 and bb[2]<=w and bb[3]<=h,bid,ref,'courtyard outside board',bb)
+        if part['code']:
+            centres[ref]=((bb[0]+bb[2])/2,(bb[1]+bb[3])/2,angle(f),layer)
+        numbers=[]
+        for pad in many(f,'pad'):
+            if pad[1]=='':
+                need(pad[2]=='np_thru_hole' or not any(x.endswith('.Cu') for x in one(pad,'layers')[1:]),
+                     bid,ref,'unassigned copper pad')
+                continue
+            pno=int(pad[1])
+            need(0<pno<=len(part['nets']),bid,ref,'pad number',pno)
+            numbers.append(pno)
+            code,name=one(pad,'net')[1:3]
+            need(nets[code]==name,bid,ref,'net index',code,name)
+            net=part['nets'][pno-1]
+            used.add(code)
+            label=f'{ref}.{pno}'
+            if net is None:
+                need(name.startswith('unconnected-('+ref+'-') and name.endswith('-Pad'+str(pno)+')'),
+                     bid,label,'NC state',name)
+                nc+=1
+            else:
+                need(name.split('/')[-1]==net,bid,label,'wrong pad net',net,name)
+                connected+=1
+            box=pad_box(f,pad)
+            if net is None:
+                # Include unused lands, including U5/U6 pin 7 on the controller side.
+                net='GND_CTRL' if ref in ('U5','U6') and bid=='B2' and pno==7 else 'NC'
+            barrier(label,net,box[0],box[2])
+            need(min(box[0],box[1],w-box[2],h-box[3])>=.29999,bid,label,'edge margin')
+            for center in holes:
+                need(distance_to_box(center,box)>=4,bid,label,'pad intersects mounting zone')
+            pads.append((label,box,pad[3]=='circle'))
+        need(sorted(numbers)==list(range(1,len(part['nets'])+1)),bid,ref,'pad completeness',numbers)
+    need(used==set(nets)-{'0'},bid,'orphan or unused copper net',used^set(nets))
+    top_text={t[1]:t for t in many(board,'gr_text') if attr(t,'layer')=='F.SilkS'}
+    design=json.loads((ROOT/'config/rev_c18.json').read_bytes())
+    stamps=[]
+    for key in ('silk_team','silk_designer','local_design_date'):
+        mark=design[key]
+        need(mark and mark in top_text,bid,'no top silk',key)
+        t=top_text[mark]
+        font=one(one(t,'effects'),'font')
+        x,y=xy(t)
+        need(0<x<w and 0<y<h and min(xy(font,'size'))>=.80 and numeric(attr(font,'thickness'))>=.12
+             and not many(t,'hide'),bid,'marking missing or illegible',key)
+        stamps.append(mark)
+    need(any('HOLD' in msg for msg in top_text),bid,'review marking')
+    bore=(1e9,'')
+    rows=defaultdict(list)
+    drills=Counter()
+    for v in many(board,'via'):
+        net=nets[attr(v,'net')].split('/')[-1]
+        dia=numeric(attr(v,'size'))
+        drill=numeric(attr(v,'drill'))
+        pos=xy(v)
+        need(drill>=.30 and dia-drill>=.24999 and one(v,'layers')[1:]==['F.Cu','B.Cu'],
+             bid,pos,'via construction')
+        barrier(str(pos),net,pos[0]-dia/2,pos[0]+dia/2)
+        for c in holes:
+            need(math.dist(pos,c)-dia/2>=4,bid,pos,'via in mounting zone')
+        for label,bb,disc in pads:
+            separation=distance_to_box(pos,bb)
+            if disc:
+                center=((bb[0]+bb[2])*.5,(bb[1]+bb[3])*.5)
+                separation=math.dist(pos,center)-(bb[2]-bb[0])*.5
+            bore=min(bore,(round(separation-drill/2,6),label))
+        drills[net]+=1
+    need(.19999<=bore[0]<1e9,bid,'via bore near land',bore)
+    need(not many(board,'arc'),bid,'unsupported copper arc')
+    for tr in many(board,'segment'):
+        net=nets[attr(tr,'net')].split('/')[-1]
+        layer=attr(tr,'layer')
+        width=numeric(attr(tr,'width'))
+        a,b=xy(tr,'start'),xy(tr,'end')
+        need(layer in ('F.Cu','B.Cu') and width>=.15 and a!=b,bid,'track',net,a,b,layer,width)
+        barrier(str(a),net,min(a[0],b[0])-width/2,max(a[0],b[0])+width/2)
+        for c in holes:
+            need(distance_to_segment(c,a,b)-width/2>=4,bid,net,'mounting zone')
+        rows[net].append((width,math.dist(a,b),layer))
+    if bid=='B2':
+        for motor in ('FL','FR','RL','RR'):
+            for suffix,minimum in [('A',.70),('B',.70),('IS',.95)]:
+                n=motor+'_'+suffix
+                need(rows[n] and not drills[n] and all(width>=minimum and layer=='F.Cu'
+                     for width,length,layer in rows[n]),bid,'bridge path',n)
+    traces=sum(map(len,rows.values()))
+    need(traces and drills,'unrouted')
+    details={n:[len(v),round(sum(r[1] for r in v),5),min(r[0] for r in v),max(r[0] for r in v),
+                drills[n]] for n,v in sorted(rows.items())}
+    summary=dict(board=bid,wh_mm=[w,h],holes=[list(hole) for hole in holes],
+                 placed_devices=len(fps),f_cu_count=surfaces['F.Cu'],b_cu_count=surfaces['B.Cu'],
+                 actual_netted_pads=connected,unused_numbered_pads=nc,via_bore_to_pad_mm=list(bore),
+                 segments=traces,vias=sum(drills.values()),filled_zones=dict(sorted(areas.items())),
+                 f_silk=stamps,release='HOLD',pcb_sha256=hashlib.sha256(file.read_bytes()).hexdigest())
+    if bid=='B2':
+        l,r=max(gap['left']),min(gap['right'])
+        summary['moat_mm']=dict(required=3,control_edge=round(l[0],6),power_edge=round(r[0],6),
+                                achieved=round(r[0]-l[0],6))
+    return summary,centres,details
