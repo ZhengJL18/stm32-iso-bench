@@ -45,6 +45,8 @@ typedef struct {
     uint32_t drop_start_ms;
     int8_t   prev_sign_l;
     int8_t   prev_sign_r;
+    bool     dead_active_l;
+    bool     dead_active_r;
     uint32_t dead_until_l_ms;
     uint32_t dead_until_r_ms;
     bool gantry_interlock_active;
@@ -73,6 +75,8 @@ static inline void rm_cart_v2_reset_motion(rm_cart_ctrl_v2_t *st) {
     st->w_cmd_rps = 0.0f;
     st->prev_sign_l = 0;
     st->prev_sign_r = 0;
+    st->dead_active_l = false;
+    st->dead_active_r = false;
     st->dead_until_l_ms = 0U;
     st->dead_until_r_ms = 0U;
 }
@@ -87,14 +91,19 @@ static inline void rm_cart_v2_init(rm_cart_ctrl_v2_t *st) {
 }
 
 static inline int16_t rm_apply_dir_deadtime(int16_t cmd, int8_t *prev_sign,
-                                            uint32_t *dead_until_ms, uint32_t now_ms) {
+                                            bool *dead_active, uint32_t *dead_until_ms,
+                                            uint32_t now_ms) {
     int8_t sgn = (cmd > 0) ? 1 : ((cmd < 0) ? -1 : 0);
+    if (*dead_active) {
+        if ((int32_t)(*dead_until_ms - now_ms) > 0) {
+            return 0;
+        }
+        *dead_active = false;
+    }
     if (*prev_sign != 0 && sgn != 0 && sgn != *prev_sign) {
         *dead_until_ms = now_ms + RM_CART_DIR_DEADTIME_MS;
+        *dead_active = true;
         *prev_sign = 0;
-        return 0;
-    }
-    if ((int32_t)(*dead_until_ms - now_ms) > 0) {
         return 0;
     }
     if (sgn != 0) *prev_sign = sgn;
@@ -109,9 +118,12 @@ static inline void rm_cart_v2_step(rm_cart_ctrl_v2_t *st, bool enabled, float dt
     if (!st || !pwm_out_4ch) return;
     pwm_out_4ch[0] = pwm_out_4ch[1] = pwm_out_4ch[2] = pwm_out_4ch[3] = 0;
 
-    /* C103-14 FIX: Disarmed/E-stopped -> immediately zero all motion & slew state! */
+    /* C103-14 + N07-02 FIX: Disarmed/E-stopped -> immediately zero motion, slew & drop state! */
     if (!enabled) {
         rm_cart_v2_reset_motion(st);
+        st->grip_st = RM_GRIP2_IDLE;
+        st->grip_l_us = 1650U;
+        st->grip_r_us = 1650U;
         st->gantry_chassis_locked = false;
         st->downhill_brake_clamped = false;
         st->steep_30deg_fwd_blocked = false;
@@ -188,14 +200,20 @@ static inline void rm_cart_v2_step(rm_cart_ctrl_v2_t *st, bool enabled, float dt
     const float dw_max = 8.0f * dt_s;
     st->w_cmd_rps += rm_cart_clamp_safe(w_req - st->w_cmd_rps, -dw_max, dw_max, 0.0f);
 
-    /* 3. Synchronized dual-gripper drop (locked inside N05 feasible window [46, 50] deg!) */
-    if (sync_drop_trig && st->arm_theta_deg >= 45.5f && st->arm_theta_deg <= 50.5f) {
+    /* 3. Synchronized dual-gripper drop (N07-02: blocked during gantry/ramp interlock, non-finite IMU, or motion!) */
+    const bool drop_safe = pitch_ok && !st->gantry_interlock_active && !st->gantry_chassis_locked &&
+                           (st->v_cmd_mps > -0.05f && st->v_cmd_mps < 0.05f);
+    if (sync_drop_trig && drop_safe && st->arm_theta_deg >= 45.5f && st->arm_theta_deg <= 50.5f) {
         st->grip_st = RM_GRIP2_SYNC_DROP_OPEN;
         st->drop_start_ms = now_ms;
         st->grip_l_us = 2050U;
         st->grip_r_us = 2050U;
     } else if (st->grip_st == RM_GRIP2_SYNC_DROP_OPEN) {
-        if ((uint32_t)(now_ms - st->drop_start_ms) >= 400U) st->grip_st = RM_GRIP2_IDLE;
+        if ((uint32_t)(now_ms - st->drop_start_ms) >= 400U) {
+            st->grip_st = RM_GRIP2_IDLE;
+            st->grip_l_us = 1650U;
+            st->grip_r_us = 1650U;
+        }
     } else if (hold_cmd) {
         st->grip_st = RM_GRIP2_HOLDING;
         st->grip_l_us = 1150U;
@@ -206,7 +224,11 @@ static inline void rm_cart_v2_step(rm_cart_ctrl_v2_t *st, bool enabled, float dt
         st->grip_r_us = 1650U;
     }
 
-    /* 4. 4WD skid-steer mix + C16 §6 20ms H-bridge reversal deadtime */
+    /* 4. 4WD skid-steer mix + C16 §6 20ms H-bridge reversal deadtime (N07-01 rollover-safe, N07-03 no-surge) */
+    if (!pitch_ok) {
+        rm_cart_v2_reset_motion(st);
+        return;
+    }
     float v_l = (st->v_cmd_mps - 0.100f * st->w_cmd_rps) / RM_CART_V_MAX_MPS;
     float v_r = (st->v_cmd_mps + 0.100f * st->w_cmd_rps) / RM_CART_V_MAX_MPS;
     float ml = v_l < 0.0f ? -v_l : v_l;
@@ -216,9 +238,8 @@ static inline void rm_cart_v2_step(rm_cart_ctrl_v2_t *st, bool enabled, float dt
 
     int16_t raw_l = (int16_t)(v_l * 1000.0f);
     int16_t raw_r = (int16_t)(v_r * 1000.0f);
-    if (st->gantry_chassis_locked) { raw_l = 0; raw_r = 0; }
-    int16_t pl = rm_apply_dir_deadtime(raw_l, &st->prev_sign_l, &st->dead_until_l_ms, now_ms);
-    int16_t pr = rm_apply_dir_deadtime(raw_r, &st->prev_sign_r, &st->dead_until_r_ms, now_ms);
+    int16_t pl = rm_apply_dir_deadtime(raw_l, &st->prev_sign_l, &st->dead_active_l, &st->dead_until_l_ms, now_ms);
+    int16_t pr = rm_apply_dir_deadtime(raw_r, &st->prev_sign_r, &st->dead_active_r, &st->dead_until_r_ms, now_ms);
     pwm_out_4ch[0] = pl;
     pwm_out_4ch[1] = pr;
     pwm_out_4ch[2] = pl;

@@ -51,6 +51,29 @@ def audit_capture(frames):
     t_run_drop = None
     t_kopen_ok = None
     v5m_after_140 = None
+    worst_kopen_ms = None
+    worst_v5m_140_mv = None
+    cutoff_idx = 0
+
+    def finalize_cutoff():
+        nonlocal t_run_drop, t_kopen_ok, v5m_after_140, worst_kopen_ms, worst_v5m_140_mv
+        if t_run_drop is None:
+            return
+        if t_kopen_ok is None:
+            issues.append(f"Cutoff #{cutoff_idx}: CUTOFF FAIL: Contactor K_OPEN never entered open band [1820,2280] (welded contactor!)")
+        else:
+            if worst_kopen_ms is None or t_kopen_ok > worst_kopen_ms:
+                worst_kopen_ms = t_kopen_ok
+            if t_kopen_ok > 140:
+                issues.append(f"Cutoff #{cutoff_idx}: CUTOFF SLOW: Contactor release {t_kopen_ok} ms > 140 ms C16 budget (check D13 Zener!)")
+        if v5m_after_140 is None:
+            issues.append(f"Cutoff #{cutoff_idx}: INCOMPLETE CAPTURE: trace ended/re-armed before +140 ms post-cutoff V5M bleed check")
+        else:
+            if worst_v5m_140_mv is None or v5m_after_140 > worst_v5m_140_mv:
+                worst_v5m_140_mv = v5m_after_140
+        t_run_drop = None
+        t_kopen_ok = None
+        v5m_after_140 = None
 
     for idx, f in enumerate(frames):
         if not in_spdt_valid(f["k_open_adc"]):
@@ -60,32 +83,34 @@ def audit_capture(frames):
         # C16-AG-2 feeder V5M sag check
         if (f["flags"] & (1 << 4)) and f["v_5m_mv"] < 4500:
             issues.append(f"Frame {idx}: C16-AG-2 FEEDER V5M SAG ({f['v_5m_mv']} mV < 4500 mV — missing Q4/Q5 Miller soft-start!)")
-        # Dual flywheel RPM match while armed
-        if f["board_id"] == 3 and (f["flags"] & 1) and f["rpm_l"] > 3000:
+        # N08-03 FIX: Dual flywheel RPM match triggers when EITHER wheel > 3000 RPM (catches broken/stalled left tach!)
+        if f["board_id"] == 3 and (f["flags"] & 1) and max(f["rpm_l"], f["rpm_r"]) > 3000:
             if abs(f["rpm_l"] - f["rpm_r"]) > 150:
                 issues.append(f"Frame {idx}: Flywheel L/R mismatch |{f['rpm_l']}-{f['rpm_r']}| > 150 RPM")
-        # Detect RUN_HW drop -> K_OPEN open + V5M bleed timing
+        # N08-05 FIX: Finalize any prior cutoff cycle on re-arm or new RUN_HW falling edge
+        if idx > 0 and not (frames[idx-1]["flags"] & 1) and (f["flags"] & 1):
+            finalize_cutoff()
         if idx > 0 and (frames[idx-1]["flags"] & 1) and not (f["flags"] & 1):
+            finalize_cutoff()
+            cutoff_idx += 1
             t_run_drop = f["uptime_ms"]
         if t_run_drop is not None:
-            dt = f["uptime_ms"] - t_run_drop
+            # N08-04 FIX: 32-bit unsigned rollover-safe elapsed time
+            dt = (f["uptime_ms"] - t_run_drop) & 0xFFFFFFFF
             if t_kopen_ok is None and (1820 <= f["k_open_adc"] <= 2280):
                 t_kopen_ok = dt
             if dt >= 140 and v5m_after_140 is None:
                 v5m_after_140 = f["v_5m_mv"]
                 if f["v_5m_mv"] > 1000:
-                    issues.append(f"Frame {idx}: C16-AG-1 V5M RESIDUAL={f['v_5m_mv']} mV > 1000 mV at +{dt}ms (missing 330R bleeder!)")
+                    issues.append(f"Cutoff #{cutoff_idx} Frame {idx}: C16-AG-1 V5M RESIDUAL={f['v_5m_mv']} mV > 1000 mV at +{dt}ms (missing 330R bleeder!)")
 
-    if t_run_drop is not None:
-        if t_kopen_ok is None:
-            issues.append("CUTOFF FAIL: Contactor K_OPEN never entered open band [1820,2280] (welded contactor!)")
-        elif t_kopen_ok > 140:
-            issues.append(f"CUTOFF SLOW: Contactor release {t_kopen_ok} ms > 140 ms C16 budget (check D13 Zener!)")
+    finalize_cutoff()
 
     return {
         "frames_parsed": len(frames),
-        "contactor_release_ms": t_kopen_ok,
-        "v5m_at_140ms_mv": v5m_after_140,
+        "cutoffs_checked": cutoff_idx,
+        "contactor_release_ms": worst_kopen_ms,
+        "v5m_at_140ms_mv": worst_v5m_140_mv,
         "issues": issues,
         "pass": len(issues) == 0,
     }

@@ -17,10 +17,11 @@
 #define RM_VIS2_FLAG_VALID_MASK  0x07U   /* Upper 5 bits reserved -> MUST be 0! */
 #define RM_VIS2_MAX_AGE_MS       50U     /* Tightened from 150ms to match rev_c18.json */
 
-#define RM_VIS2_X_MIN_MM       1500U
-#define RM_VIS2_X_MAX_MM       2300U
-#define RM_VIS2_DZ_MIN_MM      (-150)
-#define RM_VIS2_DZ_MAX_MM        950
+#define RM_VIS2_X_MIN_MM         1500U
+#define RM_VIS2_X_MAX_MM         2300U
+#define RM_VIS2_DZ_MIN_MM        (-150)
+#define RM_VIS2_DZ_MAX_MM          950
+#define RM_VIS2_YAW_ERR_MAX_CDEG  4500   /* N07-04: +/-45.00 deg physical camera FOV bound */
 
 typedef struct {
     uint16_t seq;
@@ -39,6 +40,7 @@ typedef struct {
     uint32_t rejected_replay;
     uint32_t rejected_age;
     uint32_t rejected_domain;
+    uint32_t rejected_yaw;
 } rm_vision_v2_guard_t;
 
 static inline void rm_vision_v2_init(rm_vision_v2_guard_t *g) {
@@ -48,9 +50,18 @@ static inline void rm_vision_v2_init(rm_vision_v2_guard_t *g) {
 static inline bool rm_vision_v2_accept(rm_vision_v2_guard_t *g,
                                        bool rc_armed_active,
                                        const rm_vision_v2_frame_t *f) {
-    if (!g || !f || !rc_armed_active) return false;
-    /* C103-12a: Strict flags check — reserved bits must be 0 and TARGET_LOCKED must be 1 */
-    if ((f->flags & ~RM_VIS2_FLAG_VALID_MASK) != 0U || (f->flags & RM_VIS2_FLAG_LOCKED) == 0U) {
+    if (!g) return false;
+    /* N07-04 FIX: Clear seq baseline on disarm so camera reboot / re-arm never permanently locks out vision */
+    if (!rc_armed_active) {
+        g->has_seq = false;
+        return false;
+    }
+    if (!f) return false;
+    /* C103-12a + N07-04: Strict flags check — reserved bits 0, LOCKED=1, BIG/SMALL mutually exclusive */
+    const uint8_t organ_bits = RM_VIS2_FLAG_BIG_ORGAN | RM_VIS2_FLAG_SMALL_ORGAN;
+    if ((f->flags & ~RM_VIS2_FLAG_VALID_MASK) != 0U ||
+        (f->flags & RM_VIS2_FLAG_LOCKED) == 0U ||
+        (f->flags & organ_bits) == organ_bits) {
         g->rejected_flags++;
         return false;
     }
@@ -71,6 +82,11 @@ static inline bool rm_vision_v2_accept(rm_vision_v2_guard_t *g,
     if (f->dist_x_mm < RM_VIS2_X_MIN_MM || f->dist_x_mm > RM_VIS2_X_MAX_MM ||
         f->dz_mm < RM_VIS2_DZ_MIN_MM || f->dz_mm > RM_VIS2_DZ_MAX_MM) {
         g->rejected_domain++;
+        return false;
+    }
+    /* N07-04: Physical yaw error bound (rejects -32768 / +32767 cdeg corrupted targets) */
+    if (f->yaw_err_cdeg < -RM_VIS2_YAW_ERR_MAX_CDEG || f->yaw_err_cdeg > RM_VIS2_YAW_ERR_MAX_CDEG) {
+        g->rejected_yaw++;
         return false;
     }
     g->has_seq = true;
