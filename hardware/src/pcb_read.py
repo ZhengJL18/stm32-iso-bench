@@ -246,7 +246,30 @@ def inspect_regions(board,bid,holes,nets):
     if bid=='B2':expected.add('GALVANIC_MOAT_3MM')
     else:expected |= set(EXT_MOATS[bid]) | set(EXT_POCKETS[bid])
 
-    def barrier(label,n,x0,x1,y0=None,y1=None):
+    def seg_hits_rect(a,b,r,rx0,ry0,rx1,ry1):
+        # Exact capsule (segment a->b with half-width r) vs axis-aligned rectangle intersection.
+        if max(a[0],b[0])+r<=rx0+1e-4 or min(a[0],b[0])-r>=rx1-1e-4:return False
+        if max(a[1],b[1])+r<=ry0+1e-4 or min(a[1],b[1])-r>=ry1-1e-4:return False
+        # Check if segment crosses or is inside rectangle directly (Liang-Barsky)
+        dx,dy=b[0]-a[0],b[1]-a[1]
+        t0,t1=0.0,1.0
+        for p,q in ((-dx,a[0]-rx0),(dx,rx1-a[0]),(-dy,a[1]-ry0),(dy,ry1-a[1])):
+            if abs(p)<1e-12:
+                if q<0:break
+            else:
+                t=q/p
+                if p<0:t0=max(t0,t)
+                else:t1=min(t1,t)
+        else:
+            if t0<=t1:return True
+        # Otherwise minimum distance from segment to the 4 rectangle corners / 4 edges
+        corners=((rx0,ry0),(rx1,ry0),(rx1,ry1),(rx0,ry1))
+        if min(distance_to_segment(c,a,b) for c in corners)<r-1e-4:return True
+        for pt in (a,b):
+            if distance_to_box(pt,(rx0,ry0,rx1,ry1))<r-1e-4:return True
+        return False
+
+    def barrier(label,n,x0,x1,y0=None,y1=None,seg=None):
         need(n and not n.startswith('unconnected-'),label,'unassigned copper')
         if bid=='B2':
             if n in CTRL:
@@ -259,7 +282,8 @@ def inspect_regions(board,bid,holes,nets):
         if y0 is None or y1 is None:return
         # C20 (#4): Verify controller copper stays out of moats/pockets and secondary copper stays inside its pocket
         for mname,(mx0,my0,mx1,my1) in EXT_MOATS[bid].items():
-            if x0<mx1-1e-4 and mx0<x1-1e-4 and y0<my1-1e-4 and my0<y1-1e-4:
+            hit=seg_hits_rect(*seg,mx0,my0,mx1,my1) if seg else (x0<mx1-1e-4 and mx0<x1-1e-4 and y0<my1-1e-4 and my0<y1-1e-4)
+            if hit:
                 need(False,label,n,'crosses external moat',mname)
         sec_pk=SEC_NET_POCKET[bid].get(n)
         if sec_pk:
@@ -268,7 +292,8 @@ def inspect_regions(board,bid,holes,nets):
                  label,n,'secondary copper escapes isolated pocket',sec_pk)
         elif n!='NC':
             for pname,(px0,py0,px1,py1) in EXT_POCKETS[bid].items():
-                if x0<px1-1e-4 and px0<x1-1e-4 and y0<py1-1e-4 and py0<y1-1e-4:
+                hit=seg_hits_rect(*seg,px0,py0,px1,py1) if seg else (x0<px1-1e-4 and px0<x1-1e-4 and y0<py1-1e-4 and py0<y1-1e-4)
+                if hit:
                     need(False,label,n,'controller copper enters isolated pocket',pname)
 
     for tag,z in index(board,'zone',lambda x:attr(x,'name')).items():
@@ -448,7 +473,7 @@ def inspect(bid,file=None,root=None):
         a,b=xy(tr,'start'),xy(tr,'end')
         need(layer in ('F.Cu','B.Cu') and width>=.15 and a!=b,bid,'track',net,a,b,layer,width)
         barrier(str(a),net,min(a[0],b[0])-width/2,max(a[0],b[0])+width/2,
-                min(a[1],b[1])-width/2,max(a[1],b[1])+width/2)
+                min(a[1],b[1])-width/2,max(a[1],b[1])+width/2,seg=(a,b,width/2))
         for c in holes:
             need(distance_to_segment(c,a,b)-width/2>=4,bid,net,'mounting zone')
         rows[net].append((width,math.dist(a,b),layer))

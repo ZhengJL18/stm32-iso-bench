@@ -70,7 +70,7 @@ def faults(bid,path):
         change('ext moat rule','weakened rule',lambda b,f,z:set1(
             one(z[mtag],'keepout'),'tracks','allowed'))
         def long_nrst(board,f,z):
-            net=next(n[1] for n in many(board,'net') if n[2].endswith('/NRST'))
+            net=next(n[1] for n in many(board,'net') if n[2].split('/')[-1]=='NRST')
             seg=next(t for t in many(board,'segment') if attr(t,'net')==net)
             one(seg,'end')[1]='55.0'
         change('NRST antenna','NRST antenna length exceeded',long_nrst)

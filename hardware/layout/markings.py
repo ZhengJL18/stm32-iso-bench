@@ -72,11 +72,16 @@ def mark_b2(s):
 def mark_controller(s):
     if s.id=='B1':
         sign(s,59.67,1.20,.828,1.63)
-        s.text('B1   MINER',18.20,55.76,1.03,width=.17)
-        s.line((12.58,56.97),(23.82,56.97),.15)
-        s.text('C20   HOLD',18.20,58.25,.94,width=.155)
+        s.text('B1',21.50,18.05,.95,width=.15)
+        s.text('MINER',21.50,19.65,.82,width=.135)
+        s.line((19.50,20.65),(23.50,20.65),.14)
+        s.text('C20',21.50,21.75,.82,width=.135)
+        s.text('HOLD',21.50,23.25,.82,width=.135)
     else:
-        sign(s,66.50,29.00,.85,1.65)
+        cfg=json.loads((ROOT/'config/rev_c18.json').read_bytes())
+        s.text(cfg['silk_team'],17.20,12.90,.82,width=.135)
+        s.text(cfg['silk_designer'],22.05,12.90,.82,width=.135)
+        s.text(cfg['local_design_date'],19.05,14.55,.82,width=.135)
         s.text('B3',75.20,44.50,1.10,width=.17)
         s.line((73.20,45.70),(77.20,45.70),.15)
         s.text('C20',75.20,46.90,.88,width=.15)

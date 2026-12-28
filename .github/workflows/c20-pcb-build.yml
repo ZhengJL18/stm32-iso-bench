@@ -46,7 +46,8 @@ jobs:
                   python3 b2.py || FAIL=1
                 else
                   SOLVED=0
-                  for ord in 0 1 2 4 5 6 7 3; do
+                  if [ "$bid" = "B1" ]; then ORDERS="0 1 2 4 5 6 7 3"; else ORDERS="6 7 0 1 2 4 5 3"; fi
+                  for ord in $ORDERS; do
                     echo "--- $bid trying ROUTE_ORDER=$ord PASSES=140 ---"
                     if ROUTE_ORDER=$ord PASSES=140 python3 control_board.py "$bid"; then
                       echo "=== WINNING $bid ROUTE_ORDER=$ord ==="
