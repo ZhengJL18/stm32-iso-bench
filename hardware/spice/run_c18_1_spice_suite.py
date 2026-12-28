@@ -172,7 +172,7 @@ def verify(data):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--ci', action='store_true', help='require ngspice 41 CLI')
+    ap.add_argument('--ci', action='store_true', help='require ngspice 42 CLI')
     ap.add_argument('--exe', type=Path)
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -184,7 +184,7 @@ def main():
     version = simulate(cmd+['--version'], 'version.log')
     found = re.findall(r'\bngspice-([0-9.]+)\b', version, re.I)
     need(bool(found) and len(set(found)) == 1, 'Cannot identify ngspice')
-    need(found[0] in (('41',) if args.ci else ('41','44.2')), 'Unreviewed ngspice '+found[0])
+    need(found[0] in (('42',) if args.ci else ('42','44.2')), 'Unreviewed ngspice '+found[0])
     data = {}
     for name, path in cases.items():
         raw = simulate(cmd+(['-n','-b'] if cli else [])+[path], name+'.log')

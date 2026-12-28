@@ -30,7 +30,7 @@ jobs:
       - name: Install compiler and circuit simulator on the disposable CI runner
         run: |
           sudo apt-get update
-          sudo apt-get install -y gcc gcc-arm-none-eabi binutils-arm-none-eabi ngspice python3-numpy python3-scipy
+          sudo apt-get install -y gcc gcc-arm-none-eabi binutils-arm-none-eabi ngspice=42+ds-3build1 python3-numpy python3-scipy
           ngspice --version
           arm-none-eabi-gcc --version
       - name: Verify Renode 1.17.1 portable release before extraction
