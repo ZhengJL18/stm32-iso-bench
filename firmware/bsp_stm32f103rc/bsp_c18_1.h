@@ -23,10 +23,15 @@ _Static_assert(RM_HW_MAP_REV == 18U && RM_HW_MAP_MINOR == 1U, "BSP requires C18.
 /* Direct STM32F103xC peripheral register blocks (RM0008) */
 #define RM_RCC_BASE    0x40021000UL
 #define RM_AFIO_BASE   0x40010000UL
+#define RM_ADC1_BASE   0x40012400UL
 #define RM_GPIOA_BASE  0x40010800UL
 #define RM_GPIOB_BASE  0x40010C00UL
 #define RM_GPIOC_BASE  0x40011000UL
 #define RM_GPIOD_BASE  0x40011400UL
+
+typedef struct {
+    volatile uint32_t SR, CR1, CR2, SMPR1, SMPR2;
+} rm_adc_regs_t;
 
 typedef struct {
     volatile uint32_t CRL, CRH, IDR, ODR, BSRR, BRR, LCKR;
@@ -42,6 +47,12 @@ typedef struct {
 
 #define RM_RCC   ((rm_rcc_regs_t  *)RM_RCC_BASE)
 #define RM_AFIO  ((rm_afio_regs_t *)RM_AFIO_BASE)
+#define RM_ADC1  ((rm_adc_regs_t  *)RM_ADC1_BASE)
+
+/* RM0008 §9.4.2: AFIO_MAPR SWJ_CFG[26:24] is write-only; EVERY RMW must force SWJ_CFG = 010b (SWD only). */
+void bsp_c18_1_update_afio_mapr(uint32_t clear_mask, uint32_t set_mask);
+/* ST DS5792 Table 60: >= 55.5-cycle sample time (5 = 55.5 cycles on all channels) + single software-triggered scan (no high-rate continuous DMA!). */
+void bsp_c18_1_init_adc1_safe(void);
 
 static inline rm_gpio_regs_t *rm_gpio_port(uint32_t port_idx) {
     return (rm_gpio_regs_t *)(RM_GPIOA_BASE + port_idx * 0x400UL);

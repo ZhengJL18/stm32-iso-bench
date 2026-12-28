@@ -65,6 +65,7 @@ def calculate(data):
     need(t['frame_age_ms']+t['link_ms']+t['tick_max_ms']+t['watchdog_max_ms']+t['power_fall_ms']<r['loss_max_ms'],'link safety budget')
     need(t['feeder_max_ms']+t['tick_max_ms']+t['watchdog_max_ms']+t['power_fall_ms']<r['jam_max_ms'],'feed safety budget')
     need(t['frame_age_ms']<t['motion_ms']<t['link_ms'],'control policy')
+    need(0<t['bus_off_hold_ms']<t['power_fall_ms'] and 0<t['k_bounce_ms']<=10 and 0<t['feed_uv_ms']<=20 and 0<t['adc_high_ms']<=5,'debounce bounds')
     need(t['feeder_start_ms']<t['feeder_forward_ms']<t['feeder_max_ms'],'travel policy')
     need(t['feeder_home_stable_ms']>=2*t['tick_max_ms'],'home time')
     need(t['overcurrent_ms']<t['feeder_forward_ms'],'overcurrent budget')
@@ -86,7 +87,8 @@ def calculate(data):
     need(t['rtt_max_ms']<=t['frame_age_ms'] and actual_rtt<t['rtt_max_ms'],'standalone RTT guard')
     need(actual_age<t['frame_age_ms'] and t['reset_hold_ms']>t['permit_reset_ms'],'clock guard and reset')
     actual_loss=actual_age+(t['link_ms']+t['tick_max_ms']+2)/slow+t['watchdog_max_ms']+t['power_fall_ms']
-    need(actual_loss<r['loss_max_ms'],'loss including clock uncertainty')
+    actual_mcu_loss=actual_age+(t['link_ms']+t['tick_max_ms']+2)/slow+t['power_fall_ms']
+    need(actual_loss<r['loss_max_ms'] and actual_mcu_loss<r['loss_max_ms'],'loss including clock uncertainty')
     need(t['beacon_ms']*8>t['frame_age_ms'],'insufficient beacon memory')
     need(ma==int(contract['landing_current_limit_A']*1000),'nominal current mismatch')
     # To accept a low voltage, the largest possible true voltage must be low.
@@ -101,9 +103,11 @@ def calculate(data):
     need(0<analog['idle_current_adc']<adc,'rest current guard')
     fields={'RM_'+k.upper():v for k,v in {**t,**analog}.items()}
     fields.update(RM_FEED_ON_ADC=code(contract['feed_on_mV'],True),RM_FEED_OFF_ADC=code(contract['feed_off_mV'],False),
+        RM_FEED_SHORT_ADC=code(3000,True),
         RM_M5_ON_ADC=code(4300,True),RM_M5_OFF_ADC=code(1000,False),RM_BUS_ON_ADC=code(8000,True,47000),
         RM_BUS_OFF_ADC=code(1000,False,47000),RM_LOGIC_MIN_ADC=code(8150,True,47000),
         RM_LOGIC_MAX_ADC=code(13900,False,47000),RM_M5_MAX_ADC=code(5600,False))
+    need(fields['RM_FEED_OFF_ADC']<fields['RM_FEED_SHORT_ADC']<fields['RM_FEED_ON_ADC'],'FEED5 short threshold')
     need(fields['RM_M5_OFF_ADC']<fields['RM_M5_ON_ADC']<fields['RM_M5_MAX_ADC']<full,'BEC window')
     fields.update(RM_STALL_CODE=adc,RM_ADC_HIGH=s['adc_trip_high'],RM_ADC_MAX=full,RM_SHUNT_MOHM=s['shunt_mohm'],RM_GAIN=s['gain'])
     canon=json.dumps(data,sort_keys=True,separators=(',',':')).encode()
@@ -113,6 +117,7 @@ def calculate(data):
         'corners':len(corners),'low_A':round(min(corners),5),'high_A':round(max(corners),5),
         'nominal_power_mW':round((ma/1000)**2*rs*1000,3),
         'worst_frame_age_ms':round(actual_age,5),'loss_with_clock_ms':round(actual_loss,5),
+        'mcu_alive_loss_ms':round(actual_mcu_loss,5),
         'misload20m_A':round(adc*ref/full/s['gain']/.02,5),
         'wd_rise_bound_ms':2*(t['watchdog_toggle_ms']+t['tick_max_ms']),'thresholds':{k:v for k,v in fields.items() if k.endswith('_ADC')},
         'link_and_drop_budget_ms':t['link_ms']+t['tick_max_ms']+t['watchdog_max_ms']+t['power_fall_ms'],

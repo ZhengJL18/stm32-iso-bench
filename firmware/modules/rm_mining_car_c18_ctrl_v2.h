@@ -123,6 +123,18 @@ static inline void rm_cart_v2_observe(rm_cart_ctrl_v2_t *st, float measured_angl
     st->stopped = stopped;
 }
 
+/* C20 (#18-1): Map non-zero chassis demand into [120, 1000] permille so ctrl_v2
+ * NEVER emits the forbidden (0, 120) band that immediately trips rm_safe RM_F_ENCODER. */
+static inline int16_t rm_cart_quantize_pwm(float norm) {
+    float mag = norm < 0.0f ? -norm : norm;
+    if (mag < 0.01f) return 0;
+    if (mag > 1.0f) mag = 1.0f;
+    int16_t cmd = (int16_t)(120.0f + (mag - 0.01f) * (880.0f / 0.99f) + 0.5f);
+    if (cmd < 120) cmd = 120;
+    if (cmd > 1000) cmd = 1000;
+    return norm < 0.0f ? (int16_t)(-cmd) : cmd;
+}
+
 static inline void rm_cart_v2_step(rm_cart_ctrl_v2_t *st, bool enabled, float dt_s,
                                    float v_req_mps, float w_req_rps, float arm_req_deg,
                                    float imu_pitch_deg, bool gantry_mode, bool hold_cmd,
@@ -261,8 +273,8 @@ static inline void rm_cart_v2_step(rm_cart_ctrl_v2_t *st, bool enabled, float dt
     float mx = ml > mr ? ml : mr;
     if (mx > 1.0f) { v_l /= mx; v_r /= mx; }
 
-    int16_t raw_l = (int16_t)(v_l * 1000.0f);
-    int16_t raw_r = (int16_t)(v_r * 1000.0f);
+    int16_t raw_l = rm_cart_quantize_pwm(v_l);
+    int16_t raw_r = rm_cart_quantize_pwm(v_r);
     int16_t pl = rm_apply_dir_deadtime(raw_l, &st->prev_sign_l, &st->dead_active_l, &st->dead_until_l_ms, now_ms);
     int16_t pr = rm_apply_dir_deadtime(raw_r, &st->prev_sign_r, &st->dead_active_r, &st->dead_until_r_ms, now_ms);
     pwm_out_4ch[0] = pl;

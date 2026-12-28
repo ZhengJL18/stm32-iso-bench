@@ -1,0 +1,13 @@
+{
+  "id": "C202202",
+  "source": "https://jlcpcb.com/partdetail/C202202",
+  "source_sha256": "84894b191b5359a9d6f6ca32f169a0f0a067145e1435d5e0e4b55aff73b7f659",
+  "accessed": "2026-12-28T17:32:01.389030+00:00",
+  "mpn": "SN74LVC1G17QDBVRQ1",
+  "brand": "Texas Instruments",
+  "description": "SN74LVC1G17QDBVRQ1 - -40℃~+125℃ 0.7ns@5V,50pF 1 1 1.65V~5.5V 20uA 32mA 32mA 74LVC Schmitt trigger Unidirectional SOT-23-5 Buffers, Drivers, Receivers, Transceivers ROHS",
+  "status": "https://schema.org/InStock",
+  "stock_snapshot": 9562,
+  "library_type": "expand",
+  "currency": "USD"
+}

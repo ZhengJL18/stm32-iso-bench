@@ -8,16 +8,16 @@ import hashlib
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-HW_CASES = 73
+HW_CASES = 92
 HOST_RESULTS = {
     'selftest': (
         'pair selftest: 0 (0=PASS, 11 cases, 44000 ticks)',
     ),
     'test_safe': (
-        'Boundary and injected fault cases: 120427 ticks',
-        'PASS 18 radio scenarios at 12 ms round trip, lost ARM + ACK, blackout, bounce, reset, reconnect',
+        'Boundary and injected fault cases: 121038 ticks',
+        'PASS 19 radio scenarios at 12 ms round trip, lost ARM + ACK, blackout, bounce, reset, arena-recover',
         'PASS 18 x 424 s drifts +/-200 or 0 ppm, 1..6 ms gaps; 1 x 424 s corruption and loss; 196 asymmetries + 40ms RTT rejection',
-        'PASS ticks=4535057 checks=40874989 up=838069 down=828530',
+        'PASS ticks=4540669 checks=40925336 up=837258 down=829003',
     ),
     'test_wire': (
         'PASS 30000 C/Python packet comparisons 14182 accepted 15818 rejected',
@@ -26,7 +26,7 @@ HOST_RESULTS = {
         'PASS 15000 beacon comparisons, 5000 in noise, 1 golden vector, corrupt frames blocked',
     ),
     'modules': (
-        'PASS C10.3.1 unified modules + ESP32 bridge + 100k NaN/+-Inf fuzz (0 faults)',
+        'PASS C10.3.1 unified modules + ESP32 bridge + ctrl_v2/rm_safe closed-loop + 100k fuzz (0 faults)',
     ),
 }
 

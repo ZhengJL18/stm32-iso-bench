@@ -9,7 +9,12 @@ static void discard(rm_bridge *b){
 }
 static void halt(rm_bridge *b){
     if(b->state!=RM_HALTED){
-        b->state=RM_HALTED;b->have_tx=false;discard(b);
+        b->state=RM_HALTED;b->have_tx=false;b->link_drop_halt=false;discard(b);
+    }
+}
+static void halt_link(rm_bridge *b){
+    if(b->state!=RM_HALTED){
+        b->state=RM_HALTED;b->have_tx=false;b->link_drop_halt=true;discard(b);
     }
 }
 void rm_bridge_init(rm_bridge *b,uint8_t role,uint32_t seed,uint32_t now){
@@ -29,7 +34,7 @@ bool rm_bridge_feed(rm_bridge *b,const rm_beacon *p,uint32_t now){
     if(b->have_beacon){
         const uint32_t d=p->mcu_now_ms-b->beacon.mcu_now_ms;
         if(d==0U || d>=0x80000000U){b->rx_bad++;return false;}
-        if(now-b->last_rx>=RM_BRIDGE_CONFIRM_MS){halt(b);return false;}
+        if(now-b->last_rx>=RM_BRIDGE_CONFIRM_MS){halt_link(b);return false;}
     }
     if(p->phase==RM_LOCKED || (b->state==RM_RUNNING && p->phase!=RM_ACTIVE) ||
        (b->state==RM_CONFIRMING && p->phase<RM_STARTING) ||
@@ -70,7 +75,7 @@ bool rm_bridge_step(rm_bridge *b,const rm_remote *r,rm_cmd *out){
     if(r->stop || (r->reset&&r->arm) ||
        (b->state!=RM_DOWN&&(!clean||gap)))halt(b);
     else if(edge && clean && !r->arm && centered(r) && !gap && !engaged(b)){
-        discard(b);b->state=RM_RESETTING;b->stage_at=n;
+        discard(b);b->state=RM_RESETTING;b->stage_at=n;b->link_drop_halt=false;
         b->session++;if(!b->session)b->session=1U;
         b->reset_ack=false;b->have_tx=false;
     }else if(b->state==RM_RESETTING){
@@ -92,10 +97,11 @@ bool rm_bridge_step(rm_bridge *b,const rm_remote *r,rm_cmd *out){
         }else discard(b);
     }else if(engaged(b)){
         if(!r->arm || (b->state!=RM_RUNNING&&!centered(r)) ||
-           (b->state!=RM_RUNNING&&n-b->stage_at>=RM_SYNC_TIMEOUT_MS) ||
-           (b->have_beacon && n-b->last_rx>=RM_BRIDGE_CONFIRM_MS))halt(b);
+           (b->state!=RM_RUNNING&&n-b->stage_at>=RM_SYNC_TIMEOUT_MS))halt(b);
+        else if(b->have_beacon && n-b->last_rx>=RM_BRIDGE_CONFIRM_MS)halt_link(b);
     }
-    if(b->state==RM_DOWN || (b->have_tx && n-b->last_tx<RM_BRIDGE_TX_MS))return false;
+    if(b->state==RM_DOWN || (b->state==RM_HALTED && b->link_drop_halt) ||
+       (b->have_tx && n-b->last_tx<RM_BRIDGE_TX_MS))return false;
     rm_cmd m={.role=b->role,.session=b->session,.sent_ms=n,.sequence=(uint16_t)(b->seq+1U)};
     if(b->state==RM_HALTED)m.op=RM_STOP;
     else{

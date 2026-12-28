@@ -36,6 +36,8 @@ CASES = [
     (CART, 'sync_drop_trig && st->drop_ready','sync_drop_trig'),
     (CART, '!drop_safe ||', ''),
     (CART, 'dt_s <= 0.0f','dt_s < 0.0f'),
+    (CART, 'if (mag < 0.01f) return 0;', 'if (mag < 0.5f) return 0;'),
+    (CART, 'rm_cart_quantize_pwm(v_l)', '(int16_t)(v_l * 1000.0f)'),
     (BAL, 'horiz_dist_m < RM_BAL2_X_MIN', 'horiz_dist_m < 1.4f'),
     (BAL, 'dz_m > RM_BAL2_DZ_MAX', 'dz_m > 1.0f'),
     (BAL, '0.0001f);','0.001f);'),

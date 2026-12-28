@@ -1,7 +1,7 @@
 (kicad_sch (version 20250114) (generator "rm27") (generator_version "1.0")
     (uuid "1eef5f73-c6d9-50bc-b003-889ceaafd43c")
     (paper "A3")
-    (title_block (title "B1    /    Measurements and data links") (date "2026-12-28") (rev "C18.1")
+    (title_block (title "B1    /    Measurements and data links") (date "2026-12-29") (rev "C20")
        (company "ROBOMINI   /   2027     +     ENGINEERING REVIEW")
        (comment 1 "SCUT    /    DESIGN HOLD      -      NOT FOR FABRICATION")
        (comment 2 "C18 interfaces    /    C08.1 mechanical datums"))
@@ -19,6 +19,20 @@
 (property "LCSC" "C1711" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (symbol "C100n_0_1" (polyline (pts (xy -2.54 0) (xy -0.4826 0)) (stroke (width 0.2) (type default)) (fill (type none))) (polyline (pts (xy 0.4826 0) (xy 2.54 0)) (stroke (width 0.2) (type default)) (fill (type none))) (polyline (pts (xy -0.4826 1.4224) (xy -0.4826 -1.4224)) (stroke (width 0.4) (type default)) (fill (type none))) (polyline (pts (xy 0.4826 1.4224) (xy 0.4826 -1.4224)) (stroke (width 0.4) (type default)) (fill (type none))))
 (symbol "C100n_1_1" (pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.13 1.13)))) (number "1" (effects (font (size 1.02 1.02))))) (pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.13 1.13)))) (number "2" (effects (font (size 1.02 1.02)))))))
+
+(symbol "RM27:C10n"
+
+(pin_numbers (hide yes))
+(pin_names (offset 0.76) (hide yes))
+(exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "C" (at 0 3.8735 0) (effects (font (size 1.27 1.27))))
+(property "Value" "10n/50V" (at 0 -3.429 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "RM27:C_0805_2012Metric" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://jlcpcb.com/partdetail/C1710" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "CL21B103KBANNNC" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "LCSC" "C1710" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "C10n_0_1" (polyline (pts (xy -2.54 0) (xy -0.4826 0)) (stroke (width 0.2) (type default)) (fill (type none))) (polyline (pts (xy 0.4826 0) (xy 2.54 0)) (stroke (width 0.2) (type default)) (fill (type none))) (polyline (pts (xy -0.4826 1.4224) (xy -0.4826 -1.4224)) (stroke (width 0.4) (type default)) (fill (type none))) (polyline (pts (xy 0.4826 1.4224) (xy 0.4826 -1.4224)) (stroke (width 0.4) (type default)) (fill (type none))))
+(symbol "C10n_1_1" (pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.13 1.13)))) (number "1" (effects (font (size 1.02 1.02))))) (pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.13 1.13)))) (number "2" (effects (font (size 1.02 1.02)))))))
 
 (symbol "RM27:C22u"
 
@@ -217,14 +231,14 @@
 (pin "2" (uuid "744c4292-47f7-590b-902e-d8844b3e08cf"))
 (instances (project "RM27_B1" (path "/07955b41-9849-5bf3-8132-79c9d1662d1f/02234133-059b-5659-9d8e-16a50a37cc48" (reference "R33") (unit 1)))) )
 
-(symbol (lib_id "RM27:C100n") (at 208.28 83.82 270) (unit 1)
+(symbol (lib_id "RM27:C10n") (at 208.28 83.82 270) (unit 1)
 (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "dd41be6e-e74a-5392-9f26-166c1a2883f5")
 (property "Reference" "C33" (at 211.3915 82.55 90) (effects (font (size 1.23 1.23) (bold yes)) (justify left)))
-(property "Value" "100n/50V" (at 211.3915 85.09 90) (effects (font (size 1.14 1.14)) (justify left)))
+(property "Value" "10n/50V" (at 211.3915 85.09 90) (effects (font (size 1.14 1.14)) (justify left)))
 (property "Footprint" "RM27:C_0805_2012Metric" (at 208.28 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Datasheet" "https://jlcpcb.com/partdetail/C1711" (at 208.28 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Description" "CL21B104KBCNNNC" (at 208.28 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "LCSC" "C1711" (at 208.28 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://jlcpcb.com/partdetail/C1710" (at 208.28 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "CL21B103KBANNNC" (at 208.28 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "LCSC" "C1710" (at 208.28 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "a4a34c52-184e-5ae1-944a-383381161d7b"))
 (pin "2" (uuid "2f59eae3-4ad2-5ba2-9198-60b17d6507cc"))
 (instances (project "RM27_B1" (path "/07955b41-9849-5bf3-8132-79c9d1662d1f/02234133-059b-5659-9d8e-16a50a37cc48" (reference "C33") (unit 1)))) )

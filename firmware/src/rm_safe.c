@@ -35,7 +35,25 @@ static void trip(rm_safe *s,uint32_t why){
     s->neutral=false;s->trigger_released=false;
     s->wd_started=false;s->wd_seen=false;s->wd_proof.on=false;
     s->strobe_sent=false;s->run_seen=false;s->contact.on=false;
-    s->high.on=false;clear_motion(s);flush_echo(s);
+    s->high.on=false;s->link_recover=false;s->k_bounce.on=false;
+    s->feed_uv.on=false;s->adc_high.on=false;clear_motion(s);flush_echo(s);
+}
+/* C20 (#18): Clean transient radio loss cuts power immediately (<352 ms << 500 ms)
+   and drops to RM_OFF (arena-recoverable via remote reset/re-arm once discharged & idle),
+   distinct from hardware/E-stop/overcurrent faults which latch permanent RM_LOCKED. */
+static void soft_off(rm_safe *s){
+    const uint32_t old=s->session!=0U?s->session:s->prior_session;
+    s->last_off=s->last_tick;
+    if(s->stroke!=RM_REST)s->feed_cut=s->last_tick;
+    s->phase=RM_OFF;s->stroke=RM_REST;
+    s->qualified=false;s->synced=false;s->wd=false;
+    s->neutral=false;s->trigger_released=false;
+    s->wd_started=false;s->wd_seen=false;s->wd_proof.on=false;
+    s->strobe_sent=false;s->run_seen=false;s->contact.on=false;
+    s->high.on=false;s->low.on=false;s->coast.on=false;
+    s->k_bounce.on=false;s->feed_uv.on=false;s->adc_high.on=false;
+    s->prior_session=old;s->session=0U;s->link_recover=true;
+    clear_motion(s);flush_echo(s);
 }
 void rm_init(rm_safe *s,uint8_t role,uint32_t now){
     *s=(rm_safe){.role=role,.last_tick=now,.last_off=now,.feed_cut=now};
@@ -72,7 +90,8 @@ static bool common_ok(const rm_inputs *in) {
 }
 static bool discharged(const rm_safe *s,const rm_inputs *in){
     return in->k_open && !in->wd_ok && !in->run_local &&
-      in->bus_adc<=RM_BUS_OFF_ADC && in->m5_adc<=RM_M5_OFF_ADC &&
+      in->bus_adc<=RM_BUS_OFF_ADC && elapsed(&s->bus_low,s->last_tick,RM_BUS_OFF_HOLD_MS) &&
+      in->m5_adc<=RM_M5_OFF_ADC &&
       (s->role==RM_PICKUP || (in->feed5_adc<=RM_FEED_OFF_ADC && in->feeder_adc<RM_IDLE_CURRENT_ADC));
 }
 static bool wheel_checks(rm_safe *s,const rm_inputs *in) {
@@ -111,17 +130,23 @@ static bool station_checks(rm_safe *s,const rm_inputs *in) {
                           in->tac_valid && in->tac_quiet,n,RM_COAST_MS);
     if(live(s) && (!in->tac_valid || !in->exit_valid || in->feed5_adc>RM_M5_MAX_ADC ||
             in->home_adc>RM_ADC_MAX))trip(s,RM_F_SENSE);
-    if(in->feeder_adc>=RM_ADC_HIGH ||
+    /* C20 (#18-4 ES0340 §2.6.1): 3-sample consecutive filter on PA0 >= 4000 glitch */
+    if(held(&s->adc_high,in->feeder_adc>=RM_ADC_HIGH,n,RM_ADC_HIGH_MS) ||
        held(&s->over,in->feeder_adc>=RM_STALL_CODE,n,RM_OVERCURRENT_MS))trip(s,RM_F_OVER);
     if(s->stroke==RM_REST){
+        s->feed_uv.on=false;
         if(in->feed5_adc>RM_FEED_OFF_ADC && n-s->feed_cut>=RM_FEED_FALL_MS)trip(s,RM_F_FEED);
         if(held(&s->idle_draw,in->feeder_adc>=RM_IDLE_CURRENT_ADC,n,RM_IDLE_CURRENT_MS))trip(s,RM_F_FEED);
         if(live(s) && away_stable)trip(s,RM_F_STROKE);
         if(live(s) && (in->exit_total!=s->exit_before||!in->exit_clear))trip(s,RM_F_EXIT);
     }else{
         s->idle_draw.on=false;
-        if(in->feed5_adc>=RM_FEED_ON_ADC)s->feed_seen=true;
-        else if(s->feed_seen || n-s->stroke_start>=RM_FEED_RISE_MS)trip(s,RM_F_FEED);
+        /* C20 (#3): 15 ms UV debounce < 4.10V while keeping 0 ms instant hard-short cutoff < 3.00V */
+        if(in->feed5_adc>=RM_FEED_ON_ADC){s->feed_seen=true;s->feed_uv.on=false;}
+        else if(s->feed_seen){
+            if(in->feed5_adc<RM_FEED_SHORT_ADC || held(&s->feed_uv,true,n,RM_FEED_UV_MS))
+                trip(s,RM_F_FEED);
+        }else if(n-s->stroke_start>=RM_FEED_RISE_MS)trip(s,RM_F_FEED);
     }
     return s->home_stable && coast && in->exit_valid && in->exit_clear;
 }
@@ -133,10 +158,12 @@ static void off_state(rm_safe *s,const rm_inputs *in,bool idle,bool gap){
     const bool ok=off && idle && common_ok(in) && !gap;
     if(!ok || !in->permit){
         s->high.on=false;
+        if(!in->permit || !in->nc_ok || !in->coil_ok || gap)s->link_recover=false;
         if(s->synced){trip(s,RM_F_STOP);}
         s->qualified=held(&s->low,ok&&!in->permit,n,RM_PERMIT_RESET_MS);
     }else{
         s->low.on=false;
+        if(s->link_recover)s->qualified=true;
         (void)held(&s->high,s->qualified,n,RM_SYNC_GUARD_MS);
     }
     if(s->synced && n-s->sync_at>=RM_SYNC_TIMEOUT_MS)trip(s,RM_F_LINK);
@@ -149,7 +176,7 @@ static void check_live(rm_safe *s,const rm_inputs *in){
     if(!in->sensors_ok || n-in->sample_ms>RM_SENSOR_AGE_MS)trip(s,RM_F_SENSE);
     if(in->bat_adc<RM_LOGIC_MIN_ADC || in->bat_adc>RM_LOGIC_MAX_ADC ||
        in->m5_adc>RM_M5_MAX_ADC || in->bus_adc>RM_LOGIC_MAX_ADC)trip(s,RM_F_SUPPLY);
-    if(n-s->last_link>=(s->run?RM_MOTION_MS:RM_LINK_MS))trip(s,RM_F_LINK);
+    if(n-s->last_link>=(s->run?RM_MOTION_MS:RM_LINK_MS)){soft_off(s);return;}
     if(!live(s))return;
     if(!s->wd_started){
         if(in->wd_ok){trip(s,RM_F_WD);return;}
@@ -170,13 +197,16 @@ static void check_live(rm_safe *s,const rm_inputs *in){
         trip(s,RM_F_LATCH);return;
     }
     if(in->run_local)s->run_seen=true;
-    const bool valid=in->run_local && !in->k_open &&
-                     in->bus_adc>=RM_BUS_ON_ADC && in->m5_adc>=RM_M5_ON_ADC;
+    const bool k_fault=held(&s->k_bounce,in->k_open,n,RM_K_BOUNCE_MS);
+    const bool rails_ok=in->run_local && in->bus_adc>=RM_BUS_ON_ADC && in->m5_adc>=RM_M5_ON_ADC;
     if(s->phase==RM_ACTIVE){
-        if(!valid)trip(s,RM_F_CONTACT);
-    }else if(n-s->first_stb>=RM_POWER_RISE_MS)trip(s,RM_F_CONTACT);
-    else if(held(&s->contact,valid,n,RM_CONTACT_SETTLE_MS)){
-        s->phase=RM_ACTIVE;s->neutral=false;
+        if(!rails_ok || k_fault)trip(s,RM_F_CONTACT);
+    }else{
+        const bool valid=rails_ok && !in->k_open;
+        if(n-s->first_stb>=RM_POWER_RISE_MS)trip(s,RM_F_CONTACT);
+        else if(held(&s->contact,valid,n,RM_CONTACT_SETTLE_MS)){
+            s->phase=RM_ACTIVE;s->neutral=false;s->k_bounce.on=false;
+        }
     }
 }
 static void station_cycle(rm_safe *s,const rm_inputs *in){
@@ -243,11 +273,10 @@ static bool receive(rm_safe *s,const rm_inputs *in,const rm_cmd *m,bool *taken){
         if(s->reset_blocked && m->session==s->reset_block_session)return false;
         const uint32_t old=s->session!=0U?s->session:s->prior_session;
         const uint32_t a=s->accepted,r=s->rejected,t=s->actions;
-        /* Key low and all off-state conditions already proven. Keep physical
-           quiet time, but require a NEW 200 ms low interval after reset. */
-        const rm_timer coast=s->coast,still=s->still,home=s->stable_home;
+        /* Keep physical quiet time, but require a NEW 200 ms low interval after reset. */
+        const rm_timer coast=s->coast,still=s->still,home=s->stable_home,bus=s->bus_low;
         rm_init(s,s->role,n);
-        s->coast=coast;s->still=still;s->stable_home=home;
+        s->coast=coast;s->still=still;s->stable_home=home;s->bus_low=bus;
         s->prior_session=old;s->accepted=a+1U;s->rejected=r;s->actions=t;
         return true;
     }
@@ -269,7 +298,7 @@ static bool receive(rm_safe *s,const rm_inputs *in,const rm_cmd *m,bool *taken){
     if(m->op==RM_ARM){
         if(s->phase!=RM_OFF || !s->qualified || !in->permit || !discharged(s,in))return false;
         s->phase=RM_STARTING;s->start=n;s->exit_before=in->exit_total;
-        s->qualified=false;s->neutral=false;s->high.on=false;
+        s->qualified=false;s->link_recover=false;s->neutral=false;s->high.on=false;
         return accept(s,m);
     }
     if(m->op!=RM_CONTROL || !live(s))return false;
@@ -311,7 +340,9 @@ rm_outputs rm_step(rm_safe *s,const rm_inputs *in,const rm_cmd *cmd){
     if(gap){
         s->coast.on=false;s->still.on=false;s->stable_home.on=false;
         s->low.on=false;s->high.on=false;s->qualified=false;
+        s->bus_low.on=false;s->link_recover=false;
     }
+    (void)held(&s->bus_low,in->bus_adc<=RM_BUS_OFF_ADC,n,RM_BUS_OFF_HOLD_MS);
     const bool idle=s->role==RM_STATION ? station_checks(s,in) : wheel_checks(s,in);
     if(live(s)){
         if(s->phase==RM_STARTING&&!idle)trip(s,RM_F_MOVING);
@@ -328,7 +359,7 @@ rm_outputs rm_step(rm_safe *s,const rm_inputs *in,const rm_cmd *cmd){
         .arm_stb=power&&s->strobe_sent&&n-s->first_stb<RM_ARM_PULSE_MS,
         .watchdog_level=power&&s->wd,.actuator_enable=move,
         .feeder_enable=move&&s->role==RM_STATION&&s->stroke!=RM_REST};
-    out.feed_pwm_enable=out.feeder_enable && s->feed_seen;
+    out.feed_pwm_enable=out.feeder_enable && s->feed_seen && in->feed5_adc>=RM_FEED_SHORT_ADC;
     if(move)for(unsigned i=0;i<4U;i++)out.demand[i]=s->demand[i];
     return out;
 }

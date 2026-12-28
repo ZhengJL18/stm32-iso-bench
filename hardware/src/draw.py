@@ -6,8 +6,8 @@ from library import write_footprints
 
 def holes(p,x,y):
     for i in range(4):p.put('H'+str(1+i),x+18*i,y)
-def fuses(p,names,x,y,dx=24):
-    for i,n in enumerate(names):p.put('#FLG0'+str(i+1),x+i*dx,y,mark=n)
+def fuses(p,names,x,y,dx=24,start=1):
+    for i,n in enumerate(names):p.put(f'#FLG{start+i:02d}',x+i*dx,y,mark=n)
 def divider(p,a,b,c,x,y):
     p.put(a,x-12,y)
     p.put(b,x+12,y)

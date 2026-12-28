@@ -90,6 +90,16 @@ static void cart(void) {
     rm_cart_v2_observe(&s,8.0f,false);
     rm_cart_v2_step(&s,true,.01f,.8f,0,0,0,true,false,false,60,pwm);
     CHECK(!s.gantry_chassis_locked && pwm[0]>0);
+    /* C20 (#18-1): 1 ms ramp from 0 must NEVER emit forbidden (0, 120) permille deadband */
+    rm_cart_v2_init(&s); s.arm_theta_deg=0;
+    for (uint32_t k=0; k<60U; k++) {
+        rm_cart_v2_step(&s,true,.001f,.9f,0,0,0,false,false,false,200U+k,pwm);
+        for (int w=0; w<4; w++) CHECK(pwm[w]==0 || pwm[w]>=120 || pwm[w]<=-120);
+    }
+    CHECK(pwm[0]>=120);
+    rm_cart_v2_init(&s); s.arm_theta_deg=0;
+    rm_cart_v2_observe(&s,8.0f,false);
+    rm_cart_v2_step(&s,true,.01f,.8f,0,0,0,true,false,false,60,pwm);
     rm_cart_v2_step(&s,true,.01f,.8f,0,0,0,true,false,false,70,pwm);
     CHECK(s.gantry_chassis_locked && !pwm[0]); /* stale observation */
     rm_cart_v2_observe(&s,0,true);

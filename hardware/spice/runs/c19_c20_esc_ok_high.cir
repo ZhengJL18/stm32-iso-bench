@@ -1,0 +1,20 @@
+* C20 5V ESC ISO6720FBDR isolated channel (main_r=0.025, drive=5.0, v5m_on=1)
+Vbat vbat 0 12.6
+Resc vbat esc_gnd 0.875
+Rmain esc_gnd 0 0.025
+Vbec esc_bec esc_gnd 5.0
+V5m v5m 0 5.0
+Vdrv drv 0 5.0
+R62 drv 0 10k
+* Default-LOW (F) output: OUTA=5V only when VCC1>=2.25V AND INA>=2.0V
+Bout out_a esc_gnd V = (v(v5m) > 2.25 && v(drv) > 2.0) ? v(esc_bec,esc_gnd) : 0.0
+R58 out_a esc_iso 100
+R124 esc_iso esc_gnd 10k
+Vdetour esc_gnd iso_m 0
+Riso iso_m 0 10G
+.op
+.control
+run
+print i(Vdetour) v(esc_iso,esc_gnd) v(esc_gnd) v(drv)
+.endc
+.end

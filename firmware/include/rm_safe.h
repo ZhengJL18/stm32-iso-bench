@@ -58,10 +58,10 @@ typedef struct {
     uint8_t role, phase, stroke, echo_pos, echo_count;
     bool synced, qualified, wd, wd_started, wd_seen, strobe_sent, run_seen;
     bool neutral, run, trigger_released, departed, has_event, cooldown;
-    bool home_valid, home, home_stable, feed_seen, beacon_sent, reset_blocked;
+    bool home_valid, home, home_stable, feed_seen, beacon_sent, reset_blocked, link_recover;
     int16_t demand[4];
     rm_timer low, high, wd_proof, contact, ready, stable_home, moving_home;
-    rm_timer invalid_home, over, idle_draw, coast, still;
+    rm_timer invalid_home, over, idle_draw, coast, still, k_bounce, feed_uv, adc_high, bus_low;
     rm_wheel_guard wheel[4];
     rm_echo echo[RM_ECHO_SLOTS];
 } rm_safe;

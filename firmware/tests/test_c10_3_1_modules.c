@@ -132,6 +132,97 @@ int main(void) {
     rm_esp32_app_on_uart_rx(&app, bw, RM_BEACON_SIZE, 1046U);
     assert(app.rx_beacons == 1U && app.bridge.state == RM_ARMING);
 
-    printf("PASS C10.3.1 unified modules + ESP32 bridge + 100k NaN/+-Inf fuzz (0 faults)\n");
+    /* 6. C20 (#18-1) End-to-end closed-loop ctrl_v2 -> rm_safe (0 forbidden (0,120) trips across ramp!) */
+    {
+        rm_safe sf;
+        rm_outputs po = {0};
+        rm_beacon sbc = {0};
+        rm_init(&sf, RM_PICKUP, 0U);
+        uint32_t t = 0U;
+        uint16_t seq = 0U;
+        for (unsigned j = 0U; j < 225U; ++j) {
+            ++t;
+            rm_inputs in = {.now_ms=t,.sample_ms=t,.enc_ms=t,.nc_ok=true,.coil_ok=true,
+                .k_open=true,.driver_ok=true,.interlock=true,.sensors_ok=true,
+                .bat_adc=2310,.home_adc=1015,.ready=true,.grant=true,.enc_valid=true,
+                .exit_valid=true,.exit_clear=true,.tac_valid=true,.tac_quiet=true};
+            po = rm_step(&sf, &in, NULL);
+            (void)rm_make_beacon(&sf, &sbc);
+        }
+        for (unsigned j = 0U; j < 10U; ++j) {
+            ++t;
+            rm_inputs in = {.now_ms=t,.sample_ms=t,.enc_ms=t,.nc_ok=true,.coil_ok=true,.permit=true,
+                .k_open=true,.driver_ok=true,.interlock=true,.sensors_ok=true,
+                .bat_adc=2310,.home_adc=1015,.ready=true,.grant=true,.enc_valid=true,
+                .exit_valid=true,.exit_clear=true,.tac_valid=true,.tac_quiet=true};
+            rm_cmd sy = {.role=RM_PICKUP,.op=RM_SYNC,.session=0x2027C200U,.sequence=++seq,.sent_ms=t+100U};
+            po = rm_step(&sf, &in, &sy);
+            (void)rm_make_beacon(&sf, &sbc);
+        }
+        while (sbc.session == 0U) {
+            ++t;
+            rm_inputs in = {.now_ms=t,.sample_ms=t,.enc_ms=t,.nc_ok=true,.coil_ok=true,.permit=true,
+                .k_open=true,.driver_ok=true,.interlock=true,.sensors_ok=true,
+                .bat_adc=2310,.home_adc=1015,.ready=true,.grant=true,.enc_valid=true,
+                .exit_valid=true,.exit_clear=true,.tac_valid=true,.tac_quiet=true};
+            po = rm_step(&sf, &in, NULL);
+            (void)rm_make_beacon(&sf, &sbc);
+        }
+        {
+            ++t;
+            rm_inputs in = {.now_ms=t,.sample_ms=t,.enc_ms=t,.nc_ok=true,.coil_ok=true,.permit=true,
+                .k_open=true,.driver_ok=true,.interlock=true,.sensors_ok=true,
+                .bat_adc=2310,.home_adc=1015,.ready=true,.grant=true,.enc_valid=true,
+                .exit_valid=true,.exit_clear=true,.tac_valid=true,.tac_quiet=true};
+            rm_cmd am = {.role=RM_PICKUP,.op=RM_ARM,.session=0x2027C200U,.sequence=++seq,.sent_ms=t+100U,
+                         .flags=RM_FLAG_RTT_ECHO,.echo_mcu_ms=sbc.mcu_now_ms};
+            po = rm_step(&sf, &in, &am);
+            (void)rm_make_beacon(&sf, &sbc);
+        }
+        for (unsigned j = 0U; j < 50U; ++j) {
+            ++t;
+            const bool rel = po.arm_stb || po.phase == RM_ACTIVE || (po.main_enable && sf.strobe_sent);
+            rm_inputs in = {.now_ms=t,.sample_ms=t,.enc_ms=t,.nc_ok=true,.coil_ok=true,.permit=true,
+                .wd_ok=po.main_enable && sf.wd_started,.k_open=!rel,.run_local=rel,.driver_ok=true,
+                .interlock=true,.sensors_ok=true,.bat_adc=2310,.bus_adc=rel?2260U:0U,.m5_adc=rel?3120U:0U,
+                .home_adc=1015,.ready=true,.grant=true,.enc_valid=true,.exit_valid=true,.exit_clear=true,
+                .tac_valid=true,.tac_quiet=true};
+            rm_cmd ctl = {.role=RM_PICKUP,.op=RM_CONTROL,.session=0x2027C200U,.sequence=++seq,.sent_ms=t+100U,
+                          .flags=RM_FLAG_RTT_ECHO,.echo_mcu_ms=sbc.mcu_now_ms};
+            po = rm_step(&sf, &in, &ctl);
+            (void)rm_make_beacon(&sf, &sbc);
+        }
+        assert(po.phase == RM_ACTIVE && sf.neutral);
+        /* Drive 1 ms ramp: 0 -> +0.90 m/s -> 0 -> -0.90 m/s -> 0 fed straight into rm_safe! */
+        rm_cart_ctrl_v2_t cl;
+        rm_cart_v2_init(&cl);
+        cl.arm_theta_deg = 0.0f;
+        int16_t cpwm[4] = {0};
+        bool saw_drive = false;
+        for (unsigned k = 0U; k < 1600U; ++k) {
+            ++t;
+            float v_ref = (k < 450U) ? 0.90f : (k < 800U ? 0.0f : (k < 1250U ? -0.90f : 0.0f));
+            rm_cart_v2_observe(&cl, 0.0f, k == 0U);
+            rm_cart_v2_step(&cl, true, 0.001f, v_ref, 0.0f, 0.0f, 0.0f, false, false, false, t, cpwm);
+            rm_inputs in = {.now_ms=t,.sample_ms=t,.enc_ms=t,.nc_ok=true,.coil_ok=true,.permit=true,
+                .wd_ok=true,.k_open=false,.run_local=true,.driver_ok=true,.interlock=true,.sensors_ok=true,
+                .bat_adc=2310,.bus_adc=2260U,.m5_adc=3120U,.home_adc=1015,.ready=true,.grant=true,
+                .enc_valid=true,.exit_valid=true,.exit_clear=true,.tac_valid=true,.tac_quiet=true};
+            for (unsigned w = 0U; w < 4U; ++w) {
+                assert(cpwm[w] == 0 || cpwm[w] >= (int16_t)RM_WHEEL_MIN_CMD || cpwm[w] <= -(int16_t)RM_WHEEL_MIN_CMD);
+                in.applied[w] = cpwm[w];
+                in.ticks[w] = (cpwm[w] > 0) ? 5 : ((cpwm[w] < 0) ? -5 : 0);
+                if (cpwm[w] != 0) saw_drive = true;
+            }
+            rm_cmd ctl = {.role=RM_PICKUP,.op=RM_CONTROL,.session=0x2027C200U,.sequence=++seq,.sent_ms=t+100U,
+                          .flags=RM_FLAG_RTT_ECHO | RM_FLAG_RUN,.echo_mcu_ms=sbc.mcu_now_ms};
+            po = rm_step(&sf, &in, &ctl);
+            (void)rm_make_beacon(&sf, &sbc);
+            assert(po.phase == RM_ACTIVE && po.actuator_enable && sf.faults == 0U);
+        }
+        assert(saw_drive);
+    }
+
+    printf("PASS C10.3.1 unified modules + ESP32 bridge + ctrl_v2/rm_safe closed-loop + 100k fuzz (0 faults)\n");
     return 0;
 }

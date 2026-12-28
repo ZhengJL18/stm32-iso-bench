@@ -10,7 +10,7 @@
   "j13_adjacent": 96,
   "harness": {
     "ports": 40,
-    "manual_pairs": 18,
+    "manual_pairs": 22,
     "cmp": "Here only listed manufacturer order codes per machine, including both ends of the PHD link. No test of mechanical interchange, across machines, off-board parts or third-party plugs."
   },
   "bounds": {
@@ -47,7 +47,7 @@
     "Q1_backup_catalog": {
       "value": 35.5,
       "unit": "V",
-      "assumptions": "B1/B3 D16 SMBJ22A single pulse at rated test current. Q1 AO3422 absolute max 55 V. Check real VDS overshoot, repetition and release time. B2 D1 stays SMBJ15A."
+      "assumptions": "B1/B3 D16 SMBJ22A single pulse at rated test current. Q1 AO3422 absolute max 55 V. Check real VDS overshoot, repetition and release time. B2 D1 upgraded to SMBJ18A (29.2V clamp)."
     },
     "coil_decay_example": {
       "value": 20.802684,
@@ -100,9 +100,9 @@
       "assumptions": "Assume BEC stops sourcing at 60 ms after inhibit. Includes any bias-dependent actual capacitance. No backfeed."
     },
     "feed_gate_powerup_step": {
-      "value": 0.366279,
+      "value": 0.328125,
       "unit": "V",
-      "assumptions": "Instantaneous |VGS| at V5M step if C65=120 nF, C66+C69 retain 1.6 uF and FEED5 held at zero. Not a guaranteed bias or minimum threshold."
+      "assumptions": "C20 #17-2: Instantaneous |VGS| at V5M step with C65=10nF (+20% 12nF), C66+C69=200nF (-10% 180nF) and FEED5 held at zero."
     },
     "feed_on_vgs_min": {
       "value": 3.11328,
@@ -110,9 +110,9 @@
       "assumptions": "|VGS| after settling, 4.6 V shunt output, Q4 ideal, no dynamic losses."
     },
     "feed_off_cap_limit": {
-      "value": 231.666951,
+      "value": 405.417165,
       "unit": "uF",
-      "assumptions": "50 ms reserved for gate, ADC, firmware and uncertainty, 100 ohm bleed. Includes C63, cable and servo input. Assumes no other source."
+      "assumptions": "C20 #17-2/#3: 20 ms reserved for fast gate (<1.5ms), ADC, firmware and uncertainty, 100 ohm bleed. Includes C63, cable and servo input."
     },
     "feed_bleeder_current": {
       "value": 53.030303,
@@ -120,9 +120,9 @@
       "assumptions": "Inside INA shunt measurement. Do not subtract in safety thresholds."
     },
     "feed_gate_off_example": {
-      "value": 34.583733,
+      "value": 2.204238,
       "unit": "ms",
-      "assumptions": "Fixed source and output, no Miller plateau. Falling output may extend time. Gate below 0.5 V is not proof of cut-off, verify at TP12."
+      "assumptions": "C20 #17-2: C66+C69=200nF (+10%), C65=10nF (+20%), R74=4.7k -> fast turn-off (<2.2ms total, 0.88mJ linear SOA). Verify at TP12."
     },
     "one_pin_fault": {
       "value": 2.651515,

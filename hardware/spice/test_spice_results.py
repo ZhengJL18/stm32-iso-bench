@@ -25,7 +25,11 @@ class NegativeControls(unittest.TestCase):
                 ('coil_old', 'backup_a', 0),
                 ('en_stuck_high_suffix', 'v(fl_in1)', 0),
                 ('esc_direct_open_disabled', 'v(esc_l_5,b3_gnd)', 5),
-                ('regen_late', 'adc_140', .17),
+                ('regen_late', 'adc_140', .15),
+                ('regen_c19_100n_masked', 'adc_140', .17),
+                ('c20_servo_6p8v_ok_high', 'v(sig_iso,ext_gnd)', 5.75),
+                ('c20_esc_open_off', 'v(esc_iso,esc_gnd)', 5.0),
+                ('c20_feed5_400u', 't_gate_off', .020),
                 ('dump_legacy_limit', 'bus_140', .95),
                 ('iso_bridge_100m', 'i(vam)', 0)]:
             data = copy.deepcopy(original)

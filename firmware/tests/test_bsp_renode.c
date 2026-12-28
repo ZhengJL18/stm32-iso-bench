@@ -23,11 +23,11 @@ void target_test(void) {
     volatile uint32_t *const apb2enr = (volatile uint32_t *)0x40021018UL;
     volatile uint32_t *const mapr_shadow = (volatile uint32_t *)0x40010004UL;
     *apb2enr = 0x40UL;
-    *mapr_shadow = 0x07000330UL;
+    *mapr_shadow = 0x07000335UL; /* Su A27 fix: non-zero unrelated bits 0x05 must survive RMW! */
     bsp_c18_1_init_safe_pins();
     if (*apb2enr != 0x7DUL) fails |= (1UL << 14);
 
-    /* 1. Verify AFIO_MAPR SWJ_CFG == 010b & USART3 partial remap == 01b */
+    /* 1. Verify AFIO_MAPR SWJ_CFG == 010b & USART3 partial remap == 01b & unrelated bits preserved */
     uint32_t mapr = *mapr_shadow;
     if (((mapr >> 24) & 7UL) != 2UL) fails |= (1UL << 0);
     if (((mapr >> 4)  & 3UL) != 1UL) fails |= (1UL << 1);
@@ -36,6 +36,11 @@ void target_test(void) {
 #else
     if (((mapr >> 8) & 3UL) != 0UL) fails |= (1UL << 2);
 #endif
+    if ((mapr & 0x05UL) != 0x05UL) fails |= (1UL << 15);
+    /* Verify subsequent AFIO_MAPR RMW preserves SWJ_CFG=010 even if shadow reads back 0 at bits 26:24 (RM0008 §9.4.2) */
+    *mapr_shadow &= ~(7UL << 24);
+    bsp_c18_1_update_afio_mapr(0UL, 0UL);
+    if (((*mapr_shadow >> 24) & 7UL) != 2UL) fails |= (1UL << 16);
 
     /* 2. Verify all safety outputs initialized LOW */
     if ((rm_gpio_port(RM_ARM_REQ_PORT)->ODR & (1UL << RM_ARM_REQ_BIT)) != 0U) fails |= (1UL << 3);

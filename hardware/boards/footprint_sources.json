@@ -11,10 +11,6 @@
     "original": "Connector_JST:JST_PHD_B14B-PHDSS_2x07_P2.00mm_Vertical",
     "sha256": "478ec57f4f4e130ac80c8496582bf4d152537ce605943d018543ca28ef862af2"
   },
-  "JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical": {
-    "original": "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",
-    "sha256": "6a16d42958957c0513b0cd75b39288ba41298cd6a0842f3012f13ff075e36506"
-  },
   "JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical": {
     "original": "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
     "sha256": "10842ba7718bb33b02a6c832ad4a00708b35328578b262d9b19f36c4f0254926"
@@ -58,10 +54,6 @@
   "JST_XH_B7B-XH-A_1x07_P2.50mm_Vertical": {
     "original": "Connector_JST:JST_XH_B7B-XH-A_1x07_P2.50mm_Vertical",
     "sha256": "345e99398209d2225c836555473b64550fda359408ae3cccbcfa2dc547d28c82"
-  },
-  "JST_ZH_B2B-ZR_1x02_P1.50mm_Vertical": {
-    "original": "Connector_JST:JST_ZH_B2B-ZR_1x02_P1.50mm_Vertical",
-    "sha256": "4b4f00c901b11ad4cc780a60de86fda8935244d75a1603bb9f57bdd195b43c5d"
   },
   "Molex_Micro-Fit_3.0_43045-0212_2x01_P3.00mm_Vertical": {
     "original": "Connector_Molex:Molex_Micro-Fit_3.0_43045-0212_2x01_P3.00mm_Vertical",
@@ -151,9 +143,17 @@
     "original": "RM_MHCI06030",
     "sha256": "4009cdab938737df958ddf261bda59e517da703cf77b67c0b067953a3470a954"
   },
+  "RM_SOIC8_ISO": {
+    "original": "RM_SOIC8_ISO",
+    "sha256": "16bbc629a2d75cac0278303b40a1f347f0b3d90235d7b91df5774097985e20ee"
+  },
   "RM_SSOP16_DBQ": {
     "original": "RM_SSOP16_DBQ",
     "sha256": "853506237cddd3c523696760b882d88bb30ea8d90158973fb0c461cf3d994bf4"
+  },
+  "RM_ZH3": {
+    "original": "RM_ZH3",
+    "sha256": "223f055375b15ba5876509e53967939056c4288073d9a5a71479c35fc260df62"
   },
   "R_0805_2012Metric": {
     "original": "Resistor_SMD:R_0805_2012Metric",

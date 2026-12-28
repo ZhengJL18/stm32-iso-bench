@@ -26,7 +26,7 @@ def base(b):
     p.text(221,88,'Check negative resistance, startup and measured load.')
     p.box(99,100,114,84,'04    /    Reset and boot')
     p.put('J1',135,131)
-    p.column(['R3','C11'],185,125,15)
+    p.column(['R3','C11','R16'],185,120,14)
     p.put('R1',127,162);p.put('R2',185,162)
     p.text(104,175,'J1.1 is a target reference. Never supply V33 from the probe.')
     p.box(216,100,98,84,'05    /    Status and fasteners')
@@ -144,24 +144,40 @@ def actuators(b):
     p.put('U6',263,75)
     p.text(214,110,'Verify Ioff and residual signals with each supply absent.')
     p.text(214,117,'Do not parallel ESC BEC outputs.')
+    if b.id=='B3':
+        fuses(p,['ESC_L_BEC','ESC_L_GND','ESC_R_BEC','ESC_R_GND'],219,99,22,start=5)
     names=('LIFT','WING_L','WING_R','AUX_PWM') if b.id=='B1' else ('YAW','PITCH','ESC_L','ESC_R')
+    opto_idx=0
+    esc_idx=0
     for i,n in enumerate(names):
         x=16+i*75
         p.box(x,128,73,56,f'{i+4:02d}    /    {n}')
-        p.put('R'+str(52+i),x+38,143)
-        p.put('R'+str(56+i),x+24,155)
-        p.put('R'+str(60+i),x+37,168,270)
         jack='J'+str(15+i)
-        p.put(jack,x+62,158 if 'WING' in n else 156)
-        if not n.startswith('WING'):
-            p.put('R'+str(65+i),x+58,174)
-        p.tie('R'+str(56+i)+'.2',(x+37,155),jack+'.1')
-        p.local(jack+'.1',(x+39,155))
-        p.tie('R'+str(60+i)+'.1',(x+37,155));p.junction((x+37,155))
-        p.tie('R'+str(60+i)+'.2',(x+37,176),(x+47,176),label=0)
-    p.foot('Power distribution     /     The two-pin sockets provide a signal and a ground reference.',
-        'Use a separate protected 6 V supply for each high torque servo. Verify polarity and first pulse with actuators disconnected.',
-        'Only the three-pin XH servo sockets carry switched power. Limit simultaneous load until BEC sag and heat are known.')
+        if n.startswith('WING'):
+            p.put('R'+str(52+i),x+38,143)
+            p.put('R'+str(56+i),x+24,155)
+            p.put('R'+str(60+i),x+37,168,270)
+            p.put(jack,x+62,158)
+            p.tie('R'+str(56+i)+'.2',(x+37,155),jack+'.1')
+            p.local(jack+'.1',(x+39,155))
+            p.tie('R'+str(60+i)+'.1',(x+37,155));p.junction((x+37,155))
+            p.tie('R'+str(60+i)+'.2',(x+37,176),(x+47,176),label=0)
+        elif n.startswith('ESC'):
+            p.put('R'+str(52+i),x+14,139);p.put('R'+str(60+i),x+34,139);p.put('C'+str(97+2*esc_idx),x+54,139)
+            p.put('U'+str(20+esc_idx),x+22,157)
+            p.put('R'+str(56+i),x+42,151);p.put('R'+str(124+esc_idx),x+42,163);p.put('C'+str(98+2*esc_idx),x+42,175)
+            p.put(jack,x+64,160)
+            esc_idx+=1
+        else:
+            uref='U'+str((20 if b.id=='B1' else 22)+opto_idx)
+            p.put('R'+str(52+i),x+14,139);p.put('R'+str(60+i),x+34,139);p.put('R'+str(56+i),x+54,139)
+            p.put(uref,x+22,160)
+            p.put('R'+str(120+2*opto_idx),x+44,152);p.put('R'+str(121+2*opto_idx),x+44,168)
+            p.put(jack,x+64,160)
+            opto_idx+=1
+    p.foot('C20 split-domain isolation     /     6V servos use LTV-356T-B (1k/2k -> 3.87V); 5V ESCs use default-LOW ISO6720FBDR.',
+        'Each external 3-pin socket takes SIG_ISO / EXT_BEC / EXT_GND from its own dedicated BEC; >=1.5mm moat isolates every secondary.',
+        'Only WING_L/WING_R and FEED carry onboard switched V5M. Never tie external BEC/GND back to controller GND or across ESCs.')
     return p
 
 def wheels(b):
@@ -244,6 +260,7 @@ def feeder(b):
     p.box(16,120,298,64,'04    /    Remote sensors    -    3.3 V open drain only')
     p.put('J20',57,153)
     p.column(['R80','C70','TP13'],107,141,13)
+    p.put('D19',134,153)
     for i,n in enumerate(['Left speed','Right speed','Exit event']):
         x=163+56*i
         p.text(x,136,n,1.25,True,'')

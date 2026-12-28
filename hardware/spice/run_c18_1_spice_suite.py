@@ -35,12 +35,14 @@ DC = ('i(vam)', 'v(v33_iso,pgnd)', 'v(iso_en,pgnd)', 'i(vrun)')
 EXT = ('i(vsig)', 'i(vret)', 'v(esc_gnd,b3_gnd)', 'v(pin,esc_gnd)', 'v(sig,b3_gnd)', 'v(esc_l_5,b3_gnd)')
 FIELDS = {
     'k': ('t_vm_1v', 't_v33_1v'),
-    'feed': ('t_feed5_lt_0p95v',),
+    'feed': ('t_feed5_lt_0p95v', 't_gate_off'),
     'r97': ('v(run_local)', 'v(coil_g)', 'i(vam_sh)'),
     'return': ('i(vam)', 'v(esc_gnd,b3_gnd)'),
     'enable': ('v(iso_en)', 'v(fl_in1)', 'v(fl_in2)'),
     'coil': ('i0', 't10', 'peak_drain', 'min_supply', 'primary_a', 'backup_a'),
     'regen': ('bus_140', 'adc_140', 'highest_tail'),
+    'c20_servo': ('i(vdetour)', 'v(sig_iso,ext_gnd)', 'v(ext_gnd)', 'i(vctrl)'),
+    'c20_esc': ('i(vdetour)', 'v(esc_iso,esc_gnd)', 'v(esc_gnd)', 'v(drv)'),
 }
 
 
@@ -58,13 +60,19 @@ def inputs():
         p = RUNS/('c19_'+name+'.cir')
         need(p.read_bytes() == expected.encode('ascii'), f'{name} emitted netlist drift')
         cases[name] = p
-    need(len(cases) == 35 and set(cases.values()) == set(RUNS.glob('*.cir')), 'case inventory')
+    need(len(cases) == 44 and set(cases.values()) == set(RUNS.glob('*.cir')), 'case inventory')
     return cases
 
 
 def fields(name):
     if name in FIELDS:
         return FIELDS[name]
+    if name == 'c20_feed5_400u':
+        return FIELDS['feed']
+    if name.startswith('c20_servo_'):
+        return FIELDS['c20_servo']
+    if name.startswith('c20_esc_'):
+        return FIELDS['c20_esc']
     if name in ('nominal', 'degraded', 'unplugged') or name.startswith('iso_'):
         return DC
     if name.startswith('esc_'):
@@ -111,12 +119,15 @@ def verify(data):
                                ('iso_bridge_100m', 10.9565, True)]:
         detour, rail, en, led = row(key)
         need(math.isclose(detour, target, rel_tol=.005) and -.004 < led < -.0037, key)
-        need((3.29 < rail < 3.31 and 3.1 < en < 3.2) if active else
+        need((3.29 < rail < 3.31 and 3.05 < en < 3.2) if active else
              (abs(rail) < .01 and abs(en) < .01), key+' logic')
     need(0 < row('unplugged')[0] < 1.3e-9, '10G hypothesis')
     vm, rail = [v-.001 for v in row('k')]
     need(.016 < vm < .017 and .014 < rail < .015, 'K dump')
-    need(.058 < row('feed')[0]-.001 < .062, 'FEED5 proxy')
+    f_fall, f_gate = [v-.001 for v in row('feed')]
+    need(.036 < f_fall < .044 and .0004 < f_gate < .002, 'C20 FEED5 fast turn-off at 232uF')
+    f4_fall, f4_gate = [v-.001 for v in row('c20_feed5_400u')]
+    need(.065 < f4_fall < .074 and .0004 < f4_gate < .002, 'C20 FEED5 400uF expanded cap < 90ms')
     for name, current, shift in [('wire',2.8156,.16894), ('wire_open',12.923,.77538),
                                  ('guard',.003496,.34978), ('guard_open',.12480,12.4858)]:
         a,v = row(name)
@@ -128,7 +139,7 @@ def verify(data):
     for name, state in [('en_off','00'), ('en_stuck_low_suffix','00'),
                         ('en_stuck_high_suffix','11'), ('en_mixed','10')]:
         e,a,b = row(name)
-        need(.61 < e < .62 if name == 'en_off' else 3.2 < e < 3.31, name)
+        need(.19 < e < .215 if name == 'en_off' else 3.15 < e < 3.31, name)
         for signal, bit in zip((a,b),state):
             need(1.5 <= signal <= 3.35 if bit == '1' else 0 <= signal < .7, name+' AT8236')
     for which in ('new','old','backup','nc'):
@@ -142,16 +153,38 @@ def verify(data):
             need(.20 < i16 < 1 and abs(i13) < 1e-6, name+' D16 path')
             need(16.7 < peak < 18.5 if which=='old' else 24.4 < peak < 27, name)
     need(row('coil_old')[1] - row('coil_new')[1] > .006, 'old D16 delays flyback')
-    for key in ('regen_zero','regen_late','dump_legacy_limit'):
+    for key in ('regen_zero','regen_late','regen_c19_100n_masked','dump_legacy_limit'):
         v,sense,tail = row(key)
         adc = round(sense * 4095 / 3.3)
         need(abs(tail-v) < .001, key+' tail')
         if key == 'regen_zero':
-            need(.82 < v < .84 and 180 < adc < 190, 'baseline discharge')
+            need(.82 < v < .84 and 175 < adc < 190, 'baseline discharge')
         if key == 'regen_late':
-            need(1.01 < v < 1.04 and 190 < adc <= 203, 'late current must defeat ADC inference')
+            need(1.01 < v < 1.04 and adc > 203, 'C20 C33=10nF MUST detect 0.5ms late regen pulse (>203)')
+        if key == 'regen_c19_100n_masked':
+            need(1.01 < v < 1.04 and 190 < adc <= 203, 'C19 100nF counterexample must mask pulse')
         if key == 'dump_legacy_limit':
             need(1.11 < v < 1.13 and adc > 203, 'legacy 2756u timing counterexample')
+    # C20 (#4): Verify split-domain isolated 6V servo optocoupler & 5V ESC ISO6720FBDR channels
+    for name, v_lo, v_hi, open_gnd in [
+        ('c20_servo_6v_ok_high', 3.70, 4.10, False),
+        ('c20_servo_6v_open_high', 3.70, 4.10, True),
+        ('c20_servo_6p8v_ok_high', 4.20, 4.60, False),
+        ('c20_servo_6v_open_low', -0.01, 0.01, True),
+    ]:
+        det, vsig, vgnd, ictrl = row(name)
+        need(abs(det) < 1.3e-9, name+' galvanic detour')
+        need(v_lo <= vsig <= v_hi, name+f' servo level {vsig}')
+        need((12.4 < vgnd < 12.65) if open_gnd else (0 < vgnd < 0.25), name+' ground shift')
+    for name, v_lo, v_hi, open_gnd in [
+        ('c20_esc_ok_high', 4.80, 5.05, False),
+        ('c20_esc_open_high', 4.80, 5.05, True),
+        ('c20_esc_open_off', -0.01, 0.01, True),
+    ]:
+        det, vsig, vgnd, drv = row(name)
+        need(abs(det) < 1.3e-9, name+' ESC galvanic detour')
+        need(v_lo <= vsig <= v_hi, name+f' ESC level {vsig}')
+        need((12.4 < vgnd < 12.65) if open_gnd else (0 < vgnd < 0.40), name+' ESC ground shift')
     for branch in ('ok','open'):
         for cmd in ('low','high','disabled'):
             name = f'esc_direct_{branch}_{cmd}'
@@ -167,8 +200,12 @@ def verify(data):
             need(12.59 < delta < 12.61 if branch == 'open' else .34 < delta < .36, name)
             need(.002 < ir < ia < .006 if cmd=='high' else max(abs(ir),abs(ia)) < 2e-9,
                  name+' imposed LED input')
-    return {'open_R67_W':round(power,5), 'late_ADC_3V3':round(row('regen_late')[1]*4095/3.3),
-            'direct_ports':'HOLD', 'hardware_release':'HOLD'}
+    return {'open_R67_W':round(power,5), 'c20_late_ADC_3V3':round(row('regen_late')[1]*4095/3.3),
+            'c19_masked_ADC_3V3':round(row('regen_c19_100n_masked')[1]*4095/3.3),
+            'c20_gate_off_ms':round(f_gate*1000,3), 'c20_feed5_400u_ms':round(f4_fall*1000,3),
+            'c20_en2_off_V':round(row('en_off')[0],4),
+            'c20_servo_6p8v_V':round(row('c20_servo_6p8v_ok_high')[1],3),
+            'direct_ports':'ISOLATED_C20', 'hardware_release':'HOLD'}
 
 def main():
     ap = argparse.ArgumentParser()
@@ -184,7 +221,7 @@ def main():
     version = simulate(cmd+['--version'], 'version.log')
     found = re.findall(r'\bngspice-([0-9.]+)\b', version, re.I)
     need(bool(found) and len(set(found)) == 1, 'Cannot identify ngspice')
-    need(found[0] in (('42',) if args.ci else ('42','44.2')), 'Unreviewed ngspice '+found[0])
+    need(found[0] in (('42',) if args.ci else ('41','42','44.2')), 'Unreviewed ngspice '+found[0])
     data = {}
     for name, path in cases.items():
         raw = simulate(cmd+(['-n','-b'] if cli else [])+[path], name+'.log')

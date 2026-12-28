@@ -1,0 +1,88 @@
+{
+  "id": "C2995329",
+  "source": "https://www.lcsc.com/product-detail/C2995329.html",
+  "accessed": "2026-12-28T17:32:01.389030+00:00",
+  "sha256_raw": "4263a6db7ba25abe6923d198b505213f9c8431ee12ce2b438045f467fc707c8d",
+  "mpn": "AP50P20K",
+  "brand": "ALLPOWER",
+  "description": "P-Channel 20V 50A 50W Surface Mount TO-252",
+  "specs": {
+    "Package": "TO-252",
+    "Output Capacitance(Coss)": "505pF",
+    "Ciss-Input Capacitance": "4.59nF",
+    "Pd - Power Dissipation": "50W",
+    "Configuration": "-",
+    "Operating Temperature": "-55℃~+150℃",
+    "Drain to Source Voltage": "20V",
+    "Current - Continuous Drain(Id)": "50A",
+    "Reverse Transfer Capacitance (Crss)": "440pF",
+    "RDS(on)": "12mΩ@2.5V",
+    "Number": "1 P-Channel",
+    "Gate Charge(Qg)": "46nC@10V",
+    "Vgs": "±12V",
+    "Gate Threshold Voltage (Vgs(th))": "1V",
+    "Type": "P-Channel"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": 0.2954,
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 765
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/538805f156412f003143ba6c63f53303.pdf?productCode=C2995329"
+  },
+  "symbol": {
+    "source": "https://easyeda.com/api/products/C2995329/components?version=6.4.19.5",
+    "sha256_raw": "d5079865bb812129e30fd27f168a338a6dbe9f1a2a204753ec5115d7dd9e5609",
+    "accessed": "2026-12-28T17:32:01.389030+00:00",
+    "title": "AP50P20K",
+    "package": "TO-252-2_L6.6-W6.1-P4.57-LS10.1-BR-CW",
+    "pins": [
+      [
+        "3",
+        "3"
+      ],
+      [
+        "2",
+        "2"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1",
+        "x": "3986.509",
+        "y": "2999.746",
+        "w": "24.4094",
+        "h": "22.8346",
+        "shape": "RECT",
+        "rotation": "3974.3041 2988.329 3998.7135 2988.329 3998.7135 3011.1636 3974.3041 3011.1636"
+      },
+      {
+        "num": "1",
+        "x": "4013.47",
+        "y": "2990.75",
+        "w": "11.811",
+        "h": "6.2992",
+        "shape": "RECT",
+        "rotation": "4007.564 2987.6006 4019.375 2987.6006 4019.375 2993.8998 4007.564 2993.8998"
+      },
+      {
+        "num": "1",
+        "x": "4013.466",
+        "y": "3008.742",
+        "w": "11.811",
+        "h": "6.2992",
+        "shape": "RECT",
+        "rotation": "4007.5603 3005.5928 4019.3713 3005.5928 4019.3713 3011.892 4007.5603 3011.892"
+      }
+    ],
+    "unit": "EasyEDA Standard 10 mil coordinates. Check pad rotation."
+  }
+}

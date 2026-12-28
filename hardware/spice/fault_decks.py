@@ -24,15 +24,28 @@ def verify_inputs():
                       ('R95','R680','OPT_R COIL_LED'),('R47','R100','RUN_LOCAL COIL_G'),
                       ('R48','R10k','COIL_G GND'),('R51','R10k','RUN_LOCAL GND'),
                       ('R32','R47k','BUS BUS_ADC'),('R33','R10k','BUS_ADC GND'),
-                      ('C33','C100n','BUS_ADC GND')):
+                      ('C33','C10n','BUS_ADC GND'),('R16','R100','NRST SWD_NRST'),
+                      ('R28','R20k','EN GND'),('Q2','RP','GND BEC_F V5M'),('D11','TVS','VB GND')):
             want(b,r,k,n)
-        for i in ([0,3] if b=='B1' else range(4)):
-            sig, rtn = boards[b][f'J{15+i}']['nets']
-            want(b,f'R{65+i}','BLEED',rtn+' GND')
-            want(b,f'R{56+i}','R220',sig.removesuffix('_S')+'_5 '+sig)
-            want(b,f'R{60+i}','R10k',sig+' GND')
+        # C20 (#4): Verify split-domain galvanic isolation on all 6 external actuator sockets
+        opto_ports = [(0,'LIFT','U20',0),(3,'AUX_PWM','U21',1)] if b=='B1' else [(0,'YAW','U22',0),(1,'PITCH','U23',1)]
+        for i,n,uref,kidx in opto_ports:
+            want(b,f'J{15+i}','PH3',f'{n}_ISO {n}_BEC {n}_GND')
+            want(b,f'R{56+i}','R330',f'{n}_5 {n}_LED')
+            want(b,f'R{60+i}','R10k',f'{n}_5 GND')
+            want(b,uref,'OP',f'{n}_LED GND {n}_ISO {n}_COL')
+            want(b,f'R{120+2*kidx}','R1k',f'{n}_BEC {n}_COL')
+            want(b,f'R{121+2*kidx}','R2k',f'{n}_ISO {n}_GND')
+        if b=='B3':
+            for i,n,uref,eidx in [(2,'ESC_L','U20',0),(3,'ESC_R','U21',1)]:
+                want(b,f'J{15+i}','ZH3',f'{n}_ISO {n}_BEC {n}_GND')
+                want(b,f'R{60+i}','R10k',f'{n}_5 GND')
+                want(b,f'R{56+i}','R100',f'{n}_DRV {n}_ISO')
+                want(b,f'R{124+eidx}','R10k',f'{n}_ISO {n}_GND')
+                if boards[b][uref]['mpn'] != 'ISO6720FBDR':
+                    raise ValueError(f'B3.{uref} must be default-LOW ISO6720FBDR')
     want('B1','R97','R330','RUN_LOCAL RUN_HW')
-    for r,k,n in (('R9','R150','RUN_HW_C RUN_LED_C'),('R10','R10k','ISO_EN PGND'),
+    for r,k,n in (('R9','R150','RUN_HW_C RUN_LED_C'),('R10','R3k3','ISO_EN PGND'),
                   ('U7','OP','RUN_LED_C GND_CTRL ISO_EN V33_ISO'),('R60','R20','VM VM_FILT'),
                   ('D1','BUS_TVS','VM PGND'),('R11','R10k','FL_IN1 PGND'),
                   ('R12','R10k','FL_IN2 PGND'),('C9','C100n','ISO_EN PGND')):
@@ -42,8 +55,9 @@ def verify_inputs():
         if u['mpn'] != 'ISO7740FDBQR' or u['nets'][9] != 'ISO_EN':
             raise ValueError(f'{ref} suffix or enable drift')
     for r,k,n in (('R74','R4k7','SH_LOW FEED_G'),('R79','R2k2','FET_LOW FEED_G'),
-                  ('R75','BLEED','FEED5 GND'),('C65','C100n','FEED_G FEED5'),
-                  ('C66','C2u2','SH_LOW FEED_G'),('C69','C1u','SH_LOW FEED_G')):
+                  ('R75','BLEED','FEED5 GND'),('C65','C10n','FEED_G FEED5'),
+                  ('C66','C100n','SH_LOW FEED_G'),('C69','C100n','SH_LOW FEED_G'),
+                  ('D19','BAT54S','GND V33 HOME_ADC')):
         want('B3',r,k,n)
 
 
@@ -126,12 +140,11 @@ print i(Vsig) i(Vret) v(esc_gnd,b3_gnd) v(pin,esc_gnd) v(sig,b3_gnd) v(esc_l_5,b
 
 
 def enable(a, b, en):
-    # A stimulus for the truth table. The output states are imposed, not
-    # discovered. Distinguish Hi-Z, default-LOW and wrong suffix HIGH.
-    return f"""* C19 B1 off. ISO_EN asymmetric fault injection. Imposed OUT states {a}/{b}, enable fault {en}
+    # C20 (#17-5): B2 R10=3.3k (+1% = 3.333k) cuts idle EN2 voltage from 0.616V to 0.203V (0.79V margin!).
+    return f"""* C20 B1 off. ISO_EN asymmetric fault injection (R10=3.3k). Imposed OUT states {a}/{b}, enable fault {en}
 V33 iso 0 3.3
 Ien 0 iso_en 61u
-R10 iso_en 0 10.1k
+R10 iso_en 0 3.333k
 C9 iso_en 0 100n
 Rfault iso iso_en {100 if en else '1G'}
 Vo1 o1 0 {3.3*a}
@@ -152,18 +165,92 @@ print v(iso_en) v(fl_in1) v(fl_in2)
 """
 
 
-def regen(amp, capacitance=2450):
-    return f"""* C19 JE01/JE02 sensitivity. 40 ms contact release, then 100 ms discharge
+def regen(amp, capacitance=2450, c33='10n'):
+    return f"""* C20 JE01/JE02 sensitivity (C33={c33}). 40 ms contact release, then 100 ms discharge
 Cbus bus 0 {capacitance}u IC=12.6
 Rdump bus 0 15
 R32 bus bus_adc 47k
 R33 bus_adc 0 10k
-C33 bus_adc 0 100n IC=2.210526316
+C33 bus_adc 0 {c33} IC=2.210526316
 Iregen 0 bus PULSE(0 {amp} 99.5m 0.1u 0.1u 500u 200m)
 .tran 5u 110m UIC
 .meas tran bus_140 FIND v(bus) AT=100m
 .meas tran adc_140 FIND v(bus_adc) AT=100m
 .meas tran highest_tail MAX v(bus) FROM=100m TO=110m
+.end
+"""
+
+
+def servo_opto_c20(vbec, main_r, drive):
+    # C20 (#4): LTV-356T-B emitter-follower with R_LED=330R, R_col=1k, R_pd=2k (6V->3.87V, 6.8V->4.40V < 5V)
+    return f"""* C20 6V servo LTV-356T-B isolated channel (vbec={vbec}V, main_r={main_r}, drive={drive})
+Vbat vbat 0 12.6
+Rload vbat ext_gnd 2.0
+Rmain ext_gnd 0 {main_r}
+Vbec ext_bec ext_gnd {vbec}
+Vctrl drv 0 {drive}
+R56 drv an 330
+Dled an 0 DLED
+.model DLED D(Is=1e-18 N=1.5 Rs=5)
+R120 ext_bec col 1k
+* Saturated phototransistor proxy (Vce_sat=0.2V when LED current > 5mA)
+Bsat col sig_iso V = (i(Vctrl) < -0.005) ? 0.2 : max(0, v(ext_bec,ext_gnd))
+Sopt col sig_iso an 0 SWOPT
+.model SWOPT SW(Vt=0.8 Vh=0.1 Ron=10 Roff=10G)
+R121 sig_iso ext_gnd 2k
+Vdetour ext_gnd iso_m 0
+Riso iso_m 0 10G
+.op
+.control
+run
+print i(Vdetour) v(sig_iso,ext_gnd) v(ext_gnd) i(Vctrl)
+.endc
+.end
+"""
+
+
+def esc_iso6720_c20(main_r, drive, v5m_on=True):
+    # C20 (#4): ISO6720FBDR default-LOW (F) brushless ESC isolator (each ESC supplies own 5V BEC)
+    return f"""* C20 5V ESC ISO6720FBDR isolated channel (main_r={main_r}, drive={drive}, v5m_on={int(v5m_on)})
+Vbat vbat 0 12.6
+Resc vbat esc_gnd 0.875
+Rmain esc_gnd 0 {main_r}
+Vbec esc_bec esc_gnd 5.0
+V5m v5m 0 {5.0 if v5m_on else 0.0}
+Vdrv drv 0 {drive if v5m_on else 0.0}
+R62 drv 0 10k
+* Default-LOW (F) output: OUTA=5V only when VCC1>=2.25V AND INA>=2.0V
+Bout out_a esc_gnd V = (v(v5m) > 2.25 && v(drv) > 2.0) ? v(esc_bec,esc_gnd) : 0.0
+R58 out_a esc_iso 100
+R124 esc_iso esc_gnd 10k
+Vdetour esc_gnd iso_m 0
+Riso iso_m 0 10G
+.op
+.control
+run
+print i(Vdetour) v(esc_iso,esc_gnd) v(esc_gnd) v(drv)
+.endc
+.end
+"""
+
+
+def feed5_400u_c20():
+    return """* C20 B3 FEED5 fast turn-off at 400uF expanded cap load (R74=4.7k, C66+C69=200nF, C65=10nF, R75=100R)
+Vv5m sh_low 0 5.25
+Vgate_en en 0 PULSE(5 0 1m 10u 10u 100m 200m)
+Sq4 fet_low 0 en 0 SWQ4
+.model SWQ4 SW(Vt=2.5 Vh=0.1 Ron=0.1 Roff=10Meg)
+R79 fet_low feed_g 2.2k
+R74 sh_low feed_g 4.7k
+C6669 sh_low feed_g 200n IC=3.55
+C65 feed_g feed5 10n IC=-3.55
+Mq5 feed5 feed_g sh_low sh_low PMOS_AO3401A
+.model PMOS_AO3401A PMOS(VTO=-0.9 KP=16.0 RD=0.04 RS=0.04)
+R75 feed5 0 100.0
+Cload feed5 0 400u IC=5.25
+.tran 50u 100m UIC
+.meas tran t_feed5_lt_0p95v WHEN v(feed5)=0.95 FALL=1
+.meas tran t_gate_off WHEN v(feed_g)=4.35 RISE=1
 .end
 """
 
@@ -182,9 +269,18 @@ def decks():
         'coil_nc':coil(24.4,emergency=True),
         'en_off':enable(1,1,0), 'en_stuck_low_suffix':enable(0,0,1),
         'en_stuck_high_suffix':enable(1,1,1), 'en_mixed':enable(1,0,1),
-        'dump_legacy_limit':regen(0,2756),
+        'dump_legacy_limit':regen(0,2756,'10n'),
         'iso_leak_10M':bypass('10Meg'), 'iso_bridge_100m':bypass('0.1'),
-        'regen_zero':regen(0), 'regen_late':regen(.96),
+        'regen_zero':regen(0,2450,'10n'), 'regen_late':regen(.96,2450,'10n'),
+        'regen_c19_100n_masked':regen(.96,2450,'100n'),
+        'c20_servo_6v_ok_high':servo_opto_c20(6.0, .025, 5.0),
+        'c20_servo_6v_open_high':servo_opto_c20(6.0, '100Meg', 5.0),
+        'c20_servo_6p8v_ok_high':servo_opto_c20(6.8, .025, 5.0),
+        'c20_servo_6v_open_low':servo_opto_c20(6.0, '100Meg', 0.0),
+        'c20_esc_ok_high':esc_iso6720_c20(.025, 5.0, True),
+        'c20_esc_open_high':esc_iso6720_c20('100Meg', 5.0, True),
+        'c20_esc_open_off':esc_iso6720_c20('100Meg', 5.0, False),
+        'c20_feed5_400u':feed5_400u_c20(),
         **{f'esc_{kind}_{branch}_{signal}':external(r, v, isolated=iso)
            for kind,iso in [('direct',False),('opto_input',True)]
            for branch,r in [('ok',.025),('open','100Meg')]

@@ -27,7 +27,7 @@ def wire(ver, fields):
 class Diag(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.td = tempfile.TemporaryDirectory()
+        cls.td = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         out = Path(cls.td.name)/'diag.so'
         subprocess.run(['gcc', '-Wall', '-Wextra', '-Werror', '-std=c11', '-O2',
                         '-shared', '-fPIC', '-I', str(ROOT/'firmware/modules'),

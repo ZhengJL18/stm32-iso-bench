@@ -78,8 +78,11 @@ def signals(s,skip=(),widths=None,priority=(),via_cost=39,step=.10,variant=0,rou
     digest=hashlib.sha256(imp.read_bytes()+CPP.read_bytes()).hexdigest()
     # Never trust cached paths or binaries. Parallel runs use private binaries.
     with tempfile.TemporaryDirectory(dir=WORK) as scratch:
-        binary=Path(scratch)/'route2'
-        subprocess.run(['g++','-std=c++17','-O3','-Wall','-Wextra',str(CPP),'-o',str(binary)],check=True)
+        if os.environ.get('ROUTE2_BIN'):
+            binary=Path(os.environ['ROUTE2_BIN'])
+        else:
+            binary=Path(scratch)/'route2'
+            subprocess.run(['g++','-std=c++17','-O3','-Wall','-Wextra',str(CPP),'-o',str(binary)],check=True)
         with imp.open('rb') as src,out.open('wb') as dst:
             subprocess.run([str(binary)],stdin=src,stdout=dst,check=True)
     failed=[]

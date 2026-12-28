@@ -2,7 +2,7 @@
 from collections import defaultdict
 from html import escape
 from xml.etree import ElementTree as ET
-from pcb_read import (ROOT, BOARDS, attr, court, inspect, many, need, one, pad_box,
+from pcb_read import (ROOT, BOARDS, EXT_MOATS, attr, court, inspect, many, need, one, pad_box,
                       props, read, xy)
 
 OUT=ROOT/'docs/assets'
@@ -33,7 +33,7 @@ def write_board(bid):
     high=h*scale
     doc=[f'<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="{high+315:g}" '
          f'viewBox="0 0 2100 {high+315:g}" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif">',
-         f'<title>{bid}  {TITLES[bid]} · C19 engineering review</title>',
+         f'<title>{bid}  {TITLES[bid]} · C20 engineering review</title>',
          f'<rect width="100%" height="100%" fill="#f4f7f5"/>']
     add=doc.append
 
@@ -50,7 +50,7 @@ def write_board(bid):
         add(f'<circle cx="{x:g}" cy="{y:g}" r="{r:g}" fill="{c}"/>')
 
     rect(0,0,2100,8,'#0c796d')
-    text(60,49,'RM27    /    C19    +    ROUTE A       •       PCB REVIEW',18,'#007665',700)
+    text(60,49,'RM27    /    C20    +    ROUTE A       •       PCB REVIEW',18,'#007665',700)
     text(60,102,bid+'    '+TITLES[bid],39,INK,700)
     text(2040,49,'HOLD    /    仅供审查，禁止投产或上电',22,'#a33c21',700,'end')
     text(2040,100,f'{w} × {h} mm     /     4 layers     /     {row["segments"]:,} segments     /     '
@@ -73,6 +73,9 @@ def write_board(bid):
         rect(0,0,w,h,BASE)
         if bid=='B2':
             rect(X(19.5 if back else 16.5),0,3,h,'#784631')
+        else:
+            for x0,y0,x1,y1 in EXT_MOATS[bid].values():
+                rect(X(x1 if back else x0),y0,x1-x0,y1-y0,'#784631')
         paths=defaultdict(list)
         for t in many(board,'segment'):
             if attr(t,'layer')!=layer:continue

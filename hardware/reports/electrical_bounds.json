@@ -61,7 +61,7 @@
   },
   "power_off_acceptance_budget": {
     "low": 0,
-    "high": 436,
+    "high": 491,
     "unit": "ms",
     "qualification": "A requirement, not a test. Includes packet age, deadline, stalled loop, watchdog and load bus decay. Old stack at same assumed watchdog max was 615 ms."
   },

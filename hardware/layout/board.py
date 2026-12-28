@@ -49,7 +49,7 @@ class Board:
         s.ds.m_MinSilkTextHeight=iu(.8);s.ds.m_MinSilkTextThickness=iu(.12)
         s.ds.m_SilkClearance=iu(.10)
         t=s.b.GetTitleBlock()
-        t.SetTitle('RM27 '+id+' / Engineering review');t.SetDate('2026-12-28');t.SetRevision('C19 / Route A')
+        t.SetTitle('RM27 '+id+' / Engineering review');t.SetDate('2026-12-29');t.SetRevision('C20 / Route A')
         t.SetComment(0,'HOLD - verify energization, loads, mating, stackup and authorship before manufacture')
         s.b.SetTitleBlock(t)
         WORK.mkdir(exist_ok=True,parents=True)
@@ -153,12 +153,15 @@ class Board:
             t=p.PCB_TRACK(s.b);t.SetLayer(layer);t.SetStart(point(*a));t.SetEnd(point(*b))
             t.SetWidth(iu(width));t.SetNet(s.net[n]);s.add(t,'track')
             s.tracks.append((n,width,layer,a,b))
-    def zone(s,name,n,poly,layer,clear=.20,priority=1):
+    def zone(s,name,n,poly,layer,clear=.20,priority=1,pour_only=False):
         z=p.ZONE(s.b);z.SetZoneName(name)
         if layer is None:
             z.SetIsRuleArea(True);z.SetLayerSet(p.LSET.AllCuMask(4))
-            z.SetDoNotAllowCopperPour(True);z.SetDoNotAllowPads(True)
-            z.SetDoNotAllowTracks(True);z.SetDoNotAllowVias(True);z.SetDoNotAllowFootprints(False)
+            z.SetDoNotAllowCopperPour(True)
+            z.SetDoNotAllowPads(not pour_only)
+            z.SetDoNotAllowTracks(not pour_only)
+            z.SetDoNotAllowVias(not pour_only)
+            z.SetDoNotAllowFootprints(False)
         else:
             z.SetLayer(layer);z.SetNet(s.net[n]);z.SetPadConnection(p.ZONE_CONNECTION_FULL)
             z.SetAssignedPriority(priority);z.SetIslandRemovalMode(p.ISLAND_REMOVAL_MODE_ALWAYS)

@@ -25,7 +25,7 @@ class LUT(unittest.TestCase):
     def test_grid_and_interior(self):
         p, t = ref.read()
         self.assertEqual((len(p),len(t),min(p),max(p)), (540,540,-437,3541))
-        with tempfile.TemporaryDirectory() as td:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
             d = Path(td)
             code = d/'lut.c'
             code.write_text('''#include "rm_ballistics_c18_lut_v2.h"

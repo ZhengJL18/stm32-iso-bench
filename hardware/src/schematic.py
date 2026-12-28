@@ -7,7 +7,7 @@ from parts import CAT,OUT,ROOT,Part,require
 from nets import BOARDS,CHANNELS,TITLES,Device,allboards
 from checknet import CFG
 Q=1.27
-REV='C18.1'
+REV='C20'
 def f(v):
     r=round(float(v)*Q,5)
     return f'{r:g}' if len(str(r))<7 else f'{r:.5f}'.rstrip('0').rstrip('.')
@@ -60,13 +60,17 @@ class Symbol:
             m=len(p.pins)
             if k in ('RP','AO3400A','AO3401A','AO3422','2N7002'):
                 self.prefix='Q'
-            w=9 if k=='MCU' else 7 if k in ('WD','LEVEL','MUX','BUF','AT','BUCK','AND3','LDO','LDO_ISO','ISO4') else 6
+            elif k=='BAT54S':
+                self.prefix='D'
+            w=9 if k=='MCU' else 7 if k in ('WD','LEVEL','MUX','BUF','AT','BUCK','AND3','LDO','LDO_ISO','ISO4','ISO2') else 6
             self.body_w=w
             step=3 if m>14 else 4
             if k=='MCU':
                 left=list(range(1,33));right=list(range(64,32,-1))
             elif self.prefix=='Q':
                 left=[1];right=[3,2] if k!='RP' else [2,3]
+            elif k=='BAT54S':
+                left=[1,2];right=[3]
             elif k=='ST3':
                 left=[1,3,6,4];right=[7,5,2,8]
             elif k=='DF':

@@ -65,6 +65,15 @@ def faults(bid,path):
         change('moat power pour','power copper crosses isolation',incursion)
         change('moat pour rule','weakened rule',lambda b,f,z:set1(
             one(z['GALVANIC_MOAT_3MM'],'keepout'),'copperpour','allowed'))
+    else:
+        mtag = 'ISO_MOAT_B1_R' if bid == 'B1' else 'ISO_MOAT_YAW_R'
+        change('ext moat rule','weakened rule',lambda b,f,z:set1(
+            one(z[mtag],'keepout'),'tracks','allowed'))
+        def long_nrst(board,f,z):
+            net=next(n[1] for n in many(board,'net') if n[2].endswith('/NRST'))
+            seg=next(t for t in many(board,'segment') if attr(t,'net')==net)
+            one(seg,'end')[1]='55.0'
+        change('NRST antenna','NRST antenna length exceeded',long_nrst)
     print(bid,len(cases),'changes caught:',', '.join(cases))
     return cases
 

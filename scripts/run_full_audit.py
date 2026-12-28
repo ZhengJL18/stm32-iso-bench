@@ -66,7 +66,7 @@ def check_host(py, gcc, env, core):
         interpreter = os.environ.get("ROBOMINI_SCI_PYTHON", py) if test == 'test_host_tools' else py
         print(run([interpreter, f"firmware/tests/{test}.py"], label=test).strip())
     mm = run([py, 'firmware/tests/mutate_modules.py'], label='module boundaries and mutations')
-    if mm.splitlines()[-1:] != ['Module mutations caught: 36/36']:
+    if mm.splitlines()[-1:] != ['Module mutations caught: 38/38']:
         raise RuntimeError('Incomplete module mutation evidence')
     (bld / 'module_mutations.log').write_text(mm, encoding='utf-8', newline='\n')
     print(mm.splitlines()[-1])
@@ -111,16 +111,16 @@ def main():
     check_mutants(out_rep, ROOT / "hardware/reports/negative_net_tests.csv")
     run([py, ROOT / "hardware/src/c18_checks.py"], label="c18_checks.py")
     # No placement generator here. It would erase routed copper before review.
-    summary["hardware"] = {"status": "PASS", "mutants": "73/73"}
-    print("  [PASS] Hardware C18.1-AG-ISO7740 3-board compiler + 73/73 mutants")
+    summary["hardware"] = {"status": "PASS", "mutants": "92/92"}
+    print("  [PASS] Hardware C20-AG-ISO7740 3-board compiler + 92/92 mutants")
 
-    # === 2. SPICE C18.1 and C19 fault witnesses ===
-    print(">>> [2/6] Reproducing SPICE scenarios including expected hazards...")
+    # === 2. SPICE C18.1, C19 and C20 regression suite ===
+    print(">>> [2/6] Reproducing SPICE scenarios including expected hazards & C20 mitigations...")
     run([py, ROOT / "hardware/spice/run_c18_1_spice_suite.py"]
         + (["--ci"] if args.ci else []) + (["--exe", ngspice] if ngspice else []), label="ngspice_suite")
     run([py, ROOT / "hardware/spice/test_spice_results.py"], label="ngspice_controls")
     report = json.loads((ROOT / 'build/spice/report.json').read_bytes())
-    if report['cases'] != 35 or report['metrics']['hardware_release'] != 'HOLD':
+    if report['cases'] != 44 or report['metrics']['hardware_release'] != 'HOLD':
         raise RuntimeError("incomplete fault regression")
     summary['spice'] = {k:report[k] for k in ['cases','metrics','driver','ngspice']}
     print("  Reproduced", summary['spice'])
@@ -173,8 +173,8 @@ def main():
             # Confirm that missing APB2ENR and SWJ/remap writes really fail.
             src = (ROOT / 'firmware/bsp_stm32f103rc/bsp_c18_1.c').read_text(encoding='utf-8')
             for defect, pattern, expected in (
-                ('no_rcc', r'(?m)^    RM_RCC->APB2ENR \|=.*?;', 1 << 14),
-                ('no_remap', r'(?m)^    RM_AFIO->MAPR = mapr;', 7),
+                ('no_rcc', r'(?m)^    RM_RCC->APB2ENR \|= \(1UL << 0\).*?;', 1 << 14),
+                ('no_remap', r'(?m)^    RM_AFIO->MAPR = mapr;', 7 | (1 << 16)),
             ):
                 mutant, changed = re.subn(pattern, '    (void)mapr;' if defect == 'no_remap' else '', src)
                 if changed != 1:

@@ -1,18 +1,19 @@
-* B3 FEED5 turn-off transient at 232uF max load (R74=4.7k, C66+C69=3.2uF, R75=100R)
+* C20 B3 FEED5 fast turn-off at 232uF load (R74=4.7k, C66+C69=200nF, C65=10nF, R75=100R)
 Vv5m sh_low 0 5.25
-* Q4 turns OFF at t=1ms -> FEED_G rises toward SH_LOW through R74=4.7k into C66+C69=3.2uF
+* Q4 turns OFF at t=1ms -> FEED_G rises toward SH_LOW through R74=4.7k into C66+C69=200nF
 Vgate_en en 0 PULSE(5 0 1m 10u 10u 100m 200m)
 Sq4 fet_low 0 en 0 SWQ4
 .model SWQ4 SW(Vt=2.5 Vh=0.1 Ron=0.1 Roff=10Meg)
 R79 fet_low feed_g 2.2k
 R74 sh_low feed_g 4.7k
-C6669 sh_low feed_g 3.2u IC=3.55
-C65 feed_g feed5 100n IC=-3.55
+C6669 sh_low feed_g 200n IC=3.55
+C65 feed_g feed5 10n IC=-3.55
 * Generic PMOS proxy, VTO=-0.9V imposed for sensitivity only
 Mq5 feed5 feed_g sh_low sh_low PMOS_AO3401A
 .model PMOS_AO3401A PMOS(VTO=-0.9 KP=16.0 RD=0.04 RS=0.04)
 R75 feed5 0 100.0
 Cload feed5 0 232u IC=5.25
-.tran 100u 100m UIC
+.tran 50u 100m UIC
 .meas tran t_feed5_lt_0p95v WHEN v(feed5)=0.95 FALL=1
+.meas tran t_gate_off WHEN v(feed_g)=4.35 RISE=1
 .end

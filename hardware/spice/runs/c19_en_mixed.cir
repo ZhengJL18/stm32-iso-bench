@@ -1,7 +1,7 @@
-* C19 B1 off. ISO_EN asymmetric fault injection. Imposed OUT states 1/0, enable fault 1
+* C20 B1 off. ISO_EN asymmetric fault injection (R10=3.3k). Imposed OUT states 1/0, enable fault 1
 V33 iso 0 3.3
 Ien 0 iso_en 61u
-R10 iso_en 0 10.1k
+R10 iso_en 0 3.333k
 C9 iso_en 0 100n
 Rfault iso iso_en 100
 Vo1 o1 0 3.3

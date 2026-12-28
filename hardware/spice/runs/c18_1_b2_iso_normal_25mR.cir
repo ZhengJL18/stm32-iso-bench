@@ -16,7 +16,7 @@ Dled run_led 0 DLED
 * LTV-356T-B emitter-follower -> ISO_EN (2mA behavioral trip, no CTR model)
 Bopto en_drv pgnd V = (i(Vrun) < -0.002 && v(v33_iso,pgnd) > 2.0) ? (v(v33_iso,pgnd) - 0.15) : 0
 Rop en_drv iso_en 50
-R10 iso_en pgnd 10k
+R10 iso_en pgnd 3.3k
 .op
 .control
 run

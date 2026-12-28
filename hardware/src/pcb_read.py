@@ -19,6 +19,54 @@ MOUNTS = json.loads((ROOT/'config/board_mounts.json').read_bytes())
 LAYERS = ('F.Cu','In1.Cu','In2.Cu','B.Cu')
 CTRL = {'GND_CTRL','V33_CTRL','RUN_HW_C','RUN_LED_C'} | {
     f'{axle}_IN{i}_C' for axle in ('FL','FR','RL','RR') for i in (1,2)}
+EXT_MOATS = {
+    'B1': {
+        'ISO_MOAT_B1_T':   (0.0, 15.50, 15.00, 17.10),
+        'ISO_MOAT_B1_MID': (0.0, 21.60, 15.00, 23.20),
+        'ISO_MOAT_B1_B':   (0.0, 27.40, 15.00, 29.00),
+        'ISO_MOAT_B1_R':   (13.40, 15.50, 15.00, 29.00),
+    },
+    'B3': {
+        'ISO_MOAT_YAW_T':   (6.60, 4.20, 19.40, 5.80),
+        'ISO_MOAT_YAW_B':   (6.60, 13.50, 19.40, 15.10),
+        'ISO_MOAT_YAW_L':   (6.60, 4.20, 8.20, 15.10),
+        'ISO_MOAT_YAW_R':   (17.80, 4.20, 19.40, 15.10),
+        'ISO_MOAT_PIT_T':   (50.40, 36.20, 65.60, 37.80),
+        'ISO_MOAT_PIT_B':   (50.40, 43.40, 65.60, 45.00),
+        'ISO_MOAT_PIT_L':   (50.40, 36.20, 52.00, 45.00),
+        'ISO_MOAT_PIT_R':   (64.00, 36.20, 65.60, 45.00),
+        'ISO_MOAT_ESCL_T':  (15.40, 51.30, 25.40, 52.90),
+        'ISO_MOAT_ESCL_L':  (15.40, 51.30, 17.20, 60.00),
+        'ISO_MOAT_ESCL_R':  (23.80, 51.30, 25.40, 60.00),
+        'ISO_MOAT_ESCR_T':  (29.00, 51.30, 38.60, 52.90),
+        'ISO_MOAT_ESCR_L':  (29.00, 51.30, 30.80, 60.00),
+        'ISO_MOAT_ESCR_R':  (37.00, 51.30, 38.60, 60.00),
+    },
+}
+EXT_POCKETS = {
+    'B1': {
+        'ISO_POCKET_LIFT': (0.0, 17.10, 13.40, 21.60),
+        'ISO_POCKET_AUX':  (0.0, 23.20, 13.40, 27.40),
+    },
+    'B3': {
+        'ISO_POCKET_YAW':   (8.20, 5.80, 17.80, 13.50),
+        'ISO_POCKET_PITCH': (52.00, 37.80, 64.00, 43.40),
+        'ISO_POCKET_ESCL':  (17.20, 52.90, 23.80, 60.00),
+        'ISO_POCKET_ESCR':  (30.80, 52.90, 37.00, 60.00),
+    },
+}
+SEC_NET_POCKET = {
+    'B1': {
+        **{f'LIFT_{s}': 'ISO_POCKET_LIFT' for s in ('ISO','BEC','GND','COL')},
+        **{f'AUX_PWM_{s}': 'ISO_POCKET_AUX' for s in ('ISO','BEC','GND','COL')},
+    },
+    'B3': {
+        **{f'YAW_{s}': 'ISO_POCKET_YAW' for s in ('ISO','BEC','GND','COL')},
+        **{f'PITCH_{s}': 'ISO_POCKET_PITCH' for s in ('ISO','BEC','GND','COL')},
+        **{f'ESC_L_{s}': 'ISO_POCKET_ESCL' for s in ('ISO','BEC','GND','DRV')},
+        **{f'ESC_R_{s}': 'ISO_POCKET_ESCR' for s in ('ISO','BEC','GND','DRV')},
+    },
+}
 BACK = {'R_0805_2012Metric','C_0805_2012Metric','LED_0805_2012Metric'}
 TOKEN = re.compile(r'\s+|[()]|"(?:\\.|[^"\\])*"|[^\s()"]+')
 
@@ -196,31 +244,62 @@ def inspect_regions(board,bid,holes,nets):
     gap=defaultdict(list)
     expected={'KO1','KO2','KO3','KO4'}
     if bid=='B2':expected.add('GALVANIC_MOAT_3MM')
+    else:expected |= set(EXT_MOATS[bid]) | set(EXT_POCKETS[bid])
 
-    def barrier(label,n,x0,x1):
+    def barrier(label,n,x0,x1,y0=None,y1=None):
         need(n and not n.startswith('unconnected-'),label,'unassigned copper')
-        if bid!='B2':return
-        if n in CTRL:
-            need(x1<=16.5,label,n,'control copper crosses isolation',x1)
-            gap['left'].append((x1,label))
-        else:
-            need(x0>=19.5,label,n,'power copper crosses isolation',x0)
-            gap['right'].append((x0,label))
+        if bid=='B2':
+            if n in CTRL:
+                need(x1<=16.5,label,n,'control copper crosses isolation',x1)
+                gap['left'].append((x1,label))
+            else:
+                need(x0>=19.5,label,n,'power copper crosses isolation',x0)
+                gap['right'].append((x0,label))
+            return
+        if y0 is None or y1 is None:return
+        # C20 (#4): Verify controller copper stays out of moats/pockets and secondary copper stays inside its pocket
+        for mname,(mx0,my0,mx1,my1) in EXT_MOATS[bid].items():
+            if x0<mx1-1e-4 and mx0<x1-1e-4 and y0<my1-1e-4 and my0<y1-1e-4:
+                need(False,label,n,'crosses external moat',mname)
+        sec_pk=SEC_NET_POCKET[bid].get(n)
+        if sec_pk:
+            px0,py0,px1,py1=EXT_POCKETS[bid][sec_pk]
+            need(x0>=px0-1e-4 and y0>=py0-1e-4 and x1<=px1+1e-4 and y1<=py1+1e-4,
+                 label,n,'secondary copper escapes isolated pocket',sec_pk)
+        elif n!='NC':
+            for pname,(px0,py0,px1,py1) in EXT_POCKETS[bid].items():
+                if x0<px1-1e-4 and px0<x1-1e-4 and y0<py1-1e-4 and py0<y1-1e-4:
+                    need(False,label,n,'controller copper enters isolated pocket',pname)
 
     for tag,z in index(board,'zone',lambda x:attr(x,'name')).items():
         if many(z,'keepout'):
             ko=one(z,'keepout')
-            for kind in ['tracks','vias','pads','copperpour']:
-                need(attr(ko,kind)=='not_allowed',tag,'weakened rule',kind)
             need(set(one(z,'layers')[1:])==set(LAYERS),tag,'wrong keepout layers')
             polygons=[points(one(c,'pts')) for c in many(z,'polygon')]
             if tag.startswith('KO'):
+                for kind in ['tracks','vias','pads','copperpour']:
+                    need(attr(ko,kind)=='not_allowed',tag,'weakened rule',kind)
                 need(tag in expected and len(polygons)==2,tag,'rings')
                 for pts,r in zip(polygons,(4.05,1.78)):
                     check_ring(pts,holes[int(tag[2])-1],r)
-            else:
+            elif tag=='GALVANIC_MOAT_3MM':
+                for kind in ['tracks','vias','pads','copperpour']:
+                    need(attr(ko,kind)=='not_allowed',tag,'weakened rule',kind)
                 need(len(polygons)==1 and len(polygons[0])==4 and
                      set(polygons[0])==set(product((16.5,19.5),(0,h))),tag,'moat geometry')
+            elif tag.startswith('ISO_MOAT_'):
+                for kind in ['tracks','vias','pads','copperpour']:
+                    need(attr(ko,kind)=='not_allowed',tag,'weakened rule',kind)
+                mx0,my0,mx1,my1=EXT_MOATS[bid][tag]
+                need(len(polygons)==1 and len(polygons[0])==4 and
+                     set(polygons[0])==set(product((mx0,mx1),(my0,my1))),tag,'ext moat geometry')
+            elif tag.startswith('ISO_POCKET_'):
+                need(attr(ko,'copperpour')=='not_allowed',tag,'weakened rule','copperpour')
+                px0,py0,px1,py1=EXT_POCKETS[bid][tag]
+                need(len(polygons)==1 and len(polygons[0])==4 and
+                     set(polygons[0])==set(product((px0,px1),(py0,py1))),tag,'ext pocket geometry')
+            else:
+                need(False,tag,'unexpected keepout')
             keepouts.add(tag)
             continue
         layer=attr(z,'layer')
@@ -320,7 +399,7 @@ def inspect(bid,file=None,root=None):
             if net is None:
                 # Include unused lands, including U5/U6 pin 7 on the controller side.
                 net='GND_CTRL' if ref in ('U5','U6') and bid=='B2' and pno==7 else 'NC'
-            barrier(label,net,box[0],box[2])
+            barrier(label,net,box[0],box[2],box[1],box[3])
             need(min(box[0],box[1],w-box[2],h-box[3])>=.29999,bid,label,'edge margin')
             for center in holes:
                 need(distance_to_box(center,box)>=4,bid,label,'pad intersects mounting zone')
@@ -350,7 +429,7 @@ def inspect(bid,file=None,root=None):
         pos=xy(v)
         need(drill>=.30 and dia-drill>=.24999 and one(v,'layers')[1:]==['F.Cu','B.Cu'],
              bid,pos,'via construction')
-        barrier(str(pos),net,pos[0]-dia/2,pos[0]+dia/2)
+        barrier(str(pos),net,pos[0]-dia/2,pos[0]+dia/2,pos[1]-dia/2,pos[1]+dia/2)
         for c in holes:
             need(math.dist(pos,c)-dia/2>=4,bid,pos,'via in mounting zone')
         for label,bb,disc in pads:
@@ -368,7 +447,8 @@ def inspect(bid,file=None,root=None):
         width=numeric(attr(tr,'width'))
         a,b=xy(tr,'start'),xy(tr,'end')
         need(layer in ('F.Cu','B.Cu') and width>=.15 and a!=b,bid,'track',net,a,b,layer,width)
-        barrier(str(a),net,min(a[0],b[0])-width/2,max(a[0],b[0])+width/2)
+        barrier(str(a),net,min(a[0],b[0])-width/2,max(a[0],b[0])+width/2,
+                min(a[1],b[1])-width/2,max(a[1],b[1])+width/2)
         for c in holes:
             need(distance_to_segment(c,a,b)-width/2>=4,bid,net,'mounting zone')
         rows[net].append((width,math.dist(a,b),layer))
@@ -378,6 +458,9 @@ def inspect(bid,file=None,root=None):
                 n=motor+'_'+suffix
                 need(rows[n] and not drills[n] and all(width>=minimum and layer=='F.Cu'
                      for width,length,layer in rows[n]),bid,'bridge path',n)
+    else:
+        nrst_mm=sum(r[1] for r in rows['NRST'])
+        need(0<nrst_mm<=12.0,bid,'NRST antenna length exceeded (C20 #17-1)',round(nrst_mm,3))
     traces=sum(map(len,rows.values()))
     need(traces and drills,'unrouted')
     details={n:[len(v),round(sum(r[1] for r in v),5),min(r[0] for r in v),max(r[0] for r in v),

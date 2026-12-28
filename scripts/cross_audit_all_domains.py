@@ -72,15 +72,34 @@ def check_gate_a_and_b():
         if bid in ("B1", "B3"):
             if fitted['D16']['code'] != 'C113993' or fitted['D16']['mpn'] != 'SMBJ22A':
                 fail(f'{bid} D16 must be SMBJ22A, separate from the B2 bus clamp')
+            if fitted['D11']['code'] != 'C78409' or 'SMBJ15A' not in fitted['D11']['mpn']:
+                fail(f'{bid} D11 (C20 #17-3) must be SMBJ15A (C78409), got {fitted["D11"]}')
+            if fitted['Q2']['code'] != 'C2995329' or fitted['Q2']['mpn'] != 'AP50P20K':
+                fail(f'{bid} Q2 (C20 #17-4) must be logic-level AP50P20K (C2995329), got {fitted["Q2"]}')
+            if fitted['U14']['code'] != 'C202202':
+                fail(f'{bid} U14 (C20 #2) must be in-stock SN74LVC1G17QDBVRQ1 (C202202), got {fitted["U14"]}')
+            if fitted['C33']['code'] != 'C1710':
+                fail(f'{bid} C33 BUS_ADC (C20 #10) must be 10nF C1710, got {fitted["C33"]}')
+            if fitted['R16']['part'] != 'R100':
+                fail(f'{bid} R16 SWD NRST isolator (C20 #17-1) must be 100R, got {fitted["R16"]}')
             if fitted["Q1"]["code"] != "C37130" or "AO3422" not in fitted["Q1"]["mpn"]:
                 fail(f"{bid} Q1 must be AO3422 (C37130), got {fitted['Q1']}")
-            if fitted["R22"]["part"] != "R75k" or fitted["R28"]["part"] != "R22k":
-                fail(f"{bid} MP2315 EN divider (JE03) must be R22=75k / R28=22k, got {fitted['R22']} / {fitted['R28']}")
-            esc_refs = ("R65", "R68") if bid == "B1" else ("R65", "R66", "R67", "R68")
-            for rr in esc_refs:
-                if fitted[rr]["code"] != "C35218":
-                    fail(f"{bid} external actuator guard {rr} must be 100R/1W C35218, got {fitted[rr]}")
+            if fitted["R22"]["part"] != "R75k" or fitted["R28"]["part"] != "R20k":
+                fail(f"{bid} MP2315 EN divider (C20 #17-3) must be R22=75k / R28=20k, got {fitted['R22']} / {fitted['R28']}")
+            for u_opto in (("U20", "U21") if bid == "B1" else ("U22", "U23")):
+                if fitted[u_opto]["code"] != "C10804":
+                    fail(f"{bid} 6V servo isolator {u_opto} (C20 #4) must be LTV-356T-B (C10804), got {fitted[u_opto]}")
+            if bid == "B3":
+                for u_esc in ("U20", "U21"):
+                    if fitted[u_esc]["code"] != "C5216416" or "ISO6720F" not in fitted[u_esc]["mpn"]:
+                        fail(f"B3 ESC isolator {u_esc} (C20 #4) must be default-LOW ISO6720FBDR (C5216416), got {fitted[u_esc]}")
+                if fitted["D19"]["code"] != "C8592":
+                    fail(f"B3 D19 HOME_ADC clamp (C20 #17-5) must be BAT54S (C8592), got {fitted['D19']}")
         if bid == "B2":
+            if fitted["D1"]["code"] != "C78412" or "SMBJ18A" not in fitted["D1"]["mpn"]:
+                fail(f"B2 D1 (C20 #17-3) must be SMBJ18A (C78412), got {fitted['D1']}")
+            if fitted["R10"]["part"] != "R3k3":
+                fail(f"B2 R10 (C20 #17-5) must be 3k3, got {fitted['R10']}")
             for u in ("U5", "U6"):
                 if fitted[u]["code"] != "C544482" or "ISO7740F" not in fitted[u]["mpn"]:
                     fail(f"B2 {u} must be default-LOW ISO7740FDBQR (C544482), got {fitted[u]}")

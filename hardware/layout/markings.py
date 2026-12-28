@@ -61,10 +61,10 @@ def mark_b2(s):
         s.text('J'+str(i+3)+' '+n,48.88,y-1.35,.82,90,width=.14)
     for x,y,m,a in [(61.78,31.56,'1 VM+',0),(67.16,31.56,'2 GND',0),
                     (64.44,11.,'J2   SWITCHED',0),(63.7,34.35,'B2  DRIVE',0),
-                    (63.7,36.55,'C19   HOLD',0),(4.95,37.45,'CTRL GND',0),
+                    (63.7,36.55,'C20   HOLD',0),(4.95,37.45,'CTRL GND',0),
                     (14.65,40.85,'CTRL',90),(20.73,39.9,'PWR',90)]:
         s.text(m,x,y,.86 if y!=34.35 else 1.14,a,width=.145)
-    for y,m in [(15,'C19    /    ROUTE A'),(17.4,'PHD14  -  ISO7740F'),(21.3,'J1  TO  B1  J24'),
+    for y,m in [(15,'C20    /    ROUTE A'),(17.4,'PHD14  -  ISO7740F'),(21.3,'J1  TO  B1  J24'),
                 (26.3,'J2    1 VM    2 PGND'),(30.4,'J3 FL    J4 FR'),(32.8,'J5 RL    J6 RR'),(38,'NO EXTERNAL BRIDGE')]:
         s.text(m,18.6,y,1.1,0,p.B_SilkS,.16)
     references(s,{f'J{i}' for i in range(1,7)}|{'TP3'})
@@ -74,13 +74,13 @@ def mark_controller(s):
         sign(s,59.67,1.20,.828,1.63)
         s.text('B1   MINER',18.20,55.76,1.03,width=.17)
         s.line((12.58,56.97),(23.82,56.97),.15)
-        s.text('C19   HOLD',18.20,58.25,.94,width=.155)
+        s.text('C20   HOLD',18.20,58.25,.94,width=.155)
     else:
-        sign(s,56.60,37.98,.89,1.67)
-        s.text('B3',53.52,46.70,1.25,width=.18)
-        s.line((50.95,48.05),(56.09,48.05),.15)
-        s.text('C19',53.52,49.45,.95,width=.16)
-        s.text('HOLD',53.52,51.56,.93,width=.15)
+        sign(s,66.50,29.00,.85,1.65)
+        s.text('B3',75.20,44.50,1.10,width=.17)
+        s.line((73.20,45.70),(77.20,45.70),.15)
+        s.text('C20',75.20,46.90,.88,width=.15)
+        s.text('HOLD',75.20,48.55,.85,width=.145)
     references(s)
     back_ports(s)
 
