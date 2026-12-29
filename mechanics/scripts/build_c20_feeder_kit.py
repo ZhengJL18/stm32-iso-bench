@@ -99,8 +99,9 @@ def build_mesh_coupon():
     gbb = box(gear)
     gx, gy = centre(gbb)[:2]
     gz0, gz1 = gbb[2], gbb[5]
-    # Select P26 rack-spine back-wall vertices on the bottom gear datum plane z=gz0 (exclude rear lug X<-86 & upper flange z=150.1)
-    spine_ys = [y for x, y, z in vertices(rack) if -85.0 <= x <= -15.0 and abs(z - gz0) < 0.2]
+    # Select P26 rack-spine back-wall vertices on bottom gear plane z=gz0 excluding rear stop lug (x in [-90,-86.5]):
+    # straight spine wall runs (-86.5, +5.50) -> (-12.0, +5.50), so x > -86.0 captures the exact flat wall endpoint y=+5.50!
+    spine_ys = [y for x, y, z in vertices(rack) if x > -86.0 and abs(z - gz0) < 0.2]
     need(spine_ys, 'failed to extract P26 rack spine vertices')
     y_rack_back = max(spine_ys)
     nominal_wall_to_axis = round(y_rack_back - gy, 4)
