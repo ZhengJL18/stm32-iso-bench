@@ -1,0 +1,11 @@
+* C20.1 1500uF bus discharge under 15.75 ohm (+5%) dump, 40ms contact release, 10ms hold check at t=90ms (130ms total)
+Cbus bus 0 1500u IC=12.6
+Rdump bus 0 15.75
+R32 bus bus_adc 47k
+R33 bus_adc 0 10k
+C33 bus_adc 0 10n IC=2.210526316
+.tran 20u 105m UIC
+.meas tran bus_130 FIND v(bus) AT=90m
+.meas tran adc_130 FIND v(bus_adc) AT=90m
+.meas tran bus_140 FIND v(bus) AT=100m
+.end

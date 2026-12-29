@@ -9,9 +9,9 @@ from checknet import CFG,retail,jlc,validate_part,validate,test as contrasts
 
 def csvout(name,rows):
     p=REPORT/name
-    with p.open('w',encoding='utf-8-sig',newline='') as f:csv.writer(f).writerows(rows)
+    with p.open('w',encoding='utf-8-sig',newline='') as f:csv.writer(f,lineterminator="\n").writerows(rows)
     return p
-def jsonout(name,data): (REPORT/name).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+def jsonout(name,data): (REPORT/name).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n', encoding="utf-8", newline="\n")
 def rkey(ref):
     m=re.fullmatch(r'([A-Z]+)(\d+)',ref)
     return m[1],int(m[2])
@@ -20,13 +20,18 @@ def emit(boards):
     conn=[['板','接口','功能','插座型号','脚号','网络','电气说明']]
     io=[['板','管脚号','端口','网络','外设或模式']]
     dist=defaultdict(lambda:[[],[],[]])
-    notes={'WD':'零售缺货，另查 C354447 的小卷装和库存','INA':'零售缺货，核 C122228 的可贴数量','BUCK':'老型号。仅已核贴片目录，缺料禁盲代。可隔离 R21 作 5V 台架测试',
+    notes={'WD':'嘉立创贴片仓现货180(2026-12-28)，下单锁仓，禁错代0.50mm DCU','INA':'嘉立创贴片仓现货515(2026-12-28)，严禁错买Pinout B的INA180B1','BUCK':'嘉立创贴片仓现货3082(2026-12-28)，可隔离R21作5V台架测试',
       'AT':'需核 EP 焊接及热阻，2.06A 是名义斩波值','C100u':'纹波与 ESR 待原厂曲线和实测，非认可负载寿命',
       'RED':'1 = 阴极，2 = 阳极。核对料带方向','LINK':'逻辑总电流限制 1A，确认跳线额定电流','MCU':'LQFP64，核对 1 脚与顶标方向',
       'SHUNT':'50mΩ，1W，±1%，温漂按 800ppm/℃ 检查，电流路径需实测','L68':'6.8uH，DCR 和温升仍需验证',
-      'XTAL':'先以 27pF 起步，寄生与实际负载需量测','TVS':'13V 单向，1K 2A，禁止用作长期回生耗能',
-      'LEVEL':'电源 5V_M，输入 3.3V。OE 高禁止，断电检查回灌','OP':'核对光耦 CTR、COIL_P 负压钳位和断续响应','BLEED':'散热电阻，100 Ω 1 W。满压时耗散约 0.28 W，工作温度须实测','STI':'输入 RUN_HW，低或断开时输出高以禁能。新 B2 无 Q1','ST1':'零售缺货。核对 C7836 贴片数量与 NC 脚','ST3':'DCU 0.50 mm 间距，禁止误装 DCT 0.65 mm','DF':'1 CLK 2 D 3 Q反 4 地 5 Q 6 清零 7 置位 8 电源','COIL_TVS':'同 D13 共阴极，单向，不可换成双向型号','MUX':'E 为高时关断。不得按 E# 误接',
-      'RP':'1 栅 2 漏 3 源。输入接漏极，负载接源极'}
+      'XTAL':'先以 27pF 起步，寄生与实际负载需量测','TVS':'C20 #17-3升级为15V单向SMBJ15A(C78409)，避免3S热插拔LC振铃误钳位',
+      'BUS_TVS':'C20 #17-3升级为18V单向SMBJ18A(C78412)，29.2V钳位严格保护30V TPS70933与35V电容',
+      'LEVEL':'电源 5V_M，输入 3.3V。OE 高禁止，断电检查回灌','OP':'LTV-356T-B光耦(3750Vrms)；C20.1改680R+470R/1k浅饱和射极跟随(1.6-3.3x过驱，3.82V@6V/10k，抑制330Hz拖尾)',
+      'ISO2':'TI ISO6720FBDR(C5216416)默认低电平F双通道数字隔离器，专供B3两路5V无刷电调独立隔离(须3线全接5V BEC，禁OPTO/6V BEC)',
+      'BAV99':'Nexperia BAV99,215低漏电串联PN开关二极管(C2500，<=500nA)，替代BAT54S保护B3 J20.8 HOME_ADC消除高温漂移(#19 P1-3)',
+      'R82k':'C20.1 #19 P0-3看门狗定时电阻(C17840，82kΩ±1%，与C40=1uF配U4将上限压至<=115ms，台架下限50ms)',
+      'BLEED':'散热电阻，100 Ω 1 W。满压时耗散约 0.28 W，工作温度须实测','STI':'输入 RUN_LOCAL，低时拉高 B1 复用器的禁能脚','DCLAMP':'仅 B1/B3 D16。22 V 备用钳位，禁止与 B2 D1 互换','ST1':'C20 #2升级为车规现货SN74LVC1G17QDBVRQ1(C202202，贴片仓9562颗)','ST3':'DCU 0.50 mm 间距，禁止误装 DCT 0.65 mm','DF':'1 CLK 2 D 3 Q反 4 地 5 Q 6 清零 7 置位 8 电源','COIL_TVS':'同 D13 共阴极，单向，不可换成双向型号','MUX':'E 为高时关断。不得按 E# 误接',
+      'RP':'C20 #17-4升级为逻辑级PMOS AP50P20K(C2995329，12mΩ@-2.5V，Vgs(th)<=1V)。1栅 2漏 3源'}
     hints={'V33':'3.3V。SWD 仅作电压参考','GND':'参考地','V5L':'逻辑 5V。J12 必须先拆 R21 再注入',
            'V5M':'急停后小舵机 5V','VB':'保护后 3S 线圈电源','VM':'受控 3S 动力输入','BATT_F':'有保险的 3S 逻辑输入',
            'BUS':'受控母线采样，必须从外部小保险引入','COIL_P':'硬急停常闭触点后，线圈正端','COIL_N':'线圈负端，板上低侧开关',
@@ -44,7 +49,10 @@ def emit(boards):
                     text=hints.get(n)
                     if text==None:
                         if b.id=='B2' and ref in ['J3','J4','J5','J6']:text='电机端子，图纸正方向需装车核对'
-                        elif n.endswith('_S'):text='5V 脉冲信号。大舵机或电调的电源走外部支路'
+                        elif n.endswith('_ISO'):text='C20隔离信号输出(与主控电气隔离>=1.5mm)'
+                        elif n.endswith('_BEC'):text='外设独立BEC供电(仅给本路隔离器副边供电，禁并联)'
+                        elif n.endswith('_GND'):text='外设独立隔离地(禁接主控GND)'
+                        elif n.endswith('_S'):text='5V 脉冲信号(板载V5M小舵机)'
                         elif n.endswith(('_AI','_BI')):text='5V 编码器缓冲输入'
                         elif n.endswith('_C'):text='3.3V 开漏输入'
                         else:text='3.3V 逻辑'
@@ -72,7 +80,7 @@ def emit(boards):
             if p[0]!='P':continue
             n=r['net'];port=ord(p[1])-65;bit=int(p[2:])
             hd.extend([f'/* {p}  LQFP {r["pin"]}  {r["function"]} */',f'#define RM_{n}_PORT {port}u',f'#define RM_{n}_BIT {bit}u'])
-        (REPORT/(b.id+'_map.h')).write_text('\n'.join(hd)+'\n')
+        (REPORT/(b.id+'_map.h')).write_text('\n'.join(hd)+'\n', encoding="utf-8", newline="\n")
 
 def compare_bom(path,boards):
     with path.open(encoding='utf-8-sig') as f:data=list(csv.reader(f))[1:]
@@ -119,16 +127,16 @@ def budget():
         adc=[4095*x*r/(v*(r+u)) for r,u,v in itertools.product(tol(1e4),tol(ratio),vref)]
         record('adc_'+name,min(adc),max(adc),'ADC12','±2% reference and ±1% divider. No transients. BAT_ADC reads after diode D10.')
         require(max(adc)<4095)
-    record('wd_rc_product',.99*.9*100,1.01*1.1*100,'ms','R*C only. Not a timeout guarantee. MLCC bias and TI pulse factor require measurement at temperature.')
+    record('wd_rc_product',.99*.9*82,1.01*1.1*82,'ms','C20.1 R46=82k * C40=1uF only. Not a timeout guarantee. MLCC bias and TI pulse factor require measurement at temperature (50..115 ms gate).')
     old=75+250+10+140+140
     new=sum(t[k] for k in ['frame_to_use_ms','last_fresh_to_inhibit_ms','max_control_gap_ms','watchdog_max_ms','coil_plus_discharge_ms'])
     require(new<500 and 2*(t['watchdog_toggle_ms']+t['max_control_gap_ms'])<t['watchdog_min_ms'])
     record('power_off_acceptance_budget',0,new,'ms','A requirement, not a test. Includes packet age, deadline, stalled loop, watchdog and load bus decay. Old stack at same assumed watchdog max was '+str(old)+' ms.')
     record('feeder_acceptance_budget',0,t['stroke_absolute_ms']+t['max_control_gap_ms']+t['watchdog_max_ms']+t['coil_plus_discharge_ms'],'ms','Hard stroke deadline with a stalled loop. Confirm actual supply decay and stall cessation under deliberate jam.')
-    # K changeover NC resistor must not shunt the live battery. Upper bound on C assuming only passive decay.
-    decay_s=(t['coil_plus_discharge_ms']-30)/1000
+    # K changeover NC resistor must not shunt the live battery. Upper bound on C assuming only passive decay (40ms release + 10ms bus_off_hold).
+    decay_s=(t['coil_plus_discharge_ms']-40-10)/1000
     r=15;cm=decay_s/(r*1.05*math.log(12.6))
-    record('max_total_bus_capacitance',0,cm*1e6,'uF','15 ohm 5% external NC dump. 30 ms reserved for opening and contact transfer. No regeneration, no bus hold-up or wiring impedance.')
+    record('max_total_bus_capacitance',0,cm*1e6,'uF','15 ohm 5% external NC dump. 40 ms release + 10 ms bus_off_hold reserved (target <= 1500 uF or 10 ohm dump). No regeneration or hold-up.')
     record('dump_peak',0,12.6**2/(r*.95),'W','Transient peak. Use rated external pulse resistor and verify repetitive energy, open failure and wiring.')
     record('dump_energy',0,.5*cm*12.6**2,'J','At capacitance limit only. Does not include kinetic energy.')
     jsonout('electrical_bounds.json',z)

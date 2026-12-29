@@ -42,11 +42,12 @@ static void invariants(const rm_safe *s,const rm_outputs *o,const rm_inputs *i){
         CK(!o->feeder_enable && !o->event_taken);
         for(unsigned j=0;j<4U;j++)CK(o->demand[j]==0);
     }else{
-        CK(o->phase==RM_ACTIVE && i->wd_ok && i->run_local && !i->k_open && i->interlock);
+        CK(o->phase==RM_ACTIVE && i->wd_ok && i->run_local && i->interlock &&
+           (!i->k_open || (s->k_bounce.on && i->now_ms-s->k_bounce.since<RM_K_BOUNCE_MS)));
         CK(i->permit && i->coil_ok && i->nc_ok && i->sensors_ok && i->driver_ok);
-        CK(i->now_ms-s->last_link<80U);
+        CK(i->now_ms-s->last_link<RM_MOTION_MS);
     }
-    CK(o->feed_pwm_enable==(o->feeder_enable && i->feed5_adc>=2628U));
+    CK(o->feed_pwm_enable==(o->feeder_enable && s->feed_seen && i->feed5_adc>=RM_FEED_SHORT_ADC));
     if(o->feeder_enable)CK(s->role==RM_STATION && o->stroke!=RM_REST && i->now_ms-s->stroke_start<1100U);
 }
 static void cycle(rig *r,const rm_cmd *c){
@@ -68,7 +69,7 @@ static void locked(const rig *r,uint32_t why){
 }
 static rig qualified(uint8_t role){
     rig r={0};rm_init(&r.s,role,0);
-    const unsigned t=role==RM_PICKUP?210U:2200U;
+    const unsigned t=role==RM_PICKUP?(RM_PERMIT_RESET_MS+RM_BUS_OFF_HOLD_MS):2200U;
     for(unsigned j=0;j<t;j++){
         sense(&r,1);r.i.permit=false;
         cycle(&r,NULL);CK(!r.s.qualified);
@@ -210,9 +211,26 @@ static void test_age(void){
     }
     for(unsigned run=0;run<2U;run++){
         rig r=a;if(!run)step(&r,false);
-        const unsigned timeout=run?80U:100U;
+        const unsigned timeout=run?RM_MOTION_MS:RM_LINK_MS;
         for(unsigned j=1;j<timeout;j++){sense(&r,1);cycle(&r,NULL);CK(r.o.phase==RM_ACTIVE);}
-        step(&r,true);locked(&r,RM_F_LINK);CK(!r.o.accepted);
+        step(&r,true);
+        CK(r.o.phase==RM_OFF && !r.o.main_enable && r.s.link_recover && r.s.first_fault==0U && !r.o.accepted);
+        /* Welded contactor after soft_off must STILL trip RM_F_CONTACT at RM_POWER_FALL_MS */
+        rig w=r;
+        for(unsigned j=1;j<=RM_POWER_FALL_MS;j++){
+            sense(&w,1);w.i.bus_adc=RM_BUS_OFF_ADC+1U;cycle(&w,NULL);
+            CK((w.o.phase==RM_LOCKED)==(j==RM_POWER_FALL_MS));
+        }
+        locked(&w,RM_F_CONTACT);
+        /* C20.1 (#10/#20): (hold-1) ms low + 1 ms regen pulse must NOT qualify discharged(), hold ms continuous low does */
+        rig b=r;
+        for(unsigned j=1;j<RM_BUS_OFF_HOLD_MS;j++){sense(&b,1);b.i.bus_adc=RM_BUS_OFF_ADC;cycle(&b,NULL);CK(!b.s.qualified);}
+        sense(&b,1);b.i.bus_adc=RM_BUS_OFF_ADC+1U;cycle(&b,NULL);CK(!b.s.qualified);
+        for(unsigned j=1;j<=RM_BUS_OFF_HOLD_MS;j++){sense(&b,1);b.i.bus_adc=RM_BUS_OFF_ADC;cycle(&b,NULL);CK(!b.s.qualified);}
+        sense(&b,1);b.i.bus_adc=RM_BUS_OFF_ADC;cycle(&b,NULL);CK(b.s.qualified);
+        /* C20 (#18): E-stop while RM_OFF must revoke link_recover */
+        rig e=r;
+        sense(&e,1);e.i.nc_ok=false;cycle(&e,NULL);CK(!e.s.link_recover && !e.s.qualified);
     }
     rig r=a;
     sense(&r,6);cycle(&r,NULL);CK(r.o.actuator_enable);
@@ -256,7 +274,17 @@ static void test_feedback(void){
     INJECT(nc_ok,false,RM_F_STOP);INJECT(permit,false,RM_F_STOP);INJECT(coil_ok,false,RM_F_STOP);
     INJECT(driver_ok,false,RM_F_DRIVER);INJECT(sensors_ok,false,RM_F_SENSE);
     INJECT(interlock,false,RM_F_LIMIT);INJECT(wd_ok,false,RM_F_WD);
-    INJECT(k_open,true,RM_F_CONTACT);INJECT(run_local,false,RM_F_LATCH);
+    INJECT(run_local,false,RM_F_LATCH);
+    /* C20 (#18-3): K_OPEN auxiliary bounce filtered up to RM_K_BOUNCE_MS, trips on RM_K_BOUNCE_MS+1 */
+    {
+        rig kb=base;
+        for(unsigned j=1;j<=RM_K_BOUNCE_MS;j++){
+            sense(&kb,1);kb.i.k_open=true;rm_cmd u=msg(&kb,RM_CONTROL,true);cycle(&kb,&u);
+            CK(kb.o.actuator_enable);
+        }
+        sense(&kb,1);kb.i.k_open=true;rm_cmd u=msg(&kb,RM_CONTROL,true);cycle(&kb,&u);
+        locked(&kb,RM_F_CONTACT);CK(!kb.o.accepted);
+    }
     INJECT(sample_ms,base.n-6U,RM_F_SENSE);
     INJECT(bat_adc,1846,RM_F_SUPPLY);INJECT(bat_adc,2913,RM_F_SUPPLY);
     INJECT(bus_adc,1812,RM_F_CONTACT);INJECT(m5_adc,2755,RM_F_CONTACT);
@@ -267,7 +295,7 @@ static void test_feedback(void){
     for(unsigned i=0;i<4U;i++)for(int direction=-1;direction<=1;direction+=2)
     for(unsigned failure=0;failure<4U;failure++){
         rig r=p;
-        const unsigned max[]={46,191,66,500};
+        const unsigned max[]={RM_ENCODER_REVERSE_MS+1U,191,66,500};
         for(unsigned j=1;j<=max[failure];j++){
             sense(&r,1);
             r.i.applied[i]=(int16_t)(failure==2U?0:direction*120);
@@ -295,7 +323,17 @@ static void test_feedback(void){
     base=running(RM_STATION);
     INJECT(tac_valid,false,RM_F_SENSE);INJECT(exit_valid,false,RM_F_SENSE);
     INJECT(exit_clear,false,RM_F_EXIT);INJECT(exit_total,1U,RM_F_EXIT);
-    INJECT(feeder_adc,4000U,RM_F_OVER);INJECT(feed5_adc,567,RM_F_FEED);
+    /* C20 (#18-4 ES0340 §2.6.1): 1-2 sample PA0 >= 4000 glitch filtered; 3rd consecutive trips RM_F_OVER */
+    {
+        rig ag=base;
+        for(unsigned j=1;j<=RM_ADC_HIGH_MS;j++){
+            sense(&ag,1);ag.i.feeder_adc=4000U;rm_cmd u=msg(&ag,RM_CONTROL,true);cycle(&ag,&u);
+            CK(ag.o.actuator_enable);
+        }
+        sense(&ag,1);ag.i.feeder_adc=4000U;rm_cmd u=msg(&ag,RM_CONTROL,true);cycle(&ag,&u);
+        locked(&ag,RM_F_OVER);CK(!ag.o.accepted);
+    }
+    INJECT(feed5_adc,567,RM_F_FEED);
     INJECT(feed5_adc,3367,RM_F_SENSE);INJECT(home_adc,4096,RM_F_SENSE);
     for(unsigned j=1;j<=21U;j++){
         sense(&base,1);base.i.feeder_adc=995;cycle(&base,NULL);
@@ -314,8 +352,15 @@ static void test_feed(void){
     r=base;sense(&r,1);r.i.ready=false;cycle(&r,NULL);locked(&r,RM_F_CONTROL);
     r=base;sense(&r,1);r.i.exit_total++;cycle(&r,NULL);locked(&r,RM_F_EXIT);
     r=base;wait_steps(&r,110,true);sense(&r,1);r.i.exit_total+=2U;cycle(&r,NULL);locked(&r,RM_F_EXIT);
-    r=base;wait_steps(&r,9,true);sense(&r,1);r.i.feed5_adc=2627;cycle(&r,NULL);locked(&r,RM_F_FEED);
-    r=base;wait_steps(&r,110,true);sense(&r,1);r.i.feed5_adc=2627;cycle(&r,NULL);locked(&r,RM_F_FEED);
+    /* C20 (#3): FEED5 UV (<4.10V) debounced 15 ms; hard short (<3.00V) trips 0 ms */
+    r=base;wait_steps(&r,9,true);
+    for(unsigned j=1;j<=RM_FEED_UV_MS;j++){sense(&r,1);r.i.feed5_adc=2627;cycle(&r,NULL);CK(r.o.feeder_enable && r.o.feed_pwm_enable);}
+    sense(&r,1);r.i.feed5_adc=2627;cycle(&r,NULL);locked(&r,RM_F_FEED);
+    r=base;wait_steps(&r,110,true);
+    for(unsigned j=1;j<=RM_FEED_UV_MS;j++){sense(&r,1);r.i.feed5_adc=2627;cycle(&r,NULL);CK(r.o.feeder_enable && r.o.feed_pwm_enable);}
+    sense(&r,1);r.i.feed5_adc=2627;cycle(&r,NULL);locked(&r,RM_F_FEED);
+    r=base;wait_steps(&r,9,true);sense(&r,1);r.i.feed5_adc=RM_FEED_SHORT_ADC-1U;cycle(&r,NULL);
+    locked(&r,RM_F_FEED);CK(!r.o.feed_pwm_enable);
     for(unsigned j=0;j<4U;j++){
         r=base;sense(&r,1);rm_cmd c=msg(&r,RM_CONTROL,true);
         c.demand[j]=(int16_t)(c.demand[j]+(j<2U?13:1));cycle(&r,&c);locked(&r,RM_F_CONTROL);
@@ -352,7 +397,7 @@ static void test_feed(void){
     step(&r,true);press(&r,1U,true);CK(r.o.event_taken&&r.s.actions==2U);
     step(&r,true);press(&r,65535U,true);CK(!r.o.event_taken);
     for(unsigned m=0;m<9U;m++){
-        static const unsigned ends[]={71,16,40,280,1100,135,807,10,5};
+        static const unsigned ends[]={71,16,40,280,1100,135,807,10,7};
         static const uint32_t causes[]={RM_F_OVER,RM_F_SENSE,RM_F_FEED,RM_F_STROKE,RM_F_STROKE,
                                         RM_F_STROKE,RM_F_EXIT,RM_F_FEED,RM_F_OVER};
         r=base;
@@ -367,7 +412,7 @@ static void test_feed(void){
             case 5:if(j>=110U)r.i.home_adc=1015;break;
             case 6:r.i.exit_total=0;break;
             case 7:r.i.feed5_adc=0;if(j>=5U)r.i.home_adc=2048;break;
-            default:r.i.feeder_adc=j==5U?4000U:3999U;break;
+            default:r.i.feeder_adc=j>=5U?4000U:3999U;break;
             }
             rm_cmd c=msg(&r,RM_CONTROL,true);
             cycle(&r,&c);CK(r.o.feeder_enable==(j<ends[m]));
@@ -400,7 +445,7 @@ static void test_feed(void){
 
 enum scenario { CLEAN, FIRST_ARM_LOST, FIRST_ACK_LOST, FADE_ARM, BOUNCE, FADE_RUN, RESET_TAP,
     STOP_PRESS, FREEZE_INPUT, DROP_UP, GLITCH, EXCESS_AGE, DIRTY, DEAD_GAP, OLD_STOP, FADE_START,
-    SHOT, REBOOT };
+    SHOT, REBOOT, ARENA_RECOVER };
 typedef struct {uint8_t data[RM_WIRE_SIZE];bool queued;} packet;
 static uint64_t wire_up,wire_down;
 static void pair(enum scenario mode,uint8_t role,uint32_t total,unsigned up,unsigned down,
@@ -436,12 +481,14 @@ static void pair(enum scenario mode,uint8_t role,uint32_t total,unsigned up,unsi
             uplink->queued=false;
         }
         const bool restart=mode==RESET_TAP;
+        const bool arena=mode==ARENA_RECOVER;
         const bool on=t>=2300U && !(restart && t>=2900U&&t<3700U) &&
+                                  !(arena && t>=3250U&&t<3700U) &&
                                   !(mode==BOUNCE && t>=2900U&&t<2910U);
         rm_remote r={.now_ms=rt,.sample_ms=rt-sample_age,.healthy=true,.arm=on,
                      .stop=mode==STOP_PRESS&&t==2900U,
-                     .reset=restart&&t>=3150U&&t<3160U};
-        if((t>=2690U&&!restart)||(restart&&((t>=2690U&&t<2900U)||t>=4000U))){
+                     .reset=(restart&&t>=3150U&&t<3160U)||(arena&&t>=3260U&&t<3270U)};
+        if((t>=2690U&&!restart&&!arena)||((restart||arena)&&((t>=2690U&&t<2900U)||t>=4100U))){
             r.ch[0]=195;r.ch[2]=300;r.ch[3]=300;
         }
         if(mode==SHOT && t>=2890U && t<3040U)r.trigger=true;
@@ -463,7 +510,7 @@ static void pair(enum scenario mode,uint8_t role,uint32_t total,unsigned up,unsi
                 CK(b.state==RM_RUNNING && r.arm && r.healthy && b.have_beacon);
                 runs++;last_run=t;if(first_run==0U)first_run=t;
             }
-            if(mode==DROP_UP && t>=2900U&&t<3100U)drop=true;
+            if((mode==DROP_UP || mode==ARENA_RECOVER) && t>=2900U&&t<3100U)drop=true;
             if(mode==DIRTY && b.sent%29U==7U)drop=true;
             if(!drop){
                 const unsigned delay=up+(mode==DIRTY?t%3U:0U);
@@ -501,9 +548,9 @@ static void pair(enum scenario mode,uint8_t role,uint32_t total,unsigned up,unsi
         if(rm_make_beacon(&s,&bc)){
             bool drop=false;
             if(bc.session!=0U && !skip_ack && mode==FIRST_ACK_LOST){drop=true;skip_ack=true;}
-            if(mode==FADE_ARM && first_arm && t>=first_arm&&t<first_arm+170U)drop=true;
+            if(mode==FADE_ARM && first_arm && t>=first_arm&&t<first_arm+220U)drop=true;
             if(mode==FADE_START && t>=2300U&&t<2470U)drop=true;
-            if(mode==FADE_RUN && t>=2900U &&t<3070U)drop=true;
+            if((mode==FADE_RUN || mode==ARENA_RECOVER) && t>=2900U &&t<3100U)drop=true;
             if(mode==DIRTY && (t/10U)%41U==3U)drop=true;
             if(!drop){
                 const unsigned delay=down+(mode==DIRTY?t%4U:0U);
@@ -515,12 +562,12 @@ static void pair(enum scenario mode,uint8_t role,uint32_t total,unsigned up,unsi
         prev=o;
     }
     if(!seen||s.phase==RM_LOCKED){
-        if(mode==CLEAN||mode==DIRTY||mode==RESET_TAP||mode==SHOT||mode==FADE_START)
+        if(mode==CLEAN||mode==DIRTY||mode==RESET_TAP||mode==SHOT||mode==FADE_START||mode==ARENA_RECOVER)
           fprintf(stderr,"debug mode=%u up=%u down=%u dt=%u role=%u first_run=%u fault=%u at=%u remote=%u\n",
                   testcase,up,down,stride,role,first_run,s.first_fault,lock_at,b.state);
     }
     CK(max_gap<=42U && count_sync!=0U && count_arm!=0U && issued);
-    if(mode!=RESET_TAP)CK(last_sync<first_arm);
+    if(mode!=RESET_TAP && mode!=ARENA_RECOVER)CK(last_sync<first_arm);
     if(mode!=FADE_ARM)CK(seen && first_run<2690U);
     switch(mode){
     case FADE_ARM:
@@ -530,14 +577,15 @@ static void pair(enum scenario mode,uint8_t role,uint32_t total,unsigned up,unsi
         CK(last_run<2900U && b.state==RM_HALTED && !b.have_beacon && !prev.main_enable);
         CK(off_at<=2900U+up+stride && s.phase==RM_LOCKED);break;
     case FADE_RUN:case EXCESS_AGE:case DROP_UP:
-        CK(last_run<=3040U && b.state==RM_HALTED && !b.have_beacon && !prev.main_enable);
-        CK(s.phase==RM_LOCKED && off_at<=3010U);break;
+        CK(last_run<=3170U && b.state==RM_HALTED && !b.have_beacon && !prev.main_enable);
+        CK(s.phase==RM_OFF && s.first_fault==0U && off_at<=3100U);break;
     case REBOOT:
-        CK(b.state==RM_HALTED&&last_run<=2970U&&s.phase==RM_OFF&&!prev.main_enable);break;
+        CK(b.state==RM_HALTED&&last_run<=3015U&&s.phase==RM_OFF&&!prev.main_enable);break;
     default:
         CK(s.phase==RM_ACTIVE && b.state==RM_RUNNING && prev.actuator_enable && last_run+14U>=total);
-        if(mode==RESET_TAP){
+        if(mode==RESET_TAP || mode==ARENA_RECOVER){
             CK(reset_count==30U && s.session!=old_session && edges==2U && falls==1U);
+            if(mode==ARENA_RECOVER)CK(s.first_fault==0U && off_at>=2890U+RM_MOTION_MS && off_at<=2945U+RM_MOTION_MS);
         }else CK(edges==1U && falls==0U);
         if(mode==FIRST_ARM_LOST)CK(skip_arm&&count_arm>=2U);
         if(mode==FIRST_ACK_LOST)CK(skip_ack&&count_sync>=2U);
@@ -631,7 +679,7 @@ static void test_remote(void){
     bc.mcu_now_ms--;CK(!rm_bridge_feed(&b,&bc,140));
     bc.mcu_now_ms+=11U;bc.session++;CK(!rm_bridge_feed(&b,&bc,140));bc.session--;
     const rm_bridge saved=b;
-    CK(!rm_bridge_feed(&b,&bc,203));CK(b.state==RM_HALTED && !b.have_beacon);
+    CK(!rm_bridge_feed(&b,&bc,238));CK(b.state==RM_HALTED && !b.have_beacon);
     b=saved;r.now_ms=140;r.sample_ms=140;r.ch[3]=-1;
     CK(rm_bridge_step(&b,&r,&c)&&c.op==RM_STOP && !b.have_beacon);
     b=saved;b.state=RM_RUNNING;b.beacon.phase=RM_ACTIVE;
@@ -652,8 +700,8 @@ static void test_remote(void){
 int main(void){
     test_codec();test_start();test_age();test_feedback();test_feed();test_fresh();test_remote();
     printf("Boundary and injected fault cases: %llu ticks\n",(unsigned long long)ticks);
-    for(int m=0;m<=REBOOT;m++)pair((enum scenario)m,m==SHOT?RM_STATION:RM_PICKUP,5000,6,6,0,1,3);
-    printf("PASS 18 radio scenarios at 12 ms round trip, lost ARM + ACK, blackout, bounce, reset, reconnect\n");
+    for(int m=0;m<=ARENA_RECOVER;m++)pair((enum scenario)m,m==SHOT?RM_STATION:RM_PICKUP,5000,6,6,0,1,3);
+    printf("PASS 19 radio scenarios at 12 ms round trip, lost ARM + ACK, blackout, bounce, reset, arena-recover\n");
 #ifndef RM_FAST
     for(unsigned i=1;i<=6U;i++)for(int drift=-200;drift<=200;drift+=200){
         pair(CLEAN,i%2U?RM_PICKUP:RM_STATION,424000,6,6,drift,i,5);

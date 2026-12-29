@@ -6,8 +6,8 @@ from library import write_footprints
 
 def holes(p,x,y):
     for i in range(4):p.put('H'+str(1+i),x+18*i,y)
-def fuses(p,names,x,y,dx=24):
-    for i,n in enumerate(names):p.put('#FLG0'+str(i+1),x+i*dx,y,mark=n)
+def fuses(p,names,x,y,dx=24,start=1):
+    for i,n in enumerate(names):p.put(f'#FLG{start+i:02d}',x+i*dx,y,mark=n)
 def divider(p,a,b,c,x,y):
     p.put(a,x-12,y)
     p.put(b,x+12,y)
@@ -57,7 +57,7 @@ def main_page(b,pages):
     return header(b,'root',TITLES[b.id]+' / Index')+'\n(lib_symbols)\n'+'\n'.join(p.items)+'\n(sheet_instances (path "/" (page "1")))\n(embedded_fonts no))\n'
 def driver_entry(b):
     p=Page(b,'01_distribution','C18.1 Galvanically Isolated Distribution & V33_ISO',
-       'STRICT 2.0mm GALVANIC MOAT: J1 CTRL domain (V33_CTRL/GND_CTRL) has ZERO ohmic connection to J2 PWR domain (VM/PGND/V33_ISO).')
+       'STRICT 3.0mm GALVANIC MOAT: J1 CTRL domain (V33_CTRL/GND_CTRL) has ZERO ohmic connection to J2 PWR domain (VM/PGND/V33_ISO).')
     p.box(16,30,87,154,'01    /    CTRL Domain (J1 from B1 J24)')
     p.put('J1',62,79)
     p.text(21,114,'CTRL DOMAIN ONLY  /  PHD 2x7',1.30,True)
@@ -77,7 +77,7 @@ def driver_entry(b):
     p.put('TP6',296,76)
     p.box(106,122,104,62,'04    /    Isolated domain power flags')
     fuses(p,['V33_CTRL','GND_CTRL','VM','PGND','VM_FILT'],116,149,19)
-    p.text(111,170,'Two disjoint ground domains separated by >=2.0mm moat.')
+    p.text(111,170,'Two disjoint ground domains separated by >=3.0mm moat.')
     p.box(213,122,101,62,'05    /    Mechanical clearance (NPTH)')
     holes(p,234,150)
     p.text(218,171,'M3 NPTH R4mm keepout. No frame ground strap.')
@@ -154,7 +154,7 @@ def project(b,pages):
     for p in pages:p.finish();p.save(target)
     labs=sum((p.lab for p in pages),Counter())
     print(b.id,len(pages)+1,'sheets',len(counts),'symbols','lonely labels',[k for k,v in labs.items() if v==1],'unnamed',set(b.net)-set(labs))
-    (target/(fname+'.kicad_sch')).write_text(main_page(b,pages))
+    (target/(fname+'.kicad_sch')).write_text(main_page(b,pages), encoding="utf-8", newline="\n")
     cfg={'board':{'design_settings':{'defaults':{},'drc_exclusions':[],'rules':{},'track_widths':[],'via_dimensions':[]}},
        'libraries':{'pinned_footprint_libs':['RM27'],'pinned_symbol_libs':['RM27']},
        'meta':{'filename':fname+'.kicad_pro','version':1},
@@ -162,9 +162,12 @@ def project(b,pages):
        'pcbnew':{'page_layout_descr_file':''},
        'sheets':[[uid(b.id+'/root'),'Root']]+[[uid(b.id+'/'+p.key),p.title] for p in pages],
        'text_variables':{}}
-    (target/(fname+'.kicad_pro')).write_text(json.dumps(cfg,indent=2)+'\n')
+    policy=json.loads((ROOT/'config/kicad9_rules.json').read_text(encoding='utf-8'))
+    cfg['board']['design_settings']['rules']=policy['rules']
+    cfg['net_settings']=policy['net_settings']
+    (target/(fname+'.kicad_pro')).write_text(json.dumps(cfg,indent=2)+'\n', encoding="utf-8", newline="\n")
     sheetref={r:path_for(b,p.key,r) for p in pages for r in p.placed if not r.startswith('#')}
-    (target/'paths.json').write_text(json.dumps(sheetref,indent=2,sort_keys=True)+'\n')
+    (target/'paths.json').write_text(json.dumps(sheetref,indent=2,sort_keys=True)+'\n', encoding="utf-8", newline="\n")
 def draw(b):
     if b.id=='B2':
         pages=[driver_entry(b),driver_select(b),driver_bridges(b,0),driver_bridges(b,1)]

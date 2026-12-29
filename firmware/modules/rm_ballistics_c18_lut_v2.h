@@ -185,22 +185,19 @@ static inline rm_bal_v2_sol_t rm_bal_v2_lookup(float v0_mps, float horiz_dist_m,
     return s;
 }
 
-/* C103-11 FIX: Strict finiteness & physical domain gate (rejects +-Inf, NaN, w<0, dt<0, huge phase -> 0 NaN!) */
+/* C103-11 + N07-05 FIX: Strict finiteness, tight t0<=3600s phase precision & smooth half-angle identity (0 discontinuity as w->0!) */
 static inline bool rm_big_organ_lead_v2_safe(float a, float w, float phi, float t0, float dt_total_s, float *out_rad) {
     if (!out_rad) return false;
     *out_rad = 0.0f;
     if (!rm_bal2_isfinite(a) || !rm_bal2_isfinite(w) || !rm_bal2_isfinite(phi) ||
         !rm_bal2_isfinite(t0) || !rm_bal2_isfinite(dt_total_s)) return false;
     if (a < 0.0f || a > 2.090f || w < 0.0f || w > 10.0f || dt_total_s < 0.0f || dt_total_s > 1.0f ||
-        t0 < -1e5f || t0 > 1e5f || phi < -100.0f || phi > 100.0f) return false;
+        t0 < -3600.0f || t0 > 3600.0f || phi < -100.0f || phi > 100.0f) return false;
     const float b = 2.090f - a;
-    if (w < 0.1f) {
-        *out_rad = b * dt_total_s;
-        return true;
-    }
-    const float ph0 = w * t0 + phi;
-    const float ph1 = w * (t0 + dt_total_s) + phi;
-    const float ans = b * dt_total_s + (a / w) * (cosf(ph0) - cosf(ph1));
+    const float ph_mid = w * (t0 + 0.5f * dt_total_s) + phi;
+    const float ans = (w < 1e-4f)
+        ? (b + a * sinf(ph_mid)) * dt_total_s
+        : (b * dt_total_s + (2.0f * a / w) * sinf(ph_mid) * sinf(0.5f * w * dt_total_s));
     if (!rm_bal2_isfinite(ans)) return false;
     *out_rad = ans;
     return true;

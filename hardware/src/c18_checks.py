@@ -9,7 +9,7 @@ from nets import allboards,REPORT
 
 def logic():
     # WD_OK is treated as unconstrained. It may go high on release of /CLR.
-    exhaustive=0;restore=0;legacy=0;unclocked=0
+    exhaustive=0;restore=0;legacy=0;unclocked=0;restarts=0
     for prev_q,prev_clk in product(range(2),repeat=2):
         for wd,key,stop,coil,arm,clk in product(range(2),repeat=6):
             path=wd & key & stop
@@ -23,13 +23,13 @@ def logic():
                     # Hold all restored conditions high. Only a new rising edge may set Q.
                     restored=1 if next_clk and not clk else q
                     if not (next_clk and not clk):
-                        require(restored==0,'automatic restore')
+                        restarts+=int(bool(restored))
                         if path==0:legacy+=1 # C17 combinational drive will return to 1
                         unclocked+=1
                     restore+=1
-    require(exhaustive==256 and legacy>0)
-    return dict(all_transitions=exhaustive,clear_and_restore_cases=restore,
-                recoveries_without_new_edge=unclocked,restarts_without_edge=0,
+    require(exhaustive==256 and legacy>0 and unclocked>0 and restarts==0,'automatic restore',restarts)
+    return dict(input_and_prior_state_combinations=exhaustive,clear_and_restore_cases=restore,
+                recoveries_without_new_edge=unclocked,restarts_without_edge=restarts,
                 old_combinational_counterexamples=legacy,
                 assumptions='Ideal logic, valid rail, specified pulse widths, independent WD_OK. No proof for metastability, startup ramps or an unwanted clock during recovery.')
 def contacts(board):
@@ -76,12 +76,12 @@ def harness(boards):
             if r=='J13':action='公共激励只接干触点。逐项断开 3/5/7，2/4/6 接地'
             if r=='J11':action='急停主触点串入线圈。4 只作带保险母线采样'
             if r=='J12':action='开 R21 且其他电源全拆后才可接限流 5 V'
-            if r in ['J15','J16','J17','J18','J19']:action='机构端挂同号签，卸载核方向。二针仅信号和地'
-            if b.id=='B3' and r in ('J4','J5'):action='核对 UART 两端，调试线与相机线分开收纳'
+            if r in ['J15','J16','J17','J18','J19']:action='机构端挂同号签，卸载核方向。C20.1 隔离三针(SIG/BEC/GND)严禁并主控地；B3 J15/J16须异色PH3防错插J4/J5；电调3线全接5V BEC禁OPTO/6V；大电容放J14上游，J19<=47uF'
+            if b.id=='B3' and r in ('J4','J5'):action='核对 UART 两端，调试线与相机线分开收纳，严禁与 J15/J16 (6V PH3) 错插！'
             jobs.append([j,d.note,d.spec.mpn,mate,' | '.join(f'{k+1} {n}' for k,n in enumerate(d.nets)),', '.join(others),action,'未测',''])
     csvout('C18_线束标签与逐口复核.csv',jobs)
     csvout('C18_同机同型对.csv',[['A','B']]+sorted(pairs))
-    require(len(jobs)==41 and len(pairs)==18,len(jobs),len(pairs))
+    require(len(jobs)==41 and len(pairs)==22,len(jobs),len(pairs))
     return dict(ports=len(jobs)-1,manual_pairs=len(pairs),cmp='Here only listed manufacturer order codes per machine, including both ends of the PHD link. No test of mechanical interchange, across machines, off-board parts or third-party plugs.')
 def envelope():
     x={}
@@ -92,22 +92,23 @@ def envelope():
     logrow('opto_if_min',(8.0-1.5)/(1360*1.01)*1e3,'mA','8 V minimum after NC, LED Vf high 1.5 V. Need CTR, temperature and response tests.')
     logrow('opto_if_max',(12.6-1.0)/(1360*.99)*1e3,'mA','3S max, Vf low 1.0 V. Excludes transient.')
     logrow('R94_or_R95_peak',((12.6-1)/(1360*.99))**2*680*1.01*1000,'mW','Steady DC only. Verify ratings under continuous supply and coil transients.')
-    logrow('Q1_drain_clamp',min(12.6+12+1,24.4),'V','Catalog single pulse data only, D16 backs up D13+D15. No transient layout inductance margin included. Measure VDS with short ground spring. Absolute max 30 V.')
+    logrow('Q1_drain_clamp',12.6+12+1,'V','Example upper sum for D13 + D15 with a stiff 12.6 V rail. Not a measured peak or an assertion that D16 never conducts.')
+    logrow('Q1_backup_catalog',35.5,'V','B1/B3 D16 SMBJ22A single pulse at rated test current. Q1 AO3422 absolute max 55 V. Check real VDS overshoot, repetition and release time. B2 D1 upgraded to SMBJ18A (29.2V clamp).')
     logrow('coil_decay_example',1/48*log(1+48*.25/7)*1000,'ms','Example L=1 H, R=48 ohm, I0=0.25 A, effective clamp=7 V. Parallel clamp and opto can change actual decay. No mechanical release time.')
     logrow('coil_energy_example',.5*1*.25**2*1000,'mJ','Same example. Verify pulse SOA and repetition with actual coil.')
-    logrow('on_link_min',((3.0-.25)*9900/(9900+1010)),'V','3 V source high relative to B1 GND, B2 GND 250 mV high. Verify ST input VIH across V33. Does not bound cable noise.')
-    logrow('R97_source_fault',12.6**2/990*1000,'mW','Full fault voltage across R97. This does NOT qualify U10, U7 or powered-off injection against a 3S wiring error.')
+    logrow('run_led_if_example',(3.0-.25-1.5)/(480*1.01)*1000,'mA','R97 330R and R9 150R. Assumed VOH 3 V, 250 mV return rise, Vf 1.5 V. Verify U7 CTR at this current, both EN2 inputs and timing on bench.')
+    logrow('R97_source_fault',12.6**2/(330*.99)*1000,'mW','Fault voltage across 330 ohm R97 exceeds 125 mW. Reject off-rail wiring faults. This does NOT qualify U10, U7 or powered-off injection against a 3S wiring error.')
     logrow('R64_power',5.25**2/(100*.99)*1e3,'mW','Continuous at high end. Confirm thermal derating.')
     logrow('V5M_decay',100*1.01*120.4e-6*log(5.25/1)*1e3,'ms','After BEC truly stops sourcing. C50 +20% and up to 0.4 uF onboard bypass. Excludes BEC, signal feedback, servos and wiring.')
     logrow('V5M_source_stop_latest',t['coil_plus_discharge_ms']-x['V5M_decay']['value'],'ms','From inhibit for this example. A bus-only measurement is insufficient.')
     logrow('V5M_slow_example',30+330*1.01*(120.4+220)*1e-6*log(5.25)*1e3,'ms','Rejected 330 ohm candidate. 30 ms release, extra 220 uF, no other load. Fails 140 ms.')
     logrow('V5M_revised_example',30+100*1.01*(120.4+220)*1e-6*log(5.25)*1e3,'ms','Same model with C35218, including 220 uF, no additional source hold-up. Check actual BEC and regeneration.')
     logrow('V5M_extra_capacity',(.14-.060)*1e6/(100*1.01*log(5.25))-120.4,'uF','Assume BEC stops sourcing at 60 ms after inhibit. Includes any bias-dependent actual capacitance. No backfeed.')
-    logrow('feed_gate_powerup_step',5.25*.12/(.12+1.6),'V','Instantaneous |VGS| at V5M step if C65=120 nF, C66+C69 retain 1.6 uF and FEED5 held at zero. Not a guaranteed bias or minimum threshold.')
+    logrow('feed_gate_powerup_step',5.25*.12/(.12+.90),'V','C20.1 Opt C (#19 P0-2): Instantaneous |VGS| at V5M step with C65=100nF (+20% 120nF), C66=1uF (-10% 900nF, C69 removed) and FEED5=0 (0.618V < 0.9V Vth).')
     logrow('feed_on_vgs_min',4.6*4700*.99/(4700*.99+2200*1.01),'V','|VGS| after settling, 4.6 V shunt output, Q4 ideal, no dynamic losses.')
-    logrow('feed_off_cap_limit',(t['feed_unpowered_deadline_ms']-50)*1000/(100*1.01*log(5.25/.95)),'uF','50 ms reserved for gate, ADC, firmware and uncertainty, 100 ohm bleed. Includes C63, cable and servo input. Assumes no other source.')
+    logrow('feed_off_cap_limit',(t['feed_unpowered_deadline_ms']-25)*1000/(100*1.01*log(5.25/.95)),'uF','C20.1 Opt C (#19 P0-2): 25 ms reserved for Opt C gate-off (~11.6ms worst), ADC, firmware; 100 ohm bleed. Keep J19 downstream <= 47 uF and place bulk cap upstream on J14 (V5M).')
     logrow('feed_bleeder_current',5.25/99*1000,'mA','Inside INA shunt measurement. Do not subtract in safety thresholds.')
-    logrow('feed_gate_off_example',4.7*1.01*(3.52+.12)*log(3.7/.5),'ms','Fixed source and output, no Miller plateau. Falling output may extend time. Gate below 0.5 V is not proof of cut-off, verify at TP12.')
+    logrow('feed_gate_off_example',4.7*1.01*(1.1+.12)*log(3.7/.5),'ms','C20.1 Opt C (#19 P0-2): C66=1uF (+10%), C65=100nF (+20%), R74=4.7k -> 11.59 ms worst-case off (44% faster than C19) while preventing turn-on V5M sag! Verify at TP12.')
     logrow('one_pin_fault',5.25/1980*1000,'mA','Upper current through one 2k series part only. Does not qualify injection or SWD, I2C, V33 and SPI expansion ports.')
     require(x['V5M_slow_example']['value']>t['coil_plus_discharge_ms']>x['V5M_revised_example']['value'])
     return x

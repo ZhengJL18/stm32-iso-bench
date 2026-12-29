@@ -15,6 +15,51 @@ static void cfg_pin(uint32_t port, uint32_t bit, uint32_t mode_cnf) {
     *reg = v;
 }
 
+void bsp_c18_1_update_afio_mapr(uint32_t clear_mask, uint32_t set_mask) {
+    uint32_t mapr = RM_AFIO->MAPR;
+    mapr &= ~((7UL << 24) | clear_mask);
+    mapr |= (2UL << 24) | (set_mask & ~(7UL << 24));
+    RM_AFIO->MAPR = mapr;
+}
+
+void bsp_c18_1_init_adc1_safe(void) {
+    /* C20.1 (#20 P1-4):
+     * 1. Set RCC->CFGR ADCPRE[15:14] = 10b (/6 -> 12 MHz <= 14 MHz max at 72 MHz SYSCLK).
+     * 2. Configure all board ADC pins as true analog input (CNF=00, MODE=00).
+     * 3. Enable ADC1 clock (APB2ENR bit 9). Sample time = 5 (0b101 = 55.5 cycles on all ch0..17):
+     *    SMPR1 (ch10..17, 8x3 bits) = 0x00B6DB6DUL, SMPR2 (ch0..9, 10x3 bits) = 0x2DB6DB6DUL.
+     * 4. CR1=0, CR2: CONT=0 (single SWSTART scan, no continuous charge-pumping DMA!), EXTTRIG=1,
+     *    EXTSEL=111 (SWSTART), ADON=1; run RM0008 RSTCAL + CAL with bounded wait for silicon & HIL. */
+    RM_RCC->CFGR = (RM_RCC->CFGR & ~(3UL << 14)) | (2UL << 14);
+#if defined(RM_BOARD_B1)
+    cfg_pin(RM_BUS_ADC_PORT, RM_BUS_ADC_BIT, 0x0U);
+    cfg_pin(RM_BAT_ADC_PORT, RM_BAT_ADC_BIT, 0x0U);
+    cfg_pin(RM_M5_ADC_PORT,  RM_M5_ADC_BIT,  0x0U);
+#else
+    cfg_pin(RM_I_ADC_PORT,     RM_I_ADC_BIT,     0x0U);
+    cfg_pin(RM_BAT_ADC_PORT,   RM_BAT_ADC_BIT,   0x0U);
+    cfg_pin(RM_M5_ADC_PORT,    RM_M5_ADC_BIT,    0x0U);
+    cfg_pin(RM_FEED_ADC_PORT,  RM_FEED_ADC_BIT,  0x0U);
+    cfg_pin(RM_BUS_ADC_PORT,   RM_BUS_ADC_BIT,   0x0U);
+    cfg_pin(RM_HOME_FILT_PORT, RM_HOME_FILT_BIT, 0x0U);
+#endif
+    RM_RCC->APB2ENR |= (1UL << 9);
+    RM_ADC1->SMPR1 = 0x00B6DB6DUL; /* ch10..17 = 5 (0b101 = 55.5 cycles) */
+    RM_ADC1->SMPR2 = 0x2DB6DB6DUL; /* ch0..9   = 5 (0b101 = 55.5 cycles) */
+    RM_ADC1->CR1   = 0UL;          /* single conversion, no continuous scan */
+    const uint32_t cr2_base = (1UL << 20) | (7UL << 17) | (1UL << 0);
+    RM_ADC1->CR2   = cr2_base;     /* wake ADC from power-down */
+    RM_ADC1->CR2   = cr2_base | (1UL << 3); /* RSTCAL */
+    for (uint32_t w = 0U; w < 1024U && (RM_ADC1->CR2 & (1UL << 3)) != 0U; ++w) {
+        __asm__ volatile ("nop");
+    }
+    RM_ADC1->CR2   = cr2_base | (1UL << 2); /* CAL */
+    for (uint32_t w = 0U; w < 4096U && (RM_ADC1->CR2 & (1UL << 2)) != 0U; ++w) {
+        __asm__ volatile ("nop");
+    }
+    RM_ADC1->CR2   = cr2_base;
+}
+
 void bsp_c18_1_init_safe_pins(void) {
     /* 1. Enable AFIO + GPIOA..D clocks */
     RM_RCC->APB2ENR |= (1UL << 0) | (1UL << 2) | (1UL << 3) | (1UL << 4) | (1UL << 5);
@@ -22,13 +67,11 @@ void bsp_c18_1_init_safe_pins(void) {
     /* 2. Disable JTAG while keeping SWD enabled (SWJ_CFG = 010b at bits 26:24)
      *    + USART3 partial remap (PC10/PC11) on both boards
      *    + TIM2 partial remap 1 (PA15/PB3 RR encoder) on B1! */
-    uint32_t mapr = RM_AFIO->MAPR;
-    mapr &= ~((7UL << 24) | (3UL << 8) | (3UL << 4));
-    mapr |= (2UL << 24) | (1UL << 4); /* SWJ_CFG=010 (SWD only), USART3 partial remap */
 #if defined(RM_BOARD_B1)
-    mapr |= (1UL << 8);               /* TIM2 partial remap 1: PA15/PB3 */
+    bsp_c18_1_update_afio_mapr((3UL << 8) | (3UL << 4), (1UL << 8) | (1UL << 4));
+#else
+    bsp_c18_1_update_afio_mapr((3UL << 8) | (3UL << 4), (1UL << 4));
 #endif
-    RM_AFIO->MAPR = mapr;
 
     /* 3. Drive ALL safety/actuator outputs LOW BEFORE enabling output drivers (zero startup glitch!) */
     rm_gpio_write(RM_ARM_REQ_PORT, RM_ARM_REQ_BIT, false);
@@ -65,16 +108,27 @@ void bsp_c18_1_init_safe_pins(void) {
 }
 
 void bsp_c18_1_apply_safety_outputs(bool arm_req, bool arm_stb, bool wdi, bool feeder_req) {
-    /* Strict de-energize ordering: cut feeder & strobe before clearing ARM_REQ */
+    if (!arm_req) {
+        /* Strict de-energize ordering: cut feeder, strobe & WDI BEFORE clearing ARM_REQ */
 #if defined(RM_BOARD_B3)
-    if (!arm_req) feeder_req = false;
-    rm_gpio_write(RM_FEED_REQ_PORT, RM_FEED_REQ_BIT, feeder_req);
+        rm_gpio_write(RM_FEED_REQ_PORT, RM_FEED_REQ_BIT, false);
 #else
-    (void)feeder_req;
+        (void)feeder_req;
 #endif
-    rm_gpio_write(RM_ARM_STB_PORT, RM_ARM_STB_BIT, arm_req && arm_stb);
-    rm_gpio_write(RM_WDI_PORT,     RM_WDI_BIT,     arm_req && wdi);
-    rm_gpio_write(RM_ARM_REQ_PORT, RM_ARM_REQ_BIT, arm_req);
+        rm_gpio_write(RM_ARM_STB_PORT, RM_ARM_STB_BIT, false);
+        rm_gpio_write(RM_WDI_PORT,     RM_WDI_BIT,     false);
+        rm_gpio_write(RM_ARM_REQ_PORT, RM_ARM_REQ_BIT, false);
+    } else {
+        /* N07-06 FIX: Strict energize ordering — release U10.CLR_N (ARM_REQ) BEFORE ARM_STB / FEED_REQ */
+        rm_gpio_write(RM_ARM_REQ_PORT, RM_ARM_REQ_BIT, true);
+        rm_gpio_write(RM_WDI_PORT,     RM_WDI_BIT,     wdi);
+        rm_gpio_write(RM_ARM_STB_PORT, RM_ARM_STB_BIT, arm_stb);
+#if defined(RM_BOARD_B3)
+        rm_gpio_write(RM_FEED_REQ_PORT, RM_FEED_REQ_BIT, feeder_req);
+#else
+        (void)feeder_req;
+#endif
+    }
 }
 
 void bsp_c18_1_read_safety_inputs(bool *estop_ok, bool *key_ok, bool *k_open,

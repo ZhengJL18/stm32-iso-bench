@@ -23,22 +23,53 @@
         50
       ]
     ],
-    "total_devices": 195,
-    "placed_devices": 195,
-    "f_cu_count": 175,
-    "b_cu_count": 20,
-    "edge_violations": 0,
-    "keepout_violations": 0,
-    "pad_r4_violations": 0,
-    "overlap_violations": 0,
-    "moat_violations": 0,
-    "expected_netted_pads": 560,
-    "actual_netted_pads": 560,
-    "pcb_file": "hardware/boards/B1/RM27_B1.kicad_pcb",
-    "pcb_bytes": 630192,
-    "pcb_sha256": "604fe4a8eb39fb64f301089e272b319c38f01101bad2a3a45d1b624c3ce9c509",
-    "bom_unique_skus": 60,
-    "cpl_fitted_parts": 178
+    "placed_devices": 200,
+    "f_cu_count": 153,
+    "b_cu_count": 47,
+    "actual_netted_pads": 576,
+    "unused_numbered_pads": 16,
+    "via_bore_to_pad_mm": [
+      0.232426,
+      "U10.7"
+    ],
+    "segments": 1727,
+    "vias": 367,
+    "filled_zones": {
+      "BACK_RETURN": [
+        "B.Cu",
+        "GND",
+        2888.969,
+        37
+      ],
+      "PLANE_GND": [
+        "In1.Cu",
+        "GND",
+        3958.413,
+        1
+      ],
+      "PLANE_V33": [
+        "In2.Cu",
+        "V33",
+        3834.795,
+        1
+      ],
+      "TOP_RETURN": [
+        "F.Cu",
+        "GND",
+        2362.468,
+        52
+      ]
+    },
+    "f_silk": [
+      "深中2华工",
+      "郑俊林",
+      "2026-12-29"
+    ],
+    "release": "HOLD",
+    "pcb_sha256": "f9cdc34986f92612954e2e6a2d9978a5fe4548d7136cb96fd2a37cb854c2a05a",
+    "bom_groups": 62,
+    "fitted": 183,
+    "track_sum_mm": 3094.274
   },
   {
     "board": "B2",
@@ -64,22 +95,83 @@
         45
       ]
     ],
-    "total_devices": 77,
     "placed_devices": 77,
     "f_cu_count": 77,
     "b_cu_count": 0,
-    "edge_violations": 0,
-    "keepout_violations": 0,
-    "pad_r4_violations": 0,
-    "overlap_violations": 0,
-    "moat_violations": 0,
-    "expected_netted_pads": 209,
     "actual_netted_pads": 209,
-    "pcb_file": "hardware/boards/B2/RM27_B2.kicad_pcb",
-    "pcb_bytes": 223123,
-    "pcb_sha256": "8c0837d93e29766f15286b7f54d38a6633869cb077523830e9716655fde5ef0b",
-    "bom_unique_skus": 17,
-    "cpl_fitted_parts": 67
+    "unused_numbered_pads": 4,
+    "via_bore_to_pad_mm": [
+      0.26,
+      "U1.9"
+    ],
+    "segments": 477,
+    "vias": 156,
+    "filled_zones": {
+      "BACK_RETURN": [
+        "B.Cu",
+        "PGND",
+        2210.816,
+        1
+      ],
+      "ENTRY_PGND": [
+        "F.Cu",
+        "PGND",
+        57.944,
+        1
+      ],
+      "ENTRY_VM": [
+        "F.Cu",
+        "VM",
+        57.212,
+        1
+      ],
+      "PLANE_GND_CTRL": [
+        "In1.Cu",
+        "GND_CTRL",
+        667.101,
+        1
+      ],
+      "PLANE_PGND": [
+        "In1.Cu",
+        "PGND",
+        2289.059,
+        1
+      ],
+      "PLANE_V33_CTRL": [
+        "In2.Cu",
+        "V33_CTRL",
+        655.496,
+        1
+      ],
+      "PLANE_VM": [
+        "In2.Cu",
+        "VM",
+        2236.264,
+        1
+      ],
+      "TOP_RETURN": [
+        "F.Cu",
+        "PGND",
+        1626.045,
+        1
+      ]
+    },
+    "f_silk": [
+      "深中2华工",
+      "郑俊林",
+      "2026-12-29"
+    ],
+    "release": "HOLD",
+    "pcb_sha256": "cb7c71c86327293540341f680bfb1b6a6090be4f9b5f31c7d35247044a1612c6",
+    "moat_mm": {
+      "required": 3,
+      "control_edge": 16.45,
+      "power_edge": 19.55,
+      "achieved": 3.1
+    },
+    "bom_groups": 18,
+    "fitted": 67,
+    "track_sum_mm": 770.556
   },
   {
     "board": "B3",
@@ -105,21 +197,52 @@
         51
       ]
     ],
-    "total_devices": 201,
-    "placed_devices": 201,
-    "f_cu_count": 186,
-    "b_cu_count": 15,
-    "edge_violations": 0,
-    "keepout_violations": 0,
-    "pad_r4_violations": 0,
-    "overlap_violations": 0,
-    "moat_violations": 0,
-    "expected_netted_pads": 524,
-    "actual_netted_pads": 524,
-    "pcb_file": "hardware/boards/B3/RM27_B3.kicad_pcb",
-    "pcb_bytes": 635564,
-    "pcb_sha256": "cfd7afe4565a8b901e86cee6315c192bba2af7555312f1a2ebef3aaf62462d21",
-    "bom_unique_skus": 65,
-    "cpl_fitted_parts": 181
+    "placed_devices": 212,
+    "f_cu_count": 147,
+    "b_cu_count": 65,
+    "actual_netted_pads": 565,
+    "unused_numbered_pads": 14,
+    "via_bore_to_pad_mm": [
+      0.230132,
+      "U7.4"
+    ],
+    "segments": 1576,
+    "vias": 328,
+    "filled_zones": {
+      "BACK_RETURN": [
+        "B.Cu",
+        "GND",
+        2656.79,
+        44
+      ],
+      "PLANE_GND": [
+        "In1.Cu",
+        "GND",
+        3768.519,
+        1
+      ],
+      "PLANE_V33": [
+        "In2.Cu",
+        "V33",
+        3668.943,
+        1
+      ],
+      "TOP_RETURN": [
+        "F.Cu",
+        "GND",
+        2342.102,
+        36
+      ]
+    },
+    "f_silk": [
+      "深中2华工",
+      "郑俊林",
+      "2026-12-29"
+    ],
+    "release": "HOLD",
+    "pcb_sha256": "998b96ed03a4a5da30875c2dcbe327a3d39026981ea1c2e29bd0209226d85f0a",
+    "bom_groups": 68,
+    "fitted": 192,
+    "track_sum_mm": 2799.689
   }
 ]

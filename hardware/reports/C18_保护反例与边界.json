@@ -1,6 +1,6 @@
 {
   "latch": {
-    "all_transitions": 256,
+    "input_and_prior_state_combinations": 256,
     "clear_and_restore_cases": 496,
     "recoveries_without_new_edge": 372,
     "restarts_without_edge": 0,
@@ -10,7 +10,7 @@
   "j13_adjacent": 96,
   "harness": {
     "ports": 40,
-    "manual_pairs": 18,
+    "manual_pairs": 22,
     "cmp": "Here only listed manufacturer order codes per machine, including both ends of the PHD link. No test of mechanical interchange, across machines, off-board parts or third-party plugs."
   },
   "bounds": {
@@ -40,9 +40,14 @@
       "assumptions": "Steady DC only. Verify ratings under continuous supply and coil transients."
     },
     "Q1_drain_clamp": {
-      "value": 24.4,
+      "value": 25.6,
       "unit": "V",
-      "assumptions": "Catalog single pulse data only, D16 backs up D13+D15. No transient layout inductance margin included. Measure VDS with short ground spring. Absolute max 30 V."
+      "assumptions": "Example upper sum for D13 + D15 with a stiff 12.6 V rail. Not a measured peak or an assertion that D16 never conducts."
+    },
+    "Q1_backup_catalog": {
+      "value": 35.5,
+      "unit": "V",
+      "assumptions": "B1/B3 D16 SMBJ22A single pulse at rated test current. Q1 AO3422 absolute max 55 V. Check real VDS overshoot, repetition and release time. B2 D1 upgraded to SMBJ18A (29.2V clamp)."
     },
     "coil_decay_example": {
       "value": 20.802684,
@@ -54,15 +59,15 @@
       "unit": "mJ",
       "assumptions": "Same example. Verify pulse SOA and repetition with actual coil."
     },
-    "on_link_min": {
-      "value": 2.495417,
-      "unit": "V",
-      "assumptions": "3 V source high relative to B1 GND, B2 GND 250 mV high. Verify ST input VIH across V33. Does not bound cable noise."
+    "run_led_if_example": {
+      "value": 2.578383,
+      "unit": "mA",
+      "assumptions": "R97 330R and R9 150R. Assumed VOH 3 V, 250 mV return rise, Vf 1.5 V. Verify U7 CTR at this current, both EN2 inputs and timing on bench."
     },
     "R97_source_fault": {
-      "value": 160.363636,
+      "value": 485.950413,
       "unit": "mW",
-      "assumptions": "Full fault voltage across R97. This does NOT qualify U10, U7 or powered-off injection against a 3S wiring error."
+      "assumptions": "Fault voltage across 330 ohm R97 exceeds 125 mW. Reject off-rail wiring faults. This does NOT qualify U10, U7 or powered-off injection against a 3S wiring error."
     },
     "R64_power": {
       "value": 278.409091,
@@ -95,9 +100,9 @@
       "assumptions": "Assume BEC stops sourcing at 60 ms after inhibit. Includes any bias-dependent actual capacitance. No backfeed."
     },
     "feed_gate_powerup_step": {
-      "value": 0.366279,
+      "value": 0.617647,
       "unit": "V",
-      "assumptions": "Instantaneous |VGS| at V5M step if C65=120 nF, C66+C69 retain 1.6 uF and FEED5 held at zero. Not a guaranteed bias or minimum threshold."
+      "assumptions": "C20.1 Opt C (#19 P0-2): Instantaneous |VGS| at V5M step with C65=100nF (+20% 120nF), C66=1uF (-10% 900nF, C69 removed) and FEED5=0 (0.618V < 0.9V Vth)."
     },
     "feed_on_vgs_min": {
       "value": 3.11328,
@@ -105,9 +110,9 @@
       "assumptions": "|VGS| after settling, 4.6 V shunt output, Q4 ideal, no dynamic losses."
     },
     "feed_off_cap_limit": {
-      "value": 231.666951,
+      "value": 376.458796,
       "unit": "uF",
-      "assumptions": "50 ms reserved for gate, ADC, firmware and uncertainty, 100 ohm bleed. Includes C63, cable and servo input. Assumes no other source."
+      "assumptions": "C20.1 Opt C (#19 P0-2): 25 ms reserved for Opt C gate-off (~11.6ms worst), ADC, firmware; 100 ohm bleed. Keep J19 downstream <= 47 uF and place bulk cap upstream on J14 (V5M)."
     },
     "feed_bleeder_current": {
       "value": 53.030303,
@@ -115,9 +120,9 @@
       "assumptions": "Inside INA shunt measurement. Do not subtract in safety thresholds."
     },
     "feed_gate_off_example": {
-      "value": 34.583733,
+      "value": 11.591251,
       "unit": "ms",
-      "assumptions": "Fixed source and output, no Miller plateau. Falling output may extend time. Gate below 0.5 V is not proof of cut-off, verify at TP12."
+      "assumptions": "C20.1 Opt C (#19 P0-2): C66=1uF (+10%), C65=100nF (+20%), R74=4.7k -> 11.59 ms worst-case off (44% faster than C19) while preventing turn-on V5M sag! Verify at TP12."
     },
     "one_pin_fault": {
       "value": 2.651515,

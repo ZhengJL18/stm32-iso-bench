@@ -1,0 +1,7 @@
+﻿Reference,Net,x_mm,y_mm,Side
+TP1,VM,59.2,18.35,top
+TP2,V33_CTRL,7.9,13.95,top
+TP3,GND_CTRL,5.1,35.45,top
+TP4,ISO_EN,24.6,20.9,top
+TP5,PGND,68.46,18.75,top
+TP6,V33_ISO,20.82,46.65,top

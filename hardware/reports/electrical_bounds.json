@@ -54,10 +54,10 @@
     "qualification": "±2% reference and ±1% divider. No transients. BAT_ADC reads after diode D10."
   },
   "wd_rc_product": {
-    "low": 89.1,
-    "high": 111.1,
+    "low": 73.062,
+    "high": 91.102,
     "unit": "ms",
-    "qualification": "R*C only. Not a timeout guarantee. MLCC bias and TI pulse factor require measurement at temperature."
+    "qualification": "C20.1 R46=82k * C40=1uF only. Not a timeout guarantee. MLCC bias and TI pulse factor require measurement at temperature (50..115 ms gate)."
   },
   "power_off_acceptance_budget": {
     "low": 0,
@@ -67,15 +67,15 @@
   },
   "feeder_acceptance_budget": {
     "low": 0,
-    "high": 1386,
+    "high": 1361,
     "unit": "ms",
     "qualification": "Hard stroke deadline with a stalled loop. Confirm actual supply decay and stall cessation under deliberate jam."
   },
   "max_total_bus_capacitance": {
     "low": 0,
-    "high": 2756.496731,
+    "high": 2255.315507,
     "unit": "uF",
-    "qualification": "15 ohm 5% external NC dump. 30 ms reserved for opening and contact transfer. No regeneration, no bus hold-up or wiring impedance."
+    "qualification": "15 ohm 5% external NC dump. 40 ms release + 10 ms bus_off_hold reserved (target <= 1500 uF or 10 ohm dump). No regeneration or hold-up."
   },
   "dump_peak": {
     "low": 0,
@@ -85,7 +85,7 @@
   },
   "dump_energy": {
     "low": 0,
-    "high": 0.218811,
+    "high": 0.179027,
     "unit": "J",
     "qualification": "At capacitance limit only. Does not include kinetic energy."
   }

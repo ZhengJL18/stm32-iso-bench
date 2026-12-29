@@ -1,0 +1,64 @@
+{
+  "id": "C2500",
+  "source": "https://www.lcsc.com/product-detail/C2500.html",
+  "accessed": "2026-12-29T04:02:34.883224+00:00",
+  "sha256_raw": "7165320c7f05fef46203bfc48333405afae13007aff47baaec73d4f4107096ff",
+  "mpn": "BAV99,215",
+  "brand": "Nexperia",
+  "description": "Diode Array 1 Pair Series Connection 100V 215mA Surface Mount SOT-23",
+  "specs": {
+    "Non-Repetitive Peak Forward Surge Current": "4A",
+    "Diode Configuration": "1 Pair Series Connection",
+    "Current - Rectified": "125mA",
+    "Operating Junction Temperature Range": "-",
+    "Reverse Recovery Time (trr)": "4ns",
+    "Pd - Power Dissipation": "250mW",
+    "Voltage - DC Reverse(Vr)": "100V",
+    "Reverse Leakage Current (Ir)": "500nA@80V",
+    "Voltage - Forward(Vf@If)": "1.25V@150mA"
+  },
+  "retail": {
+    "priceCurrency": "USD",
+    "price": "0.0107",
+    "availability": "http://schema.org/InStock",
+    "inventoryLevel": 6571300
+  },
+  "docs": {
+    "@type": "DigitalDocument",
+    "name": "Datasheet",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/8b7720fc960f8626e375ebd15030b1eb.pdf?productCode=C2500"
+  },
+  "symbol": {
+    "source": "https://www.lcsc.com/product-detail/C2500.html",
+    "sha256_raw": "7165320c7f05fef46203bfc48333405afae13007aff47baaec73d4f4107096ff",
+    "accessed": "2026-12-29T04:02:34.883224+00:00",
+    "title": "BAV99,215",
+    "package": "SOT-23",
+    "pins": [
+      [
+        "1",
+        "A1"
+      ],
+      [
+        "2",
+        "K2"
+      ],
+      [
+        "3",
+        "COM"
+      ]
+    ],
+    "pads": [
+      {
+        "num": "1"
+      },
+      {
+        "num": "2"
+      },
+      {
+        "num": "3"
+      }
+    ],
+    "unit": "Verified against Nexperia BAV99 datasheet (Pin 1=A1, Pin 2=K2, Pin 3=K1/A2 COM) and KiCad 9 SOT-23."
+  }
+}

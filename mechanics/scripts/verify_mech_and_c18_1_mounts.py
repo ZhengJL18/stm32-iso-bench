@@ -2,13 +2,17 @@
 """
 Mechanics & C18.1-AG-ISO7740 PCB Mounting Alignment Verifier (Hardened per JQ01 & JQ03):
   1. Verifies V2.2 chassis/launcher STEP & 16+2 DXF presence
-  2. Verifies ALL 10 individual C09_v3.1 guided involute STEP/STL pieces + strict verification ledger (zero fallback defaults!)
-  3. Enforces JQ03 physical elevation limit: ballistic LUT <= +35.41 deg << +45.0 deg operating cap (contact at +52.7428 deg; legacy +55 deg rejected)
+  2. Checks five STEP/STL pairs and reads prior C09_v3.1 claims separately from geometry
+  3. Checks all values in the int16 elevation table against +45 deg
   4. Re-computes fixed-bisection 15.13-deg ramp-crest gantry clearance (N05: REV +16 deg = +9.74 mm)
   5. Verifies exact C08.1 M3 hole alignment across config/board_mounts.json AND hardware/boards/{B1,B2,B3}/RM27_*.kicad_pcb!
 """
 import json, math, re
 from pathlib import Path
+
+if not __debug__:
+    raise RuntimeError("Verification requires assertions. Remove -O and PYTHONOPTIMIZE.")
+
 
 ROOT = Path(__file__).resolve().parents[2]
 MECH = ROOT / "mechanics"
@@ -49,11 +53,14 @@ assert float(C09["mesh_41step_min_clearance_mm"]) >= 0.15, f"Insufficient FDM ge
 assert float(C09["guide_wall_retention_at_44p5mm_mm"]) >= 5.0, f"Insufficient rack guide retention: {C09}"
 assert float(C09["p26_pitch_45deg_clearance_to_turntable_mm"]) >= 10.0, f"P26 +45deg clearance failed: {C09}"
 
-# 3. Verify JQ03 elevation envelope: ballistic LUT stays strictly <= +45.0 deg (physical P26 contact at +52.7428 deg!)
-lut_txt = (ROOT / "firmware" / "modules" / "rm_ballistics_c18_lut_v2.h").read_text(encoding="utf-8")
-pitch_vals = [float(x) for x in re.findall(r"([-+]?\d+\.\d+)f", lut_txt)]
-lut_max_pitch = max(v for v in pitch_vals if -20.0 <= v <= 60.0)
-assert lut_max_pitch <= 45.0, f"Ballistic LUT pitch {lut_max_pitch} exceeds JQ03 +45.0 deg operating cap!"
+# Check the named, dimensioned C arrays. Constants such as V0_MAX are not angles.
+import sys
+sys.path.insert(0, str(ROOT / 'firmware/host'))
+from rm_lut_reference import read as read_lut
+pitch_cdeg, flight_time = read_lut()
+lut_max_pitch, lut_min_pitch = max(pitch_cdeg)/100, min(pitch_cdeg)/100
+if lut_max_pitch > 45.0:
+    raise ValueError(f'LUT elevation exceeds working cap: {lut_max_pitch}')
 
 # 4. Fixed-bisection 15.13-deg ramp-crest gantry clearance (N05-verified)
 c = SIM["spec"]["cart"]
@@ -94,38 +101,57 @@ def sweep_gantry(th_d, d):
                 mc = min(mc, Z_GANT - wz)
     return round(mc, 2)
 
-gantry = {f"{th:+d}deg": {"fwd_mm": sweep_gantry(th, 1), "rev_mm": sweep_gantry(th, -1)} for th in (0, 4, 8, 12, 16)}
-assert abs(gantry["+16deg"]["rev_mm"] - 9.74) <= 0.05, gantry
+arm_header = (ROOT/'firmware/modules/rm_mining_car_c18_ctrl_v2.h').read_text(encoding='utf-8')
+caps = re.findall(r'^#define\s+RM_CART_THETA_GANTRY_MAX_DEG\s+([-.\d]+)f\b', arm_header, re.M)
+if len(caps) != 1 or float(caps[0]) != 8.0:
+    raise ValueError(f'Unreviewed gantry control cap {caps}')
+angles = (-22, -16, -8, 0, 4, 8, 12, 16)
+gantry = {f"{th:+d}deg": {"fwd_mm": sweep_gantry(th, 1), "rev_mm": sweep_gantry(th, -1)} for th in angles}
+for th in angles:
+    if th <= float(caps[0]):
+        for direction, gap in gantry[f"{th:+d}deg"].items():
+            if not 0 < gap < 999:
+                raise ValueError(f'Gantry interference or missing sample at {th} {direction}: {gap} mm')
+# Forbidden attitude is a regression control. It must NOT become an allowed crossing.
+if abs(gantry["+16deg"]["rev_mm"] - 9.74) > 0.05 or abs(gantry["+16deg"]["fwd_mm"] + 10.11) > 0.05:
+    raise ValueError(f'Gantry reference changed, inspect both directions {gantry}')
+cad_files = [p for p in req_cad if p.parent == C09_DIR and p.name.startswith('P')]
+matched_pairs = {p.stem for p in cad_files if p.suffix == '.step'}
+if not matched_pairs or matched_pairs != {p.stem for p in cad_files if p.suffix == '.stl'}:
+    raise ValueError('Incomplete feeder STEP/STL pairs')
 
-# 5. Verify PCB mounting holes & outlines match config/board_mounts.json to 0.01 mm!
+# 5. Read parent-child S-expressions, not formatting or unrelated coordinates.
+import sys
+sys.path.insert(0,str(ROOT/'hardware/src'))
+from pcb_read import mounting, read, BOARDS
 pcb_mount_check = {}
-for bid, meta in CFG["boards"].items():
-    pcb = (ROOT / "hardware" / "boards" / bid / f"RM27_{bid}.kicad_pcb").read_text(encoding="utf-8")
-    W, H = meta["wh"]
-    assert f"(gr_rect (start 0 0) (end {W} {H})" in pcb, f"{bid} outline mismatch"
-    hu, hv = meta["hole_u"], meta["hole_v"]
-    exp_holes = [(float(hu[0]), float(hv[0])), (float(hu[1]), float(hv[0])), (float(hu[0]), float(hv[1])), (float(hu[1]), float(hv[1]))]
-    for i, (ex, ey) in enumerate(exp_holes, 1):
-        pat = rf'\(footprint "RM27:RM_M3_3p4"[^\n]*\(at\s+{ex:.2f}\s+{ey:.2f}\s+0\.0\).*?\(property "Reference" "H{i}"'
-        assert re.search(pat, pcb, re.S), f"{bid} missing H{i} at ({ex:.2f},{ey:.2f})"
-    pcb_mount_check[bid] = {"wh_mm": [W, H], "holes_verified": [list(h) for h in exp_holes], "pass": True}
+for bid,meta in CFG['boards'].items():
+    pcb=read(BOARDS/bid/f'RM27_{bid}.kicad_pcb')
+    holes=mounting(pcb,bid)
+    pcb_mount_check[bid]={'wh_mm':meta['wh'],'holes_verified':[list(map(float,xy)) for xy in holes],'pass':True}
 
 out = {
     "v2_2_cad_present": True,
     "laser_dxf_count": len(dxf_16),
-    "c09_v3_1_individual_pieces_verified": 10,
-    "c09_v3_1_feeder_summary": {
+    "c09_v3_1_individual_files_present": len(cad_files),
+    "c09_v3_1_step_stl_pairs": len(matched_pairs),
+    "c09_v3_1_imported_claims": {
         "all_gates_pass": C09["all_gates_pass"],
         "mesh_41step_max_overlap_mm3": C09["mesh_41step_max_overlap_mm3"],
         "guide_interference_0_to_43p4mm_mm3": C09["guide_interference_0_to_43p4mm_mm3"],
         "p26_pitch_45deg_clearance_mm": C09["p26_pitch_45deg_clearance_to_turntable_mm"],
+    },
+    "command_envelope": {
+        "gantry_arm_max_deg": float(caps[0]),
+        "gantry_boundary": "Point samples only. +16 deg forward is a forbidden interference example.",
         "jq03_operating_pitch_cap_deg": 45.0,
-        "jq03_physical_contact_deg": 52.7428,
+        "ballistic_lut_nodes": len(pitch_cdeg),
+        "ballistic_lut_min_pitch_deg": lut_min_pitch,
         "ballistic_lut_max_pitch_deg": round(lut_max_pitch, 2),
     },
     "gantry_15p13deg_clearance_mm": gantry,
     "c18_1_pcb_mount_alignment": pcb_mount_check,
 }
-(MECH / "reports" / "mech_audit_report.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+(MECH / "reports" / "mech_audit_report.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8", newline="\n")
 print(json.dumps(out, indent=2))
-print("ALL STRICT MECHANICS, C09_v3.1 (10 PIECES + JQ01/JQ03) & PCB MOUNT CHECKS PASSED!")
+print(f'Checked {len(matched_pairs)} file pairs, {len(pitch_cdeg)} LUT nodes, sampled gantry envelope and mounts')

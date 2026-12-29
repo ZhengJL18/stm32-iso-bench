@@ -1,0 +1,21 @@
+* C20 B1 off. ISO_EN asymmetric fault injection (R10=3.3k). Imposed OUT states 1/1, enable fault 1
+V33 iso 0 3.3
+Ien 0 iso_en 61u
+R10 iso_en 0 3.333k
+C9 iso_en 0 100n
+Rfault iso iso_en 100
+Vo1 o1 0 3.3
+Vo2 o2 0 3.3
+Sen1 o1 fl_in1 iso_en 0 isosw
+Sen2 o2 fl_in2 iso_en 0 isosw
+.model isosw SW(Vt=1.65 Vh=0.3 Ron=50 Roff=1G)
+Ileak1 0 fl_in1 10u
+Ileak2 0 fl_in2 10u
+R11 fl_in1 0 10.1k
+R12 fl_in2 0 10.1k
+.op
+.control
+run
+print v(iso_en) v(fl_in1) v(fl_in2)
+.endc
+.end

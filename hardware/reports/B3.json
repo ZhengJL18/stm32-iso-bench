@@ -441,6 +441,23 @@
         "2"
       ]
     },
+    "R16": {
+      "part": "R100",
+      "value": "100",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17408",
+      "mpn": "0805W8F1000T5E",
+      "group": "Controller",
+      "note": "SWD reset isolation (<5mm NRST stub)",
+      "nets": [
+        "NRST",
+        "SWD_NRST"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
     "R4": {
       "part": "R1k",
       "value": "1k",
@@ -488,7 +505,7 @@
         "SWDIO",
         "GND",
         "SWCLK",
-        "NRST"
+        "SWD_NRST"
       ],
       "pins": [
         "1",
@@ -864,10 +881,10 @@
     },
     "D11": {
       "part": "TVS",
-      "value": "SMBJ13A",
+      "value": "SMBJ15A",
       "pattern": "D_SMB",
-      "code": "C135042",
-      "mpn": "SMBJ13A-13-F",
+      "code": "C78409",
+      "mpn": "SMBJ15A/TR13",
       "group": "Logic power",
       "note": "Transient clamp",
       "nets": [
@@ -1470,11 +1487,11 @@
       ]
     },
     "C33": {
-      "part": "C100n",
-      "value": "100n/50V",
+      "part": "C10n",
+      "value": "10n/50V",
       "pattern": "C_0805_2012Metric",
-      "code": "C1711",
-      "mpn": "CL21B104KBCNNNC",
+      "code": "C1710",
+      "mpn": "CL21B103KBANNNC",
       "group": "Measurements",
       "note": "",
       "nets": [
@@ -1813,11 +1830,11 @@
       ]
     },
     "R46": {
-      "part": "R100k",
-      "value": "100k",
+      "part": "R82k",
+      "value": "82k",
       "pattern": "R_0805_2012Metric",
-      "code": "C149504",
-      "mpn": "0805W8F1003T5E",
+      "code": "C17840",
+      "mpn": "0805W8F8202T5E",
       "group": "Hard inhibit",
       "note": "",
       "nets": [
@@ -1993,11 +2010,11 @@
       ]
     },
     "D16": {
-      "part": "BUS_TVS",
-      "value": "SMBJ15A",
+      "part": "DCLAMP",
+      "value": "SMBJ22A",
       "pattern": "D_SMB",
-      "code": "C78409",
-      "mpn": "SMBJ15A/TR13",
+      "code": "C113993",
+      "mpn": "SMBJ22A",
       "group": "Hard inhibit",
       "note": "Q1 backup clamp",
       "nets": [
@@ -2392,10 +2409,10 @@
     },
     "Q2": {
       "part": "RP",
-      "value": "AOD4185",
+      "value": "AP50P20K",
       "pattern": "TO-252-2",
-      "code": "C400894",
-      "mpn": "AOD4185",
+      "code": "C2995329",
+      "mpn": "AP50P20K",
       "group": "Actuator PWM",
       "note": "Reverse protection",
       "nets": [
@@ -2481,10 +2498,10 @@
     },
     "U14": {
       "part": "ST1",
-      "value": "SN74LVC1G17DBVR",
+      "value": "SN74LVC1G17QDBVRQ1",
       "pattern": "SOT-23-5",
-      "code": "C7836",
-      "mpn": "SN74LVC1G17DBVR",
+      "code": "C202202",
+      "mpn": "SN74LVC1G17QDBVRQ1",
       "group": "Actuator PWM",
       "note": "Restore fast edge after open drain",
       "nets": [
@@ -2645,23 +2662,6 @@
         "2"
       ]
     },
-    "R56": {
-      "part": "R220",
-      "value": "220",
-      "pattern": "R_0805_2012Metric",
-      "code": "C17557",
-      "mpn": "0805W8F2200T5E",
-      "group": "Actuator PWM",
-      "note": "",
-      "nets": [
-        "YAW_5",
-        "YAW_S"
-      ],
-      "pins": [
-        "1",
-        "2"
-      ]
-    },
     "R60": {
       "part": "R10k",
       "value": "10k",
@@ -2669,9 +2669,9 @@
       "code": "C17414",
       "mpn": "0805W8F1002T5E",
       "group": "Actuator PWM",
-      "note": "",
+      "note": "Default-low PD when U6 Hi-Z",
       "nets": [
-        "YAW_S",
+        "YAW_5",
         "GND"
       ],
       "pins": [
@@ -2679,17 +2679,72 @@
         "2"
       ]
     },
-    "R65": {
-      "part": "BLEED",
-      "value": "100R/1W",
-      "pattern": "R_2512_6332Metric",
-      "code": "C35218",
-      "mpn": "25121WF1000T4E",
+    "R56": {
+      "part": "R680",
+      "value": "680",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17798",
+      "mpn": "0805W8F6800T5E",
       "group": "Actuator PWM",
-      "note": "External return fault limiter",
+      "note": "Opto LED ballast (~5mA shallow-sat)",
       "nets": [
-        "YAW_RTN",
-        "GND"
+        "YAW_5",
+        "YAW_LED"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "U22": {
+      "part": "OP",
+      "value": "LTV-356T-B",
+      "pattern": "SO-4_4.4x3.9mm_P2.54mm",
+      "code": "C10804",
+      "mpn": "LTV-356T-B",
+      "group": "Actuator PWM",
+      "note": "Galvanic 6V servo opto-isolator",
+      "nets": [
+        "YAW_LED",
+        "GND",
+        "YAW_ISO",
+        "YAW_COL"
+      ],
+      "pins": [
+        "AN",
+        "CAT",
+        "EM",
+        "COL"
+      ]
+    },
+    "R120": {
+      "part": "R470",
+      "value": "470",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17710",
+      "mpn": "0805W8F4700T5E",
+      "group": "Actuator PWM",
+      "note": "6V->3.9V shallow-sat collector limit",
+      "nets": [
+        "YAW_BEC",
+        "YAW_COL"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R121": {
+      "part": "R1k",
+      "value": "1k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17513",
+      "mpn": "0805W8F1001T5E",
+      "group": "Actuator PWM",
+      "note": "Isolated servo fast fail-low PD",
+      "nets": [
+        "YAW_ISO",
+        "YAW_GND"
       ],
       "pins": [
         "1",
@@ -2697,20 +2752,22 @@
       ]
     },
     "J15": {
-      "part": "PH2",
-      "value": "PH-02",
-      "pattern": "JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",
-      "code": "C131337",
-      "mpn": "B2B-PH-K-S(LF)(SN)",
+      "part": "PH3",
+      "value": "PH-03",
+      "pattern": "JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+      "code": "C131339",
+      "mpn": "B3B-PH-K-S(LF)(SN)",
       "group": "Actuator PWM",
-      "note": "YAW / SIG+RTN",
+      "note": "YAW / ISO 6V BEC (keyed color)",
       "nets": [
-        "YAW_S",
-        "YAW_RTN"
+        "YAW_ISO",
+        "YAW_BEC",
+        "YAW_GND"
       ],
       "pins": [
         "1",
-        "2"
+        "2",
+        "3"
       ]
     },
     "R53": {
@@ -2730,23 +2787,6 @@
         "2"
       ]
     },
-    "R57": {
-      "part": "R220",
-      "value": "220",
-      "pattern": "R_0805_2012Metric",
-      "code": "C17557",
-      "mpn": "0805W8F2200T5E",
-      "group": "Actuator PWM",
-      "note": "",
-      "nets": [
-        "PITCH_5",
-        "PITCH_S"
-      ],
-      "pins": [
-        "1",
-        "2"
-      ]
-    },
     "R61": {
       "part": "R10k",
       "value": "10k",
@@ -2754,9 +2794,9 @@
       "code": "C17414",
       "mpn": "0805W8F1002T5E",
       "group": "Actuator PWM",
-      "note": "",
+      "note": "Default-low PD when U6 Hi-Z",
       "nets": [
-        "PITCH_S",
+        "PITCH_5",
         "GND"
       ],
       "pins": [
@@ -2764,17 +2804,72 @@
         "2"
       ]
     },
-    "R66": {
-      "part": "BLEED",
-      "value": "100R/1W",
-      "pattern": "R_2512_6332Metric",
-      "code": "C35218",
-      "mpn": "25121WF1000T4E",
+    "R57": {
+      "part": "R680",
+      "value": "680",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17798",
+      "mpn": "0805W8F6800T5E",
       "group": "Actuator PWM",
-      "note": "External return fault limiter",
+      "note": "Opto LED ballast (~5mA shallow-sat)",
       "nets": [
-        "PITCH_RTN",
-        "GND"
+        "PITCH_5",
+        "PITCH_LED"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "U23": {
+      "part": "OP",
+      "value": "LTV-356T-B",
+      "pattern": "SO-4_4.4x3.9mm_P2.54mm",
+      "code": "C10804",
+      "mpn": "LTV-356T-B",
+      "group": "Actuator PWM",
+      "note": "Galvanic 6V servo opto-isolator",
+      "nets": [
+        "PITCH_LED",
+        "GND",
+        "PITCH_ISO",
+        "PITCH_COL"
+      ],
+      "pins": [
+        "AN",
+        "CAT",
+        "EM",
+        "COL"
+      ]
+    },
+    "R122": {
+      "part": "R470",
+      "value": "470",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17710",
+      "mpn": "0805W8F4700T5E",
+      "group": "Actuator PWM",
+      "note": "6V->3.9V shallow-sat collector limit",
+      "nets": [
+        "PITCH_BEC",
+        "PITCH_COL"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R123": {
+      "part": "R1k",
+      "value": "1k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17513",
+      "mpn": "0805W8F1001T5E",
+      "group": "Actuator PWM",
+      "note": "Isolated servo fast fail-low PD",
+      "nets": [
+        "PITCH_ISO",
+        "PITCH_GND"
       ],
       "pins": [
         "1",
@@ -2782,20 +2877,22 @@
       ]
     },
     "J16": {
-      "part": "PH2",
-      "value": "PH-02",
-      "pattern": "JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",
-      "code": "C131337",
-      "mpn": "B2B-PH-K-S(LF)(SN)",
+      "part": "PH3",
+      "value": "PH-03",
+      "pattern": "JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+      "code": "C131339",
+      "mpn": "B3B-PH-K-S(LF)(SN)",
       "group": "Actuator PWM",
-      "note": "PITCH / SIG+RTN",
+      "note": "PITCH / ISO 6V BEC (keyed color)",
       "nets": [
-        "PITCH_S",
-        "PITCH_RTN"
+        "PITCH_ISO",
+        "PITCH_BEC",
+        "PITCH_GND"
       ],
       "pins": [
         "1",
-        "2"
+        "2",
+        "3"
       ]
     },
     "R54": {
@@ -2815,23 +2912,6 @@
         "2"
       ]
     },
-    "R58": {
-      "part": "R220",
-      "value": "220",
-      "pattern": "R_0805_2012Metric",
-      "code": "C17557",
-      "mpn": "0805W8F2200T5E",
-      "group": "Actuator PWM",
-      "note": "",
-      "nets": [
-        "ESC_L_5",
-        "ESC_L_S"
-      ],
-      "pins": [
-        "1",
-        "2"
-      ]
-    },
     "R62": {
       "part": "R10k",
       "value": "10k",
@@ -2839,9 +2919,9 @@
       "code": "C17414",
       "mpn": "0805W8F1002T5E",
       "group": "Actuator PWM",
-      "note": "",
+      "note": "Default-low PD when U6 Hi-Z",
       "nets": [
-        "ESC_L_S",
+        "ESC_L_5",
         "GND"
       ],
       "pins": [
@@ -2849,17 +2929,97 @@
         "2"
       ]
     },
-    "R67": {
-      "part": "BLEED",
-      "value": "100R/1W",
-      "pattern": "R_2512_6332Metric",
-      "code": "C35218",
-      "mpn": "25121WF1000T4E",
+    "C97": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
       "group": "Actuator PWM",
-      "note": "External return fault limiter",
+      "note": "ISO2 primary bypass",
       "nets": [
-        "ESC_L_RTN",
+        "V5M",
         "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "U20": {
+      "part": "ISO2",
+      "value": "ISO6720FBDR",
+      "pattern": "RM_SOIC8_ISO",
+      "code": "C5216416",
+      "mpn": "ISO6720FBDR",
+      "group": "Actuator PWM",
+      "note": "Default-LOW ESC galvanic isolator",
+      "nets": [
+        "V5M",
+        "ESC_L_5",
+        "GND",
+        "GND",
+        "ESC_L_GND",
+        null,
+        "ESC_L_DRV",
+        "ESC_L_BEC"
+      ],
+      "pins": [
+        "VCC1",
+        "INA",
+        "INB",
+        "GND1",
+        "GND2",
+        "OUTB",
+        "OUTA",
+        "VCC2"
+      ]
+    },
+    "C98": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Actuator PWM",
+      "note": "ISO2 secondary bypass",
+      "nets": [
+        "ESC_L_BEC",
+        "ESC_L_GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R58": {
+      "part": "R100",
+      "value": "100",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17408",
+      "mpn": "0805W8F1000T5E",
+      "group": "Actuator PWM",
+      "note": "Isolated ESC series damping",
+      "nets": [
+        "ESC_L_DRV",
+        "ESC_L_ISO"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R124": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Actuator PWM",
+      "note": "Isolated ESC fail-low PD",
+      "nets": [
+        "ESC_L_ISO",
+        "ESC_L_GND"
       ],
       "pins": [
         "1",
@@ -2867,20 +3027,22 @@
       ]
     },
     "J17": {
-      "part": "ZH2",
-      "value": "ZH-02",
-      "pattern": "JST_ZH_B2B-ZR_1x02_P1.50mm_Vertical",
-      "code": "C158011",
-      "mpn": "B2B-ZR(LF)(SN)",
+      "part": "ZH3",
+      "value": "ZH-03",
+      "pattern": "RM_ZH3",
+      "code": "C158001",
+      "mpn": "B3B-ZR(LF)(SN)",
       "group": "Actuator PWM",
-      "note": "ESC_L / SIG+RTN",
+      "note": "ESC_L / ISO 5V BEC",
       "nets": [
-        "ESC_L_S",
-        "ESC_L_RTN"
+        "ESC_L_ISO",
+        "ESC_L_BEC",
+        "ESC_L_GND"
       ],
       "pins": [
         "1",
-        "2"
+        "2",
+        "3"
       ]
     },
     "R55": {
@@ -2900,23 +3062,6 @@
         "2"
       ]
     },
-    "R59": {
-      "part": "R220",
-      "value": "220",
-      "pattern": "R_0805_2012Metric",
-      "code": "C17557",
-      "mpn": "0805W8F2200T5E",
-      "group": "Actuator PWM",
-      "note": "",
-      "nets": [
-        "ESC_R_5",
-        "ESC_R_S"
-      ],
-      "pins": [
-        "1",
-        "2"
-      ]
-    },
     "R63": {
       "part": "R10k",
       "value": "10k",
@@ -2924,9 +3069,9 @@
       "code": "C17414",
       "mpn": "0805W8F1002T5E",
       "group": "Actuator PWM",
-      "note": "",
+      "note": "Default-low PD when U6 Hi-Z",
       "nets": [
-        "ESC_R_S",
+        "ESC_R_5",
         "GND"
       ],
       "pins": [
@@ -2934,17 +3079,97 @@
         "2"
       ]
     },
-    "R68": {
-      "part": "BLEED",
-      "value": "100R/1W",
-      "pattern": "R_2512_6332Metric",
-      "code": "C35218",
-      "mpn": "25121WF1000T4E",
+    "C99": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
       "group": "Actuator PWM",
-      "note": "External return fault limiter",
+      "note": "ISO2 primary bypass",
       "nets": [
-        "ESC_R_RTN",
+        "V5M",
         "GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "U21": {
+      "part": "ISO2",
+      "value": "ISO6720FBDR",
+      "pattern": "RM_SOIC8_ISO",
+      "code": "C5216416",
+      "mpn": "ISO6720FBDR",
+      "group": "Actuator PWM",
+      "note": "Default-LOW ESC galvanic isolator",
+      "nets": [
+        "V5M",
+        "ESC_R_5",
+        "GND",
+        "GND",
+        "ESC_R_GND",
+        null,
+        "ESC_R_DRV",
+        "ESC_R_BEC"
+      ],
+      "pins": [
+        "VCC1",
+        "INA",
+        "INB",
+        "GND1",
+        "GND2",
+        "OUTB",
+        "OUTA",
+        "VCC2"
+      ]
+    },
+    "C100": {
+      "part": "C100n",
+      "value": "100n/50V",
+      "pattern": "C_0805_2012Metric",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
+      "group": "Actuator PWM",
+      "note": "ISO2 secondary bypass",
+      "nets": [
+        "ESC_R_BEC",
+        "ESC_R_GND"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R59": {
+      "part": "R100",
+      "value": "100",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17408",
+      "mpn": "0805W8F1000T5E",
+      "group": "Actuator PWM",
+      "note": "Isolated ESC series damping",
+      "nets": [
+        "ESC_R_DRV",
+        "ESC_R_ISO"
+      ],
+      "pins": [
+        "1",
+        "2"
+      ]
+    },
+    "R125": {
+      "part": "R10k",
+      "value": "10k",
+      "pattern": "R_0805_2012Metric",
+      "code": "C17414",
+      "mpn": "0805W8F1002T5E",
+      "group": "Actuator PWM",
+      "note": "Isolated ESC fail-low PD",
+      "nets": [
+        "ESC_R_ISO",
+        "ESC_R_GND"
       ],
       "pins": [
         "1",
@@ -2952,20 +3177,22 @@
       ]
     },
     "J18": {
-      "part": "ZH2",
-      "value": "ZH-02",
-      "pattern": "JST_ZH_B2B-ZR_1x02_P1.50mm_Vertical",
-      "code": "C158011",
-      "mpn": "B2B-ZR(LF)(SN)",
+      "part": "ZH3",
+      "value": "ZH-03",
+      "pattern": "RM_ZH3",
+      "code": "C158001",
+      "mpn": "B3B-ZR(LF)(SN)",
       "group": "Actuator PWM",
-      "note": "ESC_R / SIG+RTN",
+      "note": "ESC_R / ISO 5V BEC",
       "nets": [
-        "ESC_R_S",
-        "ESC_R_RTN"
+        "ESC_R_ISO",
+        "ESC_R_BEC",
+        "ESC_R_GND"
       ],
       "pins": [
         "1",
-        "2"
+        "2",
+        "3"
       ]
     },
     "R70": {
@@ -3159,7 +3386,7 @@
       "code": "C1711",
       "mpn": "CL21B104KBCNNNC",
       "group": "Feeder",
-      "note": "Slew feedback",
+      "note": "Opt C Miller slew limit (C20.1 #19 P0-2)",
       "nets": [
         "FEED_G",
         "FEED5"
@@ -3170,13 +3397,13 @@
       ]
     },
     "C66": {
-      "part": "C2u2",
-      "value": "2u2/16V",
+      "part": "C1u",
+      "value": "1u/50V",
       "pattern": "C_0805_2012Metric",
-      "code": "C1731",
-      "mpn": "CL21A225KOFNNNE",
+      "code": "C28323",
+      "mpn": "CL21B105KBFNNNE",
       "group": "Feeder",
-      "note": "Gate follows supply at startup",
+      "note": "Opt C gate startup tracking (<0.62V step, C69 removed)",
       "nets": [
         "SH_LOW",
         "FEED_G"
@@ -3250,23 +3477,6 @@
       "nets": [
         "FEED5",
         "GND"
-      ],
-      "pins": [
-        "1",
-        "2"
-      ]
-    },
-    "C69": {
-      "part": "C1u",
-      "value": "1u/50V",
-      "pattern": "C_0805_2012Metric",
-      "code": "C28323",
-      "mpn": "CL21B105KBFNNNE",
-      "group": "Feeder",
-      "note": "Power-up tracking reserve",
-      "nets": [
-        "SH_LOW",
-        "FEED_G"
       ],
       "pins": [
         "1",
@@ -3457,6 +3667,25 @@
         "6",
         "7",
         "8"
+      ]
+    },
+    "D19": {
+      "part": "BAV99",
+      "value": "BAV99",
+      "pattern": "SOT-23",
+      "code": "C2500",
+      "mpn": "BAV99,215",
+      "group": "Sensing",
+      "note": "J20.8 low-leakage PN ESD clamp (C20.1 #19 P1-3)",
+      "nets": [
+        "GND",
+        "V33",
+        "HOME_ADC"
+      ],
+      "pins": [
+        "A1",
+        "K2",
+        "COM"
       ]
     },
     "R80": {
@@ -3735,10 +3964,10 @@
     "J11": "NC loop, coil, sense",
     "J13": "Dry contacts",
     "J14": "Switched 5V BEC",
-    "J15": "YAW / SIG+RTN",
-    "J16": "PITCH / SIG+RTN",
-    "J17": "ESC_L / SIG+RTN",
-    "J18": "ESC_R / SIG+RTN",
+    "J15": "YAW / ISO 6V BEC (keyed color)",
+    "J16": "PITCH / ISO 6V BEC (keyed color)",
+    "J17": "ESC_L / ISO 5V BEC",
+    "J18": "ESC_R / ISO 5V BEC",
     "J19": "Feeder / MG90S",
     "J20": "Tach, exit, home"
   },
@@ -3976,7 +4205,7 @@
     "contacts": "J13.1 is the common excitation for three dry contacts. Returns to J13.3 E-stop NC, .5 local key, .7 K mirror NC (main open). Pins 2/4/6 are GND guards. Never connect an external voltage.",
     "load": "Separate fused 3S branch through hard disconnect and K normally-open rated DC power path. Discharge on mechanically linked NC branch with sized pulse resistor. High current never passes J11.",
     "guard": "With ARM_REQ and ARM_STB initially low, verify contacts and fresh link. Issue ARM_REQ then first WDI edge. Pulse ARM_STB once only after WD_OK, COIL_OK and all preconditions. A low asynchronous clear forces Q off. A recovered contact cannot generate a clock. Read back RUN_LOCAL before proceeding.",
-    "motion": "WING and FEED sockets supply switched power. All other actuator connectors signal and return only. Do not tie ESC red wires or 6 V rails to controller.",
+    "motion": "WING and FEED sockets supply switched onboard 5V. External 6V big servos (PH3) and 5V brushless ESCs (ZH3) are galvanically isolated per channel (>=1.5mm moat); never tie external BEC/GND to controller GND or across ESCs.",
     "home": "Remote resistors on the switch, not on the PCB. J20.8 common, J20.7 return. 3.3 k at home, 10 k away. Treat open, short and persistent transition codes as faults.",
     "rpm": "3.3 V rated open-drain, checked pulse count per revolution and cable shielding. Powered from logic so coast-down stays visible."
   }

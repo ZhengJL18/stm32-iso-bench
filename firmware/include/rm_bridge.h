@@ -18,7 +18,7 @@ typedef struct {
     uint16_t seq,event,neutral_seq;
     uint8_t role,state;
     bool have_beacon,have_tx,low,enabled,was_reset,was_trigger;
-    bool neutral_tx,reset_ack,session_valid;
+    bool neutral_tx,reset_ack,session_valid,link_drop_halt;
 } rm_bridge;
 void rm_bridge_init(rm_bridge *b,uint8_t role,uint32_t session_seed,uint32_t now);
 /* Process at most a bounded amount of UART work before the tick.

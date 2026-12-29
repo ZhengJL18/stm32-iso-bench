@@ -1,0 +1,35 @@
+* C19 Q1 + D13/D15 + D16 coil. BVD16=16.7, primary_open=0, NC_open=0
+Vbat vb 0 12.6
+Vgate gate 0 PULSE(3.3 0 1m 100n 100n 80m 160m)
+Von on 0 3.3
+Snc vb coil_p on 0 SWK
+Sq1 coil_n 0 gate 0 SWQ
+.model SWK SW(Vt=1.65 Vh=0.05 Ron=0.03 Roff=1G)
+.model SWQ SW(Vt=1.65 Vh=0.05 Ron=0.15 Roff=1G)
+Vcoil coil_p winding 0
+Rcoil winding mid 51
+Lcoil mid coil_n 1
+Coss coil_n 0 150p
+Cwire coil_p coil_n 2n
+V13 coil_n main 0
+Rbreak main a13 20m
+D13 a13 fly sch
+D15 coil_p fly tvs7
+V16 coil_n backup 0
+D16 0 backup tvs_drain
+R94 coil_p opt_r 680
+R95 opt_r coil_led 680
+D17 0 coil_led sch
+Dop coil_led 0 led
+.model sch D(Is=1u N=1.2 Rs=0.23)
+.model led D(Is=1e-18 N=1.5 Rs=5)
+.model tvs7 D(BV=8.2 IBV=1m N=1.2 Rs=0.11)
+.model tvs_drain D(BV=16.7 IBV=1m N=1.2 Rs=0.42)
+.tran 2u 65m 0 2u
+.meas tran i0 FIND i(Vcoil) AT=0.9m
+.meas tran t10 WHEN i(Vcoil)=0.02462 FALL=1
+.meas tran peak_drain MAX v(coil_n) FROM=1m TO=65m
+.meas tran min_supply MIN v(coil_p) FROM=1m TO=65m
+.meas tran primary_a MAX i(V13) FROM=1m TO=65m
+.meas tran backup_a MAX i(V16) FROM=1m TO=65m
+.end

@@ -6,11 +6,11 @@ import re,json,csv,math,itertools,sys
 from xml.etree import ElementTree as ET
 from parts import ROOT,REF,REPORT,CAT,SpecError,require
 from nets import build,allboards
-CFG=json.loads((ROOT/'config/rev_c18.json').read_text())
+CFG=json.loads((ROOT/'config/rev_c18.json').read_text(encoding="utf-8"))
 def retail(code):
     if code=='C45889':return {}
-    return json.loads((REF/'catalog'/(code+'.json')).read_text())
-def jlc(code):return json.loads((REF/'jlc'/(code+'.json')).read_text())
+    return json.loads((REF/'catalog'/(code+'.json')).read_text(encoding="utf-8"))
+def jlc(code):return json.loads((REF/'jlc'/(code+'.json')).read_text(encoding="utf-8"))
 def number(s,unit):
     m=re.fullmatch(r'([.0-9]+)([pnumkM]?)'+unit,s)
     require(m,s,unit)
@@ -48,14 +48,17 @@ def validate_part(p):
         if p.key=='MCU':
             pn=[v.split('-')[0] for v in pn]
         if p.key=='WD':pn=[v.replace('REXT/CEXT','RC') for v in pn]
-        if p.key=='BUS_TVS':pn=[v if v!='C' else 'K' for v in pn]
+        if p.key=='ISO2':pn=[v.replace('GNDB','GND2') for v in pn]
+        if p.key in ('BUS_TVS','TVS'):pn=[{'C':'K','1':'K','2':'A'}.get(v,v) for v in pn]
+        if p.key in ('BAV99','BAT54S'):pn=[{'A':'COM'}.get(v,v) for v in pn]
         if p.key=='RED':pn=[{'-':'K','+':'A'}.get(v,v) for v in pn]
-        if pn and p.kind=='SMD' and (len(pn)>2 or p.key in ['RED','SS14','SS34','TVS','BUS_TVS','COIL_TVS']):
+        if pn and p.key=='RP' and all(v.isdigit() for v in pn):pn=[]
+        if pn and p.kind=='SMD' and (len(pn)>2 or p.key in ['RED','SS14','SS34','TVS','BUS_TVS','COIL_TVS','DCLAMP']):
             require([plain(v) for v in pn]==[plain(n) for n,t in p.pins],p.key,'source pin mismatch',pn,p.pins)
             return 'symbol'
     # Published IC pin tables checked explicitly even when distributor symbol is absent.
     fallback={'STI':'NC A GND Y VCC','BUCK':'AAM IN SW GND BST EN VCC FB','LEVEL':'1OE_N 1A 1Y 2OE_N 2A 2Y GND 3Y 3A 3OE_N 4Y 4A 4OE_N VCC',
-              'OD':'NC A GND Y VCC'}
+              'OD':'NC A GND Y VCC','RP':'G D S'}
     if p.key in fallback:
         require([n for n,t in p.pins]==fallback[p.key].split(),'datasheet pinout')
         return 'manufacturer map'
@@ -113,13 +116,18 @@ def validate(d):
         row(r,a+' '+b,k)
     for r,m in a.items():
         p=CAT[m['part']]
+        # Independent constraints before the fallback catalogue equality check.
+        require(m['code'] not in BANNED_CODES,id,r,'banned SKU',m['code'])
+        if p.key in CRITICAL_SKU:
+            require(m['code']==CRITICAL_SKU[p.key],id,r,'electrical requirement',p.key,CRITICAL_SKU[p.key])
         require((p.code,p.mpn,p.value,p.lib)==(m['code'],m['mpn'],m['value'],m['pattern']),id,r,'BOM drift')
-        if p.key in ('TVS','COIL_TVS','BUS_TVS'):
+        if p.key in ('DCLAMP','TVS','COIL_TVS','BUS_TVS'):
             sp=retail(p.code)['specs']
-            ratings={'TVS':('13V','21.5V'),'COIL_TVS':('7V','12V'),'BUS_TVS':('15V','24.4V')}
+            ratings={'DCLAMP':('22V','35.5V'),'TVS':('15V','24.4V'),'COIL_TVS':('7V','12V'),'BUS_TVS':('18V','29.2V')}
             require(sp['Polarity']=='Unidirectional' and (sp['Reverse Stand-Off Voltage (Vrwm)'],sp['Clamping Voltage'])==ratings[p.key],id,r,'TVS polarity/ratings')
         if re.match(r'C[0-9]',p.key):
-            vmax=max({'VB':21.5,'BUS':21.5,'VM':24.4,'VM_FILT':24.4,'V5M':5.25,'V5L':5.5,'V33':3.6,'V33_CTRL':3.6,'V33_ISO':3.6,'SW':24}.get(n,5.5) for n in m['nets'])
+            vmax=max({'VB':24.4,'BUS':24.4,'VM':29.2,'VM_FILT':29.2,'V5M':5.25,'V5L':5.5,'V33':3.6,'V33_CTRL':3.6,'V33_ISO':3.6,'SW':24,
+                      'LIFT_BEC':6.8,'AUX_PWM_BEC':6.8,'YAW_BEC':6.8,'PITCH_BEC':6.8,'ESC_L_BEC':5.5,'ESC_R_BEC':5.5}.get(n,5.5) for n in m['nets'])
             require(number(retail(p.code)['specs']['Voltage Rating'],'V')>=vmax,id,r,'overvoltage')
             if p.key=='C100u':require(m['nets'][1] in ('GND','PGND'),r,'polarity')
     if id=='B2':
@@ -142,13 +150,13 @@ def validate(d):
             for nxt in adj.get(cur,()):
                 if nxt not in seen: seen.add(nxt); q.append(nxt)
         leak=seen & pwr_nets
-        require(not leak,'B2 GALVANIC BARRIER VIOLATION: CTRL reaches PWR nets',leak)
+        require(not leak,'B2 GALVANIC BARRIER VIOLATION: CTRL reaches PWR nets',sorted(leak))
         row('J1','V33_CTRL GND_CTRL FL_IN1_C FL_IN2_C GND_CTRL FR_IN1_C FR_IN2_C GND_CTRL RUN_HW_C RL_IN1_C RL_IN2_C GND_CTRL RR_IN1_C RR_IN2_C','PHD14')
         row('J2','VM PGND','VH2');row('D1','VM PGND','BUS_TVS');row('C1','VM PGND','C10HV')
         row('R60','VM VM_FILT','R20');row('C6','VM_FILT PGND','C10HV')
         row('U8','VM_FILT PGND - - V33_ISO','LDO_ISO');row('C7','V33_ISO PGND','C10u')
         row('R9','RUN_HW_C RUN_LED_C','R150');row('U7','RUN_LED_C GND_CTRL ISO_EN V33_ISO','OP')
-        between('R10','ISO_EN','PGND','R10k');between('C9','ISO_EN','PGND','C100n')
+        between('R10','ISO_EN','PGND','R3k3');between('C9','ISO_EN','PGND','C100n')
         row('U5','V33_CTRL GND_CTRL FL_IN1_C FL_IN2_C FR_IN1_C FR_IN2_C - GND_CTRL PGND ISO_EN FR_IN2 FR_IN1 FL_IN2 FL_IN1 PGND V33_ISO','ISO4')
         row('U6','V33_CTRL GND_CTRL RL_IN1_C RL_IN2_C RR_IN1_C RR_IN2_C - GND_CTRL PGND ISO_EN RR_IN2 RR_IN1 RL_IN2 RL_IN1 PGND V33_ISO','ISO4')
         for idx,net in enumerate(['FL_IN1_C','FL_IN2_C','FR_IN1_C','FR_IN2_C','RL_IN1_C','RL_IN2_C','RR_IN1_C','RR_IN2_C']):
@@ -165,7 +173,7 @@ def validate(d):
     else:
         pins=required_pins(id)
         require(a['U1']['part']=='MCU' and {i:n for i,n in enumerate(a['U1']['nets'],1) if n}==pins,id,'LQFP64 mapping')
-        row('J1','V33 SWDIO GND SWCLK NRST');row('J2','V5L GND RF_T RF_R GND')
+        row('J1','V33 SWDIO GND SWCLK SWD_NRST');row('R16','NRST SWD_NRST','R100');row('J2','V5L GND RF_T RF_R GND')
         row('J10','BATT_F GND','MFV2');row('J11','VB COIL_P COIL_N BUS','XH4')
         row('J12','V5L GND','WIRE2');row('J13','TEST_SRC GND ESTOP_OK GND KEY_OK GND K_OPEN','XH7')
         row('J14','BEC_F GND','MFH2')
@@ -188,7 +196,7 @@ def validate(d):
         for r,pair in [(90,'STOP_BUF ESTOP_IN'),(91,'KEY_BUF KEY_IN'),(92,'K_OPEN K_IN'),
                        (14,'DBG_TX_M DBG_TX'),(15,'DBG_RX DBG_RX_M'),(5,'RF_TX RF_T'),(6,'RF_R RF_RX')]:
             row('R'+str(r),pair,'R2k')
-        row('Q1','COIL_G GND COIL_N','AO3422');row('D13','FLY COIL_N','SS14');row('D15','FLY COIL_P','COIL_TVS');row('D16','COIL_N GND','BUS_TVS')
+        row('Q1','COIL_G GND COIL_N','AO3422');row('D13','FLY COIL_N','SS14');row('D15','FLY COIL_P','COIL_TVS');row('D16','COIL_N GND','DCLAMP')
         row('Q2','GND BEC_F V5M','RP');row('Q3','RUN_LOCAL GND EN_RAW','AO3400A')
         row('C40','WD_RC WD_C','C1u')
         require(sum(x['nets'].count('WD_C') for x in a.values())==2,id,'Cext floats')
@@ -198,32 +206,81 @@ def validate(d):
                       (23,'R20','BST BOOT_C'),(24,'R40k2','REG5 DIV'),(25,'R7k5','DIV GND'),
                       (26,'R20k','DIV FB'),(30,'R47k','VB BAT_ADC'),(31,'R10k','BAT_ADC GND'),
                       (32,'R47k','BUS BUS_ADC'),(33,'R10k','BUS_ADC GND'),(34,'R10k','V5M M5_ADC'),
-                      (35,'R10k','M5_ADC GND'),(46,'R100k','V33 WD_RC'),(47,'R100','RUN_LOCAL COIL_G'),(50,'R2k2','V5M EN_RAW')]:
+                      (35,'R10k','M5_ADC GND'),(46,'R82k','V33 WD_RC'),(47,'R100','RUN_LOCAL COIL_G'),(50,'R2k2','V5M EN_RAW')]:
             row('R'+str(r),n,k)
+        row('C33','BUS_ADC GND','C10n')
         row('L1','SW REG5','L68');row('C24','VCC_MP GND','C100n');row('C25','BOOT_C SW','C100n')
         for i in range(1,7):row('C'+str(i),'V33 GND','C100n')
         ports=('LIFT','WING_L','WING_R','AUX_PWM') if id=='B1' else ('YAW','PITCH','ESC_L','ESC_R')
+        # C20 (#4): BFS galvanic isolation proof for all external actuator secondary islands (no controller bridge, no cross-island bridge!)
+        ext_islands=[]
+        opto_idx=0
+        esc_idx=0
         for i,((en,ai,yo),n) in enumerate(zip([(1,2,3),(4,5,6),(10,9,8),(13,12,11)],ports)):
             u=a['U6']['nets']
             require([u[q-1] for q in (en,ai,yo,7,14)]==['PWM_OE_N',n,n+'_5','GND','V5M'],id,n,'translation')
-            row('J'+str(15+i),n+'_S '+('V5M GND' if 'WING' in n else n+'_RTN'),'XH3' if 'WING' in n else 'ZH2' if n.startswith('ESC') else 'PH2')
-            if not n.startswith('WING'):
-                between('R'+str(65+i),n+'_RTN','GND','BLEED')
             between('R'+str(52+i),n,'GND','R10k')
-            between('R'+str(56+i),n+'_5',n+'_S','R220')
-            between('R'+str(60+i),n+'_S','GND','R10k')
+            if n.startswith('WING'):
+                row('J'+str(15+i),n+'_S V5M GND','XH3')
+                between('R'+str(56+i),n+'_5',n+'_S','R220')
+                between('R'+str(60+i),n+'_S','GND','R10k')
+            elif n.startswith('ESC'):
+                uref='U'+str(20+esc_idx)
+                require(a[uref]['part']=='ISO2' and a[uref]['mpn']=='ISO6720FBDR' and a[uref]['code']=='C5216416',
+                        uref,'default-LOW ISO6720FBDR mandatory for ESC isolation')
+                between('R'+str(60+i),n+'_5','GND','R10k')
+                row('C'+str(97+2*esc_idx),'V5M GND','C100n')
+                row(uref,f'V5M {n}_5 GND GND {n}_GND - {n}_DRV {n}_BEC','ISO2')
+                row('C'+str(98+2*esc_idx),f'{n}_BEC {n}_GND','C100n')
+                between('R'+str(56+i),n+'_DRV',n+'_ISO','R100')
+                between('R'+str(124+esc_idx),n+'_ISO',n+'_GND','R10k')
+                row('J'+str(15+i),f'{n}_ISO {n}_BEC {n}_GND','ZH3')
+                ext_islands.append((n,{n+'_ISO',n+'_BEC',n+'_GND',n+'_DRV'}))
+                esc_idx+=1
+            else:
+                uref='U'+str((20 if id=='B1' else 22)+opto_idx)
+                between('R'+str(60+i),n+'_5','GND','R10k')
+                between('R'+str(56+i),n+'_5',n+'_LED','R680')
+                row(uref,f'{n}_LED GND {n}_ISO {n}_COL','OP')
+                between('R'+str(120+2*opto_idx),n+'_BEC',n+'_COL','R470')
+                between('R'+str(121+2*opto_idx),n+'_ISO',n+'_GND','R1k')
+                row('J'+str(15+i),f'{n}_ISO {n}_BEC {n}_GND','PH3')
+                ext_islands.append((n,{n+'_ISO',n+'_BEC',n+'_GND',n+'_COL'}))
+                opto_idx+=1
+        adj={}
+        for ref,dev in a.items():
+            if dev['part'] in ('OP','ISO2'):continue
+            ns=[x for x in dev['nets'] if x]
+            for x in ns:adj.setdefault(x,set()).update(ns)
+        def reach(seeds):
+            seen=set(seeds);q=list(seeds)
+            while q:
+                cur=q.pop()
+                for nxt in adj.get(cur,()):
+                    if nxt not in seen:seen.add(nxt);q.append(nxt)
+            return seen
+        ctrl_reach=reach({'GND','V33','V5M','V5L','VB'})
+        for name,island in ext_islands:
+            leak=ctrl_reach & island
+            require(not leak,id,'EXTERNAL GALVANIC ISOLATION VIOLATION',name,sorted(leak))
+        for idx_a,(na,ia) in enumerate(ext_islands):
+            ra=reach(ia)
+            for nb,ib in ext_islands[idx_a+1:]:
+                cross=ra & ib
+                require(not cross,id,'CROSS-ISLAND GROUND/BEC BRIDGE',na,nb,sorted(cross))
         if id=='B3':
             row('U7','I_OUT GND V5M SH_LOW V33','INA');row('U8','RUN_LOCAL FEED_REQ GND FEED_GATE V33','AND2')
             row('U9','- FEED_PWM GND FEED_OD V33','OD')
             row('Q4','FEED_GATE GND FET_LOW','AO3400A');row('Q5','FEED_G SH_LOW FEED5','AO3401A')
             row('R70','V5M SH_LOW','SHUNT');row('R74','SH_LOW FEED_G','R4k7')
             row('R77','FEED5 FEED_OD','R2k');row('R80','V33 HOME_ADC','R10k')
+            row('D19','GND V33 HOME_ADC','BAV99')
             row('J19','FEED_S FEED5 GND','XH3');row('J20','V33 TACH_L_C GND TACH_R_C GND EXIT_N_C GND HOME_ADC')
-            row('C69','SH_LOW FEED_G','C1u');row('R75','FEED5 GND','BLEED')
-            row('C65','FEED_G FEED5','C100n');row('C66','SH_LOW FEED_G','C2u2');row('R79','FET_LOW FEED_G','R2k2')
+            row('R75','FEED5 GND','BLEED')
+            row('C65','FEED_G FEED5','C100n');row('C66','SH_LOW FEED_G','C1u');row('R79','FET_LOW FEED_G','R2k2')
             row('R87','HOME_ADC HOME_FILT','R2k');row('C70','HOME_FILT GND','C100n')
             row('R88','FEED5 FEED_ADC','R10k');row('R89','FEED_ADC GND','R10k');row('C71','FEED_ADC GND','C100n')
-            require(sum(v['nets'].count('SH_LOW') for v in a.values())==6,id,'shunt bypass')
+            require(sum(v['nets'].count('SH_LOW') for v in a.values())==5,id,'shunt bypass')
         else:
             row('R97','RUN_LOCAL RUN_HW','R330')
             require({r for r,c in a.items() if 'RUN_HW' in c['nets']}=={'R97','J24'},id,'bridge link backfeed')
@@ -244,22 +301,39 @@ def validate(d):
         row('J24','V33 GND FL_IN1 FL_IN2 GND FR_IN1 FR_IN2 GND RUN_HW RL_IN1 RL_IN2 GND RR_IN1 RR_IN2','PHD14')
     return True
 
+BANNED_CODES={'C529547','C2868628','C2938773'}
+# A changed catalogue must not silently redefine these approved part numbers.
+# AO3400A is allowed on Q4 but cannot be used in the 55 V Q1 position.
+CRITICAL_SKU={'C22u':'C12891','C100u':'C454360','WD':'C123302','AND3':'C22046',
+              'AT':'C2827823','SHUNT':'C127698','INA':'C122228','R47k':'C17713',
+              'R10k':'C17414','C27p':'C1808','ISO4':'C544482','ISO2':'C5216416',
+              'AO3422':'C37130','BUS_TVS':'C78412','TVS':'C78409','DCLAMP':'C113993',
+              'RP':'C2995329','ST1':'C202202','C10n':'C1710','BAV99':'C2500',
+              'R3k3':'C26010','R20k':'C4328','R22k':'C17560','R82k':'C17840',
+              'R680':'C17798','R470':'C17710'}
+
 MUTANTS=[
  ('B3','U1',25,'WDI'),('B1','U1',36,'BAT_ADC'),('B3','U1',58,'PITCH'),('B1','U1',59,'RL_A'),
  ('B3','U4',6,'WD_RC'),('B1','U5',1,'WDI'),('B3','R44',2,'V33'),('B1','Q1',2,'COIL_N'),
  ('B3','D13',1,'COIL_N'),('B1','U7',3,'RR_A'),('B1','J24',9,'V33'),('B2','J1',9,'VM'),
  ('B2','C2',2,'PGND'),('B2','U5',10,'V33_ISO'),('B2','U6',9,'GND_CTRL'),('B2','U1',9,'VM'),('B2','U4',7,'GND_CTRL'),
- ('B1','U17',6,'GND'),('B1','U18',2,'RR_IN2'),('B3','R67',1,'GND'),('B1','R65',1,'GND'),
+ ('B1','U17',6,'GND'),('B1','U18',2,'RR_IN2'),
+ ('B1','J15',3,'GND'),('B1','J18',2,'V5M'),('B3','J15',3,'GND'),('B3','J17',3,'GND'),('B3','J17',3,'ESC_R_GND'),('B3','J18',2,'ESC_L_BEC'),
+ ('B1','R16',2,'NRST'),('B3','R16',2,'NRST'),('B3','D19',3,'GND'),('B2','R10',1,'V33_ISO'),
  ('B1','R24',2,'FB'),('B3','C25',2,'GND'),('B1','U3',3,'GND'),('B3','Q5',3,'SH_LOW'),
  ('B3','R77',1,'V33'),('B3','U7',3,'SH_LOW'),('B3','J20',8,'V33'),('B3','U8',2,'V33'),
  ('B1','R97',2,'RUN_LOCAL'),('B1','Q3',1,'RUN_HW'),('B3','U10',6,'V33'),('B3','U10',1,'KEY_OK'),
  ('B3','U11',3,'V33'),('B1','D17',1,'GND'),('B1','D15',2,'COIL_N'),('B3','J13',2,'TEST_SRC'),
  ('B3','R88',1,'V5M'),('B3','R79',1,'GND'),('B3','C66',1,'GND'),('B1','R64',1,'V5L'),
  ('B1','R15',1,'V33'),('B3','R87',2,'V33'),('B3','U13',1,'V33'),('B1','U13',6,'ESTOP_OK'),('B1','U16',5,'RR_A'),
- ('B1','U14',2,'GND'),('B2','U7',3,'V33_CTRL'),('B2','U8',3,'VM_FILT'),('B1','R28',2,'VB'),('B3','R28',2,'VB'),('B1','R90',1,'ESTOP_OK'),('B1','R98',1,'V33'),('B3','R75',1,'V5M'),('B3','C69',2,'GND')]
-BAD_CODES=[('B1','C21','C5674'),('B1','C20','C134738'),('B1','U4','C104218'),('B1','U5','C7828'),
+ ('B1','U14',2,'GND'),('B2','U7',3,'V33_CTRL'),('B2','U8',3,'VM_FILT'),('B1','R28',2,'VB'),('B3','R28',2,'VB'),('B1','R90',1,'ESTOP_OK'),('B1','R98',1,'V33'),('B3','R75',1,'V5M'),('B3','R46',1,'GND')]
+BAD_CODES=[('B1','D16','C78409'),('B3','D16','C78409'),('B2','D1','C78409'),('B1','D11','C135042'),('B3','D11','C135042'),
+           ('B1','Q2','C400894'),('B3','Q2','C400894'),('B1','U14','C7836'),('B3','U14','C7836'),
+           ('B3','U20','C529547'),('B3','U21','C529547'),('B3','D19','C8592'),
+           ('B1','R46','C149504'),('B3','R46','C149504'),('B1','R28','C4328'),('B3','R28','C4328'),
+           ('B1','C21','C5674'),('B1','C20','C134738'),('B1','U4','C104218'),('B1','U5','C7828'),
            ('B2','U1','C91964'),('B2','R15','C25387'),('B3','U7','C189677'),('B3','R70','C25457'),
-           ('B3','R32','C17471'),('B3','R33','C17622'),('B1','C9','C1804'),
+           ('B3','R32','C17471'),('B3','R33','C17622'),('B1','C9','C1804'),('B1','C33','C1711'),('B3','C33','C1711'),
            ('B2','U5','C529547'),('B2','U6','C2868628'),('B2','C13','C2938773'),('B1','Q1','C20917'),('B3','Q1','C20917')]
 def test():
     docs={b.id:b.manifest() for b in allboards()}
@@ -273,9 +347,13 @@ def test():
         else:
             nets=list(m['nets']);require(nets[n-1]!=v,'mutation did not change a pin',id,r,n,v);nets[n-1]=v;m['nets']=nets
         try:validate(s)
-        except SpecError as e:report.append([id,r,n,v,'rejected',str(e)[:90]])
+        except SpecError as e:
+            if n=='code':
+                expected='banned SKU' if v in BANNED_CODES else 'electrical requirement'
+                require(expected in e.args,'wrong rejection path',id,r,v,e.args)
+            report.append([id,r,n,v,'rejected',str(e)])
         else:raise ValueError((id,r,n,v,'mutant escaped'))
     with (REPORT/'negative_net_tests.csv').open('w',encoding='utf-8-sig',newline='') as f:
-        csv.writer(f).writerows([['Board','Ref','Pin or field','Injected value','Result','Evidence']]+report)
+        csv.writer(f,lineterminator="\n").writerows([['Board','Ref','Pin or field','Injected value','Result','Evidence']]+report)
     print(len(report),'of',len(MUTANTS)+len(BAD_CODES),'negative mutations rejected')
 if __name__=='__main__':test()

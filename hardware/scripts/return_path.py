@@ -68,8 +68,8 @@ def evidence():
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--generate',action='store_true');args=parser.parse_args()
     result=evidence()
-    if args.generate:out.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
-    expected=json.loads(out.read_text())
+    if args.generate:out.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n', encoding="utf-8", newline="\n")
+    expected=json.loads(out.read_text(encoding="utf-8"))
     # Last bits of floating-point residuals may vary across hosts.
     expected['worst_difference_A_or_V']=result['worst_difference_A_or_V']
     need(result==expected,'evidence mismatch')

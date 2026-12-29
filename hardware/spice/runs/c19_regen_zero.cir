@@ -1,0 +1,12 @@
+* C20 JE01/JE02 sensitivity (C33=10n). 40 ms contact release, then 100 ms discharge
+Cbus bus 0 2450u IC=12.6
+Rdump bus 0 15
+R32 bus bus_adc 47k
+R33 bus_adc 0 10k
+C33 bus_adc 0 10n IC=2.210526316
+Iregen 0 bus PULSE(0 0 99.5m 0.1u 0.1u 500u 200m)
+.tran 5u 110m UIC
+.meas tran bus_140 FIND v(bus) AT=100m
+.meas tran adc_140 FIND v(bus_adc) AT=100m
+.meas tran highest_tail MAX v(bus) FROM=100m TO=110m
+.end

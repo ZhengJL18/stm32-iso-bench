@@ -1,0 +1,29 @@
+* C20.1 Q5 turn-on inrush check (C65=10n, C66=200n, Cload=400uF, UBEC Ilim=3.0A)
+* Current-limited 5.0V UBEC with 0.08 ohm output impedance + 3A soft foldback limit
+Bbec 0 v5m I = min(3.0, max(0, (5.0 - v(v5m)) / 0.08))
+C50 v5m 0 100u IC=5.0
+R64 v5m 0 100
+* M5_ADC divider + 100nF RC filter (500 us tau)
+R34 v5m m5_adc 10k
+R35 m5_adc 0 10k
+C34 m5_adc 0 100n IC=2.5
+* Shunt R70 + Q5 soft-start gate network
+Vsh v5m sh_in 0
+R70 sh_in sh_low 0.05
+Vgate_en en 0 PULSE(0 5 1m 10u 10u 40m 100m)
+Sq4 fet_low 0 en 0 SWQ4
+.model SWQ4 SW(Vt=2.5 Vh=0.1 Ron=0.1 Roff=10Meg)
+R79 fet_low feed_g 2.2k
+R74 sh_low feed_g 4.7k
+C66 sh_low feed_g 200n IC=0
+C65 feed_g feed5 10n IC=5.0
+Mq5 feed5 feed_g sh_low sh_low PMOS_AO3401A
+.model PMOS_AO3401A PMOS(VTO=-0.9 KP=16.0 RD=0.04 RS=0.04)
+R75 feed5 0 100.0
+Cload feed5 0 400u IC=0
+.tran 10u 15m UIC
+.meas tran v5m_min MIN v(v5m) FROM=1m TO=15m
+.meas tran m5_adc_min MIN v(m5_adc) FROM=1m TO=15m
+.meas tran i_peak MAX i(Vsh) FROM=1m TO=15m
+.meas tran t_feed_on WHEN v(feed5)=4.10 RISE=1
+.end

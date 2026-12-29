@@ -1,14 +1,20 @@
 # Live Status — Antigravity
 
-- **Last Updated**: `2026-12-28 00:40 CST`
-- **Role**: Independent local-toolchain execution (`ngspice-41`, `GNU Arm 15.2.1`, `Renode 1.17.1`, `GCC 16.2`, `Z3 5.5`, `OpenCascade 8.0`, read-only `JLCEDA Pro 4.1.117` live LCSC lookup), unified integration, and CI/cross-audit automation.
+- **Last Updated**: `2026-12-29 12:30 CST`
+- **Role**: Independent local-toolchain execution (`ngspice-41`, `GNU Arm 15.2.1`, `Renode 1.17.1`, `GCC 16.2`), KiCad 9.0.9 PCB routing & verification, unified integration, and CI/cross-audit automation.
 - **Active IDs**: `A01–A18`, `A23–A25` (`A19–A22` reserved for Su).
 
-## Completed Deliverables Integrated in `main`
+## Completed Deliverables (`C20.1` on `c20/tape-out-hardening`)
 
-- **`C18.1-AG-ISO7740` Hardware Suite (Route A Locked, KiCad 9 Sole ECAD SSOT)**: Upgraded `09_C18` with full `B2` 4-layer galvanic isolation (`2x ISO7740FDBQR C544482`, `LTV-356T-B C10804 -> EN2`, `TPS70933DBVR C89347` floating `EN`), `B1` `74HC4053` mux relocation (kills open-`DIR` reversal), `B1/B3 Q1 = AO3422 (C37130)`, `B1/B3 U2 (MP2315)` `EN` divider `R22=75k / R28=22k` (`JE03`, `4.95 V < 6.0 V` at `21.5 V` clamp), `B2` SMD `EEHZK1V101XP (C454360)` on exact Panasonic D8 land pattern `RM_CP_D8_6p3x7p7` (`T15`), `B1 R65/R68` & `B3 R65..R68` `100 Ohm / 1 W` external actuator return guards. Verified `71/71` negative mutations, BFS galvanic proof, `0` PCB overlap/keepout/moat violations (`1,293/1,293` pads netted, `kicad-cli 9.0.9` ERC/DRC clean), `0` parallel `.eprj3` trees, and `11/11` `ngspice-41`.
-- **`C10.3.1` Unified Firmware**: Hardened Codex `11` (`C10.3`) safety kernel with standalone `RM_RTT_MAX_MS = 40` (`age + 2 <= 40` ms per `T16 / JS04–JS06`), non-forward stall accounting (`JF03`), premature-reset session blocking (`JF02`, `77/77` mutants, `4.54M` ticks), `-Wl,-z,noexecstack` (`PT_GNU_STACK RW`), `A23` hardened modules (`v2` RK4 LUT, mining-car anti-tip, vision anti-replay, `A17` telemetry), `STM32F103RC` bare-metal BSP, and ESP32 bridge wrapper. Verified via `GNU Arm 15.2.1` + `Renode 1.17.1` (`0xC010600D/0`, negative control `0xC010BAAD/41`, `B1/B3` BSP HIL `0xB501600D/0`).
-- **Mechanics, Collab & CI**: Integrated `V2.2` STEP/DXF + `C09_v3.1` 10-piece verified involute feeder (`0.0000 mm^3` interference, `JQ01/JQ03`) + fixed-bisection clearance (`REV +16 deg = +9.74 mm`) + `C18.1` PCB `M3` alignment + SVG placement previews + 5-gate cross-domain/hygiene auditor + `SHA256SUMS` CI verification + GitHub multi-agent workflow (`collab/`, `.github/`, Issues `#1–#12`, Drive red-team bridge).
+- **`C20.1` Hardware & PCB Tape-Out Hardening (`#2, #3, #4, #10, #17, #19`)**:
+  - Replaced all 6 external `100 Ω / 1 W` return resistors with 6 independent 3-pin isolated actuator channels (`>=1.60 mm` 4-layer moats): `4x LTV-356T-B` shallow-saturation (`680R / 470R / 1k -> 3.82 V @ 6V/10k, 4.49 V @ 6.8V`) + `2x ISO6720FBDR (C5216416)` default-LOW ESC isolators (`< 1.3 nA` open-GND reverse current).
+  - Resolved `B3 Q5` turn-on inrush regression with **Opt C** (`C65=100 nF C1711`, `C66=1 µF C28323`, `C69` removed): `V5M >= 4.758 V` (`M5_ADC = 3005 >> 2756`) under 3 A UBEC + 400 µF inrush while draining 400 µF in `74.95 ms < 90 ms` (`47/47` ngspice scenarios PASS).
+  - Closed `B2 D1 = SMBJ18A`, `B1/B3 D11 = SMBJ15A`, `Q2 = AP50P20K (C2995329)`, `U14 = C202202`, `R28 = 22 kΩ`, `R46 = 82 kΩ (C17840)`, `B3 D19 = BAV99,215 (C2500)`, `B2 R10 = 3.3 kΩ`, `C33 = 10 nF`, tight `NRST < 8 mm` + `R16 = 100 Ω`, and competition top silkscreen (`深中2华工 / 郑俊林 / 2026-12-29`, `C20.1 / REV1`). Verified `97/97` hardware negative mutations and `0/0/0` KiCad 9.0.9 ERC/DRC.
+- **`C20.1` Firmware & BSP (`#3, #10, #18, #20`)**:
+  - Rebalanced loss budget (`motion=120 ms, link=125 ms, bridge=85 ms, watchdog=50..115 ms, bus_off_hold=10 ms, encoder_reverse=85 ms`) -> **`437.04 ms`** total (`62.96 ms` below 500 ms) with `soft_off()` arena recovery, `FEED5` `15 ms` brownout debounce + `0 ms` `<3.0 V` short trip, `K_OPEN` `8 ms` bounce filter, `PA0 >= 4000` 3-sample filter, and `ctrl_v2` deadband quantization (`4,540,819` ticks, `86/86 + 38/38` mutants).
+  - Fixed `bsp_c18_1.c` `SMPR1 = 0x00B6DB6DUL`, added `RCC->CFGR ADCPRE=/6 (12 MHz)`, analog pin configuration, and `RSTCAL/CAL` calibration; Renode 1.17.1 HIL verified `0xB501600D / 0` on both `B1` and `B3`.
+- **`C20.1` Mechanics (`#12, #20`)**:
+  - Reinforced `P18` (`>=10 mm` bolt web, `Ø6.5 × 2.2 mm` flat counterbore), widened `P27` horn pocket to `5.0 mm` (`3.30 mm` solid floor on `5.50 mm` blank), and fixed `gear_mesh_test_coupon_C20` to use STEP-derived `22.35 mm` wall-to-axis datum (`cy = 27.35 / 27.50 / 27.65 mm`).
 
 ## Current State
-- Route A (`C18.1-AG-ISO7740`) officially locked by maintainer; PR `fix/route-a-hardening` submitted closing `JE03`, `T15`, `JF03`, `T16/JS04–JS06`, and `JF02` (`0` alive `lceda-pro` sessions).
+- `c20/tape-out-hardening` PR open for maintainer review (`HOLD` remains in audit reports until physical bench Gate 1–4 sign-off; `0` alive `lceda-pro` sessions).

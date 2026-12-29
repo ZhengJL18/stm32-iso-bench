@@ -1,35 +1,41 @@
-# 02 — Phased Hardware Bring-Up & Bench Acceptance Gates
+# 台架检查与停用条件
 
-> **HARD ENGINEERING BOUNDARY**: Simulation (`ngspice-41`, `Renode 1.17.1`, `Z3`, `OpenCascade`, `71/71` netlist mutants) proves design consistency under modeled assumptions—it is **NOT** hardware sign-off. Every gate below MUST pass sequentially with measured scope/DMM logs before any battery power or arena run.
+**当前禁止下单、接动力、刷写或上机。** 此处是后续检查记录要求。模型、程序测试和签名栏不替代实测。历史 09 / 10 板继续[停用](../hardware/C18_断负极停用通知.md)。所有故障条件须在去能量并确认放电后设置，使用限流、限能、隔离夹具和假负载。禁止在带电状态拔负极、短接电池、以实机堵转或让运动机构朝人验证故障。
 
-## Gate 0 — Pre-Fab Sign-Off (Before Ordering PCBs)
-- [ ] Complete final signal trace routing on the sole ECAD SSOT `hardware/boards/{B1,B2,B3}/RM27_{B1,B2,B3}.kicad_pcb` and run live **KiCad 9 DRC = 0 errors / 0 unrouted nets** before generating Gerbers (never maintain a parallel `.eprj3` branch).
-- [ ] Replace silkscreen placeholders `TEAM:TBC` / `DRAWN:TBC` with official team name, designer name, and date (§5.7).
-- [ ] Verify BOM order lines lock **exact default-LOW `ISO7740FDBQR (C544482)`** (NEVER default-HIGH!), **`AO3422 (C37130)`** for `B1/B3 Q1`, and **SMD `EEHZK1V101XP (C454360)`** (NEVER THT `C2938773`!).
+## 0　工程审查
 
-## Gate 1 — Power-Off Continuity & Isolation (0 V, Battery Disconnected)
-- [ ] Confirm `>= 10 kOhm` between `VB/GND`, `V5L/GND`, `V33/GND`, `V5M/GND`, `VM/PGND`, `V33_ISO/PGND`.
-- [ ] **`B2` Galvanic Moat Gate**: Measure `TP3 (GND_CTRL)` to `TP5 (PGND)` -> MUST be **`>= 10 MOhm`** (both bare board and fully wired on chassis with battery star-point lifted).
-- [ ] Confirm `B1 J13` dry-contact returns (`3/5/7`) have zero adjacent-pin shorts to `2/4/6 (GND)` and `1 (TEST_SRC)`.
+- [ ] [机械复核](../mechanics/README.md)中的 P18 与 W06 错孔、P15 外环分离已在原装配重现。C20.1 候选件已取消 P18 螺栓孔旁 4 个减重孔（实算最薄壁 9.99 mm，较旧版 2.401 mm 提升 4.16×）并改为 Ø6.5×2.2 mm 平底沉头，P27 增设 14.4×5.0×2.2 mm 舵盘沉槽（总厚 5.50 mm，底壁 3.30 mm）与实测齿条基准（22.35 mm 挡墙-轴距）3 档啮合试片；打印前仍须用卡尺实测手头 MG90S 舵盘宽度并自备 1 卷耗材防超 500 g 免费额度。
 
-## Gate 2 — Logic Rail Injection (`R21` Open, Current-Limited `5.0 V / 0.25 A` at `J12`)
-- [ ] Remove `R21 (0 Ohm 1206)`. Inject `5.00 V / 250 mA` at `J12`.
-- [ ] Measure `TP2 (V33) = 3.30 V +/- 2%`, `I_logic < 80 mA`.
-- [ ] Flash `C10.3.1` diagnostic build via SWD (`J1`, `VTref` only, NEVER power from ST-Link!). Verify `8 MHz` HSE startup, `AFIO_MAPR SWJ_CFG=010`, and `32 B` CRC16 telemetry stream (`firmware/host/rm_bringup_cli.py`).
-- [ ] Measure `U4 (SN74LVC1G123)` actual watchdog timeout `t_w` across `V33` and temperature: MUST lie inside **`[60, 140] ms`**!
+- [ ] 核对路线 A (**C20.1**)。B1/B3 的 Q1 为 C37130 (AO3422)、D16 为 C113993 (SMBJ22A)、D11 为 C78409 (SMBJ15A)、Q2 为逻辑级 C2995329 (AP50P20K，下单前复核 `V_GS(max)` 原厂 PDF 且严禁将 3S 电池误插 J14)、U14 为现货 C202202、C33 为 10 nF (C1710)、R28 回调 **22 kΩ (C17560)**（3S 冷态 8.4 V 仍得 1.724 V > 1.60 V，24.4 V 钳位得 5.62 V < 6.0 V；**严禁错代 `MP2315S`**）、R46 调为 **82 kΩ (C17840)**、新增 R16 (100 Ω)，B3 D19 换低漏电 **BAV99,215 (C2500, ≤500 nA)**。B2 的 D1 为 C78412 (SMBJ18A, 29.2 V 钳位)、R10 为 3.3 kΩ。
+- [ ] 下单锁仓与嘉立创 3D CPL 逐颗复核：投板前先锁仓低库存 `U4 (C123302)` 与 `U7 (C122228)`（禁错代 `INA180B1` / `DCUR` / 漏 `F` 后缀）；在嘉立创 PCBA 3D 预览逐颗核对 7 类高危极性/旋转件（单向二极管/TVS、松下 D8 电解电容、跨隔离带 IC `ISO7740F/ISO6720F/LTV-356T-B`、核心 IC 1 脚点、`Q2 TO-252` 与 `SOT-23` 管/双二极管、LED 阴极、所有连接器缺口）。B2 建议走经济型单面 SMT，B1/B3 走标准型双面 SMT（Rev 1 先贴 2 套，38 颗直插排座收板后自焊）。
+- [ ] KiCad 9 全等级 ERC、DRC、未连接项和原理图一致性均须为零。丝印已填入[正式署名](03_S57_100PT_CHECKLIST.md)（`深中2华工 / 郑俊林 / 2026-12-29`）与 `C20.1 / REV1` 标识，投板前须在嘉立创预览核对中文字形与装配可读性。
+- [ ] #4 已在 C20.1 硬件层闭环为外设分域独立隔离：删除全部 6 颗 100 Ω / 1 W 返回电阻，升级为 3 针防呆隔离座（`SIG_ISO / EXT_BEC / EXT_GND`）。B1 J15/J18 与 B3 J15/J16 采用 LTV-356T-B (C10804) 浅饱和射极跟随（**680 Ω LED + 470 Ω / 1 kΩ**，过驱压至 1.6–3.3×，6.0 V/10 kΩ 输出 3.82 V，6.8 V 空载 4.49 V < 5 V）；B3 J17/J18 双电调各用独立默认低电平 ISO6720FBDR (C5216416)，每路副边四层禁铜带 ≥ 1.60 mm。**实车装配红线**：① 电调必须使用带 5 V BEC 型号并完整接入 3 根线（**严禁挑断红线、严禁使用 OPTO 或 6 V BEC 电调**，且严禁在板外短接两路电调 BEC）；② **B3 J15/J16 (6 V 舵机) 与 J4/J5 (串口) 同为 PH-03**，Rev 1 务必使用异色插座/插头与醒目标签防误插（Rev 2 改异型座）；③ 上电前实测各隔离域与主控 GND 及相邻通道间 ≥ 10 MΩ。
 
-## Gate 3 — `MP2315` Buck & Contactor Interlock (Current-Limited `12.6 V / 0.5 A` Bench Supply)
-- [ ] Refit `R21`. Power `J10` (`BATT_F`) with `12.6 V / 0.5 A` bench supply (motors & `VM` disconnected).
-- [ ] Verify `TP1 (REG5) = 5.00 V +/- 3%`, `U12` opto `COIL_OK` high only when latching E-stop `NC` closed.
-- [ ] **Restart-Latch Proof (`U10 SN74LVC1G74`)**: Open & re-close E-stop/key without issuing `ARM_STB` -> `TP7 (RUN_LOCAL)` MUST stay `0.0 V`!
-- [ ] **Short-Ground-Spring Scope Check on `Q1 (AO3422 55 V)` Drain**: Trigger contactor release and measure peak `V_DS(Q1)` with short ground spring -> MUST be `< 35 V` (`20 V+` margin below `55 V`!).
+## 1　断电检查
 
-## Gate 4 — Isolated `B2` & `B3` Feeder Bench Qualification (Wheels Lifted / No Propellers!)
-- [ ] **`B2` Unpowered-`B1` Fail-Safe Proof**: Hold `B1` OFF (`V33_CTRL = 0 V`) while applying `12.6 V / 1 A` to `B2 J2 (VM/PGND)`: confirm `TP6 (V33_ISO) = 3.30 V`, `TP4 (ISO_EN) = 0.00 V`, all 8 `AT8236` `IN1/IN2 = 0.00 V`, zero wheel twitch!
-- [ ] **`B2` Contactor-Open Collapse**: Open `K` -> scope `TP1 (VM)` and `TP6 (V33_ISO)` falling `< 1.0 V` in `< 25 ms` (contract `<= 140 ms`!).
-- [ ] **`B3` `FEED5` Scope Check**: Trigger single `MG90S` stroke under load; inspect `TP12 (FEED5)` and `PA5 (FEED_ADC)` during `MG90S` startup surge (`1.2-1.5 A`) to verify `FEED5` stays `>= 4.10 V` (`>= 2628` ADC) without transient dip tripping `RM_F_FEED`, and falls `<= 0.95 V` within `90 ms` after cut!
-- [ ] **`B3` Dual-Flywheel Coast & Stall**: Verify optical `TACH_L/TACH_R` coast-down detection (`>= 2.0 s` quiet before re-arm) and jam current cutoff `<= 1.386 s` (rulebook `<= 2.0 s`).
+- [ ] 先检查外观、极性、断路、短路和安装柱，并彻底清洗 B2 助焊剂（防 `U8 TPS70933` 300 nA 极高阻抗悬空 `EN` 脚漏电误关断）。断开电源并确认无残压后，低压电阻档记录两种表笔极性和稳定读数。根据实际分压器、负载、半导体钳位及电容充电特性判定。不得简单套用全板 10 kΩ 下限。B1/B3 的 V5M 经 R64、B3 的 FEED5 经 R75 各有 100 Ω 泄放支路，并联支路会进一步降低读数。
+- [ ] #5 断开电池星点，分别在裸板和线束、机架、编码器、BEC、测试设备均接入时复查 B2 TP3 对 TP5，设计目标 ≥10 MΩ。检查测量仪器的共地路径，使用隔离、差分测量（严禁普通示波器双通道地夹同时夹 B1/B2 两侧）。勿将高压绝缘表接到电子器件。
+- [ ] J13 的 3、5、7 脚逐路核对干接点与输入状态，检查与 1 脚及相邻地线之间的桥接。记录 J24 至 J1 全部 14 根导线的通断与错位。
 
-## Gate 5 — Full Loss-of-Control Timing & Calibration
-- [ ] Cut RC transmitter while driving/spinning -> measure actual end-to-end loss-of-control cutoff to contactor open + bus `< 1.0 V`: MUST be **`<= 437 ms`** (rulebook hard redline **`<= 500 ms`**!).
-- [ ] Run `firmware/host/bench_calibrate_launcher.py` (3-param identifiable fit, `cond(J) = 32.6`) on 9–15 physical test shots to tune `v0` & pitch offset before match.
+## 2　隔离逻辑电源
+
+- [ ] 仅在前序通过、断开执行器、接触器和其他供电后，断电拆开 R21，按 J12 接线图复核限流逻辑台架。核对 TP2、静态电流、复位和反向供电。全车 `V33` 负载严格控制在 **≤ 120 mA**（防止 SOT-23-5 `U3 TLV75533` 在密闭机箱下触发 165 °C 热关断；无线模块仅许接 `V5L`）。
+- [ ] 本仓库自测和 BSP ELF 只供虚拟机，含主动翻转安全输出的测试和模拟寄存器写入，**禁止刷入实物**。另行审查诊断固件后才能验证 HSE、SWD、复用、传感器和无线。实测 `U4 (R46 = 82 kΩ)` 看门狗超时须在 **50–115 ms** 内（高于 42 ms WDI 上升沿上限，且为 500 ms 失联总预算留出 63 ms 实机裕量）。
+
+## 3　降压和接触器
+
+- [ ] 去能量并确认放空后恢复 R21。核对 J10、TP1 REG5、U12 线圈存在检测、各路上电次序和热负荷。REG5 的静态角点约为 4.863–5.203 V，不能用未验证的 ±3% 代替器件及负载要求。
+- [ ] 使用安全夹具检查急停、钥匙、无线失联、看门狗及复位。撤除故障后未重新授权、无新的合法 ARM_STB 边沿时，TP7 必须保持低。检查主触点、镜像触点和电压，三者须相符。
+- [ ] 同步测 Q1 漏源峰值、线圈电流、接触器释放、反弹和钳位温升。记录 D13+D15 主通道与 D16 备用通道的动作。原设计的实测目标 <35 V，器件绝对最大值 55 V，二者均不等于 TVS 的目录试验电压。
+
+## 4　隔离、残能和供弹
+
+- [ ] B2 无控制侧电源时检查 TP6、TP4、全部 8 个桥输入。检查单线断开、整组断开和上电顺序，不得自行启动。核对光耦在低电流下的 CTR、EN2 门限和关断尾部；满载 2.06 A 斩波爬坡时记录 `AT8236` ESOP-8 温升（防 170 °C 热关断触发编码器锁死，必要时贴小型铝散热片）。
+- [ ] #10 同步采集 K、B2 TP1 相对 TP5 的真实 VM、TP6、B1 TP4 的 BUS_ADC 及电流。C20.1 采用 `C33 = 10 nF`（τ = 82.5 µs，SPICE 可捕获 0.5 ms 回生尖峰至 216 码 > 203）+ 固件 `discharged()` **10 ms** 连续低电平保持；实车须用好盈编程卡关闭电调主动刹车/DEO，并将板外母线总电容严控在 **≤ 1,500 µF**（或改用 10 Ω 铝壳泄放电阻，确保 130 ms 前放空至 < 1.0 V，SPICE 1,500 µF @ 130 ms 为 0.279 V / 61 码），记录首次过阈与最后一次越限。
+- [ ] #3 / #19 P0-2 B3 的 TP12、V5M 与 PA5 同步记录。C20.1 将 Q5 栅极调整为 **Opt C (`C65 = 100 nF, C66 = 1 µF`, 删除 `C69`)**：SPICE 3 A 限流 UBEC + 400 µF 开通浪涌下 `V5M` 最低 **4.758 V**（`M5_ADC = 3005 >> 2756`，杜绝旧 `10 nF` 拉垮至 2585 码误锁死），同时关断栅极滞后 7.18 ms、400 µF 放空 74.95 ms < 90 ms。**接线红线：外置稳压大电解仅许并接在 `J14 (V5M)` 上游（额外容量 ≤ 357 µF），严禁在 `J19 (FEED5)` 下游额外并大电容（下游总容 ≤ 47 µF）。** 实机同步用示波器复测 330 Hz 舵机隔离脉宽边沿与 `ESC_L/R_ISO` 上电无毛刺。
+- [ ] 所有闸门通过后，才考虑受控的独立机构测试，记录转速、停转、复位和供弹可靠性。每次实测标注板号、版本、探头、带宽、误差、温度、负载和原始波形。
+
+## 5　整机与规则
+
+- [ ] 失控至撤能按端到端实测：C20.1 将参数重配为 `motion = 120 ms`、`link = 125 ms`、`bridge_confirm = 85 ms`、`watchdog_max = 115 ms`，名义总预算 **436 ms**（含取整与钟差 **437.04 ms**，距 500 ms 红线保留 **62.96 ms** 实机裕量）；瞬时断链走 `soft_off()` 回落 `RM_OFF`，操作手赛前须演练桥端 `halt_link()` 四步恢复序列（撤防 ARM → 摇杆回中 → 按住 RESET ≥300 ms 见 OFF 信标 → 等 35 ms → 重拨 ARM）。15.1° 实坡起步须实测起动占空比并复核 `RM_ENCODER_REVERSE_MS = 85 ms`。卡滞保护单独计时，规则限值 2 s。
+- [ ] 按规则复核装配后的尺寸、质量、合法球种和机械防护，完成至少 100 次独立供弹耐久记录。所有缺少原始实测的数据保留为未验。

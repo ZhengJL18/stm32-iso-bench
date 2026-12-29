@@ -7,7 +7,7 @@ from parts import CAT,OUT,ROOT,Part,require
 from nets import BOARDS,CHANNELS,TITLES,Device,allboards
 from checknet import CFG
 Q=1.27
-REV='C18.1'
+REV=CFG['release']
 def f(v):
     r=round(float(v)*Q,5)
     return f'{r:g}' if len(str(r))<7 else f'{r:.5f}'.rstrip('0').rstrip('.')
@@ -60,13 +60,17 @@ class Symbol:
             m=len(p.pins)
             if k in ('RP','AO3400A','AO3401A','AO3422','2N7002'):
                 self.prefix='Q'
-            w=9 if k=='MCU' else 7 if k in ('WD','LEVEL','MUX','BUF','AT','BUCK','AND3','LDO','LDO_ISO','ISO4') else 6
+            elif k=='BAT54S':
+                self.prefix='D'
+            w=9 if k=='MCU' else 7 if k in ('WD','LEVEL','MUX','BUF','AT','BUCK','AND3','LDO','LDO_ISO','ISO4','ISO2') else 6
             self.body_w=w
             step=3 if m>14 else 4
             if k=='MCU':
                 left=list(range(1,33));right=list(range(64,32,-1))
             elif self.prefix=='Q':
                 left=[1];right=[3,2] if k!='RP' else [2,3]
+            elif k=='BAT54S':
+                left=[1,2];right=[3]
             elif k=='ST3':
                 left=[1,3,6,4];right=[7,5,2,8]
             elif k=='DF':
@@ -112,7 +116,7 @@ class Symbol:
             for a in (-.38,.38):self.draw.append(poly([(a,1.12),(a,-1.12)],.4))
             if k=='C100u':
                 self.draw.extend([line((-1.95,.84),(-1.03,.84)),line((-1.49,.38),(-1.49,1.30))])
-        elif k in ('RED','TVS','BUS_TVS','COIL_TVS','SS34','SS14'):
+        elif k in ('RED','TVS','BUS_TVS','COIL_TVS','DCLAMP','SS34','SS14'):
             self.prefix='D';self.top=1.4
             self.draw=[line((-2,0),(-1,0)),line((1,0),(2,0)),poly([(1,1),(1,-1),(-1,0),(1,1)],.2,'outline')]
             self.draw.append(poly([(-1,1),(-1,-1)],.24) if k=='RED' else poly([(-1.6,1),(-1,1),(-1,-1),(-.4,-1)],.22))
@@ -148,7 +152,7 @@ LIB={k:Symbol(p) for k,p in CAT.items()}
 def write_library():
     used=sorted({d.part for b in allboards() for d in b.devices.values()}|{'FLAG'})
     (OUT/'RM27.kicad_sym').write_text('(kicad_symbol_lib (version 20241209) (generator "rm27")\n'+
-        ''.join(LIB[k].definition(False) for k in used)+')\n')
+        ''.join(LIB[k].definition(False) for k in used)+')\n', encoding="utf-8", newline="\n")
 def project_id(b):return 'RM27_'+b.id
 def path_for(b,sheet,ref):return '/'+uid(b.id+'/'+sheet)+'/'+uid(b.id+'/'+ref)
 def title_block(b,title):
@@ -295,4 +299,4 @@ class Page:
     def save(self,directory):
         data=[header(self.b,self.key+'_doc',self.title),'(lib_symbols']
         data.extend(LIB[p].definition() for p in sorted(self.used));data+=[')',*self.items,'(embedded_fonts no))\n']
-        (directory/(self.key+'.kicad_sch')).write_text('\n'.join(data))
+        (directory/(self.key+'.kicad_sch')).write_text('\n'.join(data), encoding="utf-8", newline="\n")

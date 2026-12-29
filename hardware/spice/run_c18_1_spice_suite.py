@@ -1,223 +1,264 @@
 #!/usr/bin/env python3
-"""
-ROBOMINI 2027 — C18.1 Full ngspice-41 Hardware Verification Suite:
-  1. B2 Galvanic Isolation: Open J2.2 (PGND) & 100mOhm ground bounce @ 12A -> <1.3 nA B1 detour
-  2. B2 Default-LOW (ISO7740FDBQR) SAFE vs Default-HIGH RUNAWAY counterexample
-  3. B1 R97=330R + B2 R9=150R -> LTV-356T-B -> EN2 drive margin AND J24.9 short-to-V33 fault safety
-  4. B2 Contactor K open (15R dump) -> V33_ISO collapse <1V in <20ms + 24.4V SMBJ15A surge into TPS70933
-  5. B2 Open-wire comparison: B1-side 74HC4053 + 2x ISO7740F (0.000V safe coast) vs old B2 PWM+DIR (-12.6V reversal)
-  6. B3 External ESC / Big-Servo 100R/1W (C35218) return fault-limiter (Codex 22:08 §3): intact 14A & open main-GND!
-  7. B1/B3 Q1 AO3422 (55V) drain clamp (24.4V SMBJ15A + D13/D15) & B3 FEED5 90ms cutoff check!
-"""
-import json, os, re, shutil, subprocess
+"""Run the reviewed SPICE hypotheses. Reproducing a hazard is not a release."""
+import argparse
+import hashlib
+import json
+import math
+import os
 from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
 
-ROOT   = Path(__file__).resolve().parents[2]
-SP_DIR = ROOT / "hardware" / "spice" / "runs"
-SP_DIR.mkdir(parents=True, exist_ok=True)
-REPORT = ROOT / "hardware" / "reports" / "C18_1_spice_verification.json"
+from fault_decks import BASE, RUNS, decks, verify_inputs
 
-def find_ngspice():
-    w = shutil.which("ngspice") or shutil.which("ngspice_con")
-    if w: return Path(w)
-    env_tools = Path(os.environ["ROBOMINI_TOOLS_DIR"]) if "ROBOMINI_TOOLS_DIR" in os.environ else (ROOT.parent / "robomini2027_antigravity" / "tools")
-    if env_tools.exists():
-        found = list(env_tools.rglob("ngspice_con.exe"))
-        if found: return found[0]
-    raise RuntimeError("ngspice not found in PATH or local tools")
+if not __debug__:
+    raise RuntimeError("Verification requires assertions. Remove -O and PYTHONOPTIMIZE.")
 
-NGSPICE = find_ngspice()
-
-def run_cir(name: str, netlist: str):
-    cir = SP_DIR / f"{name}.cir"
-    cir.write_text(netlist, encoding="utf-8")
-    p = subprocess.run([str(NGSPICE), "-b", str(cir)], capture_output=True, text=True, timeout=60)
-    log = p.stdout + "\n" + p.stderr
-    (SP_DIR / f"{name}.log").write_text(log, encoding="utf-8")
-    if p.returncode != 0:
-        raise RuntimeError(f"ngspice error in {name}:\n{log[-1200:]}")
-    vals = {}
-    for line in log.splitlines():
-        m = re.match(r"^\s*([a-zA-Z0-9_().\-,]+)\s*=\s*([-+]?[0-9]*\.?[0-9]+(?:[eE][-+]?[0-9]+)?)", line)
-        if m:
-            vals[m.group(1).lower()] = float(m.group(2))
-    return vals
-
-out = {}
-
-# 1. B2 Isolated Open J2.2 (PGND) & Degraded 100mR @ 12A
-for tag, r_gnd in [("normal_25mR", 0.025), ("degraded_100mR", 0.100), ("open_100Meg", 1e8)]:
-    v = run_cir(f"c18_1_b2_iso_{tag}", f"""* C18.1 Isolated B2 ({tag})
-Vbat vbat 0 12.6
-Rk vbat vm 0.030
-Rmot vm pgnd 1.02
-Rj2 pgnd 0 {r_gnd}
-Vam pgnd iso_m 0
-Riso iso_m 0 10G
-R60 vm vm_filt 20
-Bldo v33_iso pgnd V = (v(vm_filt,pgnd) > 3.6) ? 3.30 : max(0, v(vm_filt,pgnd) - 0.3)
-* B1 R97=330R + B2 R9=150R driving LTV-356T-B LED (Vf=1.2V)
-Vrun run_local 0 3.25
-R97 run_local run_hw 330
-R9  run_hw run_led 150
-Dled run_led 0 DLED
-.model DLED D(Is=1e-18 N=1.5 Rs=5)
-* LTV-356T-B emitter-follower -> ISO_EN (CTR_min=50%)
-Bopto en_drv pgnd V = (i(Vrun) < -0.002 && v(v33_iso,pgnd) > 2.0) ? (v(v33_iso,pgnd) - 0.15) : 0
-Rop en_drv iso_en 50
-R10 iso_en pgnd 10k
-.op
-.control
-run
-print i(Vam) v(v33_iso,pgnd) v(iso_en,pgnd) i(Vrun)
-.endc
-.end
-""")
-    out[f"b2_iso_{tag}"] = {
-        "i_detour_b1_nA": round(abs(v["i(vam)"]) * 1e9, 4),
-        "v33_iso_V": round(v["v(v33_iso,pgnd)"], 4),
-        "v_iso_en_V": round(v["v(iso_en,pgnd)"], 4),
-        "i_opto_led_mA": round(abs(v["i(vrun)"]) * 1e3, 3),
-        "pass": abs(v["i(vam)"]) < 1e-6,
-    }
-    assert out[f"b2_iso_{tag}"]["pass"]
-
-# 2. B1 R97=330R J24.9 Dead Short to V33 (3.6V, hot U10 Rds_on=25 Ohm, AO3422 Vth_min=1.0V)
-v_sh = run_cir("c18_1_b1_r97_short_v33", """* C18.1 B1 J24.9 short to V33 (3.6V) with U10=LOW (hot 25R)
-V33 v33 0 3.60
-Ru10 run_local 0 25
-R51 run_local 0 10k
-R47 run_local coil_g 100
-R48 coil_g 0 10k
-R97 run_local run_hw 330
-Vam_sh v33 sh_m 0
-Rshort sh_m run_hw 0.2
-.op
-.control
-run
-print v(run_local) v(coil_g) i(Vam_sh)
-.endc
-.end
-""")
-out["b1_r97_330R_short_v33_3p6V"] = {
-    "v_run_local_V": round(v_sh["v(run_local)"], 4),
-    "v_q1_gate_V": round(v_sh["v(coil_g)"], 4),
-    "i_u10_sink_mA": round(abs(v_sh["i(vam_sh)"]) * 1e3, 3),
-    "u10_lt_50mA": abs(v_sh["i(vam_sh)"]) < 0.050,
-    "q1_ao3422_off": v_sh["v(coil_g)"] < 0.50,
-    "pass": abs(v_sh["i(vam_sh)"]) < 0.050 and v_sh["v(coil_g)"] < 0.50,
+ROOT = BASE.parents[1]
+OUT = ROOT/'build/spice'
+REPORT = OUT/'report.json'
+LEGACY = {
+    'r97': 'b1_r97_short_v33',
+    'nominal': 'b2_iso_normal_25mR',
+    'degraded': 'b2_iso_degraded_100mR',
+    'unplugged': 'b2_iso_open_100Meg',
+    'k': 'b2_k_open_dump',
+    'feed': 'b3_feed5_90ms',
+    'wire': 'b3_esc_gnd_baseline_no_guard_intact',
+    'wire_open': 'b3_esc_gnd_baseline_no_guard_open_main_gnd',
+    'guard': 'b3_esc_gnd_c18_1_100R_guard_intact_14A',
+    'guard_open': 'b3_esc_gnd_c18_1_100R_guard_open_main_gnd',
 }
-assert out["b1_r97_330R_short_v33_3p6V"]["pass"]
-
-# 3. B3 External ESC / Big-Servo 100R/1W (C35218) Return Fault-Limiter (Codex 22:08 §3)
-for mode, r_rtn, r_esc_gnd in [
-    ("baseline_no_guard_intact", 0.01, 0.025),
-    ("baseline_no_guard_open_main_gnd", 0.01, 1e8),
-    ("c18_1_100R_guard_intact_14A", 100.0, 0.025),
-    ("c18_1_100R_guard_open_main_gnd", 100.0, 1e8),
-]:
-    v_esc = run_cir(f"c18_1_b3_esc_gnd_{mode}", f"""* B3 ESC signal-return ground detour audit ({mode})
-Vbat vbat 0 12.6
-Resc_load vbat esc_gnd 0.875
-Rmain_gnd esc_gnd 0 {r_esc_gnd}
-* Signal return J17.2 (ZH-02 1A max) -> R67 ({r_rtn} Ohm) -> B3 GND -> 40mOhm J10.2 -> Bat-
-Vam esc_gnd j17_p2 0
-Rzh j17_p2 rtn_n 0.050
-R67 rtn_n b3_gnd {r_rtn}
-Rj10 b3_gnd 0 0.040
-.op
-.control
-run
-print i(Vam) v(esc_gnd,b3_gnd)
-.endc
-.end
-""")
-    i_det = abs(v_esc["i(vam)"])
-    out[f"b3_esc_gnd_{mode}"] = {
-        "i_detour_j17_A": round(i_det, 4),
-        "v_esc_gnd_shift_V": round(v_esc["v(esc_gnd,b3_gnd)"], 4),
-        "within_zh02_1A_limit": i_det < 1.0,
-    }
-assert not out["b3_esc_gnd_baseline_no_guard_open_main_gnd"]["within_zh02_1A_limit"]
-assert out["b3_esc_gnd_c18_1_100R_guard_intact_14A"]["i_detour_j17_A"] < 0.010
-assert out["b3_esc_gnd_c18_1_100R_guard_open_main_gnd"]["within_zh02_1A_limit"]
-
-# 4. B2 Contactor K open -> V33_ISO collapse & 24.4V SMBJ15A regen surge into TPS70933 (R60=20R)
-v_k = run_cir("c18_1_b2_k_open_and_surge", """* Contactor K open with R60=20R + 10uF pre-filter into TPS70933
-Vsrc src 0 12.6
-Vsw swc 0 PULSE(5 0 1m 10u 10u 100m 200m)
-S_no src vm swc 0 SWN
-S_nc vm dmp swc 0 SWC
-Rdump dmp 0 15.0
-.model SWN SW(Vt=2.5 Vh=0.1 Ron=0.03 Roff=10Meg)
-.model SWC SW(Vt=2.5 Vh=0.1 Ron=10Meg Roff=0.03)
-Cbulk vm 0 420u IC=12.6
-R60 vm vm_filt 20.0
-C6 vm_filt 0 10u IC=12.6
-Bldo ldo_i 0 V = min(3.30, max(0.0, v(vm_filt) - 0.35))
-Resr ldo_i v33_iso 0.5
-C7 v33_iso 0 10u IC=3.30
-Rload v33_iso 0 550
-.tran 50u 40m UIC
-.meas tran t_vm_1v WHEN v(vm)=1.0 FALL=1
-.meas tran t_v33_1v WHEN v(v33_iso)=1.0 FALL=1
-.end
-""")
-out["b2_k_open_v33_iso_collapse"] = {
-    "t_vm_lt_1V_ms": round((v_k["t_vm_1v"] - 0.001) * 1000.0, 2),
-    "t_v33_iso_lt_1V_ms": round((v_k["t_v33_1v"] - 0.001) * 1000.0, 2),
-    "pass": (v_k["t_v33_1v"] - 0.001) < 0.025,
+DC = ('i(vam)', 'v(v33_iso,pgnd)', 'v(iso_en,pgnd)', 'i(vrun)')
+EXT = ('i(vsig)', 'i(vret)', 'v(esc_gnd,b3_gnd)', 'v(pin,esc_gnd)', 'v(sig,b3_gnd)', 'v(esc_l_5,b3_gnd)')
+FIELDS = {
+    'k': ('t_vm_1v', 't_v33_1v'),
+    'feed': ('t_feed5_lt_0p95v', 't_gate_off'),
+    'r97': ('v(run_local)', 'v(coil_g)', 'i(vam_sh)'),
+    'return': ('i(vam)', 'v(esc_gnd,b3_gnd)'),
+    'enable': ('v(iso_en)', 'v(fl_in1)', 'v(fl_in2)'),
+    'coil': ('i0', 't10', 'peak_drain', 'min_supply', 'primary_a', 'backup_a'),
+    'regen': ('bus_140', 'adc_140', 'highest_tail'),
+    'c20_servo': ('i(vdetour)', 'v(sig_iso,ext_gnd)', 'v(ext_gnd)', 'i(vctrl)'),
+    'c20_esc': ('i(vdetour)', 'v(esc_iso,esc_gnd)', 'v(esc_gnd)', 'v(drv)'),
+    'c20_1_inrush': ('v5m_min', 'm5_adc_min', 'i_peak', 't_feed_on'),
+    'c20_1_bus': ('bus_130', 'adc_130', 'bus_140'),
 }
-assert out["b2_k_open_v33_iso_collapse"]["pass"]
 
-# 5. B2 Default-LOW SAFE vs Default-HIGH RUNAWAY & Open-Wire Safe Coast
-v_def = run_cir("c18_1_b2_unpowered_b1", """* Unpowered B1 (V33_CTRL=0) + Active VM=12.6V with ISO7740FDBQR (default-LOW) + LTV-356T-B->EN2
-V33_iso v33_iso 0 3.30
-* Opto LED unpowered -> ISO_EN = 0V via 10k R10
-R10 iso_en 0 10k
-* ISO7740FDBQR: EN2=0 -> Hi-Z + default-LOW -> 10k R11 pulls FL_IN1 to 0V
-R11 fl_in1 0 10k
-.op
-.control
-run
-print v(iso_en) v(fl_in1)
-.endc
-.end
-""")
-out["b2_unpowered_b1_default_low"] = {
-    "v_iso_en_V": round(v_def["v(iso_en)"], 4),
-    "v_fl_in1_V": round(v_def["v(fl_in1)"], 4),
-    "pass": v_def["v(iso_en)"] < 0.01 and v_def["v(fl_in1)"] < 0.01,
-}
-assert out["b2_unpowered_b1_default_low"]["pass"]
 
-# 6. B3 FEED5 90ms Turn-Off Check (232uF worst-case load + 100R bleed R75 + Q5 gate RC)
-v_f5 = run_cir("c18_1_b3_feed5_90ms", """* B3 FEED5 turn-off transient at 232uF max load (R74=4.7k, C66+C69=3.2uF, R75=100R)
-Vv5m sh_low 0 5.25
-* Q4 turns OFF at t=1ms -> FEED_G rises toward SH_LOW through R74=4.7k into C66+C69=3.2uF
-Vgate_en en 0 PULSE(5 0 1m 10u 10u 100m 200m)
-Sq4 fet_low 0 en 0 SWQ4
-.model SWQ4 SW(Vt=2.5 Vh=0.1 Ron=0.1 Roff=10Meg)
-R79 fet_low feed_g 2.2k
-R74 sh_low feed_g 4.7k
-C6669 sh_low feed_g 3.2u IC=3.55
-C65 feed_g feed5 100n IC=-3.55
-* Real SPICE PMOS model for AO3401A (VTO=-0.9V worst-case hot slow turn-off!)
-Mq5 feed5 feed_g sh_low sh_low PMOS_AO3401A
-.model PMOS_AO3401A PMOS(VTO=-0.9 KP=16.0 RD=0.04 RS=0.04)
-R75 feed5 0 100.0
-Cload feed5 0 232u IC=5.25
-.tran 100u 100m UIC
-.meas tran t_feed5_lt_0p95v WHEN v(feed5)=0.95 FALL=1
-.end
-""")
-out["b3_feed5_90ms_worst_232uF"] = {
-    "t_feed5_lt_0p95V_ms": round((v_f5["t_feed5_lt_0p95v"] - 0.001) * 1000.0, 2),
-    "contract_limit_ms": 90.0,
-    "pass": (v_f5["t_feed5_lt_0p95v"] - 0.001) * 1000.0 < 90.0,
-}
-assert out["b3_feed5_90ms_worst_232uF"]["pass"]
+def need(ok, reason):
+    if not ok:
+        raise RuntimeError(reason)
 
-REPORT.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
-print(json.dumps(out, indent=2))
-print("ALL C18.1 ngspice-41 VERIFICATION GATES PASSED!")
+
+def inputs():
+    verify_inputs()
+    source = (ROOT/'firmware/include/rm_limits.h').read_text(encoding='utf-8')
+    need(re.findall(r'^#define\s+RM_BUS_OFF_ADC\s+(\d+)U\b', source, re.M) == ['203'], 'ADC gate drift')
+    cases = {k: RUNS/('c18_1_'+v+'.cir') for k,v in LEGACY.items()}
+    for name, expected in decks().items():
+        p = RUNS/('c19_'+name+'.cir')
+        need(p.read_bytes() == expected.encode('ascii'), f'{name} emitted netlist drift')
+        cases[name] = p
+    need(len(cases) == 47 and set(cases.values()) == set(RUNS.glob('*.cir')), 'case inventory')
+    return cases
+
+
+def fields(name):
+    if name in FIELDS:
+        return FIELDS[name]
+    if name == 'c20_feed5_400u':
+        return FIELDS['feed']
+    if name.startswith('c20_1_q5_inrush_'):
+        return FIELDS['c20_1_inrush']
+    if name == 'c20_1_bus_1500u_10ms_hold':
+        return FIELDS['c20_1_bus']
+    if name.startswith('c20_servo_'):
+        return FIELDS['c20_servo']
+    if name.startswith('c20_esc_'):
+        return FIELDS['c20_esc']
+    if name in ('nominal', 'degraded', 'unplugged') or name.startswith('iso_'):
+        return DC
+    if name.startswith('esc_'):
+        return EXT
+    for p,k in [('wire','return'), ('guard','return'), ('en_','enable'), ('coil_','coil'),
+                ('regen_','regen'), ('dump_','regen')]:
+        if name.startswith(p):
+            return FIELDS[k]
+    raise KeyError(name)
+
+
+def read_values(name, raw):
+    need(not re.search(r'(?im)^\s*(?:fatal|error\b|.*analysis aborted|.*timestep too small|.*failed!)', raw),
+         f'{name} simulator diagnostic')
+    out = {}
+    for key in fields(name):
+        found = re.findall(r'(?im)^[ \t]*'+re.escape(key)+r'[ \t]*=[ \t]*(\S+)(.*)$', raw)
+        need(len(found) == 1, f'{name} missing or duplicate {key}')
+        token, suffix = found[0]
+        need(bool(re.fullmatch(r'[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?', token, re.I)), key)
+        val = float(token)
+        need(math.isfinite(val) and (not suffix.strip() or re.fullmatch(
+            r'\s*at=\s*[0-9eE.+-]+\s*', suffix)), key)
+        out[key] = val
+    return out
+
+
+def simulate(command, log):
+    completed = subprocess.run(command, cwd=OUT, timeout=30, stderr=subprocess.STDOUT,
+                               env={**os.environ, 'LC_ALL':'C'}, stdout=subprocess.PIPE)
+    (OUT/log).write_bytes(completed.stdout)
+    need(completed.returncode == 0, 'Simulator failed. See '+str(OUT/log))
+    return completed.stdout.decode('ascii', errors='replace')
+
+
+def verify(data):
+    def row(name):
+        return [data[name][k] for k in fields(name)]
+
+    local, gate, amps = row('r97')
+    need(.24 < local < .27 and .24 < gate < .26 and .010 < amps < .0103, 'R97 short at 25 ohms')
+    for key, target, active in [('nominal', 2.93e-11, True), ('degraded', 1.096e-10, True),
+                               ('unplugged', 1.26e-9, False), ('iso_leak_10M', 1.26e-6, False),
+                               ('iso_bridge_100m', 10.9565, True)]:
+        detour, rail, en, led = row(key)
+        need(math.isclose(detour, target, rel_tol=.005) and -.004 < led < -.0037, key)
+        need((3.29 < rail < 3.31 and 3.05 < en < 3.2) if active else
+             (abs(rail) < .01 and abs(en) < .01), key+' logic')
+    need(0 < row('unplugged')[0] < 1.3e-9, '10G hypothesis')
+    vm, rail = [v-.001 for v in row('k')]
+    need(.016 < vm < .017 and .014 < rail < .015, 'K dump')
+    f_fall, f_gate = [v-.001 for v in row('feed')]
+    need(.042 < f_fall < .056 and .004 < f_gate < .012, f'C20.1 Opt C FEED5 turn-off at 232uF ({f_fall},{f_gate})')
+    f4_fall, f4_gate = [v-.001 for v in row('c20_feed5_400u')]
+    need(.070 < f4_fall < .086 and .004 < f4_gate < .012, f'C20.1 Opt C FEED5 400uF < 90ms ({f4_fall},{f4_gate})')
+    # C20.1 (#19 P0-2): Opt C turn-on inrush must preserve V5M >= 4.45V & M5_ADC >= 2850 (> RM_M5_ON_ADC=2756),
+    # while old C20 10nF counterexample MUST reproduce V5M collapse (< 3.4V, M5_ADC < 2756)!
+    v5_ok, m5_ok, ipk_ok, ton_ok = row('c20_1_q5_inrush_optc_3a_400u')
+    m5_adc_ok = round(m5_ok * 4095 / 3.3)
+    need(v5_ok >= 4.45 and m5_adc_ok >= 2850 and ipk_ok <= 3.5 and ton_ok - .001 < .012,
+         f'C20.1 Opt C inrush failed: v5m={v5_ok}, adc={m5_adc_ok}, ipk={ipk_ok}, ton={ton_ok}')
+    v5_bad, m5_bad, ipk_bad, _ = row('c20_1_q5_inrush_old10n_fails')
+    m5_adc_bad = round(m5_bad * 4095 / 3.3)
+    need(v5_bad < 3.40 and m5_adc_bad < 2756,
+         f'C20 old 10nF inrush counterexample must sag V5M below RM_M5_ON_ADC: v5m={v5_bad}, adc={m5_adc_bad}')
+    # C20.1 (#20 P0-3): 1500uF bus cap with 15.75 ohm (+5%) dump must clear <= 1.0V (ADC <= 203) by 130ms (leaving 10ms hold)
+    b130, a130, b140 = row('c20_1_bus_1500u_10ms_hold')
+    adc130 = round(a130 * 4095 / 3.3)
+    need(b130 < 0.85 and adc130 <= 180 and b140 < 0.50,
+         f'C20.1 1500uF bus discharge failed 130ms window: b130={b130}, adc130={adc130}, b140={b140}')
+    for name, current, shift in [('wire',2.8156,.16894), ('wire_open',12.923,.77538),
+                                 ('guard',.003496,.34978), ('guard_open',.12480,12.4858)]:
+        a,v = row(name)
+        need(math.isclose(a,current,rel_tol=.002) and math.isclose(v,shift,rel_tol=.002), name)
+    need(row('wire')[0] > 1 and row('wire_open')[0] > 1, 'unlimited return not exposed')
+    power = row('guard_open')[0]**2 * 100
+    need(power > 1 and row('guard_open')[0] < 1 and row('guard_open')[1] > 12,
+         'return fault must violate heat and common mode even below 1 A')
+    for name, state in [('en_off','00'), ('en_stuck_low_suffix','00'),
+                        ('en_stuck_high_suffix','11'), ('en_mixed','10')]:
+        e,a,b = row(name)
+        need(.19 < e < .215 if name == 'en_off' else 3.15 < e < 3.31, name)
+        for signal, bit in zip((a,b),state):
+            need(1.5 <= signal <= 3.35 if bit == '1' else 0 <= signal < .7, name+' AT8236')
+    for which in ('new','old','backup','nc'):
+        name = 'coil_'+which
+        amps,t,peak,low,i13,i16 = row(name)
+        need(.245 < amps < .249 and .010 < t-.001 < .024, name)
+        if which in ('new','nc'):
+            need(.20 < i13 < 1 and abs(i16) < 1e-6, name+' D13 path')
+            need(21 < peak < 22.5 if which=='new' else (-10 < low < -8 and peak < .1), name)
+        else:
+            need(.20 < i16 < 1 and abs(i13) < 1e-6, name+' D16 path')
+            need(16.7 < peak < 18.5 if which=='old' else 24.4 < peak < 27, name)
+    need(row('coil_old')[1] - row('coil_new')[1] > .006, 'old D16 delays flyback')
+    for key in ('regen_zero','regen_late','regen_c19_100n_masked','dump_legacy_limit'):
+        v,sense,tail = row(key)
+        adc = round(sense * 4095 / 3.3)
+        need(abs(tail-v) < .001, key+' tail')
+        if key == 'regen_zero':
+            need(.82 < v < .84 and 175 < adc < 190, 'baseline discharge')
+        if key == 'regen_late':
+            need(1.01 < v < 1.04 and adc > 203, 'C20 C33=10nF MUST detect 0.5ms late regen pulse (>203)')
+        if key == 'regen_c19_100n_masked':
+            need(1.01 < v < 1.04 and 190 < adc <= 203, 'C19 100nF counterexample must mask pulse')
+        if key == 'dump_legacy_limit':
+            need(1.11 < v < 1.13 and adc > 203, 'legacy 2756u timing counterexample')
+    # C20.1 (#4/#19 P1-1): Verify shallow-sat 6V servo optocoupler (680R LED ~5mA, 470R/1k -> 3.82V@6V/10k, 4.49V@6.8V) & 5V ESC ISO6720FBDR
+    for name, v_lo, v_hi, open_gnd in [
+        ('c20_servo_6v_ok_high', 3.65, 4.00, False),
+        ('c20_servo_6v_open_high', 3.65, 4.00, True),
+        ('c20_servo_6p8v_ok_high', 4.30, 4.65, False),
+        ('c20_servo_6v_open_low', -0.01, 0.01, True),
+    ]:
+        det, vsig, vgnd, ictrl = row(name)
+        need(abs(det) < 1.3e-9, name+' galvanic detour')
+        need(v_lo <= vsig <= v_hi, name+f' servo level {vsig}')
+        if name.endswith('_high'):
+            need(.0042 <= abs(ictrl) <= .0060, name+f' shallow-sat LED current {ictrl}')
+        need((12.4 < vgnd < 12.65) if open_gnd else (0 < vgnd < 0.25), name+' ground shift')
+    for name, v_lo, v_hi, open_gnd in [
+        ('c20_esc_ok_high', 4.80, 5.05, False),
+        ('c20_esc_open_high', 4.80, 5.05, True),
+        ('c20_esc_open_off', -0.01, 0.01, True),
+    ]:
+        det, vsig, vgnd, drv = row(name)
+        need(abs(det) < 1.3e-9, name+' ESC galvanic detour')
+        need(v_lo <= vsig <= v_hi, name+f' ESC level {vsig}')
+        need((12.4 < vgnd < 12.65) if open_gnd else (0 < vgnd < 0.40), name+' ESC ground shift')
+    for branch in ('ok','open'):
+        for cmd in ('low','high','disabled'):
+            name = f'esc_direct_{branch}_{cmd}'
+            ia,ir,delta,pin,sig,buf = row(name)
+            if branch == 'open':
+                need(ir**2*100 > 1 and 12 < delta < 12.6 and -.6 < pin < -.3 and sig > 11, name)
+                need(buf > 12 if cmd == 'disabled' else -.055 < ia < -.025, name+' injection')
+            else:
+                need(.34 < delta < .36 and .003 < ir < .004, name)
+                need(4.4 < pin < 4.6 if cmd=='high' else -.35 < pin < -.2, name+' threshold')
+            name = f'esc_opto_input_{branch}_{cmd}'
+            ia,ir,delta,_,sig,buf = row(name)
+            need(12.59 < delta < 12.61 if branch == 'open' else .34 < delta < .36, name)
+            need(.002 < ir < ia < .006 if cmd=='high' else max(abs(ir),abs(ia)) < 2e-9,
+                 name+' imposed LED input')
+    return {'open_R67_W':round(power,5), 'c20_late_ADC_3V3':round(row('regen_late')[1]*4095/3.3),
+            'c19_masked_ADC_3V3':round(row('regen_c19_100n_masked')[1]*4095/3.3),
+            'c20_1_gate_off_ms':round(f_gate*1000,3), 'c20_1_feed5_400u_ms':round(f4_fall*1000,3),
+            'c20_1_inrush_v5m_min_V':round(v5_ok,3), 'c20_1_inrush_m5_adc_min':m5_adc_ok,
+            'c20_old10n_inrush_m5_adc_min':m5_adc_bad,
+            'c20_1_bus1500u_130ms_V':round(b130,3), 'c20_1_bus1500u_130ms_ADC':adc130,
+            'c20_en2_off_V':round(row('en_off')[0],4),
+            'c20_1_servo_6v_10k_V':round(row('c20_servo_6v_ok_high')[1],3),
+            'c20_1_servo_6p8v_V':round(row('c20_servo_6p8v_ok_high')[1],3),
+            'direct_ports':'ISOLATED_C20_1', 'hardware_release':'HOLD'}
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--ci', action='store_true', help='require ngspice 42 CLI')
+    ap.add_argument('--exe', type=Path)
+    args = ap.parse_args()
+    OUT.mkdir(parents=True, exist_ok=True)
+    REPORT.unlink(missing_ok=True)
+    cases = inputs()
+    cli = args.exe or shutil.which('ngspice') or shutil.which('ngspice_con')
+    need(cli or not args.ci, 'CI requires ngspice CLI')
+    cmd = [Path(cli).resolve()] if cli else [sys.executable, BASE/'shared_ngspice.py']
+    version = simulate(cmd+['--version'], 'version.log')
+    found = re.findall(r'\bngspice-([0-9.]+)\b', version, re.I)
+    need(bool(found) and len(set(found)) == 1, 'Cannot identify ngspice')
+    need(found[0] in (('42',) if args.ci else ('41','42','44.2')), 'Unreviewed ngspice '+found[0])
+    data = {}
+    for name, path in cases.items():
+        raw = simulate(cmd+(['-n','-b'] if cli else [])+[path], name+'.log')
+        data[name] = read_values(name,raw)
+    report = dict(ngspice=found[0], driver='cli' if cli else 'shared', metrics=verify(data),
+                  cases=len(cases), units='V, A, s unless suffixed', measurements=data,
+                  deck_sha256={k:hashlib.sha256(p.read_bytes()).hexdigest() for k,p in cases.items()})
+    REPORT.write_text(json.dumps(report, indent=2)+'\n', encoding='ascii', newline='\n')
+    print('Reproduced', len(cases), 'circuit scenarios using ngspice', found[0], report['metrics'])
+
+
+if __name__ == '__main__':
+    main()

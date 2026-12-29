@@ -3,7 +3,7 @@ B1,J1,SWD / VTref only,B5B-PH-K-S(LF)(SN),1,V33,3.3V。SWD 仅作电压参考
 B1,J1,SWD / VTref only,B5B-PH-K-S(LF)(SN),2,SWDIO,3.3V 逻辑
 B1,J1,SWD / VTref only,B5B-PH-K-S(LF)(SN),3,GND,参考地
 B1,J1,SWD / VTref only,B5B-PH-K-S(LF)(SN),4,SWCLK,3.3V 逻辑
-B1,J1,SWD / VTref only,B5B-PH-K-S(LF)(SN),5,NRST,3.3V 逻辑
+B1,J1,SWD / VTref only,B5B-PH-K-S(LF)(SN),5,SWD_NRST,3.3V 逻辑
 B1,J2,Wireless bridge,B5B-XH-A(LF)(SN),1,V5L,逻辑 5V。J12 必须先拆 R21 再注入
 B1,J2,Wireless bridge,B5B-XH-A(LF)(SN),2,GND,参考地
 B1,J2,Wireless bridge,B5B-XH-A(LF)(SN),3,RF_T,从 MCU 发，接对端 RX
@@ -33,16 +33,18 @@ B1,J13,Dry contacts,B7B-XH-A(LF)(SN),6,GND,参考地
 B1,J13,Dry contacts,B7B-XH-A(LF)(SN),7,K_OPEN,接触器断开时镜像常闭触点导通
 B1,J14,Switched 5V BEC,436500215,1,BEC_F,受控、带保险的稳压 5V 输入
 B1,J14,Switched 5V BEC,436500215,2,GND,参考地
-B1,J15,LIFT / SIG+RTN,B2B-PH-K-S(LF)(SN),1,LIFT_S,5V 脉冲信号。大舵机或电调的电源走外部支路
-B1,J15,LIFT / SIG+RTN,B2B-PH-K-S(LF)(SN),2,LIFT_RTN,3.3V 逻辑
-B1,J16,WING_L,B3B-XH-A(LF)(SN),1,WING_L_S,5V 脉冲信号。大舵机或电调的电源走外部支路
+B1,J15,LIFT / ISO 6V BEC (keyed color),B3B-PH-K-S(LF)(SN),1,LIFT_ISO,C20隔离信号输出(与主控电气隔离>=1.5mm)
+B1,J15,LIFT / ISO 6V BEC (keyed color),B3B-PH-K-S(LF)(SN),2,LIFT_BEC,外设独立BEC供电(仅给本路隔离器副边供电，禁并联)
+B1,J15,LIFT / ISO 6V BEC (keyed color),B3B-PH-K-S(LF)(SN),3,LIFT_GND,外设独立隔离地(禁接主控GND)
+B1,J16,WING_L,B3B-XH-A(LF)(SN),1,WING_L_S,5V 脉冲信号(板载V5M小舵机)
 B1,J16,WING_L,B3B-XH-A(LF)(SN),2,V5M,急停后小舵机 5V
 B1,J16,WING_L,B3B-XH-A(LF)(SN),3,GND,参考地
-B1,J17,WING_R,B3B-XH-A(LF)(SN),1,WING_R_S,5V 脉冲信号。大舵机或电调的电源走外部支路
+B1,J17,WING_R,B3B-XH-A(LF)(SN),1,WING_R_S,5V 脉冲信号(板载V5M小舵机)
 B1,J17,WING_R,B3B-XH-A(LF)(SN),2,V5M,急停后小舵机 5V
 B1,J17,WING_R,B3B-XH-A(LF)(SN),3,GND,参考地
-B1,J18,AUX_PWM / SIG+RTN,B2B-PH-K-S(LF)(SN),1,AUX_PWM_S,5V 脉冲信号。大舵机或电调的电源走外部支路
-B1,J18,AUX_PWM / SIG+RTN,B2B-PH-K-S(LF)(SN),2,AUX_PWM_RTN,3.3V 逻辑
+B1,J18,AUX_PWM / ISO 6V BEC (keyed color),B3B-PH-K-S(LF)(SN),1,AUX_PWM_ISO,C20隔离信号输出(与主控电气隔离>=1.5mm)
+B1,J18,AUX_PWM / ISO 6V BEC (keyed color),B3B-PH-K-S(LF)(SN),2,AUX_PWM_BEC,外设独立BEC供电(仅给本路隔离器副边供电，禁并联)
+B1,J18,AUX_PWM / ISO 6V BEC (keyed color),B3B-PH-K-S(LF)(SN),3,AUX_PWM_GND,外设独立隔离地(禁接主控GND)
 B1,J20,FL encoder,B4B-PH-K-S(LF)(SN),1,V5L,逻辑 5V。J12 必须先拆 R21 再注入
 B1,J20,FL encoder,B4B-PH-K-S(LF)(SN),2,FL_AI,5V 编码器缓冲输入
 B1,J20,FL encoder,B4B-PH-K-S(LF)(SN),3,FL_BI,5V 编码器缓冲输入
@@ -101,7 +103,7 @@ B3,J1,SWD / VTref only,B5B-PH-K-S(LF)(SN),1,V33,3.3V。SWD 仅作电压参考
 B3,J1,SWD / VTref only,B5B-PH-K-S(LF)(SN),2,SWDIO,3.3V 逻辑
 B3,J1,SWD / VTref only,B5B-PH-K-S(LF)(SN),3,GND,参考地
 B3,J1,SWD / VTref only,B5B-PH-K-S(LF)(SN),4,SWCLK,3.3V 逻辑
-B3,J1,SWD / VTref only,B5B-PH-K-S(LF)(SN),5,NRST,3.3V 逻辑
+B3,J1,SWD / VTref only,B5B-PH-K-S(LF)(SN),5,SWD_NRST,3.3V 逻辑
 B3,J2,Wireless bridge,B5B-XH-A(LF)(SN),1,V5L,逻辑 5V。J12 必须先拆 R21 再注入
 B3,J2,Wireless bridge,B5B-XH-A(LF)(SN),2,GND,参考地
 B3,J2,Wireless bridge,B5B-XH-A(LF)(SN),3,RF_T,从 MCU 发，接对端 RX
@@ -141,15 +143,19 @@ B3,J13,Dry contacts,B7B-XH-A(LF)(SN),6,GND,参考地
 B3,J13,Dry contacts,B7B-XH-A(LF)(SN),7,K_OPEN,接触器断开时镜像常闭触点导通
 B3,J14,Switched 5V BEC,436500215,1,BEC_F,受控、带保险的稳压 5V 输入
 B3,J14,Switched 5V BEC,436500215,2,GND,参考地
-B3,J15,YAW / SIG+RTN,B2B-PH-K-S(LF)(SN),1,YAW_S,5V 脉冲信号。大舵机或电调的电源走外部支路
-B3,J15,YAW / SIG+RTN,B2B-PH-K-S(LF)(SN),2,YAW_RTN,3.3V 逻辑
-B3,J16,PITCH / SIG+RTN,B2B-PH-K-S(LF)(SN),1,PITCH_S,5V 脉冲信号。大舵机或电调的电源走外部支路
-B3,J16,PITCH / SIG+RTN,B2B-PH-K-S(LF)(SN),2,PITCH_RTN,3.3V 逻辑
-B3,J17,ESC_L / SIG+RTN,B2B-ZR(LF)(SN),1,ESC_L_S,5V 脉冲信号。大舵机或电调的电源走外部支路
-B3,J17,ESC_L / SIG+RTN,B2B-ZR(LF)(SN),2,ESC_L_RTN,3.3V 逻辑
-B3,J18,ESC_R / SIG+RTN,B2B-ZR(LF)(SN),1,ESC_R_S,5V 脉冲信号。大舵机或电调的电源走外部支路
-B3,J18,ESC_R / SIG+RTN,B2B-ZR(LF)(SN),2,ESC_R_RTN,3.3V 逻辑
-B3,J19,Feeder / MG90S,B3B-XH-A(LF)(SN),1,FEED_S,5V 脉冲信号。大舵机或电调的电源走外部支路
+B3,J15,YAW / ISO 6V BEC (keyed color),B3B-PH-K-S(LF)(SN),1,YAW_ISO,C20隔离信号输出(与主控电气隔离>=1.5mm)
+B3,J15,YAW / ISO 6V BEC (keyed color),B3B-PH-K-S(LF)(SN),2,YAW_BEC,外设独立BEC供电(仅给本路隔离器副边供电，禁并联)
+B3,J15,YAW / ISO 6V BEC (keyed color),B3B-PH-K-S(LF)(SN),3,YAW_GND,外设独立隔离地(禁接主控GND)
+B3,J16,PITCH / ISO 6V BEC (keyed color),B3B-PH-K-S(LF)(SN),1,PITCH_ISO,C20隔离信号输出(与主控电气隔离>=1.5mm)
+B3,J16,PITCH / ISO 6V BEC (keyed color),B3B-PH-K-S(LF)(SN),2,PITCH_BEC,外设独立BEC供电(仅给本路隔离器副边供电，禁并联)
+B3,J16,PITCH / ISO 6V BEC (keyed color),B3B-PH-K-S(LF)(SN),3,PITCH_GND,外设独立隔离地(禁接主控GND)
+B3,J17,ESC_L / ISO 5V BEC,B3B-ZR(LF)(SN),1,ESC_L_ISO,C20隔离信号输出(与主控电气隔离>=1.5mm)
+B3,J17,ESC_L / ISO 5V BEC,B3B-ZR(LF)(SN),2,ESC_L_BEC,外设独立BEC供电(仅给本路隔离器副边供电，禁并联)
+B3,J17,ESC_L / ISO 5V BEC,B3B-ZR(LF)(SN),3,ESC_L_GND,外设独立隔离地(禁接主控GND)
+B3,J18,ESC_R / ISO 5V BEC,B3B-ZR(LF)(SN),1,ESC_R_ISO,C20隔离信号输出(与主控电气隔离>=1.5mm)
+B3,J18,ESC_R / ISO 5V BEC,B3B-ZR(LF)(SN),2,ESC_R_BEC,外设独立BEC供电(仅给本路隔离器副边供电，禁并联)
+B3,J18,ESC_R / ISO 5V BEC,B3B-ZR(LF)(SN),3,ESC_R_GND,外设独立隔离地(禁接主控GND)
+B3,J19,Feeder / MG90S,B3B-XH-A(LF)(SN),1,FEED_S,5V 脉冲信号(板载V5M小舵机)
 B3,J19,Feeder / MG90S,B3B-XH-A(LF)(SN),2,FEED5,受控供弹 5V
 B3,J19,Feeder / MG90S,B3B-XH-A(LF)(SN),3,GND,参考地
 B3,J20,"Tach, exit, home",B8B-PH-K-S(LF)(SN),1,V33,3.3V。SWD 仅作电压参考

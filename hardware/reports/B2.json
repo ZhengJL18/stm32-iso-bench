@@ -33,7 +33,7 @@
     "under": 3
   },
   "blocks": {
-    "Distribution": "C18.1 Galvanically Isolated B2: >=2.0mm 4-layer moat separates CTRL (J1) from PWR (J2/VM/PGND). Zero ohmic bridge between domains.",
+    "Distribution": "C18.1 Galvanically Isolated B2: >=3.0mm 4-layer moat separates CTRL (J1) from PWR (J2/VM/PGND). Zero ohmic bridge between domains.",
     "Isolation barrier": "2x ISO7740FDBQR (C544482, default-LOW F, active-HIGH EN2) + 1x LTV-356T-B (RUN_HW -> EN2). Any open wire or B1 loss forces 0V safe coast.",
     "FL bridge": "AT8236 on isolated PWR domain (PGND). Reference 1.03 V nominal from V33_ISO. EEHZK1V101XP SMD bulk.",
     "FR bridge": "AT8236 on isolated PWR domain (PGND). Reference 1.03 V nominal from V33_ISO. EEHZK1V101XP SMD bulk.",
@@ -102,10 +102,10 @@
     },
     "D1": {
       "part": "BUS_TVS",
-      "value": "SMBJ15A",
+      "value": "SMBJ18A",
       "pattern": "D_SMB",
-      "code": "C78409",
-      "mpn": "SMBJ15A/TR13",
+      "code": "C78412",
+      "mpn": "SMBJ18A/TR13",
       "group": "Distribution",
       "note": "",
       "nets": [
@@ -407,13 +407,13 @@
       ]
     },
     "R10": {
-      "part": "R10k",
-      "value": "10k",
+      "part": "R3k3",
+      "value": "3k3",
       "pattern": "R_0805_2012Metric",
-      "code": "C17414",
-      "mpn": "0805W8F1002T5E",
+      "code": "C26010",
+      "mpn": "0805W8F3301T5E",
       "group": "Isolation barrier",
-      "note": "Fail-safe EN2 pulldown",
+      "note": "Fail-safe EN2 pulldown (C20 #17-5, 0.79V margin)",
       "nets": [
         "ISO_EN",
         "PGND"

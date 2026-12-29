@@ -9,6 +9,14 @@ HDR += firmware/tests/rig.h
 TEST := firmware/tests/test_safe.c
 SELF := firmware/tests/selftest.c
 
+.PHONY: module-check
+module-check: | $(DIR)
+	$(PYTHON) firmware/tests/test_diag.py
+	$(PYTHON) firmware/tests/test_capture.py
+	$(PYTHON) firmware/tests/test_lut.py
+	$(PYTHON) firmware/tests/test_host_tools.py
+	$(PYTHON) firmware/tests/mutate_modules.py
+
 .PHONY: check sanitize analyze cov arm-check arm-build mutants sense wire all
 all: check sanitize analyze cov mutants
 
@@ -31,6 +39,10 @@ check: sense $(DIR)/check $(DIR)/self wire
 sanitize: | $(DIR)
 	$(CC) -O1 $(FLAGS) -g -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -no-pie $(SRC) $(TEST) -o $(DIR)/san
 	$(DIR)/san
+	$(CC) -std=c11 -O1 -Wall -Wextra -Werror -I firmware/modules -I firmware/include -g -fsanitize=address,undefined,float-cast-overflow -fno-sanitize-recover=all -fno-omit-frame-pointer -no-pie firmware/tests/module_boundaries.c -lm -o $(DIR)/bounds_san
+	$(DIR)/bounds_san
+	$(CC) -std=c11 -O1 -Wall -Wextra -Werror -I firmware/modules -I firmware/include -g -fsanitize=address,undefined,float-cast-overflow -fno-sanitize-recover=all -fno-omit-frame-pointer -no-pie firmware/tests/test_c10_3_1_modules.c $(SRC) -lm -o $(DIR)/modules_san
+	$(DIR)/modules_san
 analyze: | $(DIR)
 	$(CC) -O0 $(FLAGS) -fanalyzer -c firmware/src/rm_frame.c -o $(DIR)/frame.o
 	$(CC) -O0 $(FLAGS) -fanalyzer -c firmware/src/rm_safe.c -o $(DIR)/safe.o

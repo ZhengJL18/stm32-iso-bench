@@ -1,7 +1,7 @@
 (kicad_sch (version 20250114) (generator "rm27") (generator_version "1.0")
     (uuid "a75dcb73-7f9d-554f-891f-58a17df1d602")
     (paper "A3")
-    (title_block (title "B2    /    C18.1 Galvanic Isolation Barrier (2x ISO7740F + LTV-356T-B)") (date "2026-12-27") (rev "C18.1")
+    (title_block (title "B2    /    C18.1 Galvanic Isolation Barrier (2x ISO7740F + LTV-356T-B)") (date "2026-12-29") (rev "C20.1")
        (company "ROBOMINI   /   2027     +     ENGINEERING REVIEW")
        (comment 1 "SCUT    /    DESIGN HOLD      -      NOT FOR FABRICATION")
        (comment 2 "C18 interfaces    /    C08.1 mechanical datums"))
@@ -76,6 +76,20 @@
 (symbol "R150_0_1" (rectangle (start -2.54 0.9652) (end 2.54 -0.9652) (stroke (width 0.23) (type default)) (fill (type background))))
 (symbol "R150_1_1" (pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.13 1.13)))) (number "1" (effects (font (size 1.02 1.02))))) (pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.13 1.13)))) (number "2" (effects (font (size 1.02 1.02)))))))
 
+(symbol "RM27:R3k3"
+
+(pin_numbers (hide yes))
+(pin_names (offset 0.76) (hide yes))
+(exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "R" (at 0 3.429 0) (effects (font (size 1.27 1.27))))
+(property "Value" "3k3" (at 0 -3.429 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "RM27:R_0805_2012Metric" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://jlcpcb.com/partdetail/C26010" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "0805W8F3301T5E" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "LCSC" "C26010" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "R3k3_0_1" (rectangle (start -2.54 0.9652) (end 2.54 -0.9652) (stroke (width 0.23) (type default)) (fill (type background))))
+(symbol "R3k3_1_1" (pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.13 1.13)))) (number "1" (effects (font (size 1.02 1.02))))) (pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.13 1.13)))) (number "2" (effects (font (size 1.02 1.02)))))))
+
 (symbol "RM27:TEST"
 
 (pin_numbers (hide yes))
@@ -123,15 +137,15 @@
 (pin "4" (uuid "6323d99c-6015-5a69-942e-3eb4914ab82c"))
 (instances (project "RM27_B2" (path "/cb6fa342-a7ba-5cf6-b28c-3d41f09c5da0/81b6e543-8361-55b6-ae3e-c1dc6de9403c" (reference "U7") (unit 1)))) )
 
-(symbol (lib_id "RM27:R10k") (at 55.88 147.32 0) (unit 1)
+(symbol (lib_id "RM27:R3k3") (at 55.88 147.32 0) (unit 1)
 (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "18467ed7-43c8-5ea6-ab40-6b6191588bee")
 (property "Reference" "R10" (at 55.88 142.748 0) (effects (font (size 1.23 1.23) (bold yes))))
-(property "Value" "10k" (at 55.88 144.9705 0) (effects (font (size 1.14 1.14))))
+(property "Value" "3k3" (at 55.88 144.9705 0) (effects (font (size 1.14 1.14))))
 (property "Footprint" "RM27:R_0805_2012Metric" (at 55.88 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Datasheet" "https://jlcpcb.com/partdetail/C17414" (at 55.88 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Description" "0805W8F1002T5E" (at 55.88 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "LCSC" "C17414" (at 55.88 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Purpose" "Fail-safe EN2 pulldown" (at 55.88 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://jlcpcb.com/partdetail/C26010" (at 55.88 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "0805W8F3301T5E" (at 55.88 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "LCSC" "C26010" (at 55.88 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Purpose" "Fail-safe EN2 pulldown (C20 #17-5, 0.79V margin)" (at 55.88 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "07087a07-a9e6-54c0-b00e-967150656ae8"))
 (pin "2" (uuid "9a0d7938-9ec0-516f-9e50-7babb09f6132"))
 (instances (project "RM27_B2" (path "/cb6fa342-a7ba-5cf6-b28c-3d41f09c5da0/81b6e543-8361-55b6-ae3e-c1dc6de9403c" (reference "R10") (unit 1)))) )

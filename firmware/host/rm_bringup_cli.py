@@ -1,107 +1,204 @@
 #!/usr/bin/env python3
+"""Offline screening of 32-byte telemetry. Never actuates hardware.
+
+V1 captures are legacy two-ADC fixtures. V2 carries Route A digital contacts
+in flags and samples B3 HOME_FILT and FEED_ADC. A capture can show failures.
+It cannot establish transient limits or the time from loss of radio control.
 """
-ROBOMINI 2027 — Automated Post-Jan-12 Telemetry & Safety Gate Verifier (`rm_bringup_cli.py`)
-Parses 32-byte `rm_diag_v1.h` binary captures and verifies C16 + A11 + Rulebook V1.0 gates:
-  - CRC16-CCITT integrity on every frame
-  - SPDT K_OPEN & ESTOP 4-band ADC validity ([820,1220] closed / [1820,2280] open; rejects open/short wire!)
-  - Feeder soft-start V5M stability (flags C16-AG-2 if V5M < 4500 mV during feed!)
-  - Loss-of-control / E-stop cutoff latency <= 436 ms (< 500 ms rulebook redline)
-  - V5M residual <= 1000 mV within 140 ms of cutoff (flags C16-AG-1 if unbled!)
-  - Dual-flywheel tach matching |RPM_L - RPM_R| <= 150 RPM while armed
-"""
-import argparse, json, struct, sys
+import argparse
+import binascii
+import json
 from pathlib import Path
+import re
+import struct
+
+ROOT = Path(__file__).resolve().parents[2]
+LIMITS = {name: int(value) for name, value in re.findall(
+    r'^#define\s+RM_(\w+)\s+(\d+)U\s*$', (ROOT/'firmware/include/rm_limits.h').read_text(
+        encoding='utf-8'), re.M)}
+RUN, ESTOP_TRIP, K_OPEN, LINK_OK, FEED, LOCK = (1, 2, 4, 8, 16, 32)
+MAX_GAP_MS = 10  # screening profile, UART 115200 8N1 needs >=2.78 ms/frame
+MASK = 0xffffffff
+PAYLOAD = struct.Struct('<2sBBBBI8HhhH')
+
 
 def crc16_ccitt(data: bytes) -> int:
-    crc = 0xFFFF
-    for b in data:
-        crc ^= b << 8
-        for _ in range(8):
-            crc = ((crc << 1) ^ 0x1021) & 0xFFFF if (crc & 0x8000) else ((crc << 1) & 0xFFFF)
-    return crc
+    return binascii.crc_hqx(data, 0xffff)
+
 
 def parse_frames(raw: bytes):
-    if len(raw) == 0 or len(raw) % 32 != 0:
-        raise ValueError(f"Invalid capture size {len(raw)} (must be non-empty multiple of 32 bytes)")
+    if not raw or len(raw) % PAYLOAD.size:
+        raise ValueError('Need a non-empty sequence of complete 32-byte frames')
     frames = []
-    for off in range(0, len(raw), 32):
-        blk = raw[off:off+32]
-        if blk[0:3] != b"RM\x01":
-            raise ValueError(f"Frame {off//32}: bad magic/ver {blk[0:3]!r}")
-        rx_crc = struct.unpack_from("<H", blk, 30)[0]
-        calc_crc = crc16_ccitt(blk[:30])
-        if rx_crc != calc_crc:
-            raise ValueError(f"Frame {off//32}: CRC mismatch rx=0x{rx_crc:04X} calc=0x{calc_crc:04X}")
-        (bid, flags, st, up_ms, vbus, v5m, ifeed, kopen, estop, wdi, rpml, rpmr, pitch, aux) = struct.unpack_from(
-            "<BBBIHHHHHHHHhh", blk, 3
-        )
-        frames.append({
-            "board_id": bid, "flags": flags, "safety_state": st, "uptime_ms": up_ms,
-            "v_bus_mv": vbus, "v_5m_mv": v5m, "i_feed_ma": ifeed, "k_open_adc": kopen,
-            "estop_adc": estop, "wdi_toggles": wdi, "rpm_l": rpml, "rpm_r": rpmr,
-            "imu_pitch_deg": round(pitch * 0.01, 2), "aux_deg": round(aux * 0.01, 2),
-        })
+    for idx, frame in enumerate(PAYLOAD.iter_unpack(raw)):
+        (magic, ver, bid, flags, state, uptime, vbus, v5m, ifeed, ch0, ch1,
+         wdi, rpml, rpmr, pitch, aux, crc) = frame
+        prefix = f'Frame {idx}'
+        if magic != b'RM' or ver not in (1, 2):
+            raise ValueError(f'{prefix} bad magic or version')
+        if crc != crc16_ccitt(raw[idx * 32:idx * 32 + 30]):
+            raise ValueError(f'{prefix} CRC mismatch')
+        if bid not in (1, 3) or flags & 0xc0 or state > 3:
+            raise ValueError(f'{prefix} bad board, flags or phase')
+        if idx and (ver != frames[0]['version'] or bid != frames[0]['board_id']):
+            raise ValueError(f'{prefix} mixed board or protocol')
+        f = dict(version=ver, board_id=bid, flags=flags, safety_state=state, uptime_ms=uptime,
+                 v_bus_mv=vbus, v_5m_mv=v5m, i_feed_ma=ifeed, wdi_toggles=wdi,
+                 rpm_l=rpml, rpm_r=rpmr, imu_pitch_deg=pitch/100, aux_deg=aux/100)
+        if ver == 1:
+            f.update(k_open_adc=ch0, estop_adc=ch1)
+        else:
+            if bid == 3 and (ch0 > 4095 or ch1 > 4095 or ifeed == 65535):
+                raise ValueError(f'{prefix} invalid B3 ADC or current')
+            if bid == 1 and ((ch0, ch1, ifeed) != (65535,)*3 or rpml or rpmr or flags & FEED):
+                raise ValueError(f'{prefix} B1 contains B3-only data')
+            f.update(home_adc=ch0, feed5_adc=ch1)
+        frames.append(f)
     return frames
 
+
+def home_state(code):
+    if LIMITS['HOME_LOW'] <= code <= LIMITS['HOME_HIGH']:
+        return 'home'
+    if LIMITS['AWAY_LOW'] <= code <= LIMITS['AWAY_HIGH']:
+        return 'away'
+    return 'invalid'
+
+
 def audit_capture(frames):
-    issues = []
-    def in_spdt_valid(v):
-        return (820 <= v <= 1220) or (1820 <= v <= 2280)
+    """Return a conservative sampled-trace screen, never a bench sign-off."""
+    issues, drops = [], []
+    result = dict(frames_parsed=len(frames), cutoffs_checked=0, cutoffs=drops, issues=issues,
+                  scope='sampled electrical indications only', bench_qualified=False)
+    result['pass'] = False
+    if not frames or any(f.get('version') != 2 for f in frames):
+        issues.append('Route A needs V2. Empty or legacy V1 two-ADC data cannot prove contact timing.')
+        return result
+    board = frames[0]['board_id']
+    t = 0
+    prev = None
+    cutoff = None
+    feed_start = feed_stop = home_invalid = None
+    feed_seen = False
+    fall = LIMITS['POWER_FALL_MS']
 
-    t_run_drop = None
-    t_kopen_ok = None
-    v5m_after_140 = None
+    def finish(c):
+        if c is None:
+            return
+        if c['last_ms'] - c['edge_uncertainty_ms'] < fall:
+            issues.append(f"Cutoff {len(drops)+1} incomplete record before +{fall} ms")
+        for name in ('k_open', 'bus', 'v5m'):
+            # Use the last running sample for the earliest possible trigger.
+            # A first good sample after the deadline is not proof of a timely fall.
+            bound = c[name + '_stable_by_ms']
+            if bound is None or bound > fall:
+                issues.append(f"Cutoff {len(drops)+1} {name} no stable observation by {fall} ms")
+        drops.append(c)
 
-    for idx, f in enumerate(frames):
-        if not in_spdt_valid(f["k_open_adc"]):
-            issues.append(f"Frame {idx}: K_OPEN ADC={f['k_open_adc']} outside valid SPDT bands (wire open/short!)")
-        if not in_spdt_valid(f["estop_adc"]):
-            issues.append(f"Frame {idx}: ESTOP ADC={f['estop_adc']} outside valid SPDT bands (wire open/short!)")
-        # C16-AG-2 feeder V5M sag check
-        if (f["flags"] & (1 << 4)) and f["v_5m_mv"] < 4500:
-            issues.append(f"Frame {idx}: C16-AG-2 FEEDER V5M SAG ({f['v_5m_mv']} mV < 4500 mV — missing Q4/Q5 Miller soft-start!)")
-        # Dual flywheel RPM match while armed
-        if f["board_id"] == 3 and (f["flags"] & 1) and f["rpm_l"] > 3000:
-            if abs(f["rpm_l"] - f["rpm_r"]) > 150:
-                issues.append(f"Frame {idx}: Flywheel L/R mismatch |{f['rpm_l']}-{f['rpm_r']}| > 150 RPM")
-        # Detect RUN_HW drop -> K_OPEN open + V5M bleed timing
-        if idx > 0 and (frames[idx-1]["flags"] & 1) and not (f["flags"] & 1):
-            t_run_drop = f["uptime_ms"]
-        if t_run_drop is not None:
-            dt = f["uptime_ms"] - t_run_drop
-            if t_kopen_ok is None and (1820 <= f["k_open_adc"] <= 2280):
-                t_kopen_ok = dt
-            if dt >= 140 and v5m_after_140 is None:
-                v5m_after_140 = f["v_5m_mv"]
-                if f["v_5m_mv"] > 1000:
-                    issues.append(f"Frame {idx}: C16-AG-1 V5M RESIDUAL={f['v_5m_mv']} mV > 1000 mV at +{dt}ms (missing 330R bleeder!)")
+    for i, f in enumerate(frames):
+        flags = f['flags']
+        if f['board_id'] != board:
+            issues.append(f'Frame {i} changed board')
+            break
+        if prev is not None:
+            dt = (f['uptime_ms'] - prev['uptime_ms']) & MASK
+            if not 0 < dt <= MAX_GAP_MS:
+                issues.append(f'Frame {i} invalid time step {dt} ms')
+                break
+            t += dt
+        running = bool(flags & RUN)
+        was_running = bool(prev and prev['flags'] & RUN)
+        if running and (flags & (ESTOP_TRIP | LOCK) or f['safety_state'] not in (1, 2)):
+            issues.append(f'Frame {i} RUN conflicts with trip, lock or phase')
+        if f['safety_state'] == 2 and (not running or flags & K_OPEN):
+            issues.append(f'Frame {i} ACTIVE without RUN or with main contact open')
+        if f['safety_state'] == 2 and (f['v_bus_mv'] < 8000 or f['v_5m_mv'] < 4300 or not flags & LINK_OK):
+            issues.append(f'Frame {i} ACTIVE without powered rails or live link')
+        if flags & FEED and (not running or f['safety_state'] != 2 or board != 3):
+            issues.append(f'Frame {i} feed outside active B3 operation')
+        if board == 3:
+            if running and max(f['rpm_l'], f['rpm_r']) > 3000 and abs(f['rpm_l']-f['rpm_r']) > 150:
+                issues.append(f'Frame {i} flywheel mismatch')
+            if home_state(f['home_adc']) == 'invalid':
+                if home_invalid is None:
+                    home_invalid = t
+                if t - home_invalid >= LIMITS['HOME_INVALID_MS']:
+                    issues.append(f'Frame {i} invalid HOME_FILT dwell')
+            else:
+                home_invalid = None
+            if flags & FEED:
+                if feed_start is None:
+                    feed_start, feed_seen = t, False
+                    if feed_stop is not None:
+                        issues.append(f'Frame {i} feed restarted before proof of discharge')
+                if f['v_5m_mv'] < 4500:
+                    issues.append(f'Frame {i} feeder V5M sag')
+                if f['feed5_adc'] >= LIMITS['FEED_ON_ADC']:
+                    feed_seen = True
+                elif feed_seen or t - feed_start >= LIMITS['FEED_RISE_MS']:
+                    issues.append(f'Frame {i} FEED5 drop or missing rise')
+                if t - feed_start >= LIMITS['FEEDER_MAX_MS']:
+                    issues.append(f'Frame {i} prolonged feed command')
+            elif feed_start is not None:
+                if not feed_seen:
+                    issues.append(f'Frame {i} feed ended without observed power')
+                feed_start, feed_stop = None, t - dt
+            if feed_stop is not None:
+                if t - feed_stop >= LIMITS['FEED_FALL_MS'] and f['feed5_adc'] > LIMITS['FEED_OFF_ADC']:
+                    issues.append(f'Frame {i} FEED5 retained after cutoff')
+                if f['feed5_adc'] <= LIMITS['FEED_OFF_ADC']:
+                    if t - feed_stop > LIMITS['FEED_FALL_MS']:
+                        issues.append(f'Frame {i} FEED5 late or undersampled fall')
+                    feed_stop = None
+            elif not flags & FEED and f['feed5_adc'] > LIMITS['FEED_OFF_ADC']:
+                issues.append(f'Frame {i} unexpected FEED5 voltage or rebound')
+        if running and not was_running:
+            finish(cutoff)
+            cutoff = None
+        if was_running and not running:
+            if prev['safety_state'] != 2 or prev['flags'] & K_OPEN:
+                issues.append(f'Frame {i} cutoff lacks preceding closed, active contact')
+            cutoff = dict(index=i, start_ms=t-dt, edge_uncertainty_ms=dt,
+                          k_open_stable_by_ms=None, v5m_stable_by_ms=None,
+                          bus_stable_by_ms=None, last_ms=0)
+        if cutoff is not None:
+            elapsed = t - cutoff['start_ms']
+            cutoff['last_ms'] = elapsed
+            for name, low in (('k_open', bool(flags & K_OPEN)), ('v5m', f['v_5m_mv'] <= 1000),
+                              ('bus', f['v_bus_mv'] < 1000)):
+                key = name + '_stable_by_ms'
+                if low:
+                    if cutoff[key] is None:
+                        cutoff[key] = elapsed
+                else:
+                    cutoff[key] = None
+                    if elapsed >= fall:
+                        issues.append(f'Frame {i} {name} retained or rebounded at +{elapsed} ms')
+        prev = f
+    finish(cutoff)
+    if feed_start is not None or feed_stop is not None:
+        issues.append('Incomplete feeder record')
+    if home_invalid is not None:
+        issues.append('Unresolved HOME_FILT transition at end of trace')
+    if not drops or frames[-1]['flags'] & RUN:
+        issues.append('A complete RUN falling edge and observed off tail are required')
+    result.update(cutoffs_checked=len(drops), board_id=board)
+    result['pass'] = not issues
+    return result
 
-    if t_run_drop is not None:
-        if t_kopen_ok is None:
-            issues.append("CUTOFF FAIL: Contactor K_OPEN never entered open band [1820,2280] (welded contactor!)")
-        elif t_kopen_ok > 140:
-            issues.append(f"CUTOFF SLOW: Contactor release {t_kopen_ok} ms > 140 ms C16 budget (check D13 Zener!)")
-
-    return {
-        "frames_parsed": len(frames),
-        "contactor_release_ms": t_kopen_ok,
-        "v5m_at_140ms_mv": v5m_after_140,
-        "issues": issues,
-        "pass": len(issues) == 0,
-    }
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("bin_file", type=Path)
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('bin_file', type=Path)
     args = ap.parse_args()
     try:
-        frames = parse_frames(args.bin_file.read_bytes())
-        res = audit_capture(frames)
-    except ValueError as e:
-        print(json.dumps({"pass": False, "error": str(e)}, indent=2))
-        sys.exit(2)
-    print(json.dumps(res, indent=2))
-    sys.exit(0 if res["pass"] else 1)
+        result = audit_capture(parse_frames(args.bin_file.read_bytes()))
+    except (OSError, ValueError) as e:
+        print(json.dumps({'pass': False, 'error': str(e)}, indent=2))
+        return 2
+    print(json.dumps(result, indent=2))
+    return 0 if result['pass'] else 1
 
-if __name__ == "__main__":
-    main()
+
+if __name__ == '__main__':
+    raise SystemExit(main())

@@ -1,0 +1,102 @@
+python3 hardware/scripts/sense.py
+{
+  "shunt": "C127698",
+  "amplifier": "C122228",
+  "trip_code": 1489,
+  "nominal_mA": 1200,
+  "corners": 32,
+  "low_A": 1.08233,
+  "high_A": 1.33108,
+  "nominal_power_mW": 72.0,
+  "worst_frame_age_ms": 49.0098,
+  "loss_with_clock_ms": 437.03141,
+  "misload20m_A": 2.99982,
+  "wd_rise_bound_ms": 42,
+  "thresholds": {
+    "RM_IDLE_CURRENT_ADC": 220,
+    "RM_FEED_ON_ADC": 2628,
+    "RM_FEED_OFF_ADC": 566,
+    "RM_M5_ON_ADC": 2756,
+    "RM_M5_OFF_ADC": 596,
+    "RM_BUS_ON_ADC": 1813,
+    "RM_BUS_OFF_ADC": 203,
+    "RM_LOGIC_MIN_ADC": 1847,
+    "RM_LOGIC_MAX_ADC": 2912,
+    "RM_M5_MAX_ADC": 3366
+  },
+  "link_and_drop_budget_ms": 386,
+  "input_to_drop_budget_ms": 436,
+  "feed_and_drop_budget_ms": 1386,
+  "rule_loss_ms": 500,
+  "rule_jam_ms": 2000,
+  "warning": "Electronic trip only. Nominal trigger is uncalibrated. 140 ms power decay is a design allocation, not a measurement."
+}
+NEGATIVE TEST blocked shunt_part C105144 shunt MPN disagrees with catalog
+NEGATIVE TEST blocked shunt_mohm 20 shunt value conflict
+NEGATIVE TEST blocked gain 50 gain variant conflict
+NEGATIVE TEST blocked nbits 10 ADC contract
+NEGATIVE TEST blocked vdda_nominal_mV 5000 ADC contract
+NEGATIVE TEST blocked link_ms 490 link safety budget
+NEGATIVE TEST blocked feeder_max_ms 1990 feed safety budget
+NEGATIVE TEST blocked watchdog_max_ms 220 link safety budget
+NEGATIVE TEST blocked watchdog_toggle_ms 25 watchdog_toggle_ms conflicts with electrical review
+NEGATIVE TEST blocked home_invalid_ms 1 home_invalid_ms conflicts with electrical review
+NEGATIVE TEST blocked echo_guard_ms 2 clock guard and reset
+NEGATIVE TEST blocked feed_fall_ms 95 feed_fall_ms conflicts with electrical review
+PASS part catalog + frozen header + BOM + corner enumeration + twelve fault injections
+python3 firmware/tests/test_wire.py
+PASS 30000 C/Python packet comparisons 14182 accepted 15818 rejected
+PASS 10000 delivered exactly once in noisy stream. C candidates rejected 8941 Python 8941
+PASS 11 invalid commands, 1 golden vector, double serialize, CRC-valid changes and split resynchronization
+PASS 15000 beacon comparisons, 5000 in noise, 1 golden vector, corrupt frames blocked
+build/fw/check
+Boundary and injected fault cases: 118898 ticks
+PASS 18 radio scenarios at 12 ms round trip, lost ARM + ACK, blackout, bounce, reset, reconnect
+PASS 18 x 424 s drifts +/-200 or 0 ppm, 1..6 ms gaps; 1 x 424 s corruption and loss; 256 asymmetries
+PASS ticks=4773588 checks=43225905 up=848329 down=852590
+build/fw/self
+pair selftest: 0 (0=PASS, 11 cases, 44000 ticks)
+cc -O1 -std=c11 -Wall -Wextra -Werror -Wconversion -Wsign-conversion -Wpedantic -Wshadow -Wstrict-prototypes -I firmware/include -g -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -no-pie firmware/src/rm_frame.c firmware/src/rm_safe.c firmware/src/rm_bridge.c firmware/tests/test_safe.c -o build/fw/san
+build/fw/san
+Boundary and injected fault cases: 118898 ticks
+PASS 18 radio scenarios at 12 ms round trip, lost ARM + ACK, blackout, bounce, reset, reconnect
+PASS 18 x 424 s drifts +/-200 or 0 ppm, 1..6 ms gaps; 1 x 424 s corruption and loss; 256 asymmetries
+PASS ticks=4773588 checks=43225905 up=848329 down=852590
+cc -O0 -std=c11 -Wall -Wextra -Werror -Wconversion -Wsign-conversion -Wpedantic -Wshadow -Wstrict-prototypes -I firmware/include -fanalyzer -c firmware/src/rm_frame.c -o build/fw/frame.o
+cc -O0 -std=c11 -Wall -Wextra -Werror -Wconversion -Wsign-conversion -Wpedantic -Wshadow -Wstrict-prototypes -I firmware/include -fanalyzer -c firmware/src/rm_safe.c -o build/fw/safe.o
+cc -O0 -std=c11 -Wall -Wextra -Werror -Wconversion -Wsign-conversion -Wpedantic -Wshadow -Wstrict-prototypes -I firmware/include -fanalyzer -c firmware/src/rm_bridge.c -o build/fw/bridge.o
+File 'firmware/src/rm_safe.c'
+Lines executed:100.00% of 271
+Branches executed:100.00% of 534
+Taken at least once:91.76% of 534
+Calls executed:100.00% of 102
+Creating 'rm_safe.c.gcov'
+
+File 'firmware/src/rm_frame.c'
+Lines executed:100.00% of 111
+Branches executed:100.00% of 202
+Taken at least once:84.16% of 202
+Calls executed:100.00% of 39
+Creating 'rm_frame.c.gcov'
+
+File 'firmware/src/rm_bridge.c'
+Lines executed:100.00% of 97
+Branches executed:100.00% of 204
+Taken at least once:86.76% of 204
+Calls executed:86.36% of 22
+Creating 'rm_bridge.c.gcov'
+
+Lines executed:100.00% of 479
+python3 firmware/tests/arm_frontend.py
+loaded libclang-19.so.19
+compiler Debian clang version 19.1.7 (3+b1)
+flags -target arm-none-eabi -mcpu=cortex-m3 -mthumb -mfloat-abi=soft -std=c11 -ffreestanding -nostdinc -I firmware/include -isystem /usr/lib/gcc/x86_64-linux-gnu/14/include -Werror -Wall -Wextra -Wconversion -Wshadow -Wstrict-prototypes
+firmware/src/rm_frame.c target=thumbv7m-unknown-none-eabi ptr=32 diagnostics=0
+firmware/src/rm_safe.c target=thumbv7m-unknown-none-eabi ptr=32 diagnostics=0
+firmware/src/rm_bridge.c target=thumbv7m-unknown-none-eabi ptr=32 diagnostics=0
+firmware/tests/selftest.c target=thumbv7m-unknown-none-eabi ptr=32 diagnostics=0
+firmware/target/test_main.c target=thumbv7m-unknown-none-eabi ptr=32 diagnostics=0
+loaded libLLVM.so.19.1
+ELF32 ARM LE assembled 2800 bytes
+   [ 3] .isr_vector       PROGBITS        00000000 000200 000180 00   A  0   0 512
+PASS C syntax/type/target checks and startup assembly only. C objects, link and execution pending.
