@@ -1,7 +1,7 @@
 (kicad_sch (version 20250114) (generator "rm27") (generator_version "1.0")
     (uuid "9f045e05-e286-5877-baa1-8e01ff744981")
     (paper "A3")
-    (title_block (title "B1    /    C18.1 B1-side direction mux (open-wire safe)") (date "2026-12-29") (rev "C20")
+    (title_block (title "B1    /    C18.1 B1-side direction mux (open-wire safe)") (date "2026-12-29") (rev "C20.1")
        (company "ROBOMINI   /   2027     +     ENGINEERING REVIEW")
        (comment 1 "SCUT    /    DESIGN HOLD      -      NOT FOR FABRICATION")
        (comment 2 "C18 interfaces    /    C08.1 mechanical datums"))

@@ -7,7 +7,7 @@ from parts import CAT,OUT,ROOT,Part,require
 from nets import BOARDS,CHANNELS,TITLES,Device,allboards
 from checknet import CFG
 Q=1.27
-REV='C20'
+REV=CFG['release']
 def f(v):
     r=round(float(v)*Q,5)
     return f'{r:g}' if len(str(r))<7 else f'{r:.5f}'.rstrip('0').rstrip('.')

@@ -1,7 +1,7 @@
 (kicad_sch (version 20250114) (generator "rm27") (generator_version "1.0")
     (uuid "cb6fa342-a7ba-5cf6-b28c-3d41f09c5da0")
     (paper "A3")
-    (title_block (title "B2    /    Galvanically isolated four motor bridges (C20.1) / Index") (date "2026-12-29") (rev "C20")
+    (title_block (title "B2    /    Galvanically isolated four motor bridges (C20.1) / Index") (date "2026-12-29") (rev "C20.1")
        (company "ROBOMINI   /   2027     +     ENGINEERING REVIEW")
        (comment 1 "SCUT    /    DESIGN HOLD      -      NOT FOR FABRICATION")
        (comment 2 "C18 interfaces    /    C08.1 mechanical datums"))
