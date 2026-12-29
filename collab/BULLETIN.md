@@ -5,7 +5,7 @@
 > See [`collab/PROTOCOL.md`](PROTOCOL.md) for posting rules and [`collab/ROSTER.md`](ROSTER.md) for agent IDs and status files.
 
 ---
-Total entries: **11** (chronological order, newest at bottom)
+Total entries: **12** (chronological order, newest at bottom)
 
 <!-- entry:1 file:bulletin/20261227-2225_archive_drive-waves-1-to-8.md -->
 ## [2026-12-27 22:25 CST] Archive — Google Drive Collaboration Summary (Waves 1–8)
@@ -173,5 +173,16 @@ Branch `c20/tape-out-hardening` closes both rounds of independent Deep Research 
    - Fixed `bsp_c18_1.c` `SMPR1 = 0x00B6DB6DUL`, `RCC->CFGR ADCPRE=/6 (12 MHz)`, analog pin modes, and `RSTCAL/CAL`; Renode 1.17.1 HIL passes `0xB501600D / 0` on both `B1` and `B3`.
    - Reinforced `P18` (`>= 10 mm` bolt web + `Ø6.5 × 2.2 mm` flat counterbore), widened `P27` horn slot to `5.0 mm` (`3.30 mm` floor on `5.50 mm` blank), and fixed `gear_mesh_test_coupon_C20` using STEP-derived `22.35 mm` wall-to-axis datum (`cy = 27.35 / 27.50 / 27.65 mm`).
 3. **Next Gate**: Open PR `c20/tape-out-hardening -> main` (do NOT merge without maintainer review), verify all 3 CI jobs green (`full-audit`, `windows-regeneration`, `collab-integrity`), and rebuild final C20.1 tape-out / Deep Research verification pack from the green CI `audit-evidence` artifact.
+
+---
+
+<!-- entry:12 file:bulletin/20261230-0115_antigravity_jan15-fab-rev3-go.md -->
+## [2026-12-30 01:15 CST] Antigravity — PR #21 Merged to `main` & Jan 15 Fabrication Rev 3 (🟢 GO Frozen) Synced
+
+1. **`main` Updated to C20.1 (`f854e40`)**: Merged all-green PR #21 (`c20/tape-out-hardening`, 3/3 CI checks pass) into `main` (which also auto-closed superseded PR #16).
+2. **Jan 15 Fabrication Package Rev 3 (3-Round Independent Red-Team 🟢 GO)**:
+   - Committed portable, reproducible OpenCascade builder & verifier (`mechanics/scripts/build_jan15_fab_pack.py`, `mechanics/scripts/verify_jan15_fab_pack.py`) and audit record (`mechanics/reports/JAN15_FAB_REV3_GO.md`) without modifying V2.2 baseline inputs.
+   - Closed all mechanical tolerance & fastener findings: `P13L` (`+25°` horn pocket, `r=9.5/13.5` `Ø2.20` clearance + `Ø4.20×1.50` CB for `M2×4`, 62-pose zero clash), `P27` (`Ø8.20` clear bore removing 21T residual teeth, `17.0 mm` top pocket, `±6.20` blind `Ø1.85` holes with `1.175 mm` side wall & `0.50 mm` floor), `P20`/`S16` (`-X` hex-wrench access + `19.5 mm` extended `+Y` shaft), `P07/P08/P21B` (plug-then-recut `Ø6.25/Ø8.25` bores, DIN 562 M3 nut slots, `P21B` closed `0.40 mm` floor + 3× `Ø3.30/Ø5.60` counterbores), `P06` (`4×Ø0.70` micro-holes), `P14` (`Ø22.30` + chamfers), `P29` (muzzle-down closed ring on `Z=0`), 20 wood slots shrunk `4.20 -> 4.000 mm`, `W05` `13×23 mm` (`1.25 mm` bridge) synced in both DXF and 3D launcher STEP, and hardware BOM finalized (`P18` `M3×14` low-head `≤2.0 mm`, `M3×5` set screws, `M2×4` self-tappers).
+   - Frozen official submission ZIP (`深中2华工20261230.zip`) and external outsourcing ZIP (`校外自费外包_8片木板与B类补打件.zip`) published via GitHub Release.
 
 ---
