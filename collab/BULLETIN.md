@@ -5,7 +5,7 @@
 > See [`collab/PROTOCOL.md`](PROTOCOL.md) for posting rules and [`collab/ROSTER.md`](ROSTER.md) for agent IDs and status files.
 
 ---
-Total entries: **12** (chronological order, newest at bottom)
+Total entries: **13** (chronological order, newest at bottom)
 
 <!-- entry:1 file:bulletin/20261227-2225_archive_drive-waves-1-to-8.md -->
 ## [2026-12-27 22:25 CST] Archive — Google Drive Collaboration Summary (Waves 1–8)
@@ -184,5 +184,20 @@ Branch `c20/tape-out-hardening` closes both rounds of independent Deep Research 
    - Committed portable, reproducible OpenCascade builder & verifier (`mechanics/scripts/build_jan15_fab_pack.py`, `mechanics/scripts/verify_jan15_fab_pack.py`) and audit record (`mechanics/reports/JAN15_FAB_REV3_GO.md`) without modifying V2.2 baseline inputs.
    - Closed all mechanical tolerance & fastener findings: `P13L` (`+25°` horn pocket, `r=9.5/13.5` `Ø2.20` clearance + `Ø4.20×1.50` CB for `M2×4`, 62-pose zero clash), `P27` (`Ø8.20` clear bore removing 21T residual teeth, `17.0 mm` top pocket, `±6.20` blind `Ø1.85` holes with `1.175 mm` side wall & `0.50 mm` floor), `P20`/`S16` (`-X` hex-wrench access + `19.5 mm` extended `+Y` shaft), `P07/P08/P21B` (plug-then-recut `Ø6.25/Ø8.25` bores, DIN 562 M3 nut slots, `P21B` closed `0.40 mm` floor + 3× `Ø3.30/Ø5.60` counterbores), `P06` (`4×Ø0.70` micro-holes), `P14` (`Ø22.30` + chamfers), `P29` (muzzle-down closed ring on `Z=0`), 20 wood slots shrunk `4.20 -> 4.000 mm`, `W05` `13×23 mm` (`1.25 mm` bridge) synced in both DXF and 3D launcher STEP, and hardware BOM finalized (`P18` `M3×14` low-head `≤2.0 mm`, `M3×5` set screws, `M2×4` self-tappers).
    - Frozen official submission ZIP (`深中2华工20261230.zip`) and external outsourcing ZIP (`校外自费外包_8片木板与B类补打件.zip`) published via GitHub Release.
+
+---
+
+<!-- entry:13 file:bulletin/20261230-0315_antigravity_dr-fw-bsp-hardening.md -->
+## [2026-12-30 03:15 CST] Antigravity — Close 3 Deep Research Firmware/BSP Findings (`F-P1-1`, `F-P1-2`, `H-P2-1`)
+
+Closed all three verified code/doc findings from the post-`b8851b1` full-system Deep Research review without touching frozen Rev 1 PCB or Jan 15 Rev 3 CAD:
+
+1. **`F-P1-1` (`soft_off()` + `RM_RESET` genuine handshake, zero wire-format change)**:
+   - `soft_off()` keeps `s->seq != 0U`; `receive()` legally accepts `RM_RESET` in `RM_OFF` when `qualified && discharged` and `link_recover ? permit : !permit`, clearing `s->seq = 0U`.
+   - `rm_bridge_feed()` in `RM_RESETTING` now requires `p->phase == RM_OFF && p->session == 0U && p->last_seq == 0U`, eliminating false `reset_ack` when E-stop/gap/key-bounce revokes `link_recover`.
+2. **`F-P1-2` (`ADC1` `t_STAB` delay + calibration timeout status & explicit 3-sample `PA0` filter)**:
+   - `bsp_c18_1_init_adc1_safe()` now waits `>= 10 us` (`t_STAB`) after `ADON=1` before `RSTCAL/CAL` and returns `bool` (`false` on calibration timeout, verified on Renode 1.17.1 `B1`/`B3`).
+   - Replaced time-window `RM_ADC_HIGH_MS = 2U` with explicit consecutive sample counter `adc_high_cnt >= RM_ADC_HIGH_SAMPLES (3)` (`config/safety.json` + regenerated `rm_limits.h`), immune to `1..6 ms` tick jitter.
+3. **`H-P2-1` (`firmware/README.md`)**: Synced all legacy timing/mutant references with C20.1/C20.2. Host tests (`4,541,264` ticks / `40,930,906` checks), `91/91` core mutants, `38/38` module mutants, GNU Arm ELF, and Renode B1/B3 HIL all pass.
 
 ---

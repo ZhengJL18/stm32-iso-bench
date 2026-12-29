@@ -72,7 +72,9 @@ void target_test(void) {
     volatile uint32_t *const adc1_sm1  = (volatile uint32_t *)0x4001240CUL;
     volatile uint32_t *const adc1_sm2  = (volatile uint32_t *)0x40012410UL;
     *rcc_cfgr = 0x00000003UL; /* unrelated bits must survive ADCPRE RMW */
-    bsp_c18_1_init_adc1_safe();
+    /* Passive RAM shadow at 0x40012408 never auto-clears RSTCAL/CAL, so timeout MUST report false! */
+    const bool cal_ok = bsp_c18_1_init_adc1_safe();
+    if (cal_ok) fails |= (1UL << 23);
     if (((*rcc_cfgr >> 14) & 3UL) != 2UL || (*rcc_cfgr & 3UL) != 3UL) fails |= (1UL << 17);
     if ((*apb2enr & (1UL << 9)) == 0U) fails |= (1UL << 18);
     if (*adc1_sm1 != 0x00B6DB6DUL) fails |= (1UL << 19);

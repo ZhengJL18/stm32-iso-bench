@@ -65,7 +65,7 @@ def calculate(data):
     need(t['frame_age_ms']+t['link_ms']+t['tick_max_ms']+t['watchdog_max_ms']+t['power_fall_ms']<r['loss_max_ms'],'link safety budget')
     need(t['feeder_max_ms']+t['tick_max_ms']+t['watchdog_max_ms']+t['power_fall_ms']<r['jam_max_ms'],'feed safety budget')
     need(t['frame_age_ms']<t['motion_ms']<t['link_ms'],'control policy')
-    need(0<t['bus_off_hold_ms']<t['power_fall_ms'] and 0<t['k_bounce_ms']<=10 and 0<t['feed_uv_ms']<=20 and 0<t['adc_high_ms']<=5,'debounce bounds')
+    need(0<t['bus_off_hold_ms']<t['power_fall_ms'] and 0<t['k_bounce_ms']<=10 and 0<t['feed_uv_ms']<=20,'debounce bounds')
     need(t['feeder_start_ms']<t['feeder_forward_ms']<t['feeder_max_ms'],'travel policy')
     need(t['feeder_home_stable_ms']>=2*t['tick_max_ms'],'home time')
     need(t['overcurrent_ms']<t['feeder_forward_ms'],'overcurrent budget')
@@ -101,6 +101,7 @@ def calculate(data):
     analog=data['analog']
     need(0<analog['home_low']<1000<analog['home_high']<analog['away_low']<2048<analog['away_high']<3600,'home windows')
     need(0<analog['idle_current_adc']<adc,'rest current guard')
+    need(2<=analog['adc_high_samples']<=5,'adc_high_samples bounds')
     fields={'RM_'+k.upper():v for k,v in {**t,**analog}.items()}
     fields.update(RM_FEED_ON_ADC=code(contract['feed_on_mV'],True),RM_FEED_OFF_ADC=code(contract['feed_off_mV'],False),
         RM_FEED_SHORT_ADC=code(3000,True),

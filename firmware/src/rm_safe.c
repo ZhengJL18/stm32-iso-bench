@@ -36,7 +36,7 @@ static void trip(rm_safe *s,uint32_t why){
     s->wd_started=false;s->wd_seen=false;s->wd_proof.on=false;
     s->strobe_sent=false;s->run_seen=false;s->contact.on=false;
     s->high.on=false;s->link_recover=false;s->k_bounce.on=false;
-    s->feed_uv.on=false;s->adc_high.on=false;clear_motion(s);flush_echo(s);
+    s->feed_uv.on=false;s->adc_high_cnt=0U;clear_motion(s);flush_echo(s);
 }
 /* C20 (#18): Clean transient radio loss cuts power immediately (<352 ms << 500 ms)
    and drops to RM_OFF (arena-recoverable via remote reset/re-arm once discharged & idle),
@@ -51,7 +51,8 @@ static void soft_off(rm_safe *s){
     s->wd_started=false;s->wd_seen=false;s->wd_proof.on=false;
     s->strobe_sent=false;s->run_seen=false;s->contact.on=false;
     s->high.on=false;s->low.on=false;s->coast.on=false;
-    s->k_bounce.on=false;s->feed_uv.on=false;s->adc_high.on=false;
+    s->k_bounce.on=false;s->feed_uv.on=false;s->adc_high_cnt=0U;
+    if(s->seq==0U)s->seq=1U;
     s->prior_session=old;s->session=0U;s->link_recover=true;
     clear_motion(s);flush_echo(s);
 }
@@ -130,8 +131,11 @@ static bool station_checks(rm_safe *s,const rm_inputs *in) {
                           in->tac_valid && in->tac_quiet,n,RM_COAST_MS);
     if(live(s) && (!in->tac_valid || !in->exit_valid || in->feed5_adc>RM_M5_MAX_ADC ||
             in->home_adc>RM_ADC_MAX))trip(s,RM_F_SENSE);
-    /* C20 (#18-4 ES0340 §2.6.1): 3-sample consecutive filter on PA0 >= 4000 glitch */
-    if(held(&s->adc_high,in->feeder_adc>=RM_ADC_HIGH,n,RM_ADC_HIGH_MS) ||
+    /* C20.2 (ES0340 §2.6.1): explicit consecutive-sample counter on PA0 >= 4000 (immune to 1..6 ms tick jitter) */
+    if(in->feeder_adc>=RM_ADC_HIGH){
+        if(s->adc_high_cnt<RM_ADC_HIGH_SAMPLES)s->adc_high_cnt++;
+    }else s->adc_high_cnt=0U;
+    if(s->adc_high_cnt>=RM_ADC_HIGH_SAMPLES ||
        held(&s->over,in->feeder_adc>=RM_STALL_CODE,n,RM_OVERCURRENT_MS))trip(s,RM_F_OVER);
     if(s->stroke==RM_REST){
         s->feed_uv.on=false;
@@ -265,6 +269,14 @@ static bool receive(rm_safe *s,const rm_inputs *in,const rm_cmd *m,bool *taken){
         trip(s,RM_F_STOP);s->accepted++;return true;
     }
     if(m->op==RM_RESET){
+        if(s->phase==RM_OFF){
+            /* C20.2: legally acknowledge RM_RESET in RM_OFF (arena recovery keeps permit high;
+               post-interruption off-state requires physical key low 200 ms) and clear seq -> 0
+               so rm_bridge verifies genuine reset ack via beacon last_seq==0! */
+            const bool ok_permit=s->link_recover ? in->permit : !in->permit;
+            if(!s->qualified || !ok_permit || !discharged(s,in))return false;
+            s->seq=0U;s->accepted++;return true;
+        }
         if(s->phase!=RM_LOCKED || (s->faults&RM_F_CONFIG)!=0U)return false;
         if(!s->qualified || in->permit){
             s->reset_blocked=true;s->reset_block_session=m->session;
