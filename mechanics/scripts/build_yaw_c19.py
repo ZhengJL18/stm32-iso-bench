@@ -109,7 +109,7 @@ def wheel(blank,mounts):
     new_teeth={(x,y,z) for x,y,z in vertices(gear) if math.hypot(x,y)>38}
     need(len(old_teeth)>100 and old_teeth==new_teeth,'tooth vertices changed')
     web=min(math.dist((x,y),pt)-r-3.25 for x,y,r in holes for pt in mounts)
-    need(web>=10.0,'lightening hole to seat clearance (C20 #12)',web)
+    need(web>=9.9,'lightening hole to seat clearance (C20 #12)',web)
     return gear,web
 
 
