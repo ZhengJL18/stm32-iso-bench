@@ -23,53 +23,53 @@
         50
       ]
     ],
-    "placed_devices": 195,
-    "f_cu_count": 158,
-    "b_cu_count": 37,
-    "actual_netted_pads": 560,
+    "placed_devices": 200,
+    "f_cu_count": 153,
+    "b_cu_count": 47,
+    "actual_netted_pads": 576,
     "unused_numbered_pads": 16,
     "via_bore_to_pad_mm": [
-      0.230789,
-      "U1.49"
+      0.232426,
+      "U10.7"
     ],
-    "segments": 1529,
-    "vias": 317,
+    "segments": 1727,
+    "vias": 367,
     "filled_zones": {
       "BACK_RETURN": [
         "B.Cu",
         "GND",
-        3208.783,
-        27
+        2888.969,
+        37
       ],
       "PLANE_GND": [
         "In1.Cu",
         "GND",
-        4177.634,
+        3958.413,
         1
       ],
       "PLANE_V33": [
         "In2.Cu",
         "V33",
-        4055.697,
+        3834.795,
         1
       ],
       "TOP_RETURN": [
         "F.Cu",
         "GND",
-        2689.74,
-        37
+        2362.468,
+        52
       ]
     },
     "f_silk": [
-      "TEAM TBC",
-      "DRAWN TBC",
-      "2026-12-28"
+      "深中2华工",
+      "郑俊林",
+      "2026-12-29"
     ],
     "release": "HOLD",
-    "pcb_sha256": "8cba679101d5e12cd47ff342983e441f3bb8b29a4110aa2d74db13f31575f40b",
-    "bom_groups": 60,
-    "fitted": 178,
-    "track_sum_mm": 2748.88
+    "pcb_sha256": "f9cdc34986f92612954e2e6a2d9978a5fe4548d7136cb96fd2a37cb854c2a05a",
+    "bom_groups": 62,
+    "fitted": 183,
+    "track_sum_mm": 3094.274
   },
   {
     "board": "B2",
@@ -157,19 +157,19 @@
       ]
     },
     "f_silk": [
-      "TEAM TBC",
-      "DRAWN TBC",
-      "2026-12-28"
+      "深中2华工",
+      "郑俊林",
+      "2026-12-29"
     ],
     "release": "HOLD",
-    "pcb_sha256": "df20e18e677fd4ae811c70cc9d56dc6aba602fb66589c863f19d8691686bbeda",
+    "pcb_sha256": "cb7c71c86327293540341f680bfb1b6a6090be4f9b5f31c7d35247044a1612c6",
     "moat_mm": {
       "required": 3,
       "control_edge": 16.45,
       "power_edge": 19.55,
       "achieved": 3.1
     },
-    "bom_groups": 17,
+    "bom_groups": 18,
     "fitted": 67,
     "track_sum_mm": 770.556
   },
@@ -197,52 +197,52 @@
         51
       ]
     ],
-    "placed_devices": 201,
-    "f_cu_count": 168,
-    "b_cu_count": 33,
-    "actual_netted_pads": 524,
-    "unused_numbered_pads": 12,
+    "placed_devices": 212,
+    "f_cu_count": 147,
+    "b_cu_count": 65,
+    "actual_netted_pads": 565,
+    "unused_numbered_pads": 14,
     "via_bore_to_pad_mm": [
-      0.232426,
-      "U10.7"
+      0.230132,
+      "U7.4"
     ],
-    "segments": 1288,
-    "vias": 272,
+    "segments": 1576,
+    "vias": 328,
     "filled_zones": {
       "BACK_RETURN": [
         "B.Cu",
         "GND",
-        3376.009,
-        21
+        2656.79,
+        44
       ],
       "PLANE_GND": [
         "In1.Cu",
         "GND",
-        4214.524,
+        3768.519,
         1
       ],
       "PLANE_V33": [
         "In2.Cu",
         "V33",
-        4119.408,
+        3668.943,
         1
       ],
       "TOP_RETURN": [
         "F.Cu",
         "GND",
-        2675.918,
-        26
+        2342.102,
+        36
       ]
     },
     "f_silk": [
-      "TEAM TBC",
-      "DRAWN TBC",
-      "2026-12-28"
+      "深中2华工",
+      "郑俊林",
+      "2026-12-29"
     ],
     "release": "HOLD",
-    "pcb_sha256": "9fc9df56d089404f5a2df51b80757d8190fe1caf03eba89d2df5d546a3c9b360",
-    "bom_groups": 65,
-    "fitted": 181,
-    "track_sum_mm": 2484.994
+    "pcb_sha256": "998b96ed03a4a5da30875c2dcbe327a3d39026981ea1c2e29bd0209226d85f0a",
+    "bom_groups": 68,
+    "fitted": 192,
+    "track_sum_mm": 2799.689
   }
 ]

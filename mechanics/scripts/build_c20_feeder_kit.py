@@ -54,7 +54,7 @@ def build_p27_horn_pocket():
 
     # Recessed MG90S/SG90 double-arm horn pocket (14.4 x 5.0 mm slot + Ø7.8 mm hub + 2x Ø1.6 mm M2 pilot holes)
     # C20.1 (#20 P1-5): widened arm slot from 4.6 -> 5.0 mm for MG90S horn batch tolerance (>=5.5 mm radial wall to tooth root;
-    # P27 total thickness 6.10 mm leaves 3.90 mm solid floor beneath 2.20 mm recess).
+    # P27 total thickness 5.50 mm leaves 3.30 mm solid floor beneath 2.20 mm recess, >=2.8 mm target).
     hub = _cyl(gx, gy, z_floor, 3.9, pocket_depth + 1.0)
     arm = BRepPrimAPI_MakeBox(gp_Pnt(gx - 7.2, gy - 2.5, z_floor), 14.4, 5.0, pocket_depth + 1.0).Shape()
     pocket = _op(hub, arm, BRepAlgoAPI_Fuse)
@@ -99,12 +99,12 @@ def build_mesh_coupon():
     gbb = box(gear)
     gx, gy = centre(gbb)[:2]
     gz0, gz1 = gbb[2], gbb[5]
-    # Select P26 rack-spine back-wall vertices within the toothed section (exclude rear end-stop lug X<-86.0)
-    spine_ys = [y for x, y, z in vertices(rack) if -85.0 <= x <= -15.0 and gz0 - 1.0 <= z <= gz1 + 1.5]
+    # Select P26 rack-spine back-wall vertices on the bottom gear datum plane z=gz0 (exclude rear lug X<-86 & upper flange z=150.1)
+    spine_ys = [y for x, y, z in vertices(rack) if -85.0 <= x <= -15.0 and abs(z - gz0) < 0.2]
     need(spine_ys, 'failed to extract P26 rack spine vertices')
     y_rack_back = max(spine_ys)
     nominal_wall_to_axis = round(y_rack_back - gy, 4)
-    need(21.5 <= nominal_wall_to_axis <= 24.0, 'unexpected P26 wall-to-axis datum', nominal_wall_to_axis)
+    need(abs(nominal_wall_to_axis - 22.35) < 0.05, 'unexpected P26 wall-to-axis datum', nominal_wall_to_axis)
 
     # 3-station FDM calibration plate (110 x 48 x 4 mm base + 5 mm datum fence at Y=0..5.0 mm):
     # three Ø4.10 mm (r=2.05 mm) test spindles spaced 36 mm apart in X (gear OD = 32.4 mm -> >=3.6 mm gap)

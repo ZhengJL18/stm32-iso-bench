@@ -33,7 +33,7 @@ def write_board(bid):
     high=h*scale
     doc=[f'<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="{high+315:g}" '
          f'viewBox="0 0 2100 {high+315:g}" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif">',
-         f'<title>{bid}  {TITLES[bid]} · C20 engineering review</title>',
+         f'<title>{bid}  {TITLES[bid]} · C20.1 engineering review</title>',
          f'<rect width="100%" height="100%" fill="#f4f7f5"/>']
     add=doc.append
 
@@ -50,7 +50,7 @@ def write_board(bid):
         add(f'<circle cx="{x:g}" cy="{y:g}" r="{r:g}" fill="{c}"/>')
 
     rect(0,0,2100,8,'#0c796d')
-    text(60,49,'RM27    /    C20    +    ROUTE A       •       PCB REVIEW',18,'#007665',700)
+    text(60,49,'RM27    /    C20.1    +    ROUTE A       •       PCB REVIEW',18,'#007665',700)
     text(60,102,bid+'    '+TITLES[bid],39,INK,700)
     text(2040,49,'HOLD    /    仅供审查，禁止投产或上电',22,'#a33c21',700,'end')
     text(2040,100,f'{w} × {h} mm     /     4 layers     /     {row["segments"]:,} segments     /     '

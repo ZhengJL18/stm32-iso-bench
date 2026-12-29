@@ -17,9 +17,10 @@ def main():
         ap.error('unknown board')
     if not __debug__:
         raise RuntimeError('run without -O')
-    env=dict(os.environ,PYTHONPATH=str(ROOT/'hardware/src'),PYTHONDONTWRITEBYTECODE='1',
-             ROUTE_ORDER='3',PASSES='90')
+    orders={'B1':'0','B3':'6'}
     for bid in boards:
+        env=dict(os.environ,PYTHONPATH=str(ROOT/'hardware/src'),PYTHONDONTWRITEBYTECODE='1',
+                 ROUTE_ORDER=orders.get(bid,'3'),PASSES='160')
         cmd=['b2.py'] if bid=='B2' else ['control_board.py',bid]
         subprocess.run([sys.executable,*cmd],env=env,cwd=ROOT/'hardware/layout',check=True,timeout=600)
         board=Path(bid)/f'RM27_{bid}.kicad_pcb'

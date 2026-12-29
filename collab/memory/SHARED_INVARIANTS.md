@@ -14,8 +14,15 @@ Every item below came from a real counterexample or defect caught during multi-a
 4. **NEVER Put `AO3400A (30 V)` on `B1/B3 Q1` or THT `C2938773` on `B2` Bulk Pads (`T14 / A19 / A22 / A24`)**:
    - `B1/B3 Q1` MUST be **`AO3422 (C37130, 55 V / 2.1 A)`**.
    - `B2` bulk caps (`C13/C23/C33/C43`) MUST be SMD **`EEHZK1V101XP (C454360, D6.3x7.7)`**; THT radial `C2938773` is permanently banned.
-5. **NEVER Omit `100 Ohm / 1 W (C35218)` Return Limiters on External ESC/Big-Servo Sockets (`Codex 22:08 §3`)**:
-   - **HOLD** all six connections. The modeled 1.56 W during an open return exceeds 1 W and violates receiver limits. `B1 R65/R68` and `B3 R65..R68` clamp `14 A` ESC intact detour (`2.82 A -> 3.5 mA`) and open-main-ground fault (`12.92 A -> 124.8 mA`).
+5. **NEVER Use Direct `100 Ohm / 1 W` Return Limiters on External ESC/Big-Servo Sockets (`#4` / `C20.1`)**:
+   - The legacy `100 Ω / 1 W` scheme (`B1 R65/R68`, `B3 R65..R68`) dissipated `1.56 W > 1 W` and injected `28–53 mA` into receiver ESD clamps during open-GND faults.
+   - All 6 external actuator channels MUST remain 3-pin galvanically isolated islands (`>= 1.60 mm` 4-layer moats): `4x LTV-356T-B (C10804)` shallow-saturation emitter followers (`680 Ω LED / 470 Ω collector / 1 kΩ pull-down`) for 6 V big servos, and `2x ISO6720FBDR (C5216416)` default-LOW isolators for 5 V BEC ESCs (`< 1.3 nA` open-GND reverse current). Never use OPTO or 6 V BEC ESCs, never cut ESC 5 V BEC red wires, and never bridge the two ESC BEC domains off-board.
+11. **`C20.1` Tape-Out Invariants (`#17–#20`)**:
+   - `B3 Q5` soft-start MUST keep **Opt C** (`C65=100 nF C1711`, `C66=1 µF C28323`, `C69` absent): never shrink `C65` to `10 nF` (collapses `V5M` under 3 A UBEC + 400 µF turn-on inrush to `M5_ADC=2585 < 2756`). Never hang large bulk caps on `J19 (FEED5)`; put bulk capacitance upstream on `J14 (V5M)`.
+   - `B1/B3 R46 = 82 kΩ (C17840)` + `motion=120 / link=125 / bridge=85 / bus_off_hold=10 ms` keeps total loss budget at `437.04 ms` (`62.96 ms` below 500 ms) while allowing `<= 1,500 µF` bus cap discharge before `130 ms`.
+   - `B1/B3 R28 = 22 kΩ (C17560)` preserves cold 8.4 V `MP2315` EN margin (`1.724 V > 1.60 V`) and stays `< 6.0 V` at `SMBJ15A` `24.4 V` clamp (never substitute `MP2315S`).
+   - `B3 D19` MUST use low-leakage `BAV99,215 (C2500)` (`<= 500 nA`), not `BAT54S`; `B2 D1 = SMBJ18A (C78412)`, `B2 R10 = 3.3 kΩ`, `B1/B3 Q2 = AP50P20K (C2995329)`, `U14 = C202202`, `C33 = 10 nF`, `NRST < 12 mm` (`8.30 mm` actual) + `R16 = 100 Ω`.
+   - `bsp_c18_1.c` MUST keep `SMPR1 = 0x00B6DB6DUL`, `RCC->CFGR ADCPRE = /6 (12 MHz)`, analog pin modes, and `SWJ_CFG = 010b`.
 6. **NEVER Ship ARM ELFs with `PT_GNU_STACK RWE` (`G01` / `A25`)**:
    - `libgcc.a` lacks `.note.GNU-stack`; `firmware/target/arm.sh` MUST pass `-Wl,-z,noexecstack`, verified by CI `readelf -l`.
 7. **NEVER Normalize Line Endings on Frozen Evidence CSVs (`CI Run 52127494291`)**:
