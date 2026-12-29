@@ -43,6 +43,8 @@ FIELDS = {
     'regen': ('bus_140', 'adc_140', 'highest_tail'),
     'c20_servo': ('i(vdetour)', 'v(sig_iso,ext_gnd)', 'v(ext_gnd)', 'i(vctrl)'),
     'c20_esc': ('i(vdetour)', 'v(esc_iso,esc_gnd)', 'v(esc_gnd)', 'v(drv)'),
+    'c20_1_inrush': ('v5m_min', 'm5_adc_min', 'i_peak', 't_feed_on'),
+    'c20_1_bus': ('bus_130', 'adc_130', 'bus_140'),
 }
 
 
@@ -60,7 +62,7 @@ def inputs():
         p = RUNS/('c19_'+name+'.cir')
         need(p.read_bytes() == expected.encode('ascii'), f'{name} emitted netlist drift')
         cases[name] = p
-    need(len(cases) == 44 and set(cases.values()) == set(RUNS.glob('*.cir')), 'case inventory')
+    need(len(cases) == 47 and set(cases.values()) == set(RUNS.glob('*.cir')), 'case inventory')
     return cases
 
 
@@ -69,6 +71,10 @@ def fields(name):
         return FIELDS[name]
     if name == 'c20_feed5_400u':
         return FIELDS['feed']
+    if name.startswith('c20_1_q5_inrush_'):
+        return FIELDS['c20_1_inrush']
+    if name == 'c20_1_bus_1500u_10ms_hold':
+        return FIELDS['c20_1_bus']
     if name.startswith('c20_servo_'):
         return FIELDS['c20_servo']
     if name.startswith('c20_esc_'):
@@ -125,9 +131,24 @@ def verify(data):
     vm, rail = [v-.001 for v in row('k')]
     need(.016 < vm < .017 and .014 < rail < .015, 'K dump')
     f_fall, f_gate = [v-.001 for v in row('feed')]
-    need(.036 < f_fall < .044 and .0004 < f_gate < .002, 'C20 FEED5 fast turn-off at 232uF')
+    need(.042 < f_fall < .056 and .004 < f_gate < .012, f'C20.1 Opt C FEED5 turn-off at 232uF ({f_fall},{f_gate})')
     f4_fall, f4_gate = [v-.001 for v in row('c20_feed5_400u')]
-    need(.065 < f4_fall < .074 and .0004 < f4_gate < .002, 'C20 FEED5 400uF expanded cap < 90ms')
+    need(.070 < f4_fall < .086 and .004 < f4_gate < .012, f'C20.1 Opt C FEED5 400uF < 90ms ({f4_fall},{f4_gate})')
+    # C20.1 (#19 P0-2): Opt C turn-on inrush must preserve V5M >= 4.45V & M5_ADC >= 2850 (> RM_M5_ON_ADC=2756),
+    # while old C20 10nF counterexample MUST reproduce V5M collapse (< 3.4V, M5_ADC < 2756)!
+    v5_ok, m5_ok, ipk_ok, ton_ok = row('c20_1_q5_inrush_optc_3a_400u')
+    m5_adc_ok = round(m5_ok * 4095 / 3.3)
+    need(v5_ok >= 4.45 and m5_adc_ok >= 2850 and ipk_ok <= 3.5 and ton_ok - .001 < .012,
+         f'C20.1 Opt C inrush failed: v5m={v5_ok}, adc={m5_adc_ok}, ipk={ipk_ok}, ton={ton_ok}')
+    v5_bad, m5_bad, ipk_bad, _ = row('c20_1_q5_inrush_old10n_fails')
+    m5_adc_bad = round(m5_bad * 4095 / 3.3)
+    need(v5_bad < 3.40 and m5_adc_bad < 2756,
+         f'C20 old 10nF inrush counterexample must sag V5M below RM_M5_ON_ADC: v5m={v5_bad}, adc={m5_adc_bad}')
+    # C20.1 (#20 P0-3): 1500uF bus cap with 15.75 ohm (+5%) dump must clear <= 1.0V (ADC <= 203) by 130ms (leaving 10ms hold)
+    b130, a130, b140 = row('c20_1_bus_1500u_10ms_hold')
+    adc130 = round(a130 * 4095 / 3.3)
+    need(b130 < 0.85 and adc130 <= 180 and b140 < 0.50,
+         f'C20.1 1500uF bus discharge failed 130ms window: b130={b130}, adc130={adc130}, b140={b140}')
     for name, current, shift in [('wire',2.8156,.16894), ('wire_open',12.923,.77538),
                                  ('guard',.003496,.34978), ('guard_open',.12480,12.4858)]:
         a,v = row(name)
@@ -165,16 +186,18 @@ def verify(data):
             need(1.01 < v < 1.04 and 190 < adc <= 203, 'C19 100nF counterexample must mask pulse')
         if key == 'dump_legacy_limit':
             need(1.11 < v < 1.13 and adc > 203, 'legacy 2756u timing counterexample')
-    # C20 (#4): Verify split-domain isolated 6V servo optocoupler & 5V ESC ISO6720FBDR channels
+    # C20.1 (#4/#19 P1-1): Verify shallow-sat 6V servo optocoupler (680R LED ~5mA, 470R/1k -> 3.82V@6V/10k, 4.49V@6.8V) & 5V ESC ISO6720FBDR
     for name, v_lo, v_hi, open_gnd in [
-        ('c20_servo_6v_ok_high', 3.70, 4.10, False),
-        ('c20_servo_6v_open_high', 3.70, 4.10, True),
-        ('c20_servo_6p8v_ok_high', 4.20, 4.60, False),
+        ('c20_servo_6v_ok_high', 3.65, 4.00, False),
+        ('c20_servo_6v_open_high', 3.65, 4.00, True),
+        ('c20_servo_6p8v_ok_high', 4.30, 4.65, False),
         ('c20_servo_6v_open_low', -0.01, 0.01, True),
     ]:
         det, vsig, vgnd, ictrl = row(name)
         need(abs(det) < 1.3e-9, name+' galvanic detour')
         need(v_lo <= vsig <= v_hi, name+f' servo level {vsig}')
+        if name.endswith('_high'):
+            need(.0042 <= abs(ictrl) <= .0060, name+f' shallow-sat LED current {ictrl}')
         need((12.4 < vgnd < 12.65) if open_gnd else (0 < vgnd < 0.25), name+' ground shift')
     for name, v_lo, v_hi, open_gnd in [
         ('c20_esc_ok_high', 4.80, 5.05, False),
@@ -202,10 +225,14 @@ def verify(data):
                  name+' imposed LED input')
     return {'open_R67_W':round(power,5), 'c20_late_ADC_3V3':round(row('regen_late')[1]*4095/3.3),
             'c19_masked_ADC_3V3':round(row('regen_c19_100n_masked')[1]*4095/3.3),
-            'c20_gate_off_ms':round(f_gate*1000,3), 'c20_feed5_400u_ms':round(f4_fall*1000,3),
+            'c20_1_gate_off_ms':round(f_gate*1000,3), 'c20_1_feed5_400u_ms':round(f4_fall*1000,3),
+            'c20_1_inrush_v5m_min_V':round(v5_ok,3), 'c20_1_inrush_m5_adc_min':m5_adc_ok,
+            'c20_old10n_inrush_m5_adc_min':m5_adc_bad,
+            'c20_1_bus1500u_130ms_V':round(b130,3), 'c20_1_bus1500u_130ms_ADC':adc130,
             'c20_en2_off_V':round(row('en_off')[0],4),
-            'c20_servo_6p8v_V':round(row('c20_servo_6p8v_ok_high')[1],3),
-            'direct_ports':'ISOLATED_C20', 'hardware_release':'HOLD'}
+            'c20_1_servo_6v_10k_V':round(row('c20_servo_6v_ok_high')[1],3),
+            'c20_1_servo_6p8v_V':round(row('c20_servo_6p8v_ok_high')[1],3),
+            'direct_ports':'ISOLATED_C20_1', 'hardware_release':'HOLD'}
 
 def main():
     ap = argparse.ArgumentParser()

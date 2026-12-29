@@ -443,7 +443,7 @@ def inspect(bid,file=None,root=None):
         need(0<x<w and 0<y<h and min(xy(font,'size'))>=.80 and numeric(attr(font,'thickness'))>=.12
              and not many(t,'hide'),bid,'marking missing or illegible',key)
         stamps.append(mark)
-    need(any('HOLD' in msg for msg in top_text),bid,'review marking')
+    need(any('REV1' in msg for msg in top_text),bid,'revision marking')
     bore=(1e9,'')
     rows=defaultdict(list)
     drills=Counter()

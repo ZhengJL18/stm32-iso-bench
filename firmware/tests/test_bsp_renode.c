@@ -65,6 +65,24 @@ void target_test(void) {
     if ((rm_gpio_port(RM_FEED_REQ_PORT)->ODR & (1UL << RM_FEED_REQ_BIT)) != 0U) fails |= (1UL << 13);
 #endif
 
+    /* 5. C20.1 (#20 P1-4): Verify ADC1 safe init (ADCPRE=/6, exact SMPR1=0x00B6DB6D & SMPR2=0x2DB6DB6D, analog pins) */
+    volatile uint32_t *const rcc_cfgr  = (volatile uint32_t *)0x40021004UL;
+    volatile uint32_t *const adc1_cr1  = (volatile uint32_t *)0x40012404UL;
+    volatile uint32_t *const adc1_cr2  = (volatile uint32_t *)0x40012408UL;
+    volatile uint32_t *const adc1_sm1  = (volatile uint32_t *)0x4001240CUL;
+    volatile uint32_t *const adc1_sm2  = (volatile uint32_t *)0x40012410UL;
+    *rcc_cfgr = 0x00000003UL; /* unrelated bits must survive ADCPRE RMW */
+    bsp_c18_1_init_adc1_safe();
+    if (((*rcc_cfgr >> 14) & 3UL) != 2UL || (*rcc_cfgr & 3UL) != 3UL) fails |= (1UL << 17);
+    if ((*apb2enr & (1UL << 9)) == 0U) fails |= (1UL << 18);
+    if (*adc1_sm1 != 0x00B6DB6DUL) fails |= (1UL << 19);
+    if (*adc1_sm2 != 0x2DB6DB6DUL) fails |= (1UL << 20);
+    if (*adc1_cr1 != 0UL || (*adc1_cr2 & ((1UL << 20) | (7UL << 17) | (1UL << 1) | 1UL)) != ((1UL << 20) | (7UL << 17) | 1UL)) {
+        fails |= (1UL << 21);
+    }
+    /* Verify BUS_ADC pin (PA5 on B1, PC5 on B3) is set to analog input (0x0) */
+    if (((rm_gpio_port(RM_BUS_ADC_PORT)->CRL >> (RM_BUS_ADC_BIT * 4U)) & 0xFUL) != 0U) fails |= (1UL << 22);
+
     mb[1] = fails;
     mb[0] = (fails == 0U) ? 0xB501600DUL : 0xB501BAADUL;
     for (;;) __asm__ volatile ("nop");

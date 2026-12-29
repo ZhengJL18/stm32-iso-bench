@@ -23,13 +23,41 @@ void bsp_c18_1_update_afio_mapr(uint32_t clear_mask, uint32_t set_mask) {
 }
 
 void bsp_c18_1_init_adc1_safe(void) {
-    /* Enable ADC1 clock (APB2ENR bit 9). Sample time = 5 (55.5 cycles, safe for <= 12 kOhm source Z).
-     * CR2: CONT=0 (no continuous high-rate charge-pumping scan!), EXTTRIG=1, EXTSEL=111 (SWSTART), ADON=1. */
+    /* C20.1 (#20 P1-4):
+     * 1. Set RCC->CFGR ADCPRE[15:14] = 10b (/6 -> 12 MHz <= 14 MHz max at 72 MHz SYSCLK).
+     * 2. Configure all board ADC pins as true analog input (CNF=00, MODE=00).
+     * 3. Enable ADC1 clock (APB2ENR bit 9). Sample time = 5 (0b101 = 55.5 cycles on all ch0..17):
+     *    SMPR1 (ch10..17, 8x3 bits) = 0x00B6DB6DUL, SMPR2 (ch0..9, 10x3 bits) = 0x2DB6DB6DUL.
+     * 4. CR1=0, CR2: CONT=0 (single SWSTART scan, no continuous charge-pumping DMA!), EXTTRIG=1,
+     *    EXTSEL=111 (SWSTART), ADON=1; run RM0008 RSTCAL + CAL with bounded wait for silicon & HIL. */
+    RM_RCC->CFGR = (RM_RCC->CFGR & ~(3UL << 14)) | (2UL << 14);
+#if defined(RM_BOARD_B1)
+    cfg_pin(RM_BUS_ADC_PORT, RM_BUS_ADC_BIT, 0x0U);
+    cfg_pin(RM_BAT_ADC_PORT, RM_BAT_ADC_BIT, 0x0U);
+    cfg_pin(RM_M5_ADC_PORT,  RM_M5_ADC_BIT,  0x0U);
+#else
+    cfg_pin(RM_I_ADC_PORT,     RM_I_ADC_BIT,     0x0U);
+    cfg_pin(RM_BAT_ADC_PORT,   RM_BAT_ADC_BIT,   0x0U);
+    cfg_pin(RM_M5_ADC_PORT,    RM_M5_ADC_BIT,    0x0U);
+    cfg_pin(RM_FEED_ADC_PORT,  RM_FEED_ADC_BIT,  0x0U);
+    cfg_pin(RM_BUS_ADC_PORT,   RM_BUS_ADC_BIT,   0x0U);
+    cfg_pin(RM_HOME_FILT_PORT, RM_HOME_FILT_BIT, 0x0U);
+#endif
     RM_RCC->APB2ENR |= (1UL << 9);
-    RM_ADC1->SMPR1 = 0x00DB6DB6UL; /* ch10..17 = 5 (55.5 cycles) */
-    RM_ADC1->SMPR2 = 0x2DB6DB6DUL; /* ch0..9   = 5 (55.5 cycles) */
+    RM_ADC1->SMPR1 = 0x00B6DB6DUL; /* ch10..17 = 5 (0b101 = 55.5 cycles) */
+    RM_ADC1->SMPR2 = 0x2DB6DB6DUL; /* ch0..9   = 5 (0b101 = 55.5 cycles) */
     RM_ADC1->CR1   = 0UL;          /* single conversion, no continuous scan */
-    RM_ADC1->CR2   = (1UL << 20) | (7UL << 17) | (1UL << 0);
+    const uint32_t cr2_base = (1UL << 20) | (7UL << 17) | (1UL << 0);
+    RM_ADC1->CR2   = cr2_base;     /* wake ADC from power-down */
+    RM_ADC1->CR2   = cr2_base | (1UL << 3); /* RSTCAL */
+    for (uint32_t w = 0U; w < 1024U && (RM_ADC1->CR2 & (1UL << 3)) != 0U; ++w) {
+        __asm__ volatile ("nop");
+    }
+    RM_ADC1->CR2   = cr2_base | (1UL << 2); /* CAL */
+    for (uint32_t w = 0U; w < 4096U && (RM_ADC1->CR2 & (1UL << 2)) != 0U; ++w) {
+        __asm__ volatile ("nop");
+    }
+    RM_ADC1->CR2   = cr2_base;
 }
 
 void bsp_c18_1_init_safe_pins(void) {

@@ -104,30 +104,30 @@ def main():
         return
     summary = {"hardware": {}, "spice": {}, "firmware_host": {}, "firmware_arm_renode": {}, "mechanics": {}}
 
-    # === 1. HARDWARE C18.1 ===
-    print(">>> [1/6] Hardware C18.1 schematics, BOM, ERC, 73 mutants, 4-layer PCBs & geometric DRC...")
+    # === 1. HARDWARE C20.1 ===
+    print(">>> [1/6] Hardware C20.1 schematics, BOM, ERC, 97 mutants, 4-layer PCBs & geometric DRC...")
     run([py, ROOT / "hardware/src/draw.py"], label="draw.py")
     out_rep = run([py, ROOT / "hardware/src/reports.py"], label="reports.py")
     check_mutants(out_rep, ROOT / "hardware/reports/negative_net_tests.csv")
     run([py, ROOT / "hardware/src/c18_checks.py"], label="c18_checks.py")
     # No placement generator here. It would erase routed copper before review.
-    summary["hardware"] = {"status": "PASS", "mutants": "92/92"}
-    print("  [PASS] Hardware C20-AG-ISO7740 3-board compiler + 92/92 mutants")
+    summary["hardware"] = {"status": "PASS", "mutants": "97/97"}
+    print("  [PASS] Hardware C20.1-AG-ISO7740 3-board compiler + 97/97 mutants")
 
-    # === 2. SPICE C18.1, C19 and C20 regression suite ===
-    print(">>> [2/6] Reproducing SPICE scenarios including expected hazards & C20 mitigations...")
+    # === 2. SPICE C18.1, C19, C20 and C20.1 regression suite ===
+    print(">>> [2/6] Reproducing 47 SPICE scenarios including hazards & C20.1 mitigations...")
     run([py, ROOT / "hardware/spice/run_c18_1_spice_suite.py"]
         + (["--ci"] if args.ci else []) + (["--exe", ngspice] if ngspice else []), label="ngspice_suite")
     run([py, ROOT / "hardware/spice/test_spice_results.py"], label="ngspice_controls")
     report = json.loads((ROOT / 'build/spice/report.json').read_bytes())
-    if report['cases'] != 44 or report['metrics']['hardware_release'] != 'HOLD':
+    if report['cases'] != 47 or report['metrics']['hardware_release'] != 'HOLD':
         raise RuntimeError("incomplete fault regression")
     summary['spice'] = {k:report[k] for k in ['cases','metrics','driver','ngspice']}
     print("  Reproduced", summary['spice'])
 
     summary["firmware_host"] = check_host(py, gcc, env, core)
-    summary['module_checks'] = ['36/36', 'diag', 'capture', 'lut', 'host_tools']
-    print("  [PASS] Host 4,535,057 ticks, 40,874,989 checks, 45k wire, 100k module inputs")
+    summary['module_checks'] = ['38/38', 'diag', 'capture', 'lut', 'host_tools']
+    print("  [PASS] Host 4,540,819 ticks, 40,926,450 checks, 45k wire, 100k module inputs")
     ext = ".exe" if os.name == "nt" else ""
 
     # === 4. FIRMWARE ARM CORTEX-M3 + RENODE EMULATION + NEGATIVE CONTROL + B1/B3 BSP ===

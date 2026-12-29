@@ -1,18 +1,19 @@
-* C20 6V servo LTV-356T-B isolated channel (vbec=6.8V, main_r=0.025, drive=5.0)
+* C20.1 6V servo LTV-356T-B shallow-sat isolated channel (vbec=6.8V, main_r=0.025, drive=5.0, r_servo=1G)
 Vbat vbat 0 12.6
 Rload vbat ext_gnd 2.0
 Rmain ext_gnd 0 0.025
 Vbec ext_bec ext_gnd 6.8
 Vctrl drv 0 5.0
-R56 drv an 330
+R56 drv an 680
 Dled an 0 DLED
 .model DLED D(Is=1e-18 N=1.5 Rs=5)
-R120 ext_bec col 1k
-* Saturated phototransistor proxy (Vce_sat=0.2V when LED current > 5mA)
-Bsat col sig_iso V = (i(Vctrl) < -0.005) ? 0.2 : max(0, v(ext_bec,ext_gnd))
+R120 ext_bec col 470
+* Shallow-saturated phototransistor proxy (Vce_sat=0.2V when LED current > 3mA)
+Bsat col sig_iso V = (i(Vctrl) < -0.003) ? 0.2 : max(0, v(ext_bec,ext_gnd))
 Sopt col sig_iso an 0 SWOPT
 .model SWOPT SW(Vt=0.8 Vh=0.1 Ron=10 Roff=10G)
-R121 sig_iso ext_gnd 2k
+R121 sig_iso ext_gnd 1k
+Rservo_in sig_iso ext_gnd 1G
 Vdetour ext_gnd iso_m 0
 Riso iso_m 0 10G
 .op

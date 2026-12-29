@@ -201,6 +201,20 @@
 (symbol "R20k_0_1" (rectangle (start -2.54 0.9652) (end 2.54 -0.9652) (stroke (width 0.23) (type default)) (fill (type background))))
 (symbol "R20k_1_1" (pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.13 1.13)))) (number "1" (effects (font (size 1.02 1.02))))) (pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.13 1.13)))) (number "2" (effects (font (size 1.02 1.02)))))))
 
+(symbol "RM27:R22k"
+
+(pin_numbers (hide yes))
+(pin_names (offset 0.76) (hide yes))
+(exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "R" (at 0 3.429 0) (effects (font (size 1.27 1.27))))
+(property "Value" "22k" (at 0 -3.429 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "RM27:R_0805_2012Metric" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://jlcpcb.com/partdetail/C17560" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "0805W8F2202T5E" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "LCSC" "C17560" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "R22k_0_1" (rectangle (start -2.54 0.9652) (end 2.54 -0.9652) (stroke (width 0.23) (type default)) (fill (type background))))
+(symbol "R22k_1_1" (pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.13 1.13)))) (number "1" (effects (font (size 1.02 1.02))))) (pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.13 1.13)))) (number "2" (effects (font (size 1.02 1.02)))))))
+
 (symbol "RM27:R40k2"
 
 (pin_numbers (hide yes))
@@ -489,14 +503,14 @@
 (pin "2" (uuid "545e9e15-ee0f-51f9-9393-2a4c77781184"))
 (instances (project "RM27_B3" (path "/170209a3-b826-5980-93ca-ec9df1b77d5a/e22d7186-519d-575c-8557-5359acbe2932" (reference "R22") (unit 1)))) )
 
-(symbol (lib_id "RM27:R20k") (at 152.4 109.22 270) (unit 1)
+(symbol (lib_id "RM27:R22k") (at 152.4 109.22 270) (unit 1)
 (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "cca5205a-4b4d-5504-9a0d-a4ab7fad73b2")
 (property "Reference" "R28" (at 155.5115 107.95 90) (effects (font (size 1.23 1.23) (bold yes)) (justify left)))
-(property "Value" "20k" (at 155.5115 110.49 90) (effects (font (size 1.14 1.14)) (justify left)))
+(property "Value" "22k" (at 155.5115 110.49 90) (effects (font (size 1.14 1.14)) (justify left)))
 (property "Footprint" "RM27:R_0805_2012Metric" (at 152.4 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Datasheet" "https://jlcpcb.com/partdetail/C4328" (at 152.4 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Description" "0805W8F2002T5E" (at 152.4 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "LCSC" "C4328" (at 152.4 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://jlcpcb.com/partdetail/C17560" (at 152.4 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "0805W8F2202T5E" (at 152.4 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "LCSC" "C17560" (at 152.4 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "bfce3d8f-6c14-506e-9fa5-1d5b907b89b3"))
 (pin "2" (uuid "3e263e24-8abd-58f6-a070-3354e5baf4e9"))
 (instances (project "RM27_B3" (path "/170209a3-b826-5980-93ca-ec9df1b77d5a/e22d7186-519d-575c-8557-5359acbe2932" (reference "R28") (unit 1)))) )

@@ -1,11 +1,12 @@
 {
   "id": "C17840",
   "source": "https://jlcpcb.com/partdetail/C17840",
-  "source_sha256": "a7610453f0df85d37af474cdb934ca6683d4f06dfffc2974af011fbb68555a72",
-  "accessed": "2026-12-27T03:41:48.824372+00:00",
+  "source_sha256": "73ee3576e2eca5ff60c2cfd66ea806c14d13c709f174cebf5abf0860546aa181",
+  "accessed": "2026-12-29T04:01:55.078836+00:00",
   "mpn": "0805W8F8202T5E",
-  "brand": "UNI-ROYAL(Uniroyal Elec)",
-  "description": "0805W8F8202T5E - -55℃~+155℃ 125mW 150V 82kΩ Thick Film Resistor ±1% ±100ppm/℃ 0805 Chip Resistor - Surface Mount ROHS. Check prices, specs, datasheet, and order now!",
+  "brand": "UNI-ROYAL",
+  "description": "0805W8F8202T5E - -55℃~+155℃ 125mW 150V 82kΩ Thick Film Resistor ±1% ±100ppm/℃ 0805 Chip Resistor - Surface Mount ROHS",
   "status": "https://schema.org/InStock",
+  "stock": 77364,
   "currency": "USD"
 }

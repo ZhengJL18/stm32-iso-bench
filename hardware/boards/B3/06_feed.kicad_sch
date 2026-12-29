@@ -48,19 +48,19 @@
 (symbol "AO3401A_0_1" (rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.22) (type default)) (fill (type background))) (polyline (pts (xy -1.905 -2.032) (xy -1.905 2.032)) (stroke (width 0.22) (type default)) (fill (type none))) (polyline (pts (xy -3.81 0) (xy -1.905 0)) (stroke (width 0.22) (type default)) (fill (type none))) (polyline (pts (xy -1.0795 -2.032) (xy -1.0795 2.032)) (stroke (width 0.32) (type default)) (fill (type none))) (polyline (pts (xy -1.0795 1.524) (xy 2.159 1.524)) (stroke (width 0.2) (type default)) (fill (type none))) (polyline (pts (xy -1.0795 -1.524) (xy 2.159 -1.524)) (stroke (width 0.2) (type default)) (fill (type none))) (polyline (pts (xy -0.635 0) (xy 0.6985 0.5715) (xy 0.6985 -0.5715) (xy -0.635 0)) (stroke (width 0.15) (type default)) (fill (type outline))))
 (symbol "AO3401A_1_1" (pin input line (at -11.43 0 0) (length 3.81) (name "G" (effects (font (size 1.13 1.13)))) (number "1" (effects (font (size 1.02 1.02))))) (pin passive line (at 11.43 2.54 180) (length 3.81) (name "D" (effects (font (size 1.13 1.13)))) (number "3" (effects (font (size 1.02 1.02))))) (pin passive line (at 11.43 -2.54 180) (length 3.81) (name "S" (effects (font (size 1.13 1.13)))) (number "2" (effects (font (size 1.02 1.02)))))))
 
-(symbol "RM27:BAT54S"
+(symbol "RM27:BAV99"
 
 
 (pin_names (offset 0.76))
 (exclude_from_sim no) (in_bom yes) (on_board yes)
-(property "Reference" "D" (at 0 7.239 0) (effects (font (size 1.27 1.27))))
-(property "Value" "BAT54S" (at 0 -7.239 0) (effects (font (size 1.27 1.27))))
+(property "Reference" "U" (at 0 7.239 0) (effects (font (size 1.27 1.27))))
+(property "Value" "BAV99" (at 0 -7.239 0) (effects (font (size 1.27 1.27))))
 (property "Footprint" "RM27:SOT-23" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Datasheet" "https://jlcpcb.com/partdetail/C8592" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Description" "BAT54S KL4" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "LCSC" "C8592" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(symbol "BAT54S_0_1" (rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.22) (type default)) (fill (type background))))
-(symbol "BAT54S_1_1" (pin passive line (at -11.43 2.54 0) (length 3.81) (name "A1" (effects (font (size 1.13 1.13)))) (number "1" (effects (font (size 1.02 1.02))))) (pin passive line (at -11.43 -2.54 0) (length 3.81) (name "K2" (effects (font (size 1.13 1.13)))) (number "2" (effects (font (size 1.02 1.02))))) (pin passive line (at 11.43 0 180) (length 3.81) (name "COM" (effects (font (size 1.13 1.13)))) (number "3" (effects (font (size 1.02 1.02)))))))
+(property "Datasheet" "https://jlcpcb.com/partdetail/C2500" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "BAV99,215" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "LCSC" "C2500" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "BAV99_0_1" (rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.22) (type default)) (fill (type background))))
+(symbol "BAV99_1_1" (pin passive line (at -11.43 2.54 0) (length 3.81) (name "A1" (effects (font (size 1.13 1.13)))) (number "1" (effects (font (size 1.02 1.02))))) (pin passive line (at -11.43 -2.54 0) (length 3.81) (name "K2" (effects (font (size 1.13 1.13)))) (number "2" (effects (font (size 1.02 1.02))))) (pin passive line (at 11.43 0 180) (length 3.81) (name "COM" (effects (font (size 1.13 1.13)))) (number "3" (effects (font (size 1.02 1.02)))))))
 
 (symbol "RM27:BLEED"
 
@@ -671,15 +671,15 @@
 (pin "1" (uuid "97c4eb37-b03e-535f-8000-d24027d97d60"))
 (instances (project "RM27_B3" (path "/170209a3-b826-5980-93ca-ec9df1b77d5a/d8a6a4fb-8948-5f57-abdf-d7ce94140bd3" (reference "TP13") (unit 1)))) )
 
-(symbol (lib_id "RM27:BAT54S") (at 170.18 194.31 0) (unit 1)
+(symbol (lib_id "RM27:BAV99") (at 170.18 194.31 0) (unit 1)
 (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "78e32ada-c16b-5ecf-ab06-1b463638616a")
 (property "Reference" "D19" (at 170.18 184.531 0) (effects (font (size 1.23 1.23) (bold yes))))
-(property "Value" "BAT54S" (at 170.18 187.071 0) (effects (font (size 1.14 1.14))))
+(property "Value" "BAV99" (at 170.18 187.071 0) (effects (font (size 1.14 1.14))))
 (property "Footprint" "RM27:SOT-23" (at 170.18 194.31 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Datasheet" "https://jlcpcb.com/partdetail/C8592" (at 170.18 194.31 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Description" "BAT54S KL4" (at 170.18 194.31 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "LCSC" "C8592" (at 170.18 194.31 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Purpose" "J20.8 ESD/TVS rail clamp (C20 #17-5)" (at 170.18 194.31 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://jlcpcb.com/partdetail/C2500" (at 170.18 194.31 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "BAV99,215" (at 170.18 194.31 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "LCSC" "C2500" (at 170.18 194.31 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Purpose" "J20.8 low-leakage PN ESD clamp (C20.1 #19 P1-3)" (at 170.18 194.31 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "d47879da-fe8e-52b7-809b-401f8c3cb1e9"))
 (pin "2" (uuid "a2d7b4e7-5839-5b1d-b1db-7a196cfd409e"))
 (pin "3" (uuid "f97a6250-f7ca-5ef3-989a-fed1da9657a2"))

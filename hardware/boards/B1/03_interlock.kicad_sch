@@ -104,20 +104,6 @@
 (symbol "R100_0_1" (rectangle (start -2.54 0.9652) (end 2.54 -0.9652) (stroke (width 0.23) (type default)) (fill (type background))))
 (symbol "R100_1_1" (pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.13 1.13)))) (number "1" (effects (font (size 1.02 1.02))))) (pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.13 1.13)))) (number "2" (effects (font (size 1.02 1.02)))))))
 
-(symbol "RM27:R100k"
-
-(pin_numbers (hide yes))
-(pin_names (offset 0.76) (hide yes))
-(exclude_from_sim no) (in_bom yes) (on_board yes)
-(property "Reference" "R" (at 0 3.429 0) (effects (font (size 1.27 1.27))))
-(property "Value" "100k" (at 0 -3.429 0) (effects (font (size 1.27 1.27))))
-(property "Footprint" "RM27:R_0805_2012Metric" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Datasheet" "https://jlcpcb.com/partdetail/C149504" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Description" "0805W8F1003T5E" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "LCSC" "C149504" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(symbol "R100k_0_1" (rectangle (start -2.54 0.9652) (end 2.54 -0.9652) (stroke (width 0.23) (type default)) (fill (type background))))
-(symbol "R100k_1_1" (pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.13 1.13)))) (number "1" (effects (font (size 1.02 1.02))))) (pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.13 1.13)))) (number "2" (effects (font (size 1.02 1.02)))))))
-
 (symbol "RM27:R10k"
 
 (pin_numbers (hide yes))
@@ -159,6 +145,20 @@
 (property "LCSC" "C17630" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (symbol "R330_0_1" (rectangle (start -2.54 0.9652) (end 2.54 -0.9652) (stroke (width 0.23) (type default)) (fill (type background))))
 (symbol "R330_1_1" (pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.13 1.13)))) (number "1" (effects (font (size 1.02 1.02))))) (pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.13 1.13)))) (number "2" (effects (font (size 1.02 1.02)))))))
+
+(symbol "RM27:R82k"
+
+(pin_numbers (hide yes))
+(pin_names (offset 0.76) (hide yes))
+(exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "R" (at 0 3.429 0) (effects (font (size 1.27 1.27))))
+(property "Value" "82k" (at 0 -3.429 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "RM27:R_0805_2012Metric" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://jlcpcb.com/partdetail/C17840" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "0805W8F8202T5E" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "LCSC" "C17840" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "R82k_0_1" (rectangle (start -2.54 0.9652) (end 2.54 -0.9652) (stroke (width 0.23) (type default)) (fill (type background))))
+(symbol "R82k_1_1" (pin passive line (at -5.08 0 0) (length 2.54) (name "1" (effects (font (size 1.13 1.13)))) (number "1" (effects (font (size 1.02 1.02))))) (pin passive line (at 5.08 0 180) (length 2.54) (name "2" (effects (font (size 1.13 1.13)))) (number "2" (effects (font (size 1.02 1.02)))))))
 
 (symbol "RM27:RED"
 
@@ -336,14 +336,14 @@
 (pin "8" (uuid "296643ff-99e2-52f8-955d-397414c2fb98"))
 (instances (project "RM27_B1" (path "/07955b41-9849-5bf3-8132-79c9d1662d1f/a8a0a619-bf75-5b29-a7a9-03b7d8353d5a" (reference "U4") (unit 1)))) )
 
-(symbol (lib_id "RM27:R100k") (at 248.92 63.5 270) (unit 1)
+(symbol (lib_id "RM27:R82k") (at 248.92 63.5 270) (unit 1)
 (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bc702c6d-1cf9-5088-a027-96b694db193b")
 (property "Reference" "R46" (at 252.0315 62.23 90) (effects (font (size 1.23 1.23) (bold yes)) (justify left)))
-(property "Value" "100k" (at 252.0315 64.77 90) (effects (font (size 1.14 1.14)) (justify left)))
+(property "Value" "82k" (at 252.0315 64.77 90) (effects (font (size 1.14 1.14)) (justify left)))
 (property "Footprint" "RM27:R_0805_2012Metric" (at 248.92 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Datasheet" "https://jlcpcb.com/partdetail/C149504" (at 248.92 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "Description" "0805W8F1003T5E" (at 248.92 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(property "LCSC" "C149504" (at 248.92 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://jlcpcb.com/partdetail/C17840" (at 248.92 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "0805W8F8202T5E" (at 248.92 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "LCSC" "C17840" (at 248.92 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "614710e0-5a2f-5111-8fe6-f3d92f0dabb2"))
 (pin "2" (uuid "14c80658-bbc0-5c99-830c-c6db1290cc9e"))
 (instances (project "RM27_B1" (path "/07955b41-9849-5bf3-8132-79c9d1662d1f/a8a0a619-bf75-5b29-a7a9-03b7d8353d5a" (reference "R46") (unit 1)))) )

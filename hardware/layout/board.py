@@ -49,7 +49,7 @@ class Board:
         s.ds.m_MinSilkTextHeight=iu(.8);s.ds.m_MinSilkTextThickness=iu(.12)
         s.ds.m_SilkClearance=iu(.10)
         t=s.b.GetTitleBlock()
-        t.SetTitle('RM27 '+id+' / Engineering review');t.SetDate('2026-12-29');t.SetRevision('C20 / Route A')
+        t.SetTitle('RM27 '+id+' / Engineering review');t.SetDate('2026-12-29');t.SetRevision('C20.1 / Route A')
         t.SetComment(0,'HOLD - verify energization, loads, mating, stackup and authorship before manufacture')
         s.b.SetTitleBlock(t)
         WORK.mkdir(exist_ok=True,parents=True)

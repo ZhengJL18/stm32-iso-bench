@@ -884,11 +884,11 @@
       ]
     },
     "R28": {
-      "part": "R20k",
-      "value": "20k",
+      "part": "R22k",
+      "value": "22k",
       "pattern": "R_0805_2012Metric",
-      "code": "C4328",
-      "mpn": "0805W8F2002T5E",
+      "code": "C17560",
+      "mpn": "0805W8F2202T5E",
       "group": "Logic power",
       "note": "",
       "nets": [
@@ -1686,11 +1686,11 @@
       ]
     },
     "R46": {
-      "part": "R100k",
-      "value": "100k",
+      "part": "R82k",
+      "value": "82k",
       "pattern": "R_0805_2012Metric",
-      "code": "C149504",
-      "mpn": "0805W8F1003T5E",
+      "code": "C17840",
+      "mpn": "0805W8F8202T5E",
       "group": "Hard inhibit",
       "note": "",
       "nets": [
@@ -2553,13 +2553,13 @@
       ]
     },
     "R56": {
-      "part": "R330",
-      "value": "330",
+      "part": "R680",
+      "value": "680",
       "pattern": "R_0805_2012Metric",
-      "code": "C17630",
-      "mpn": "0805W8F3300T5E",
+      "code": "C17798",
+      "mpn": "0805W8F6800T5E",
       "group": "Actuator PWM",
-      "note": "Opto LED ballast (~11mA)",
+      "note": "Opto LED ballast (~5mA shallow-sat)",
       "nets": [
         "LIFT_5",
         "LIFT_LED"
@@ -2591,13 +2591,13 @@
       ]
     },
     "R120": {
-      "part": "R1k",
-      "value": "1k",
+      "part": "R470",
+      "value": "470",
       "pattern": "R_0805_2012Metric",
-      "code": "C17513",
-      "mpn": "0805W8F1001T5E",
+      "code": "C17710",
+      "mpn": "0805W8F4700T5E",
       "group": "Actuator PWM",
-      "note": "6V->3.9V collector limit",
+      "note": "6V->3.9V shallow-sat collector limit",
       "nets": [
         "LIFT_BEC",
         "LIFT_COL"
@@ -2608,13 +2608,13 @@
       ]
     },
     "R121": {
-      "part": "R2k",
-      "value": "2k",
+      "part": "R1k",
+      "value": "1k",
       "pattern": "R_0805_2012Metric",
-      "code": "C17604",
-      "mpn": "0805W8F2001T5E",
+      "code": "C17513",
+      "mpn": "0805W8F1001T5E",
       "group": "Actuator PWM",
-      "note": "Isolated servo fail-low PD",
+      "note": "Isolated servo fast fail-low PD",
       "nets": [
         "LIFT_ISO",
         "LIFT_GND"
@@ -2631,7 +2631,7 @@
       "code": "C131339",
       "mpn": "B3B-PH-K-S(LF)(SN)",
       "group": "Actuator PWM",
-      "note": "LIFT / ISO 6V BEC",
+      "note": "LIFT / ISO 6V BEC (keyed color)",
       "nets": [
         "LIFT_ISO",
         "LIFT_BEC",
@@ -2818,13 +2818,13 @@
       ]
     },
     "R59": {
-      "part": "R330",
-      "value": "330",
+      "part": "R680",
+      "value": "680",
       "pattern": "R_0805_2012Metric",
-      "code": "C17630",
-      "mpn": "0805W8F3300T5E",
+      "code": "C17798",
+      "mpn": "0805W8F6800T5E",
       "group": "Actuator PWM",
-      "note": "Opto LED ballast (~11mA)",
+      "note": "Opto LED ballast (~5mA shallow-sat)",
       "nets": [
         "AUX_PWM_5",
         "AUX_PWM_LED"
@@ -2856,13 +2856,13 @@
       ]
     },
     "R122": {
-      "part": "R1k",
-      "value": "1k",
+      "part": "R470",
+      "value": "470",
       "pattern": "R_0805_2012Metric",
-      "code": "C17513",
-      "mpn": "0805W8F1001T5E",
+      "code": "C17710",
+      "mpn": "0805W8F4700T5E",
       "group": "Actuator PWM",
-      "note": "6V->3.9V collector limit",
+      "note": "6V->3.9V shallow-sat collector limit",
       "nets": [
         "AUX_PWM_BEC",
         "AUX_PWM_COL"
@@ -2873,13 +2873,13 @@
       ]
     },
     "R123": {
-      "part": "R2k",
-      "value": "2k",
+      "part": "R1k",
+      "value": "1k",
       "pattern": "R_0805_2012Metric",
-      "code": "C17604",
-      "mpn": "0805W8F2001T5E",
+      "code": "C17513",
+      "mpn": "0805W8F1001T5E",
       "group": "Actuator PWM",
-      "note": "Isolated servo fail-low PD",
+      "note": "Isolated servo fast fail-low PD",
       "nets": [
         "AUX_PWM_ISO",
         "AUX_PWM_GND"
@@ -2896,7 +2896,7 @@
       "code": "C131339",
       "mpn": "B3B-PH-K-S(LF)(SN)",
       "group": "Actuator PWM",
-      "note": "AUX_PWM / ISO 6V BEC",
+      "note": "AUX_PWM / ISO 6V BEC (keyed color)",
       "nets": [
         "AUX_PWM_ISO",
         "AUX_PWM_BEC",
@@ -3831,10 +3831,10 @@
     "J11": "NC loop, coil, sense",
     "J13": "Dry contacts",
     "J14": "Switched 5V BEC",
-    "J15": "LIFT / ISO 6V BEC",
+    "J15": "LIFT / ISO 6V BEC (keyed color)",
     "J16": "WING_L",
     "J17": "WING_R",
-    "J18": "AUX_PWM / ISO 6V BEC",
+    "J18": "AUX_PWM / ISO 6V BEC (keyed color)",
     "J20": "FL encoder",
     "J21": "FR encoder",
     "J22": "RL encoder",

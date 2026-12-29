@@ -1028,11 +1028,11 @@
       ]
     },
     "R28": {
-      "part": "R20k",
-      "value": "20k",
+      "part": "R22k",
+      "value": "22k",
       "pattern": "R_0805_2012Metric",
-      "code": "C4328",
-      "mpn": "0805W8F2002T5E",
+      "code": "C17560",
+      "mpn": "0805W8F2202T5E",
       "group": "Logic power",
       "note": "",
       "nets": [
@@ -1830,11 +1830,11 @@
       ]
     },
     "R46": {
-      "part": "R100k",
-      "value": "100k",
+      "part": "R82k",
+      "value": "82k",
       "pattern": "R_0805_2012Metric",
-      "code": "C149504",
-      "mpn": "0805W8F1003T5E",
+      "code": "C17840",
+      "mpn": "0805W8F8202T5E",
       "group": "Hard inhibit",
       "note": "",
       "nets": [
@@ -2680,13 +2680,13 @@
       ]
     },
     "R56": {
-      "part": "R330",
-      "value": "330",
+      "part": "R680",
+      "value": "680",
       "pattern": "R_0805_2012Metric",
-      "code": "C17630",
-      "mpn": "0805W8F3300T5E",
+      "code": "C17798",
+      "mpn": "0805W8F6800T5E",
       "group": "Actuator PWM",
-      "note": "Opto LED ballast (~11mA)",
+      "note": "Opto LED ballast (~5mA shallow-sat)",
       "nets": [
         "YAW_5",
         "YAW_LED"
@@ -2718,13 +2718,13 @@
       ]
     },
     "R120": {
-      "part": "R1k",
-      "value": "1k",
+      "part": "R470",
+      "value": "470",
       "pattern": "R_0805_2012Metric",
-      "code": "C17513",
-      "mpn": "0805W8F1001T5E",
+      "code": "C17710",
+      "mpn": "0805W8F4700T5E",
       "group": "Actuator PWM",
-      "note": "6V->3.9V collector limit",
+      "note": "6V->3.9V shallow-sat collector limit",
       "nets": [
         "YAW_BEC",
         "YAW_COL"
@@ -2735,13 +2735,13 @@
       ]
     },
     "R121": {
-      "part": "R2k",
-      "value": "2k",
+      "part": "R1k",
+      "value": "1k",
       "pattern": "R_0805_2012Metric",
-      "code": "C17604",
-      "mpn": "0805W8F2001T5E",
+      "code": "C17513",
+      "mpn": "0805W8F1001T5E",
       "group": "Actuator PWM",
-      "note": "Isolated servo fail-low PD",
+      "note": "Isolated servo fast fail-low PD",
       "nets": [
         "YAW_ISO",
         "YAW_GND"
@@ -2758,7 +2758,7 @@
       "code": "C131339",
       "mpn": "B3B-PH-K-S(LF)(SN)",
       "group": "Actuator PWM",
-      "note": "YAW / ISO 6V BEC",
+      "note": "YAW / ISO 6V BEC (keyed color)",
       "nets": [
         "YAW_ISO",
         "YAW_BEC",
@@ -2805,13 +2805,13 @@
       ]
     },
     "R57": {
-      "part": "R330",
-      "value": "330",
+      "part": "R680",
+      "value": "680",
       "pattern": "R_0805_2012Metric",
-      "code": "C17630",
-      "mpn": "0805W8F3300T5E",
+      "code": "C17798",
+      "mpn": "0805W8F6800T5E",
       "group": "Actuator PWM",
-      "note": "Opto LED ballast (~11mA)",
+      "note": "Opto LED ballast (~5mA shallow-sat)",
       "nets": [
         "PITCH_5",
         "PITCH_LED"
@@ -2843,13 +2843,13 @@
       ]
     },
     "R122": {
-      "part": "R1k",
-      "value": "1k",
+      "part": "R470",
+      "value": "470",
       "pattern": "R_0805_2012Metric",
-      "code": "C17513",
-      "mpn": "0805W8F1001T5E",
+      "code": "C17710",
+      "mpn": "0805W8F4700T5E",
       "group": "Actuator PWM",
-      "note": "6V->3.9V collector limit",
+      "note": "6V->3.9V shallow-sat collector limit",
       "nets": [
         "PITCH_BEC",
         "PITCH_COL"
@@ -2860,13 +2860,13 @@
       ]
     },
     "R123": {
-      "part": "R2k",
-      "value": "2k",
+      "part": "R1k",
+      "value": "1k",
       "pattern": "R_0805_2012Metric",
-      "code": "C17604",
-      "mpn": "0805W8F2001T5E",
+      "code": "C17513",
+      "mpn": "0805W8F1001T5E",
       "group": "Actuator PWM",
-      "note": "Isolated servo fail-low PD",
+      "note": "Isolated servo fast fail-low PD",
       "nets": [
         "PITCH_ISO",
         "PITCH_GND"
@@ -2883,7 +2883,7 @@
       "code": "C131339",
       "mpn": "B3B-PH-K-S(LF)(SN)",
       "group": "Actuator PWM",
-      "note": "PITCH / ISO 6V BEC",
+      "note": "PITCH / ISO 6V BEC (keyed color)",
       "nets": [
         "PITCH_ISO",
         "PITCH_BEC",
@@ -3380,13 +3380,13 @@
       ]
     },
     "C65": {
-      "part": "C10n",
-      "value": "10n/50V",
+      "part": "C100n",
+      "value": "100n/50V",
       "pattern": "C_0805_2012Metric",
-      "code": "C1710",
-      "mpn": "CL21B103KBANNNC",
+      "code": "C1711",
+      "mpn": "CL21B104KBCNNNC",
       "group": "Feeder",
-      "note": "Fast-off Miller feedback (C20 #17-2)",
+      "note": "Opt C Miller slew limit (C20.1 #19 P0-2)",
       "nets": [
         "FEED_G",
         "FEED5"
@@ -3397,13 +3397,13 @@
       ]
     },
     "C66": {
-      "part": "C100n",
-      "value": "100n/50V",
+      "part": "C1u",
+      "value": "1u/50V",
       "pattern": "C_0805_2012Metric",
-      "code": "C1711",
-      "mpn": "CL21B104KBCNNNC",
+      "code": "C28323",
+      "mpn": "CL21B105KBFNNNE",
       "group": "Feeder",
-      "note": "Gate startup tracking (<0.25V step)",
+      "note": "Opt C gate startup tracking (<0.62V step, C69 removed)",
       "nets": [
         "SH_LOW",
         "FEED_G"
@@ -3477,23 +3477,6 @@
       "nets": [
         "FEED5",
         "GND"
-      ],
-      "pins": [
-        "1",
-        "2"
-      ]
-    },
-    "C69": {
-      "part": "C100n",
-      "value": "100n/50V",
-      "pattern": "C_0805_2012Metric",
-      "code": "C1711",
-      "mpn": "CL21B104KBCNNNC",
-      "group": "Feeder",
-      "note": "Gate tracking pair (total 200nF, <1.4ms off)",
-      "nets": [
-        "SH_LOW",
-        "FEED_G"
       ],
       "pins": [
         "1",
@@ -3687,13 +3670,13 @@
       ]
     },
     "D19": {
-      "part": "BAT54S",
-      "value": "BAT54S",
+      "part": "BAV99",
+      "value": "BAV99",
       "pattern": "SOT-23",
-      "code": "C8592",
-      "mpn": "BAT54S KL4",
+      "code": "C2500",
+      "mpn": "BAV99,215",
       "group": "Sensing",
-      "note": "J20.8 ESD/TVS rail clamp (C20 #17-5)",
+      "note": "J20.8 low-leakage PN ESD clamp (C20.1 #19 P1-3)",
       "nets": [
         "GND",
         "V33",
@@ -3981,8 +3964,8 @@
     "J11": "NC loop, coil, sense",
     "J13": "Dry contacts",
     "J14": "Switched 5V BEC",
-    "J15": "YAW / ISO 6V BEC",
-    "J16": "PITCH / ISO 6V BEC",
+    "J15": "YAW / ISO 6V BEC (keyed color)",
+    "J16": "PITCH / ISO 6V BEC (keyed color)",
     "J17": "ESC_L / ISO 5V BEC",
     "J18": "ESC_R / ISO 5V BEC",
     "J19": "Feeder / MG90S",

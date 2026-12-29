@@ -12,7 +12,7 @@ CHANNELS=('FL','FR','RL','RR')
 # C18.1: Mutually-exclusive IN1/IN2 pairs across PHD-14 -> open wire = 0V safe coast (never reverses!)
 LINK='V33 GND FL_IN1 FL_IN2 GND FR_IN1 FR_IN2 GND RUN_HW RL_IN1 RL_IN2 GND RR_IN1 RR_IN2'.split()
 LINK_B2='V33_CTRL GND_CTRL FL_IN1_C FL_IN2_C GND_CTRL FR_IN1_C FR_IN2_C GND_CTRL RUN_HW_C RL_IN1_C RL_IN2_C GND_CTRL RR_IN1_C RR_IN2_C'.split()
-TITLES={'B1':'Miner controller (C20)','B2':'Galvanically isolated four motor bridges (C20)','B3':'Station controller (C20)'}
+TITLES={'B1':'Miner controller (C20.1)','B2':'Galvanically isolated four motor bridges (C20.1)','B3':'Station controller (C20.1)'}
 @dataclass(frozen=True)
 class Device:
     ref:str
@@ -222,7 +222,7 @@ def power(b):
     b.add('U2','BUCK','AAM VB SW GND BST EN VCC_MP FB')
     b.r(20,'75k','AAM')
     b.r(22,'75k','VB','EN')
-    b.r(28,'20k','EN')
+    b.r(28,'22k','EN')
     b.c(24,'100n','VCC_MP')
     b.r(23,'20','BST','BOOT_C')
     b.c(25,'100n','BOOT_C','SW')
@@ -264,7 +264,7 @@ def safety(b):
     for i,n in enumerate(['KEY_OK','ESTOP_OK','K_OPEN','ARM_REQ','WDI']):
         b.r(41+i,'10k',n)
     b.add('U4','WD','GND WDI ARM_REQ GND WD_OK WD_C WD_RC V33')
-    b.r(46,'100k',V,'WD_RC')
+    b.r(46,'82k',V,'WD_RC')
     b.c(40,'1u','WD_RC','WD_C','Timing, Cext floats')
     b.c(41,'100n',V)
     b.add('U5','AND3','WD_OK GND KEY_BUF PATH_OK V33 STOP_BUF')
@@ -336,15 +336,15 @@ def motors(b):
             b.conn(15+i,'ZH',[n+'_ISO',n+'_BEC',n+'_GND'],n+' / ISO 5V BEC')
             esc_idx+=1
         else:
-            # C20 (#4): Dedicated LTV-356T-B (C10804) emitter-follower per 6V big servo,
-            # powered from servo's own 6V BEC (1k/2k divider -> 3.87V@6V, 4.40V@6.8V < 5V, 0mA open-GND backfeed!)
+            # C20.1 (#4/#19 P1-1): Dedicated LTV-356T-B (C10804) shallow-saturation emitter-follower per 6V big servo
+            # (680R LED ~5.0mA + 470R/1k -> 1.6-3.3x overdrive, 3.82V@6V/10k, 4.49V@6.8V < 5V, 0mA open-GND backfeed!)
             b.r(60+i,'10k',n+'_5',G,'Default-low PD when U6 Hi-Z')
-            b.r(56+i,'330',n+'_5',n+'_LED','Opto LED ballast (~11mA)')
+            b.r(56+i,'680',n+'_5',n+'_LED','Opto LED ballast (~5mA shallow-sat)')
             uref='U'+str((20 if b.id=='B1' else 22)+opto_idx)
             b.add(uref,'OP',[n+'_LED',G,n+'_ISO',n+'_COL'],'Galvanic 6V servo opto-isolator')
-            b.r(120+2*opto_idx,'1k',n+'_BEC',n+'_COL','6V->3.9V collector limit')
-            b.r(121+2*opto_idx,'2k',n+'_ISO',n+'_GND','Isolated servo fail-low PD')
-            b.conn(15+i,'PH',[n+'_ISO',n+'_BEC',n+'_GND'],n+' / ISO 6V BEC')
+            b.r(120+2*opto_idx,'470',n+'_BEC',n+'_COL','6V->3.9V shallow-sat collector limit')
+            b.r(121+2*opto_idx,'1k',n+'_ISO',n+'_GND','Isolated servo fast fail-low PD')
+            b.conn(15+i,'PH',[n+'_ISO',n+'_BEC',n+'_GND'],n+' / ISO 6V BEC (keyed color)')
             opto_idx+=1
     b.external['motion']='WING and FEED sockets supply switched onboard 5V. External 6V big servos (PH3) and 5V brushless ESCs (ZH3) are galvanically isolated per channel (>=1.5mm moat); never tie external BEC/GND to controller GND or across ESCs.'
 
@@ -390,13 +390,12 @@ def feeder(b):
     b.c(62,'100n',V)
     b.add('Q4','AO3400A','FEED_GATE GND FET_LOW')
     b.r(79,'2k2','FET_LOW','FEED_G')
-    b.c(65,'10n','FEED_G','FEED5','Fast-off Miller feedback (C20 #17-2)')
-    b.c(66,'100n','SH_LOW','FEED_G','Gate startup tracking (<0.25V step)')
+    b.c(65,'100n','FEED_G','FEED5','Opt C Miller slew limit (C20.1 #19 P0-2)')
+    b.c(66,'1u','SH_LOW','FEED_G','Opt C gate startup tracking (<0.62V step, C69 removed)')
     b.r(73,'10k','FEED_GATE')
     b.r(74,'4k7','SH_LOW','FEED_G')
     b.add('Q5','AO3401A','FEED_G SH_LOW FEED5')
     b.add('R75','BLEED','FEED5 GND','Passive discharge tail')
-    b.c(69,'100n','SH_LOW','FEED_G','Gate tracking pair (total 200nF, <1.4ms off)')
     b.c(63,'2u2','FEED5')
     b.add('U9','OD','- FEED_PWM GND FEED_OD V33')
     b.c(64,'100n',V)
@@ -407,7 +406,7 @@ def feeder(b):
     b.tp(11,'I_ADC');b.tp(12,'FEED5')
     b.section('Sensing','RPM and exit inputs require 3.3 V open drain sensors. SPDT at home uses 3k3 to GND, away uses 10k.')
     b.conn(20,'PH','V33 TACH_L_C GND TACH_R_C GND EXIT_N_C GND HOME_ADC','Tach, exit, home')
-    b.add('D19','BAT54S',[G,V,'HOME_ADC'],'J20.8 ESD/TVS rail clamp (C20 #17-5)')
+    b.add('D19','BAV99',[G,V,'HOME_ADC'],'J20.8 low-leakage PN ESD clamp (C20.1 #19 P1-3)')
     b.r(80,'10k',V,'HOME_ADC')
     b.c(70,'100n','HOME_FILT')
     b.r(87,'2k','HOME_ADC','HOME_FILT')

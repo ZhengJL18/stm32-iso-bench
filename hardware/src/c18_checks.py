@@ -76,8 +76,8 @@ def harness(boards):
             if r=='J13':action='公共激励只接干触点。逐项断开 3/5/7，2/4/6 接地'
             if r=='J11':action='急停主触点串入线圈。4 只作带保险母线采样'
             if r=='J12':action='开 R21 且其他电源全拆后才可接限流 5 V'
-            if r in ['J15','J16','J17','J18','J19']:action='机构端挂同号签，卸载核方向。C20 外设三针为隔离信号+外置BEC+外置地，严禁并回主控地'
-            if b.id=='B3' and r in ('J4','J5'):action='核对 UART 两端，调试线与相机线分开收纳'
+            if r in ['J15','J16','J17','J18','J19']:action='机构端挂同号签，卸载核方向。C20.1 隔离三针(SIG/BEC/GND)严禁并主控地；B3 J15/J16须异色PH3防错插J4/J5；电调3线全接5V BEC禁OPTO/6V；大电容放J14上游，J19<=47uF'
+            if b.id=='B3' and r in ('J4','J5'):action='核对 UART 两端，调试线与相机线分开收纳，严禁与 J15/J16 (6V PH3) 错插！'
             jobs.append([j,d.note,d.spec.mpn,mate,' | '.join(f'{k+1} {n}' for k,n in enumerate(d.nets)),', '.join(others),action,'未测',''])
     csvout('C18_线束标签与逐口复核.csv',jobs)
     csvout('C18_同机同型对.csv',[['A','B']]+sorted(pairs))
@@ -104,11 +104,11 @@ def envelope():
     logrow('V5M_slow_example',30+330*1.01*(120.4+220)*1e-6*log(5.25)*1e3,'ms','Rejected 330 ohm candidate. 30 ms release, extra 220 uF, no other load. Fails 140 ms.')
     logrow('V5M_revised_example',30+100*1.01*(120.4+220)*1e-6*log(5.25)*1e3,'ms','Same model with C35218, including 220 uF, no additional source hold-up. Check actual BEC and regeneration.')
     logrow('V5M_extra_capacity',(.14-.060)*1e6/(100*1.01*log(5.25))-120.4,'uF','Assume BEC stops sourcing at 60 ms after inhibit. Includes any bias-dependent actual capacitance. No backfeed.')
-    logrow('feed_gate_powerup_step',5.25*.012/(.012+.18),'V','C20 #17-2: Instantaneous |VGS| at V5M step with C65=10nF (+20% 12nF), C66+C69=200nF (-10% 180nF) and FEED5 held at zero.')
+    logrow('feed_gate_powerup_step',5.25*.12/(.12+.90),'V','C20.1 Opt C (#19 P0-2): Instantaneous |VGS| at V5M step with C65=100nF (+20% 120nF), C66=1uF (-10% 900nF, C69 removed) and FEED5=0 (0.618V < 0.9V Vth).')
     logrow('feed_on_vgs_min',4.6*4700*.99/(4700*.99+2200*1.01),'V','|VGS| after settling, 4.6 V shunt output, Q4 ideal, no dynamic losses.')
-    logrow('feed_off_cap_limit',(t['feed_unpowered_deadline_ms']-20)*1000/(100*1.01*log(5.25/.95)),'uF','C20 #17-2/#3: 20 ms reserved for fast gate (<1.5ms), ADC, firmware and uncertainty, 100 ohm bleed. Includes C63, cable and servo input.')
+    logrow('feed_off_cap_limit',(t['feed_unpowered_deadline_ms']-25)*1000/(100*1.01*log(5.25/.95)),'uF','C20.1 Opt C (#19 P0-2): 25 ms reserved for Opt C gate-off (~11.6ms worst), ADC, firmware; 100 ohm bleed. Keep J19 downstream <= 47 uF and place bulk cap upstream on J14 (V5M).')
     logrow('feed_bleeder_current',5.25/99*1000,'mA','Inside INA shunt measurement. Do not subtract in safety thresholds.')
-    logrow('feed_gate_off_example',4.7*1.01*(.22+.012)*log(3.7/.5),'ms','C20 #17-2: C66+C69=200nF (+10%), C65=10nF (+20%), R74=4.7k -> fast turn-off (<2.2ms total, 0.88mJ linear SOA). Verify at TP12.')
+    logrow('feed_gate_off_example',4.7*1.01*(1.1+.12)*log(3.7/.5),'ms','C20.1 Opt C (#19 P0-2): C66=1uF (+10%), C65=100nF (+20%), R74=4.7k -> 11.59 ms worst-case off (44% faster than C19) while preventing turn-on V5M sag! Verify at TP12.')
     logrow('one_pin_fault',5.25/1980*1000,'mA','Upper current through one 2k series part only. Does not qualify injection or SWD, I2C, V33 and SPI expansion ports.')
     require(x['V5M_slow_example']['value']>t['coil_plus_discharge_ms']>x['V5M_revised_example']['value'])
     return x

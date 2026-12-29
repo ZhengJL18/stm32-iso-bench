@@ -88,7 +88,7 @@ def main():
     tests=[('B1','01_','FL_A','FL_B'),('B2','02_','RL_IN1','RR_IN1'),('B2','02_','FL_IN1_C','FL_IN2_C'),
            ('B3','01_','YAW','PITCH'),('B3','01_','WDI','ARM_REQ'),('B3','01_','BUS_ADC','BAT_ADC'),
            ('B1','01_','ARM_STB','WDI'),('B3','01_','FEED_ADC','M5_ADC'),('B1','01_','COIL_OK','WD_OK')]
-    require([s['pins_including_nc'] for s in good]==[592,213,581],'schematic pin count',good)
+    require([s['pins_including_nc'] for s in good]==[592,213,579],'schematic pin count',good)
     if '--skip-negative' in sys.argv:return
     with ThreadPoolExecutor(max_workers=2) as pool:rows=list(pool.map(corrupt,tests))
     csvout(WORK/'KiCad反例.csv',[['Board','Sheet','First','Second','ERC flags','XML guard','First actual mismatch']]+rows)

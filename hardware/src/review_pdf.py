@@ -111,13 +111,13 @@ def cover(doc, kicad, reports):
         p.insert_text((x, y), s, fontsize=sz, fontname=font, color=rgb(colour))
 
     box(0, 0, 1191, 8, teal)
-    label(48, 48, 'ROBOMINI    /    2027        +        C20   TAPE-OUT HARDENING REVIEW', 14, teal, font='hebo')
+    label(48, 48, 'ROBOMINI    /    2027        +        C20.1   TAPE-OUT HARDENING REVIEW', 14, teal, font='hebo')
     label(884, 48, 'ROUTE A     /     '+CFG['release']+'     /     '+CFG['local_design_date'], 13, muted, font='hebo')
     label(46, 105, '三板原理图与断电审查', 36)
     label(728, 99, '仅供审查     禁止投产、上电或刷入测试程序', 19, hot)
     box(48, 126, 1094, 1.5, dark)
     label(48, 160, '01    点击板名进入目录，点击分图直接跳转', 18, teal)
-    label(516, 160, f'KiCad {kicad}  /  22 张原生 A3 图纸  /  490 个位号  /  1,386 个编号引脚，含 34 个 NC', 15, muted)
+    label(516, 160, f'KiCad {kicad}  /  22 张原生 A3 图纸  /  489 个位号  /  1,384 个编号引脚，含 34 个 NC', 15, muted)
     start = 1
     for i, (bid, (name, sheets)) in enumerate(SHEETS.items()):
         x = 48 + i*373
@@ -164,16 +164,16 @@ def cover(doc, kicad, reports):
             box(x+width/2, 582, 1, 11, col)
             label(x-28, 610, f'调度 {val} ms', 13, hot)
         x += width
-    label(48, 652, '03    C20 硬件整改闭环与台架门禁', 18, hot)
-    label(356, 652, 'C20 已在图纸层闭环外设隔离与防烧隐患，仍须完成实物台架示波器门禁验证。', 16, dark)
+    label(48, 652, '03    C20.1 硬件整改闭环与台架门禁', 18, hot)
+    label(356, 652, 'C20.1 已在图纸层闭环外设隔离、浪涌与时序隐患，仍须完成实物台架示波器验证。', 16, dark)
     box(48, 675, 533, 92, 'FFF3E9')
     box(608, 675, 534, 92, 'FFF3E9')
     label(63, 702, '外设分域隔离   /   B1 J15/J18 与 B3 J15-J18 已独立隔离', 16, hot, 577)
-    label(63, 729, '6V 大舵机采用 LTV-356T-B (1k/2k -> 3.87V)，电调用 ISO6720FBDR。', 14, dark, 577)
-    label(63, 752, '断地倒灌由 1.56W 降至 <1.3 nA，每路副边带 >=1.6 mm 禁铜隔离带。', 14, dark, 577)
-    label(623, 702, '母线泄放与快关   /   须实测波形放行', 16, hot)
-    label(623, 729, 'C33 降至 10nF 捕捉 0.5ms 回生尖峰 (216 码 > 203)；Q5 关断 <1.4ms。', 14)
-    label(623, 752, 'B2 D1 升 SMBJ18A、R10 降 3.3k、Q2 换 AP50P20K；仍须限流台架验机。', 14)
+    label(63, 729, '6V 舵机采用 LTV-356T-B 浅饱和 (680R/470R/1k -> 3.82V)，电调用 ISO6720F。', 14, dark, 577)
+    label(63, 752, '断地倒灌 <1.3 nA，每路副边 >=1.6 mm 禁铜；B3 D19 换低漏电 BAV99。', 14, dark, 577)
+    label(623, 702, '供弹软启动与时序预算   /   须实测波形放行', 16, hot)
+    label(623, 729, 'B3 Q5 Opt C (100n/1u) 浪涌后 V5M>=4.76V；R46=82k 压失联总预算至 437 ms。', 14)
+    label(623, 752, 'C33=10nF、R28=22k、B2 D1=SMBJ18A、R10=3.3k、Q2=AP50P20K；须限流验机。', 14)
     label(48, 809, '核查路径     /     hardware/boards     +     hardware/spice     +     docs/02_BRINGUP_AND_BENCH_GATES.md', 13, muted)
     label(1080, 809, '01  /  23', 13, teal, font='hebo')
     return links, total
@@ -188,11 +188,11 @@ def book():
     require(list(by_board) == list(SHEETS) and len(qa['damaged_copies']) == 9, 'incomplete KiCad QA')
     totals = [sum(row[k] for row in by_board.values())
               for k in ('pages', 'refs', 'pins_including_nc', 'connected_pins', 'erc')]
-    require(totals == [22, 490, 1386, 1352, 0], 'unexpected schematic totals')
+    require(totals == [22, 489, 1384, 1350, 0], 'unexpected schematic totals')
     doc = pdf.open()
     tabs, budget = cover(doc, qa['kicad'], by_board)
     links = {0: tabs}
-    toc = [[1, 'C20  三板原理图与断电审查', 1]]
+    toc = [[1, 'C20.1  三板原理图与断电审查', 1]]
     text = []
     source = {}
     for bid, (title, sheets) in SHEETS.items():

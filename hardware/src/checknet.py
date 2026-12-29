@@ -50,7 +50,7 @@ def validate_part(p):
         if p.key=='WD':pn=[v.replace('REXT/CEXT','RC') for v in pn]
         if p.key=='ISO2':pn=[v.replace('GNDB','GND2') for v in pn]
         if p.key in ('BUS_TVS','TVS'):pn=[{'C':'K','1':'K','2':'A'}.get(v,v) for v in pn]
-        if p.key=='BAT54S':pn=[{'A':'COM'}.get(v,v) for v in pn]
+        if p.key in ('BAV99','BAT54S'):pn=[{'A':'COM'}.get(v,v) for v in pn]
         if p.key=='RED':pn=[{'-':'K','+':'A'}.get(v,v) for v in pn]
         if pn and p.key=='RP' and all(v.isdigit() for v in pn):pn=[]
         if pn and p.kind=='SMD' and (len(pn)>2 or p.key in ['RED','SS14','SS34','TVS','BUS_TVS','COIL_TVS','DCLAMP']):
@@ -202,11 +202,11 @@ def validate(d):
         require(sum(x['nets'].count('WD_C') for x in a.values())==2,id,'Cext floats')
         for i,n in [(41,'KEY_OK'),(42,'ESTOP_OK'),(43,'K_OPEN'),(44,'ARM_REQ'),(45,'WDI'),(48,'COIL_G'),(51,'RUN_LOCAL')]:
             between('R'+str(i),n,'GND','R10k')
-        for r,k,n in [(21,'LINK','REG5 V5L'),(20,'R75k','AAM GND'),(22,'R75k','VB EN'),(28,'R20k','EN GND'),
+        for r,k,n in [(21,'LINK','REG5 V5L'),(20,'R75k','AAM GND'),(22,'R75k','VB EN'),(28,'R22k','EN GND'),
                       (23,'R20','BST BOOT_C'),(24,'R40k2','REG5 DIV'),(25,'R7k5','DIV GND'),
                       (26,'R20k','DIV FB'),(30,'R47k','VB BAT_ADC'),(31,'R10k','BAT_ADC GND'),
                       (32,'R47k','BUS BUS_ADC'),(33,'R10k','BUS_ADC GND'),(34,'R10k','V5M M5_ADC'),
-                      (35,'R10k','M5_ADC GND'),(46,'R100k','V33 WD_RC'),(47,'R100','RUN_LOCAL COIL_G'),(50,'R2k2','V5M EN_RAW')]:
+                      (35,'R10k','M5_ADC GND'),(46,'R82k','V33 WD_RC'),(47,'R100','RUN_LOCAL COIL_G'),(50,'R2k2','V5M EN_RAW')]:
             row('R'+str(r),n,k)
         row('C33','BUS_ADC GND','C10n')
         row('L1','SW REG5','L68');row('C24','VCC_MP GND','C100n');row('C25','BOOT_C SW','C100n')
@@ -240,10 +240,10 @@ def validate(d):
             else:
                 uref='U'+str((20 if id=='B1' else 22)+opto_idx)
                 between('R'+str(60+i),n+'_5','GND','R10k')
-                between('R'+str(56+i),n+'_5',n+'_LED','R330')
+                between('R'+str(56+i),n+'_5',n+'_LED','R680')
                 row(uref,f'{n}_LED GND {n}_ISO {n}_COL','OP')
-                between('R'+str(120+2*opto_idx),n+'_BEC',n+'_COL','R1k')
-                between('R'+str(121+2*opto_idx),n+'_ISO',n+'_GND','R2k')
+                between('R'+str(120+2*opto_idx),n+'_BEC',n+'_COL','R470')
+                between('R'+str(121+2*opto_idx),n+'_ISO',n+'_GND','R1k')
                 row('J'+str(15+i),f'{n}_ISO {n}_BEC {n}_GND','PH3')
                 ext_islands.append((n,{n+'_ISO',n+'_BEC',n+'_GND',n+'_COL'}))
                 opto_idx+=1
@@ -274,13 +274,13 @@ def validate(d):
             row('Q4','FEED_GATE GND FET_LOW','AO3400A');row('Q5','FEED_G SH_LOW FEED5','AO3401A')
             row('R70','V5M SH_LOW','SHUNT');row('R74','SH_LOW FEED_G','R4k7')
             row('R77','FEED5 FEED_OD','R2k');row('R80','V33 HOME_ADC','R10k')
-            row('D19','GND V33 HOME_ADC','BAT54S')
+            row('D19','GND V33 HOME_ADC','BAV99')
             row('J19','FEED_S FEED5 GND','XH3');row('J20','V33 TACH_L_C GND TACH_R_C GND EXIT_N_C GND HOME_ADC')
-            row('C69','SH_LOW FEED_G','C100n');row('R75','FEED5 GND','BLEED')
-            row('C65','FEED_G FEED5','C10n');row('C66','SH_LOW FEED_G','C100n');row('R79','FET_LOW FEED_G','R2k2')
+            row('R75','FEED5 GND','BLEED')
+            row('C65','FEED_G FEED5','C100n');row('C66','SH_LOW FEED_G','C1u');row('R79','FET_LOW FEED_G','R2k2')
             row('R87','HOME_ADC HOME_FILT','R2k');row('C70','HOME_FILT GND','C100n')
             row('R88','FEED5 FEED_ADC','R10k');row('R89','FEED_ADC GND','R10k');row('C71','FEED_ADC GND','C100n')
-            require(sum(v['nets'].count('SH_LOW') for v in a.values())==6,id,'shunt bypass')
+            require(sum(v['nets'].count('SH_LOW') for v in a.values())==5,id,'shunt bypass')
         else:
             row('R97','RUN_LOCAL RUN_HW','R330')
             require({r for r,c in a.items() if 'RUN_HW' in c['nets']}=={'R97','J24'},id,'bridge link backfeed')
@@ -308,8 +308,9 @@ CRITICAL_SKU={'C22u':'C12891','C100u':'C454360','WD':'C123302','AND3':'C22046',
               'AT':'C2827823','SHUNT':'C127698','INA':'C122228','R47k':'C17713',
               'R10k':'C17414','C27p':'C1808','ISO4':'C544482','ISO2':'C5216416',
               'AO3422':'C37130','BUS_TVS':'C78412','TVS':'C78409','DCLAMP':'C113993',
-              'RP':'C2995329','ST1':'C202202','C10n':'C1710','BAT54S':'C8592',
-              'R3k3':'C26010','R20k':'C4328'}
+              'RP':'C2995329','ST1':'C202202','C10n':'C1710','BAV99':'C2500',
+              'R3k3':'C26010','R20k':'C4328','R22k':'C17560','R82k':'C17840',
+              'R680':'C17798','R470':'C17710'}
 
 MUTANTS=[
  ('B3','U1',25,'WDI'),('B1','U1',36,'BAT_ADC'),('B3','U1',58,'PITCH'),('B1','U1',59,'RL_A'),
@@ -325,10 +326,11 @@ MUTANTS=[
  ('B3','U11',3,'V33'),('B1','D17',1,'GND'),('B1','D15',2,'COIL_N'),('B3','J13',2,'TEST_SRC'),
  ('B3','R88',1,'V5M'),('B3','R79',1,'GND'),('B3','C66',1,'GND'),('B1','R64',1,'V5L'),
  ('B1','R15',1,'V33'),('B3','R87',2,'V33'),('B3','U13',1,'V33'),('B1','U13',6,'ESTOP_OK'),('B1','U16',5,'RR_A'),
- ('B1','U14',2,'GND'),('B2','U7',3,'V33_CTRL'),('B2','U8',3,'VM_FILT'),('B1','R28',2,'VB'),('B3','R28',2,'VB'),('B1','R90',1,'ESTOP_OK'),('B1','R98',1,'V33'),('B3','R75',1,'V5M'),('B3','C69',2,'GND')]
+ ('B1','U14',2,'GND'),('B2','U7',3,'V33_CTRL'),('B2','U8',3,'VM_FILT'),('B1','R28',2,'VB'),('B3','R28',2,'VB'),('B1','R90',1,'ESTOP_OK'),('B1','R98',1,'V33'),('B3','R75',1,'V5M'),('B3','R46',1,'GND')]
 BAD_CODES=[('B1','D16','C78409'),('B3','D16','C78409'),('B2','D1','C78409'),('B1','D11','C135042'),('B3','D11','C135042'),
            ('B1','Q2','C400894'),('B3','Q2','C400894'),('B1','U14','C7836'),('B3','U14','C7836'),
-           ('B3','U20','C529547'),('B3','U21','C529547'),
+           ('B3','U20','C529547'),('B3','U21','C529547'),('B3','D19','C8592'),
+           ('B1','R46','C149504'),('B3','R46','C149504'),('B1','R28','C4328'),('B3','R28','C4328'),
            ('B1','C21','C5674'),('B1','C20','C134738'),('B1','U4','C104218'),('B1','U5','C7828'),
            ('B2','U1','C91964'),('B2','R15','C25387'),('B3','U7','C189677'),('B3','R70','C25457'),
            ('B3','R32','C17471'),('B3','R33','C17622'),('B1','C9','C1804'),('B1','C33','C1711'),('B3','C33','C1711'),

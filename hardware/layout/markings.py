@@ -61,10 +61,10 @@ def mark_b2(s):
         s.text('J'+str(i+3)+' '+n,48.88,y-1.35,.82,90,width=.14)
     for x,y,m,a in [(61.78,31.56,'1 VM+',0),(67.16,31.56,'2 GND',0),
                     (64.44,11.,'J2   SWITCHED',0),(63.7,34.35,'B2  DRIVE',0),
-                    (63.7,36.55,'C20   HOLD',0),(4.95,37.45,'CTRL GND',0),
+                    (63.7,36.55,'C20.1 REV1',0),(4.95,37.45,'CTRL GND',0),
                     (14.65,40.85,'CTRL',90),(20.73,39.9,'PWR',90)]:
         s.text(m,x,y,.86 if y!=34.35 else 1.14,a,width=.145)
-    for y,m in [(15,'C20    /    ROUTE A'),(17.4,'PHD14  -  ISO7740F'),(21.3,'J1  TO  B1  J24'),
+    for y,m in [(15,'C20.1  /  ROUTE A'),(17.4,'PHD14  -  ISO7740F'),(21.3,'J1  TO  B1  J24'),
                 (26.3,'J2    1 VM    2 PGND'),(30.4,'J3 FL    J4 FR'),(32.8,'J5 RL    J6 RR'),(38,'NO EXTERNAL BRIDGE')]:
         s.text(m,18.6,y,1.1,0,p.B_SilkS,.16)
     references(s,{f'J{i}' for i in range(1,7)}|{'TP3'})
@@ -75,8 +75,8 @@ def mark_controller(s):
         s.text('B1',21.50,18.05,.95,width=.15)
         s.text('MINER',21.50,19.65,.82,width=.135)
         s.line((19.50,20.65),(23.50,20.65),.14)
-        s.text('C20',21.50,21.75,.82,width=.135)
-        s.text('HOLD',21.50,23.25,.82,width=.135)
+        s.text('C20.1',21.50,21.75,.82,width=.135)
+        s.text('REV1',21.50,23.25,.82,width=.135)
     else:
         cfg=json.loads((ROOT/'config/rev_c18.json').read_bytes())
         s.text(cfg['silk_team'],17.20,12.90,.82,width=.135)
@@ -84,8 +84,8 @@ def mark_controller(s):
         s.text(cfg['local_design_date'],19.05,14.55,.82,width=.135)
         s.text('B3',75.20,44.50,1.10,width=.17)
         s.line((73.20,45.70),(77.20,45.70),.15)
-        s.text('C20',75.20,46.90,.88,width=.15)
-        s.text('HOLD',75.20,48.55,.85,width=.145)
+        s.text('C20.1',75.20,46.90,.88,width=.15)
+        s.text('REV1',75.20,48.55,.85,width=.145)
     references(s)
     back_ports(s)
 

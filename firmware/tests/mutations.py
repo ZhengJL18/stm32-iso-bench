@@ -27,7 +27,7 @@ group('rm_safe',[
  ('ignore guard','if(!in->interlock)trip','if(false)trip'),
  ('ignore stale sample','!in->sensors_ok || n-in->sample_ms>RM_SENSOR_AGE_MS','!in->sensors_ok'),
  ('ignore off weld','if(!off && n-s->last_off','if(false && n-s->last_off'),
- ('bypass bus_low 20ms hold','elapsed(&s->bus_low,s->last_tick,RM_BUS_OFF_HOLD_MS)','elapsed(&s->bus_low,s->last_tick,0U)'),
+ ('bypass bus_low 10ms hold','elapsed(&s->bus_low,s->last_tick,RM_BUS_OFF_HOLD_MS)','elapsed(&s->bus_low,s->last_tick,0U)'),
  ('keep link_recover across E-stop','!in->permit || !in->nc_ok || !in->coil_ok || gap','!in->permit || gap'),
  ('ignore k_open in active','if(!rails_ok || k_fault)','if(!rails_ok)'),
  ('bypass k_open bounce filter','RM_K_BOUNCE_MS','0U'),

@@ -30,6 +30,9 @@ class NegativeControls(unittest.TestCase):
                 ('c20_servo_6p8v_ok_high', 'v(sig_iso,ext_gnd)', 5.75),
                 ('c20_esc_open_off', 'v(esc_iso,esc_gnd)', 5.0),
                 ('c20_feed5_400u', 't_gate_off', .020),
+                ('c20_1_q5_inrush_optc_3a_400u', 'v5m_min', 3.10),
+                ('c20_1_q5_inrush_old10n_fails', 'v5m_min', 4.80),
+                ('c20_1_bus_1500u_10ms_hold', 'bus_130', 1.25),
                 ('dump_legacy_limit', 'bus_140', .95),
                 ('iso_bridge_100m', 'i(vam)', 0)]:
             data = copy.deepcopy(original)

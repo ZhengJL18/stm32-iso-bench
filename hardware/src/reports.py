@@ -26,9 +26,10 @@ def emit(boards):
       'SHUNT':'50mΩ，1W，±1%，温漂按 800ppm/℃ 检查，电流路径需实测','L68':'6.8uH，DCR 和温升仍需验证',
       'XTAL':'先以 27pF 起步，寄生与实际负载需量测','TVS':'C20 #17-3升级为15V单向SMBJ15A(C78409)，避免3S热插拔LC振铃误钳位',
       'BUS_TVS':'C20 #17-3升级为18V单向SMBJ18A(C78412)，29.2V钳位严格保护30V TPS70933与35V电容',
-      'LEVEL':'电源 5V_M，输入 3.3V。OE 高禁止，断电检查回灌','OP':'LTV-356T-B光耦(3750Vrms)；兼作B1/B3外接6V大舵机1k/2k分压射极跟随隔离(#4)',
-      'ISO2':'TI ISO6720FBDR(C5216416)默认低电平F双通道数字隔离器，专供B3两路5V无刷电调独立隔离(#4)',
-      'BAT54S':'SOT-23串联肖特基钳位(C8592)，保护B3 J20.8 HOME_ADC远端长线免受静电/感应脉冲打穿(#17-5)',
+      'LEVEL':'电源 5V_M，输入 3.3V。OE 高禁止，断电检查回灌','OP':'LTV-356T-B光耦(3750Vrms)；C20.1改680R+470R/1k浅饱和射极跟随(1.6-3.3x过驱，3.82V@6V/10k，抑制330Hz拖尾)',
+      'ISO2':'TI ISO6720FBDR(C5216416)默认低电平F双通道数字隔离器，专供B3两路5V无刷电调独立隔离(须3线全接5V BEC，禁OPTO/6V BEC)',
+      'BAV99':'Nexperia BAV99,215低漏电串联PN开关二极管(C2500，<=500nA)，替代BAT54S保护B3 J20.8 HOME_ADC消除高温漂移(#19 P1-3)',
+      'R82k':'C20.1 #19 P0-3看门狗定时电阻(C17840，82kΩ±1%，与C40=1uF配U4将上限压至<=115ms，台架下限50ms)',
       'BLEED':'散热电阻，100 Ω 1 W。满压时耗散约 0.28 W，工作温度须实测','STI':'输入 RUN_LOCAL，低时拉高 B1 复用器的禁能脚','DCLAMP':'仅 B1/B3 D16。22 V 备用钳位，禁止与 B2 D1 互换','ST1':'C20 #2升级为车规现货SN74LVC1G17QDBVRQ1(C202202，贴片仓9562颗)','ST3':'DCU 0.50 mm 间距，禁止误装 DCT 0.65 mm','DF':'1 CLK 2 D 3 Q反 4 地 5 Q 6 清零 7 置位 8 电源','COIL_TVS':'同 D13 共阴极，单向，不可换成双向型号','MUX':'E 为高时关断。不得按 E# 误接',
       'RP':'C20 #17-4升级为逻辑级PMOS AP50P20K(C2995329，12mΩ@-2.5V，Vgs(th)<=1V)。1栅 2漏 3源'}
     hints={'V33':'3.3V。SWD 仅作电压参考','GND':'参考地','V5L':'逻辑 5V。J12 必须先拆 R21 再注入',
@@ -126,16 +127,16 @@ def budget():
         adc=[4095*x*r/(v*(r+u)) for r,u,v in itertools.product(tol(1e4),tol(ratio),vref)]
         record('adc_'+name,min(adc),max(adc),'ADC12','±2% reference and ±1% divider. No transients. BAT_ADC reads after diode D10.')
         require(max(adc)<4095)
-    record('wd_rc_product',.99*.9*100,1.01*1.1*100,'ms','R*C only. Not a timeout guarantee. MLCC bias and TI pulse factor require measurement at temperature.')
+    record('wd_rc_product',.99*.9*82,1.01*1.1*82,'ms','C20.1 R46=82k * C40=1uF only. Not a timeout guarantee. MLCC bias and TI pulse factor require measurement at temperature (50..115 ms gate).')
     old=75+250+10+140+140
     new=sum(t[k] for k in ['frame_to_use_ms','last_fresh_to_inhibit_ms','max_control_gap_ms','watchdog_max_ms','coil_plus_discharge_ms'])
     require(new<500 and 2*(t['watchdog_toggle_ms']+t['max_control_gap_ms'])<t['watchdog_min_ms'])
     record('power_off_acceptance_budget',0,new,'ms','A requirement, not a test. Includes packet age, deadline, stalled loop, watchdog and load bus decay. Old stack at same assumed watchdog max was '+str(old)+' ms.')
     record('feeder_acceptance_budget',0,t['stroke_absolute_ms']+t['max_control_gap_ms']+t['watchdog_max_ms']+t['coil_plus_discharge_ms'],'ms','Hard stroke deadline with a stalled loop. Confirm actual supply decay and stall cessation under deliberate jam.')
-    # K changeover NC resistor must not shunt the live battery. Upper bound on C assuming only passive decay.
-    decay_s=(t['coil_plus_discharge_ms']-30)/1000
+    # K changeover NC resistor must not shunt the live battery. Upper bound on C assuming only passive decay (40ms release + 10ms bus_off_hold).
+    decay_s=(t['coil_plus_discharge_ms']-40-10)/1000
     r=15;cm=decay_s/(r*1.05*math.log(12.6))
-    record('max_total_bus_capacitance',0,cm*1e6,'uF','15 ohm 5% external NC dump. 30 ms reserved for opening and contact transfer. No regeneration, no bus hold-up or wiring impedance.')
+    record('max_total_bus_capacitance',0,cm*1e6,'uF','15 ohm 5% external NC dump. 40 ms release + 10 ms bus_off_hold reserved (target <= 1500 uF or 10 ohm dump). No regeneration or hold-up.')
     record('dump_peak',0,12.6**2/(r*.95),'W','Transient peak. Use rated external pulse resistor and verify repetitive energy, open failure and wiring.')
     record('dump_energy',0,.5*cm*12.6**2,'J','At capacitance limit only. Does not include kinetic energy.')
     jsonout('electrical_bounds.json',z)

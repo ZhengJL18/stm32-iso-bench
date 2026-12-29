@@ -175,9 +175,9 @@ def actuators(b):
             p.put('R'+str(120+2*opto_idx),x+46,152);p.put('R'+str(121+2*opto_idx),x+46,168)
             p.put(jack,x+68,160)
             opto_idx+=1
-    p.foot('C20 split-domain isolation     /     6V servos use LTV-356T-B (1k/2k -> 3.87V); 5V ESCs use default-LOW ISO6720FBDR.',
+    p.foot('C20.1 split-domain isolation     /     6V servos: LTV-356T-B shallow-sat (680R, 470R/1k -> 3.82V); 5V ESCs: default-LOW ISO6720FBDR.',
         'Each external 3-pin socket takes SIG_ISO / EXT_BEC / EXT_GND from its own dedicated BEC; >=1.5mm moat isolates every secondary.',
-        'Only WING_L/WING_R and FEED carry onboard switched V5M. Never tie external BEC/GND back to controller GND or across ESCs.')
+        'B3 J15/J16 use colored keyed PH3 (distinct from J4/J5 UART). ESCs must connect all 3 wires (5V BEC only, <=5.5V, no OPTO).')
     return p
 
 def wheels(b):
@@ -304,7 +304,7 @@ def permit(b):
         p.text(197,171,'Verify RUN_LOCAL remains low with J24.9 driven through a limiter.')
     else:
         p.box(192,117,122,67,'06    /    Gate slew, home input and feeder rail')
-        p.put('C65',215,135);p.bank(['C66','C69'],273,135,18)
+        p.put('C65',215,135);p.put('C66',273,135)
         p.put('R87',222,153)
         divider(p,'R88','R89','C71',278,154)
         p.text(197,175,'Check TP12 before and after each stroke.',1.22)

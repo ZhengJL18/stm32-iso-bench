@@ -84,17 +84,30 @@ def check_gate_a_and_b():
                 fail(f'{bid} R16 SWD NRST isolator (C20 #17-1) must be 100R, got {fitted["R16"]}')
             if fitted["Q1"]["code"] != "C37130" or "AO3422" not in fitted["Q1"]["mpn"]:
                 fail(f"{bid} Q1 must be AO3422 (C37130), got {fitted['Q1']}")
-            if fitted["R22"]["part"] != "R75k" or fitted["R28"]["part"] != "R20k":
-                fail(f"{bid} MP2315 EN divider (C20 #17-3) must be R22=75k / R28=20k, got {fitted['R22']} / {fitted['R28']}")
+            if fitted["R22"]["part"] != "R75k" or fitted["R28"]["part"] != "R22k":
+                fail(f"{bid} MP2315 EN divider (C20.1 #19 P1-3) must be R22=75k / R28=22k, got {fitted['R22']} / {fitted['R28']}")
+            if fitted["R46"]["code"] != "C17840" or fitted["R46"]["part"] != "R82k":
+                fail(f"{bid} WDT R46 (C20.1 #19 P0-3) must be 82k (C17840), got {fitted['R46']}")
             for u_opto in (("U20", "U21") if bid == "B1" else ("U22", "U23")):
                 if fitted[u_opto]["code"] != "C10804":
                     fail(f"{bid} 6V servo isolator {u_opto} (C20 #4) must be LTV-356T-B (C10804), got {fitted[u_opto]}")
+            for r_led in (("R56", "R59") if bid == "B1" else ("R56", "R57")):
+                if fitted[r_led]["part"] != "R680":
+                    fail(f"{bid} 6V servo opto LED resistor {r_led} (C20.1 #19 P1-1) must be 680R, got {fitted[r_led]}")
+            for r_col in ("R120", "R122"):
+                if fitted[r_col]["part"] != "R470":
+                    fail(f"{bid} 6V servo opto collector resistor {r_col} (C20.1 #19 P1-1) must be 470R, got {fitted[r_col]}")
+            for r_pd in ("R121", "R123"):
+                if fitted[r_pd]["part"] != "R1k":
+                    fail(f"{bid} 6V servo opto pull-down {r_pd} (C20.1 #19 P1-1) must be 1k, got {fitted[r_pd]}")
             if bid == "B3":
                 for u_esc in ("U20", "U21"):
                     if fitted[u_esc]["code"] != "C5216416" or "ISO6720F" not in fitted[u_esc]["mpn"]:
                         fail(f"B3 ESC isolator {u_esc} (C20 #4) must be default-LOW ISO6720FBDR (C5216416), got {fitted[u_esc]}")
-                if fitted["D19"]["code"] != "C8592":
-                    fail(f"B3 D19 HOME_ADC clamp (C20 #17-5) must be BAT54S (C8592), got {fitted['D19']}")
+                if fitted["D19"]["code"] != "C2500" or "BAV99" not in fitted["D19"]["mpn"]:
+                    fail(f"B3 D19 HOME_ADC clamp (C20.1 #19 P1-3) must be low-leakage BAV99 (C2500), got {fitted['D19']}")
+                if fitted["C65"]["code"] != "C1711" or fitted["C66"]["code"] != "C28323" or "C69" in fitted:
+                    fail(f"B3 Q5 Opt C (C20.1 #19 P0-2) requires C65=100n(C1711), C66=1u(C28323), C69 absent")
         if bid == "B2":
             if fitted["D1"]["code"] != "C78412" or "SMBJ18A" not in fitted["D1"]["mpn"]:
                 fail(f"B2 D1 (C20 #17-3) must be SMBJ18A (C78412), got {fitted['D1']}")
@@ -150,7 +163,10 @@ def check_gate_c():
     used = sorted(set(re.findall(r"\b(RM_[A-Z0-9_]+_(?:PORT|BIT))\b", bsp_txt)))
     b1_only = {"RM_DIR_FL_PORT", "RM_DIR_FL_BIT", "RM_DIR_FR_PORT", "RM_DIR_FR_BIT",
                "RM_DIR_RL_PORT", "RM_DIR_RL_BIT", "RM_DIR_RR_PORT", "RM_DIR_RR_BIT"}
-    b3_only = {"RM_FEED_REQ_PORT", "RM_FEED_REQ_BIT"}
+    b3_only = {"RM_FEED_REQ_PORT", "RM_FEED_REQ_BIT",
+               "RM_I_ADC_PORT", "RM_I_ADC_BIT",
+               "RM_FEED_ADC_PORT", "RM_FEED_ADC_BIT",
+               "RM_HOME_FILT_PORT", "RM_HOME_FILT_BIT"}
     for sym in used:
         if sym in b1_only:
             if sym not in m1: fail(f"Missing {sym} in B1_map.h")
@@ -170,6 +186,8 @@ def check_gate_c():
         ("RM_RTT_MAX_MS", sj["timing"]["rtt_max_ms"]),
         ("RM_FEED_FALL_MS", sj["timing"]["feed_fall_ms"]),
         ("RM_FEED_RISE_MS", sj["timing"]["feed_rise_ms"]),
+        ("RM_BUS_OFF_HOLD_MS", sj["timing"]["bus_off_hold_ms"]),
+        ("RM_ENCODER_REVERSE_MS", sj["timing"]["encoder_reverse_ms"]),
         ("RM_ECHO_GUARD_MS", sj["timing"]["echo_guard_ms"]),
         ("RM_HOME_LOW", sj["analog"]["home_low"]),
         ("RM_HOME_HIGH", sj["analog"]["home_high"]),

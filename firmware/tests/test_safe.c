@@ -69,7 +69,7 @@ static void locked(const rig *r,uint32_t why){
 }
 static rig qualified(uint8_t role){
     rig r={0};rm_init(&r.s,role,0);
-    const unsigned t=role==RM_PICKUP?220U:2200U;
+    const unsigned t=role==RM_PICKUP?(RM_PERMIT_RESET_MS+RM_BUS_OFF_HOLD_MS):2200U;
     for(unsigned j=0;j<t;j++){
         sense(&r,1);r.i.permit=false;
         cycle(&r,NULL);CK(!r.s.qualified);
@@ -222,11 +222,11 @@ static void test_age(void){
             CK((w.o.phase==RM_LOCKED)==(j==RM_POWER_FALL_MS));
         }
         locked(&w,RM_F_CONTACT);
-        /* C20 (#10): 19 ms low + 1 ms regen pulse must NOT qualify discharged(), 20 ms continuous low does */
+        /* C20.1 (#10/#20): (hold-1) ms low + 1 ms regen pulse must NOT qualify discharged(), hold ms continuous low does */
         rig b=r;
-        for(unsigned j=1;j<=19U;j++){sense(&b,1);b.i.bus_adc=RM_BUS_OFF_ADC;cycle(&b,NULL);CK(!b.s.qualified);}
+        for(unsigned j=1;j<RM_BUS_OFF_HOLD_MS;j++){sense(&b,1);b.i.bus_adc=RM_BUS_OFF_ADC;cycle(&b,NULL);CK(!b.s.qualified);}
         sense(&b,1);b.i.bus_adc=RM_BUS_OFF_ADC+1U;cycle(&b,NULL);CK(!b.s.qualified);
-        for(unsigned j=1;j<=20U;j++){sense(&b,1);b.i.bus_adc=RM_BUS_OFF_ADC;cycle(&b,NULL);CK(!b.s.qualified);}
+        for(unsigned j=1;j<=RM_BUS_OFF_HOLD_MS;j++){sense(&b,1);b.i.bus_adc=RM_BUS_OFF_ADC;cycle(&b,NULL);CK(!b.s.qualified);}
         sense(&b,1);b.i.bus_adc=RM_BUS_OFF_ADC;cycle(&b,NULL);CK(b.s.qualified);
         /* C20 (#18): E-stop while RM_OFF must revoke link_recover */
         rig e=r;
@@ -295,7 +295,7 @@ static void test_feedback(void){
     for(unsigned i=0;i<4U;i++)for(int direction=-1;direction<=1;direction+=2)
     for(unsigned failure=0;failure<4U;failure++){
         rig r=p;
-        const unsigned max[]={46,191,66,500};
+        const unsigned max[]={RM_ENCODER_REVERSE_MS+1U,191,66,500};
         for(unsigned j=1;j<=max[failure];j++){
             sense(&r,1);
             r.i.applied[i]=(int16_t)(failure==2U?0:direction*120);
@@ -585,7 +585,7 @@ static void pair(enum scenario mode,uint8_t role,uint32_t total,unsigned up,unsi
         CK(s.phase==RM_ACTIVE && b.state==RM_RUNNING && prev.actuator_enable && last_run+14U>=total);
         if(mode==RESET_TAP || mode==ARENA_RECOVER){
             CK(reset_count==30U && s.session!=old_session && edges==2U && falls==1U);
-            if(mode==ARENA_RECOVER)CK(s.first_fault==0U && off_at>=3040U && off_at<=3095U);
+            if(mode==ARENA_RECOVER)CK(s.first_fault==0U && off_at>=2890U+RM_MOTION_MS && off_at<=2945U+RM_MOTION_MS);
         }else CK(edges==1U && falls==0U);
         if(mode==FIRST_ARM_LOST)CK(skip_arm&&count_arm>=2U);
         if(mode==FIRST_ACK_LOST)CK(skip_ack&&count_sync>=2U);

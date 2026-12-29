@@ -8,8 +8,8 @@
   "high_A": 1.33108,
   "nominal_power_mW": 72.0,
   "worst_frame_age_ms": 49.0098,
-  "loss_with_clock_ms": 492.04241,
-  "mcu_alive_loss_ms": 352.04241,
+  "loss_with_clock_ms": 437.03641,
+  "mcu_alive_loss_ms": 322.03641,
   "misload20m_A": 2.99982,
   "wd_rise_bound_ms": 42,
   "thresholds": {
@@ -25,9 +25,9 @@
     "RM_LOGIC_MAX_ADC": 2912,
     "RM_M5_MAX_ADC": 3366
   },
-  "link_and_drop_budget_ms": 441,
-  "input_to_drop_budget_ms": 491,
-  "feed_and_drop_budget_ms": 1386,
+  "link_and_drop_budget_ms": 386,
+  "input_to_drop_budget_ms": 436,
+  "feed_and_drop_budget_ms": 1361,
   "rule_loss_ms": 500,
   "rule_jam_ms": 2000,
   "warning": "Electronic trip only. Nominal trigger is uncalibrated. 140 ms power decay is a design allocation, not a measurement."

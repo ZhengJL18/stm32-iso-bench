@@ -59,7 +59,7 @@ def new(k,v,c,pattern,pins='1 2',types='pp',expect=None,kind='SMD'):
 
 RIDS={'0':17477,'20':17544,'100':17408,'150':17471,'220':17557,'330':17630,'470':17710,'1k':17513,'2k':17604,'2k2':17520,'680':17798,
       '3k3':26010,'4k7':17673,'7k5':17807,'10k':17414,'15k':17475,'20k':4328,'22k':17560,'30k':17621,
-      '33k':17633,'40k2':17678,'47k':17713,'75k':17819,'100k':149504,'120k':17436,'150k':17470}
+      '33k':17633,'40k2':17678,'47k':17713,'75k':17819,'82k':17840,'100k':149504,'120k':17436,'150k':17470}
 def ohms(k):
     x,*y=k.split('k')
     return float(x+'.'+y[0])*1000 if y else float(x)
@@ -105,7 +105,7 @@ sot='Package_TO_SOT_SMD:SOT-23'
 for k,c in [('AO3400A',20917),('AO3401A',15127),('AO3422',37130),('2N7002',8545)]:
     new(k,k,c,sot,'G S D','ipp',expect=k)
 new('RP','AP50P20K',2995329,'Package_TO_SOT_SMD:TO-252-2','G D S','ipp',expect='AP50P20K')
-new('BAT54S','BAT54S',8592,sot,'A1 K2 COM','ppp',expect='BAT54S KL4')
+new('BAV99','BAV99',2500,sot,'A1 K2 COM','ppp',expect='BAV99,215')
 def ic(k,c,mpn,pattern,pins,types,name=None):
     new(k,name or mpn,c,pattern,pins,types,expect=mpn)
 ic('BUCK',45889,'MP2315GJ-Z','Package_TO_SOT_SMD:TSOT-23-8','AAM IN SW GND BST EN VCC FB','pgogpivi')

@@ -100,9 +100,9 @@
       "assumptions": "Assume BEC stops sourcing at 60 ms after inhibit. Includes any bias-dependent actual capacitance. No backfeed."
     },
     "feed_gate_powerup_step": {
-      "value": 0.328125,
+      "value": 0.617647,
       "unit": "V",
-      "assumptions": "C20 #17-2: Instantaneous |VGS| at V5M step with C65=10nF (+20% 12nF), C66+C69=200nF (-10% 180nF) and FEED5 held at zero."
+      "assumptions": "C20.1 Opt C (#19 P0-2): Instantaneous |VGS| at V5M step with C65=100nF (+20% 120nF), C66=1uF (-10% 900nF, C69 removed) and FEED5=0 (0.618V < 0.9V Vth)."
     },
     "feed_on_vgs_min": {
       "value": 3.11328,
@@ -110,9 +110,9 @@
       "assumptions": "|VGS| after settling, 4.6 V shunt output, Q4 ideal, no dynamic losses."
     },
     "feed_off_cap_limit": {
-      "value": 405.417165,
+      "value": 376.458796,
       "unit": "uF",
-      "assumptions": "C20 #17-2/#3: 20 ms reserved for fast gate (<1.5ms), ADC, firmware and uncertainty, 100 ohm bleed. Includes C63, cable and servo input."
+      "assumptions": "C20.1 Opt C (#19 P0-2): 25 ms reserved for Opt C gate-off (~11.6ms worst), ADC, firmware; 100 ohm bleed. Keep J19 downstream <= 47 uF and place bulk cap upstream on J14 (V5M)."
     },
     "feed_bleeder_current": {
       "value": 53.030303,
@@ -120,9 +120,9 @@
       "assumptions": "Inside INA shunt measurement. Do not subtract in safety thresholds."
     },
     "feed_gate_off_example": {
-      "value": 2.204238,
+      "value": 11.591251,
       "unit": "ms",
-      "assumptions": "C20 #17-2: C66+C69=200nF (+10%), C65=10nF (+20%), R74=4.7k -> fast turn-off (<2.2ms total, 0.88mJ linear SOA). Verify at TP12."
+      "assumptions": "C20.1 Opt C (#19 P0-2): C66=1uF (+10%), C65=100nF (+20%), R74=4.7k -> 11.59 ms worst-case off (44% faster than C19) while preventing turn-on V5M sag! Verify at TP12."
     },
     "one_pin_fault": {
       "value": 2.651515,
