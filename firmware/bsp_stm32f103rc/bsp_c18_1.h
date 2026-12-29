@@ -51,8 +51,9 @@ typedef struct {
 
 /* RM0008 §9.4.2: AFIO_MAPR SWJ_CFG[26:24] is write-only; EVERY RMW must force SWJ_CFG = 010b (SWD only). */
 void bsp_c18_1_update_afio_mapr(uint32_t clear_mask, uint32_t set_mask);
-/* ST DS5792 Table 60: >= 55.5-cycle sample time (5 = 55.5 cycles on all channels) + single software-triggered scan (no high-rate continuous DMA!). */
-void bsp_c18_1_init_adc1_safe(void);
+/* ST DS5792 Table 60: >= 55.5-cycle sample time (5 = 55.5 cycles on all channels) + single software-triggered scan
+ * (no high-rate continuous DMA!) + t_STAB stabilization wait before RSTCAL/CAL. Returns true iff calibration completes. */
+bool bsp_c18_1_init_adc1_safe(void);
 
 static inline rm_gpio_regs_t *rm_gpio_port(uint32_t port_idx) {
     return (rm_gpio_regs_t *)(RM_GPIOA_BASE + port_idx * 0x400UL);

@@ -15,7 +15,6 @@
     "bus_off_hold_ms": 10,
     "k_bounce_ms": 8,
     "feed_uv_ms": 15,
-    "adc_high_ms": 2,
     "permit_reset_ms": 200,
     "power_rise_ms": 120,
     "power_fall_ms": 140,
@@ -89,6 +88,7 @@
     "idle_current_adc": 220,
     "wheel_min_cmd": 120,
     "wheel_noise_ticks": 2,
-    "aim_deadband": 12
+    "aim_deadband": 12,
+    "adc_high_samples": 3
   }
 }

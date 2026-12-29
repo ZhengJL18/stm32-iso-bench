@@ -22,14 +22,15 @@ void bsp_c18_1_update_afio_mapr(uint32_t clear_mask, uint32_t set_mask) {
     RM_AFIO->MAPR = mapr;
 }
 
-void bsp_c18_1_init_adc1_safe(void) {
-    /* C20.1 (#20 P1-4):
+bool bsp_c18_1_init_adc1_safe(void) {
+    /* C20.2 (DR F-P1-2):
      * 1. Set RCC->CFGR ADCPRE[15:14] = 10b (/6 -> 12 MHz <= 14 MHz max at 72 MHz SYSCLK).
      * 2. Configure all board ADC pins as true analog input (CNF=00, MODE=00).
      * 3. Enable ADC1 clock (APB2ENR bit 9). Sample time = 5 (0b101 = 55.5 cycles on all ch0..17):
      *    SMPR1 (ch10..17, 8x3 bits) = 0x00B6DB6DUL, SMPR2 (ch0..9, 10x3 bits) = 0x2DB6DB6DUL.
      * 4. CR1=0, CR2: CONT=0 (single SWSTART scan, no continuous charge-pumping DMA!), EXTTRIG=1,
-     *    EXTSEL=111 (SWSTART), ADON=1; run RM0008 RSTCAL + CAL with bounded wait for silicon & HIL. */
+     *    EXTSEL=111 (SWSTART), ADON=1; wait >= t_STAB (>5 us @ 72 MHz) before RM0008 RSTCAL + CAL
+     *    and return false if either hardware calibration bit fails to clear within timeout. */
     RM_RCC->CFGR = (RM_RCC->CFGR & ~(3UL << 14)) | (2UL << 14);
 #if defined(RM_BOARD_B1)
     cfg_pin(RM_BUS_ADC_PORT, RM_BUS_ADC_BIT, 0x0U);
@@ -49,15 +50,22 @@ void bsp_c18_1_init_adc1_safe(void) {
     RM_ADC1->CR1   = 0UL;          /* single conversion, no continuous scan */
     const uint32_t cr2_base = (1UL << 20) | (7UL << 17) | (1UL << 0);
     RM_ADC1->CR2   = cr2_base;     /* wake ADC from power-down */
+    /* RM0008 §11.3.1 / DS5792 Table 59: t_STAB <= 1 us; 256-iter loop >= 10 us at 72 MHz */
+    for (uint32_t w = 0U; w < 256U; ++w) {
+        __asm__ volatile ("nop");
+    }
     RM_ADC1->CR2   = cr2_base | (1UL << 3); /* RSTCAL */
     for (uint32_t w = 0U; w < 1024U && (RM_ADC1->CR2 & (1UL << 3)) != 0U; ++w) {
         __asm__ volatile ("nop");
     }
+    const bool rstcal_ok = (RM_ADC1->CR2 & (1UL << 3)) == 0U;
     RM_ADC1->CR2   = cr2_base | (1UL << 2); /* CAL */
     for (uint32_t w = 0U; w < 4096U && (RM_ADC1->CR2 & (1UL << 2)) != 0U; ++w) {
         __asm__ volatile ("nop");
     }
+    const bool cal_ok = (RM_ADC1->CR2 & (1UL << 2)) == 0U;
     RM_ADC1->CR2   = cr2_base;
+    return rstcal_ok && cal_ok;
 }
 
 void bsp_c18_1_init_safe_pins(void) {

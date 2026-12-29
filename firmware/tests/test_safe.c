@@ -225,12 +225,59 @@ static void test_age(void){
         /* C20.1 (#10/#20): (hold-1) ms low + 1 ms regen pulse must NOT qualify discharged(), hold ms continuous low does */
         rig b=r;
         for(unsigned j=1;j<RM_BUS_OFF_HOLD_MS;j++){sense(&b,1);b.i.bus_adc=RM_BUS_OFF_ADC;cycle(&b,NULL);CK(!b.s.qualified);}
-        sense(&b,1);b.i.bus_adc=RM_BUS_OFF_ADC+1U;cycle(&b,NULL);CK(!b.s.qualified);
+        /* C20.2 (DR F-P1-1): premature RM_RESET before discharge must be rejected & keep seq!=0 so bridge rejects reset_ack */
+        {
+            rm_cmd pr=msg(&b,RM_RESET,false);
+            sense(&b,1);b.i.bus_adc=RM_BUS_OFF_ADC+1U;cycle(&b,&pr);
+            CK(!b.s.qualified && !b.o.accepted && b.s.seq!=0U);
+            rm_bridge br;rm_bridge_init(&br,b.s.role,0x1234U,0U);br.state=RM_RESETTING;
+            rm_beacon bcn={.role=b.s.role,.phase=b.s.phase,.stroke=b.s.stroke,.session=b.s.session,.last_seq=b.s.seq,.mcu_now_ms=b.s.last_tick};
+            CK(!rm_bridge_feed(&br,&bcn,10U) && !br.reset_ack);
+        }
         for(unsigned j=1;j<=RM_BUS_OFF_HOLD_MS;j++){sense(&b,1);b.i.bus_adc=RM_BUS_OFF_ADC;cycle(&b,NULL);CK(!b.s.qualified);}
         sense(&b,1);b.i.bus_adc=RM_BUS_OFF_ADC;cycle(&b,NULL);CK(b.s.qualified);
-        /* C20 (#18): E-stop while RM_OFF must revoke link_recover */
+        /* C20.2 (DR F-P1-1): once discharged & qualified in link_recover, RM_RESET is accepted & clears seq->0 */
+        {
+            rig ar=b;rm_cmd okr=msg(&ar,RM_RESET,false);
+            sense(&ar,1);ar.i.bus_adc=RM_BUS_OFF_ADC;cycle(&ar,&okr);
+            CK(ar.o.accepted && ar.s.seq==0U);
+            rm_bridge br;rm_bridge_init(&br,ar.s.role,0x1234U,0U);br.state=RM_RESETTING;
+            rm_beacon bcn={.role=ar.s.role,.phase=ar.s.phase,.stroke=ar.s.stroke,.session=ar.s.session,.last_seq=ar.s.seq,.mcu_now_ms=ar.s.last_tick};
+            CK(rm_bridge_feed(&br,&bcn,10U) && br.reset_ack);
+        }
+        /* C20 (#18) + C20.2 (DR F-P1-1): E-stop while RM_OFF revokes link_recover -> RM_RESET with permit=true MUST fail
+           and beacon last_seq!=0 MUST prevent false bridge reset_ack; physical key low 200 ms + RM_RESET succeeds. */
         rig e=r;
-        sense(&e,1);e.i.nc_ok=false;cycle(&e,NULL);CK(!e.s.link_recover && !e.s.qualified);
+        sense(&e,1);e.i.nc_ok=false;cycle(&e,NULL);CK(!e.s.link_recover && !e.s.qualified && e.s.seq!=0U);
+        for(unsigned j=0;j<=RM_BUS_OFF_HOLD_MS+2U;j++){sense(&e,1);e.i.bus_adc=RM_BUS_OFF_ADC;cycle(&e,NULL);}
+        {
+            rm_cmd badr=msg(&e,RM_RESET,false);
+            sense(&e,1);e.i.bus_adc=RM_BUS_OFF_ADC;cycle(&e,&badr);
+            CK(!e.o.accepted && e.s.seq!=0U);
+            rm_bridge br;rm_bridge_init(&br,e.s.role,0x1234U,0U);br.state=RM_RESETTING;
+            rm_beacon bcn={.role=e.s.role,.phase=e.s.phase,.stroke=e.s.stroke,.session=e.s.session,.last_seq=e.s.seq,.mcu_now_ms=e.s.last_tick};
+            CK(!rm_bridge_feed(&br,&bcn,10U) && !br.reset_ack);
+        }
+        for(unsigned j=0;j<=RM_PERMIT_RESET_MS;j++){
+            sense(&e,1);e.i.bus_adc=RM_BUS_OFF_ADC;e.i.permit=false;
+            if(j==RM_PERMIT_RESET_MS-1U){
+                rm_cmd earlyr=msg(&e,RM_RESET,false);cycle(&e,&earlyr);
+                CK(!e.s.qualified && !e.o.accepted && e.s.seq!=0U);
+            }else cycle(&e,NULL);
+        }
+        CK(e.s.qualified && !e.s.link_recover);
+        {
+            /* Even when qualified with !link_recover, RM_RESET with permit=true MUST still be rejected! */
+            rig ebad=e;rm_cmd badr=msg(&ebad,RM_RESET,false);
+            sense(&ebad,1);ebad.i.bus_adc=RM_BUS_OFF_ADC;ebad.i.permit=true;cycle(&ebad,&badr);
+            CK(!ebad.o.accepted && ebad.s.seq!=0U);
+            rm_cmd goodr=msg(&e,RM_RESET,false);
+            sense(&e,1);e.i.bus_adc=RM_BUS_OFF_ADC;e.i.permit=false;cycle(&e,&goodr);
+            CK(e.o.accepted && e.s.seq==0U);
+            rm_bridge br;rm_bridge_init(&br,e.s.role,0x1234U,0U);br.state=RM_RESETTING;
+            rm_beacon bcn={.role=e.s.role,.phase=e.s.phase,.stroke=e.s.stroke,.session=e.s.session,.last_seq=e.s.seq,.mcu_now_ms=e.s.last_tick};
+            CK(rm_bridge_feed(&br,&bcn,10U) && br.reset_ack);
+        }
     }
     rig r=a;
     sense(&r,6);cycle(&r,NULL);CK(r.o.actuator_enable);
@@ -323,14 +370,22 @@ static void test_feedback(void){
     base=running(RM_STATION);
     INJECT(tac_valid,false,RM_F_SENSE);INJECT(exit_valid,false,RM_F_SENSE);
     INJECT(exit_clear,false,RM_F_EXIT);INJECT(exit_total,1U,RM_F_EXIT);
-    /* C20 (#18-4 ES0340 §2.6.1): 1-2 sample PA0 >= 4000 glitch filtered; 3rd consecutive trips RM_F_OVER */
-    {
+    /* C20.2 (ES0340 §2.6.1 / DR F-P1-2): 1-2 sample PA0 >= 4000 glitch filtered EVEN at 6 ms tick jitter,
+       clean sample resets counter, 3rd consecutive sample trips RM_F_OVER. */
+    for(unsigned dt=1U;dt<=RM_TICK_MAX_MS;dt+=5U){
         rig ag=base;
-        for(unsigned j=1;j<=RM_ADC_HIGH_MS;j++){
-            sense(&ag,1);ag.i.feeder_adc=4000U;rm_cmd u=msg(&ag,RM_CONTROL,true);cycle(&ag,&u);
+        for(unsigned j=1;j<RM_ADC_HIGH_SAMPLES;j++){
+            sense(&ag,dt);ag.i.feeder_adc=4000U;rm_cmd u=msg(&ag,RM_CONTROL,true);cycle(&ag,&u);
             CK(ag.o.actuator_enable);
         }
-        sense(&ag,1);ag.i.feeder_adc=4000U;rm_cmd u=msg(&ag,RM_CONTROL,true);cycle(&ag,&u);
+        /* Clean idle sample resets consecutive count (and idle_draw) so a second 2-sample glitch still does not false-trip */
+        sense(&ag,dt);ag.i.feeder_adc=0U;rm_cmd cl=msg(&ag,RM_CONTROL,true);cycle(&ag,&cl);
+        CK(ag.o.actuator_enable);
+        for(unsigned j=1;j<RM_ADC_HIGH_SAMPLES;j++){
+            sense(&ag,dt);ag.i.feeder_adc=4000U;rm_cmd u=msg(&ag,RM_CONTROL,true);cycle(&ag,&u);
+            CK(ag.o.actuator_enable);
+        }
+        sense(&ag,dt);ag.i.feeder_adc=4000U;rm_cmd u=msg(&ag,RM_CONTROL,true);cycle(&ag,&u);
         locked(&ag,RM_F_OVER);CK(!ag.o.accepted);
     }
     INJECT(feed5_adc,567,RM_F_FEED);

@@ -1,11 +1,14 @@
 # Live Status — Antigravity
 
-- **Last Updated**: `2026-12-30 01:15 CST`
+- **Last Updated**: `2026-12-30 03:15 CST`
 - **Role**: Independent local-toolchain execution (`ngspice-41`, `GNU Arm 15.2.1`, `Renode 1.17.1`, `GCC 16.2`), KiCad 9.0.9 PCB routing & verification, unified integration, and CI/cross-audit automation.
 - **Active IDs**: `A01–A18`, `A23–A25` (`A19–A22` reserved for Su).
 
 ## Completed Deliverables (`C20.1` merged on `main` + `Jan 15 Fab Rev 3` 🟢 GO)
 
+- **C20.2 DR Firmware/BSP Hardening (`fix/dr-fw-bsp-hardening`, closes DR `F-P1-1`, `F-P1-2`, `H-P2-1`)**:
+  - `rm_safe.c` / `rm_bridge.c`: genuine `RM_RESET` handshake in `RM_OFF` (`seq != 0` until legally accepted -> `seq = 0`, verified via beacon `last_seq == 0`), explicit `RM_ADC_HIGH_SAMPLES = 3` counter (`91/91` core + `38/38` module mutants, `4,541,264` ticks).
+  - `bsp_c18_1.c`: added `>= 10 µs` `t_STAB` wait after `ADON=1` before `RSTCAL/CAL` and `bool` calibration-timeout status (`test_bsp_renode.c` verified on B1/B3); synced `firmware/README.md`.
 - **Jan 15 Fabrication Package Rev 3 (`mechanics/scripts/build_jan15_fab_pack.py`, `mechanics/reports/JAN15_FAB_REV3_GO.md`)**:
   - Passed 3-round independent geometric red-team audit (**🟢 GO**): `P13L` (`+25°` horn pocket + `r=9.5/13.5` `Ø2.20`/`Ø4.20×1.50` CB, 62 poses 0 clash), `P27` (`Ø8.20` clear bore + `±6.20` blind `Ø1.85` holes with `1.175 mm` side wall + `17.0 mm` top slot), `P20`/`S16` (`-X` straight wrench + `19.5 mm` shaft), `P07/P08/P21B` (plug-then-recut `Ø6.25/Ø8.25` bores + DIN 562 M3 nut slots + `P21B` `0.40 mm` floor & 3× `Ø3.30/Ø5.60` CB), `P06` (`4×Ø0.70` micro-holes), `P14` (`Ø22.30`), `P29` (muzzle-down closed ring), 20 wood slots shrunk `4.20 -> 4.000 mm`, `W05` `13×23 mm` synced across DXF & 3D STEP, hardware BOM finalized (`P18` `M3×14` `≤2.0 mm` low-head).
 - **`C20.1` Hardware & PCB Tape-Out Hardening (`#2, #3, #4, #10, #17, #19`)**:

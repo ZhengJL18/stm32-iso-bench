@@ -79,8 +79,12 @@ group('rm_safe',[
  ('ignore stationary wheel feedback','!in->ready || in->tac_quiet','!in->ready'),
  ('ignore lost readiness','!s->run || !in->ready','!s->run'),
  ('ignore overcurrent','in->feeder_adc>=RM_STALL_CODE,n','false,n'),
- ('skip ADC trip','held(&s->adc_high,in->feeder_adc>=RM_ADC_HIGH,n,RM_ADC_HIGH_MS) ||','false ||'),
- ('bypass PA0 3-sample filter','RM_ADC_HIGH_MS','0U'),
+ ('skip ADC trip','if(s->adc_high_cnt>=RM_ADC_HIGH_SAMPLES ||','if(false ||'),
+ ('bypass PA0 3-sample filter','s->adc_high_cnt>=RM_ADC_HIGH_SAMPLES','s->adc_high_cnt>=1U'),
+ ('skip PA0 glitch count reset','}else s->adc_high_cnt=0U;','}else (void)0;'),
+ ('skip RM_OFF reset qualification','if(!s->qualified || !ok_permit || !discharged(s,in))return false;','if(!ok_permit || !discharged(s,in))return false;'),
+ ('bypass link_recover permit check','const bool ok_permit=s->link_recover ? in->permit : !in->permit;','const bool ok_permit=true;'),
+ ('skip RM_OFF seq clear on reset','s->seq=0U;s->accepted++;return true;','s->accepted++;return true;'),
  ('no absolute jam limit','if(age>=RM_FEEDER_MAX_MS)','if(false)'),
  ('no departure check','!s->departed && age>=RM_FEEDER_START_MS','false'),
  ('ignore large aim change','>(int)RM_AIM_DEADBAND','>1000'),
@@ -100,6 +104,7 @@ group('rm_bridge',[
  ('accept late reconnect','if(now-b->last_rx>=RM_BRIDGE_CONFIRM_MS)','if(false)'),
  ('send STOP on link timeout','else if(b->have_beacon && n-b->last_rx>=RM_BRIDGE_CONFIRM_MS)halt_link(b);','else if(b->have_beacon && n-b->last_rx>=RM_BRIDGE_CONFIRM_MS)halt(b);'),
  ('allow unconfirmed reset','if(!b->reset_ack)halt(b);','if(false)halt(b);'),
+ ('accept stale seq in bridge reset_ack','p->phase==RM_OFF && p->session==0U && p->last_seq==0U','p->phase==RM_OFF && p->session==0U'),
 ])
 def main():
     cc=[os.environ.get('CC','gcc'),'-std=c11','-I','firmware/include','-O1','-DRM_FAST']
