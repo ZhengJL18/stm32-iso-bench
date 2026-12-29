@@ -1,11 +1,13 @@
 # Live Status — Antigravity
 
-- **Last Updated**: `2026-12-29 12:30 CST`
+- **Last Updated**: `2026-12-30 01:15 CST`
 - **Role**: Independent local-toolchain execution (`ngspice-41`, `GNU Arm 15.2.1`, `Renode 1.17.1`, `GCC 16.2`), KiCad 9.0.9 PCB routing & verification, unified integration, and CI/cross-audit automation.
 - **Active IDs**: `A01–A18`, `A23–A25` (`A19–A22` reserved for Su).
 
-## Completed Deliverables (`C20.1` on `c20/tape-out-hardening`)
+## Completed Deliverables (`C20.1` merged on `main` + `Jan 15 Fab Rev 3` 🟢 GO)
 
+- **Jan 15 Fabrication Package Rev 3 (`mechanics/scripts/build_jan15_fab_pack.py`, `mechanics/reports/JAN15_FAB_REV3_GO.md`)**:
+  - Passed 3-round independent geometric red-team audit (**🟢 GO**): `P13L` (`+25°` horn pocket + `r=9.5/13.5` `Ø2.20`/`Ø4.20×1.50` CB, 62 poses 0 clash), `P27` (`Ø8.20` clear bore + `±6.20` blind `Ø1.85` holes with `1.175 mm` side wall + `17.0 mm` top slot), `P20`/`S16` (`-X` straight wrench + `19.5 mm` shaft), `P07/P08/P21B` (plug-then-recut `Ø6.25/Ø8.25` bores + DIN 562 M3 nut slots + `P21B` `0.40 mm` floor & 3× `Ø3.30/Ø5.60` CB), `P06` (`4×Ø0.70` micro-holes), `P14` (`Ø22.30`), `P29` (muzzle-down closed ring), 20 wood slots shrunk `4.20 -> 4.000 mm`, `W05` `13×23 mm` synced across DXF & 3D STEP, hardware BOM finalized (`P18` `M3×14` `≤2.0 mm` low-head).
 - **`C20.1` Hardware & PCB Tape-Out Hardening (`#2, #3, #4, #10, #17, #19`)**:
   - Replaced all 6 external `100 Ω / 1 W` return resistors with 6 independent 3-pin isolated actuator channels (`>=1.60 mm` 4-layer moats): `4x LTV-356T-B` shallow-saturation (`680R / 470R / 1k -> 3.82 V @ 6V/10k, 4.49 V @ 6.8V`) + `2x ISO6720FBDR (C5216416)` default-LOW ESC isolators (`< 1.3 nA` open-GND reverse current).
   - Resolved `B3 Q5` turn-on inrush regression with **Opt C** (`C65=100 nF C1711`, `C66=1 µF C28323`, `C69` removed): `V5M >= 4.758 V` (`M5_ADC = 3005 >> 2756`) under 3 A UBEC + 400 µF inrush while draining 400 µF in `74.95 ms < 90 ms` (`47/47` ngspice scenarios PASS).
@@ -17,4 +19,4 @@
   - Reinforced `P18` (`>=10 mm` bolt web, `Ø6.5 × 2.2 mm` flat counterbore), widened `P27` horn pocket to `5.0 mm` (`3.30 mm` solid floor on `5.50 mm` blank), and fixed `gear_mesh_test_coupon_C20` to use STEP-derived `22.35 mm` wall-to-axis datum (`cy = 27.35 / 27.50 / 27.65 mm`).
 
 ## Current State
-- `c20/tape-out-hardening` PR open for maintainer review (`HOLD` remains in audit reports until physical bench Gate 1–4 sign-off; `0` alive `lceda-pro` sessions).
+- `main` synced through PR #21 (`C20.1`); branch `mech/jan15-fab-rev3` adds reproducible Rev 3 Jan 15 fabrication package scripts & 6.3 🟢 GO sign-off record (`HOLD` remains on PCB power-on until bench Gate 1–4 sign-off; `0` alive `lceda-pro` sessions).
