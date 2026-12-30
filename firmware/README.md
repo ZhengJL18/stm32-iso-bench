@@ -9,7 +9,7 @@
     make -f firmware/Makefile check sanitize analyze cov mutants
     make -f firmware/Makefile arm-check
 
-最后一项需 libclang 19 与 LLVM 19。主机夹具固定为 4,541,300+ 次调用、40,931,300+ 项检查（精确固定值见 `scripts/audit_contracts.py`），含 18 组 424 秒时钟场景、1 组 424 秒丢帧与损坏、196 组时延不对称与 40 ms 往返限制、19 组无线故障与场内恢复场景。另有 44,000 周期便携自测，30,000 条命令和 15,000 条回传的 C/Python 对拍。全部核心变异（当前 93 项）与模块变异（38 项）必须全部触发明确失败，超时、崩溃和编译失败均不计。时钟与反馈由夹具注入。
+最后一项需 libclang 19 与 LLVM 19。主机夹具固定为 4,541,900+ 次调用、40,936,900+ 项检查（精确固定值见 `scripts/audit_contracts.py`），含 18 组 424 秒时钟场景、1 组 424 秒丢帧与损坏、196 组时延不对称与 40 ms 往返限制、19 组无线故障与场内恢复场景。另有 44,000 周期便携自测，30,000 条命令和 15,000 条回传的 C/Python 对拍。全部核心变异（当前 96 项）与模块变异（38 项）必须全部触发明确失败，超时、崩溃和编译失败均不计。时钟与反馈由夹具注入。
 
 ### 冻结的 C10.3 旧证据
 
@@ -79,7 +79,7 @@ arm-check 在本环境完成 ARMv7-M 类型检查和启动汇编，未交叉链�
 
 ## C20.1 / C20.2 专项加固（闭环 #3 / #10 / #18 / #20 与 DR 终审 F-P1-1 / F-P1-2）
 
-- **主机回归与变异规模**：`test_safe` 精确计数见 `scripts/audit_contracts.py`（含 19 组无线故障与场内恢复场景 + DR/N09 反例单测），安全内核 **93/93** 变异、模块 **38/38** 变异（含 `ctrl_v2 -> rm_safe` 联合闭环回归）全部检出。
+- **主机回归与变异规模**：`test_safe` 精确计数见 `scripts/audit_contracts.py`（含 19 组无线故障与场内恢复场景 + DR/N09/N10 反例单测），安全内核 **96/96** 变异、模块 **38/38** 变异（含 `ctrl_v2 -> rm_safe` 联合闭环回归）全部检出。
 - **失联预算与无线闪断真实复位握手（DR F-P1-1）**：`motion_ms = 120 ms`、`link_ms = 125 ms`、`bridge_confirm_ms = 85 ms`、`watchdog = 50..115 ms (R46 = 82 kΩ)`、`bus_off_hold_ms = 10 ms`，名义失联断电总预算 **436 ms**（含取整与钟差 **437.04 ms**，距 500 ms 赛规红线保留 **62.96 ms** 实机裕量）。`soft_off()` 回落 `RM_OFF` 并保持非零 `seq`；场内恢复时 `rm_safe.c` 合法受理 `RM_RESET`（须同时满足 `qualified && discharged` 与 `link_recover ? permit : !permit`）并清零 `seq`，`rm_bridge.c` 严格校验信标 `phase==RM_OFF && session==0 && last_seq==0` 方置 `reset_ack=true`，杜绝 `link_recover` 被扰动撤销后假确认进入 550 ms 死循环。
 - **实车抗干扰与显式 3 样本滤波（DR F-P1-2）**：`FEED5 < 4.10 V (2628)` 15 ms 连续去抖 + `< 3.00 V (1925)` 0 ms 硬短路瞬断；`K_OPEN` 在 `RM_ACTIVE` 下 8 ms 颠簸去抖；`PA0 >= 4000` 改为显式连续 3 样本计数器 `adc_high_cnt >= RM_ADC_HIGH_SAMPLES (3)`（1..6 ms 主循环抖动下均严格 3 样本）；`RM_ENCODER_REVERSE_MS = 85 ms`；`ctrl_v2` 输出端 `rm_cart_quantize_pwm()` 跨越 `(0, 120)‰` 禁区。
 - **STM32F103RC BSP 修复 (`bsp_c18_1.c`)**：修正 `SMPR1 = 0x00B6DB6DUL`，补充 `RCC->CFGR ADCPRE = 10b (/6 = 12 MHz ≤ 14 MHz)`、板载 ADC 纯模拟引脚、`ADON=1` 后 `t_STAB`（≥10 µs @ 72 MHz）延时再触发 `RSTCAL/CAL` 并返回 `bool` 校准完成标志；封装 `bsp_c18_1_update_afio_mapr()` 恒定保持 `SWJ_CFG = 010b`；后续接入 J3 I²C2 时须按 ST 勘误 ES0340 §2.9.7 实现 15 步 GPIO 脉冲清总线恢复。Renode 1.17.1 实测 B1/B3 均返回 `0xB501600D / 0x00000000`。

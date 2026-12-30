@@ -296,6 +296,35 @@ def inspect_regions(board,bid,holes,nets):
                 if hit:
                     need(False,label,n,'controller copper enters isolated pocket',pname)
 
+    def poly_hits_rect(pts,rx0,ry0,rx1,ry1,bb=None):
+        eps=1e-4
+        x0,y0,x1,y1=rx0+eps,ry0+eps,rx1-eps,ry1-eps
+        if bb is not None and (bb[2]<=x0 or bb[0]>=x1 or bb[3]<=y0 or bb[1]>=y1):
+            return False
+        cx,cy=(rx0+rx1)*.5,(ry0+ry1)*.5
+        inside=False
+        n=len(pts)
+        for i in range(n):
+            a=pts[i]
+            b=pts[i+1] if i+1<n else pts[0]
+            ax,ay=a;bx,by=b
+            if (ay>cy)!=(by>cy) and cx<ax+(cy-ay)*(bx-ax)/(by-ay):
+                inside=not inside
+            if (ax<x0 and bx<x0) or (ax>x1 and bx>x1) or (ay<y0 and by<y0) or (ay>y1 and by>y1):
+                continue
+            dx,dy=bx-ax,by-ay
+            t0,t1=0.0,1.0
+            for p,q in ((-dx,ax-x0),(dx,x1-ax),(-dy,ay-y0),(dy,y1-ay)):
+                if abs(p)<1e-12:
+                    if q<0:break
+                else:
+                    t=q/p
+                    if p<0:t0=max(t0,t)
+                    else:t1=min(t1,t)
+            else:
+                if t0<=t1:return True
+        return inside
+
     for tag,z in index(board,'zone',lambda x:attr(x,'name')).items():
         if many(z,'keepout'):
             ko=one(z,'keepout')
@@ -337,7 +366,15 @@ def inspect_regions(board,bid,holes,nets):
             need(attr(poly,'layer')==layer,tag,'wrong filled layer')
             pts=points(one(poly,'pts'))
             area+=polygon_size(pts)
-            barrier(tag,n,min(p[0] for p in pts),max(p[0] for p in pts))
+            pbb=(min(p[0] for p in pts),min(p[1] for p in pts),max(p[0] for p in pts),max(p[1] for p in pts))
+            barrier(tag,n,pbb[0],pbb[2])
+            if bid!='B2':
+                # N10-04: Verify B1/B3 filled copper zones never invade external galvanic moats or foreign pockets.
+                for mname,rect in EXT_MOATS[bid].items():
+                    need(not poly_hits_rect(pts,*rect,pbb),tag,n,'filled zone crosses external moat',mname)
+                if n not in SEC_NET_POCKET[bid]:
+                    for pname,rect in EXT_POCKETS[bid].items():
+                        need(not poly_hits_rect(pts,*rect,pbb),tag,n,'filled zone enters isolated pocket',pname)
             for p,q in zip(pts,pts[1:]+pts[:1]):
                 for center in holes:
                     if (min(p[0],q[0])-4<=center[0]<=max(p[0],q[0])+4 and

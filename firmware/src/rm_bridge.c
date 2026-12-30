@@ -26,7 +26,7 @@ bool rm_bridge_feed(rm_bridge *b,const rm_beacon *p,uint32_t now){
     uint8_t tmp[RM_BEACON_SIZE];
     if(!p || p->role!=b->role || !rm_encode_beacon(tmp,p)){b->rx_bad++;return false;}
     if(b->state==RM_RESETTING){
-        if(p->phase==RM_OFF && p->session==0U && p->last_seq==0U)b->reset_ack=true;
+        b->reset_ack=(p->phase==RM_OFF && p->session==0U && p->last_seq==0U);
         return b->reset_ack;
     }
     if(b->state==RM_DOWN || b->state==RM_HALTED)return false;

@@ -139,6 +139,28 @@ class TestCapture(unittest.TestCase):
         self.assertFalse(res_re['pass'])
         self.assertTrue(any('restarted before proof of discharge' in x for x in res_re['issues']))
         self.assertFalse(any('retained after cutoff' in x for x in res_re['issues']))
+        # N10-05: bus/V5M overvoltage & B3 3-sample INA180A1 saturation (RM_ADC_HIGH) screening
+        fs_ov = trace()
+        fs_ov[2]['v_bus_mv'] = 13900
+        fs_ov[2]['v_5m_mv'] = 5600
+        self.assertTrue(cli.audit_capture(fs_ov)['pass'])
+        fs_ov[2]['v_bus_mv'] = 13901
+        self.bad(fs_ov, 'bus overvoltage')
+        fs_ov = trace()
+        fs_ov[2]['v_5m_mv'] = 5601
+        self.bad(fs_ov, 'V5M overvoltage')
+        fs_sat = trace()
+        for f in fs_sat[1:7]:
+            f['flags'] |= cli.FEED
+            f['feed5_adc'] = 2628
+        # 2 consecutive saturation samples + 1 clean + 2 consecutive must pass (< RM_ADC_HIGH_SAMPLES=3)
+        fs_sat[1]['i_feed_ma'] = fs_sat[2]['i_feed_ma'] = 3223
+        fs_sat[3]['i_feed_ma'] = 500
+        fs_sat[4]['i_feed_ma'] = fs_sat[5]['i_feed_ma'] = 3223
+        self.assertTrue(cli.audit_capture(fs_sat)['pass'])
+        # 3rd consecutive saturation sample (15 ms << 70 ms OVERCURRENT_MS) must fail immediately
+        fs_sat[3]['i_feed_ma'] = 3223
+        self.bad(fs_sat, 'feeder ADC saturation')
 
 
 if __name__ == '__main__':

@@ -80,10 +80,14 @@ def audit_capture(frames):
     cutoff = None
     feed_start = feed_stop = home_invalid = None
     idle_cur_start = over_cur_start = None
+    adc_high_cnt = 0
     feed_seen = False
     fall = LIMITS['POWER_FALL_MS']
     idle_ma = round(LIMITS['IDLE_CURRENT_ADC'] * 3300 / 4095)
     over_ma = round(LIMITS['STALL_CODE'] * 3300 / 4095)
+    adc_high_ma = round(LIMITS['ADC_HIGH'] * 3300 / 4095)
+    v_bus_max_mv = 13900  # matches RM_LOGIC_MAX_ADC (sense.py) & rm_safe.c
+    v_5m_max_mv = 5600    # matches RM_M5_MAX_ADC (sense.py) & rm_safe.c
 
     def finish(c):
         if c is None:
@@ -113,6 +117,10 @@ def audit_capture(frames):
         was_running = bool(prev and prev['flags'] & RUN)
         if running and (flags & (ESTOP_TRIP | LOCK) or f['safety_state'] not in (1, 2)):
             issues.append(f'Frame {i} RUN conflicts with trip, lock or phase')
+        if f['v_bus_mv'] > v_bus_max_mv:
+            issues.append(f'Frame {i} bus overvoltage ({f["v_bus_mv"]} mV)')
+        if f['v_5m_mv'] > v_5m_max_mv:
+            issues.append(f'Frame {i} V5M overvoltage ({f["v_5m_mv"]} mV)')
         if f['safety_state'] == 2 and (not running or flags & K_OPEN):
             issues.append(f'Frame {i} ACTIVE without RUN or with main contact open')
         if f['safety_state'] == 2 and (f['v_bus_mv'] < 8000 or f['v_5m_mv'] < 4300 or not flags & LINK_OK):
@@ -120,6 +128,12 @@ def audit_capture(frames):
         if flags & FEED and (not running or f['safety_state'] != 2 or board != 3):
             issues.append(f'Frame {i} feed outside active B3 operation')
         if board == 3:
+            if f['i_feed_ma'] >= adc_high_ma:
+                adc_high_cnt += 1
+                if adc_high_cnt >= LIMITS['ADC_HIGH_SAMPLES']:
+                    issues.append(f'Frame {i} feeder ADC saturation / hard short ({f["i_feed_ma"]} mA)')
+            else:
+                adc_high_cnt = 0
             if running and max(f['rpm_l'], f['rpm_r']) > 3000 and abs(f['rpm_l']-f['rpm_r']) > 150:
                 issues.append(f'Frame {i} flywheel mismatch')
             if home_state(f['home_adc']) == 'invalid':

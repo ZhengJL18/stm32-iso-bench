@@ -52,6 +52,7 @@ static void soft_off(rm_safe *s){
     s->strobe_sent=false;s->run_seen=false;s->contact.on=false;
     s->high.on=false;s->low.on=false;s->coast.on=false;
     s->k_bounce.on=false;s->feed_uv.on=false;s->adc_high_cnt=0U;
+    s->has_event=false;s->last_event=0U;
     if(s->seq==0U)s->seq=1U;
     s->prior_session=old;s->session=0U;s->link_recover=true;
     clear_motion(s);flush_echo(s);
@@ -265,7 +266,8 @@ static bool action(rm_safe *s,const rm_inputs *in,const rm_cmd *m){
 static bool receive(rm_safe *s,const rm_inputs *in,const rm_cmd *m,bool *taken){
     const uint32_t n=s->last_tick;
     if(m->role!=s->role || !rm_legal(m))return false;
-    if(m->op==RM_STOP && s->session!=0U && m->session==s->session){
+    if(m->op==RM_STOP && ((s->session!=0U && m->session==s->session) ||
+       (s->session==0U && s->link_recover && s->prior_session!=0U && m->session==s->prior_session))){
         trip(s,RM_F_STOP);s->accepted++;return true;
     }
     if(m->op==RM_RESET){

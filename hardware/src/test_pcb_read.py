@@ -66,9 +66,15 @@ def faults(bid,path):
         change('moat pour rule','weakened rule',lambda b,f,z:set1(
             one(z['GALVANIC_MOAT_3MM'],'keepout'),'copperpour','allowed'))
     else:
+        from pcb_read import EXT_MOATS
         mtag = 'ISO_MOAT_B1_R' if bid == 'B1' else 'ISO_MOAT_YAW_R'
         change('ext moat rule','weakened rule',lambda b,f,z:set1(
             one(z[mtag],'keepout'),'tracks','allowed'))
+        def ext_moat_pour(board,f,z):
+            mx0,my0,mx1,my1 = EXT_MOATS[bid][mtag]
+            pt = many(one(one(z['PLANE_GND'],'filled_polygon'),'pts'),'xy')[0]
+            pt[1], pt[2] = f'{(mx0+mx1)/2:.3f}', f'{(my0+my1)/2:.3f}'
+        change('ext moat pour','filled zone crosses external moat',ext_moat_pour)
         def long_nrst(board,f,z):
             net=next(n[1] for n in many(board,'net') if n[2].split('/')[-1]=='NRST')
             seg=next(t for t in many(board,'segment') if attr(t,'net')==net)

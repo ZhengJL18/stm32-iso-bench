@@ -34,7 +34,7 @@ group('rm_safe',[
  ('skip physical reset wait','n,RM_PERMIT_RESET_MS','n,0U'),
  ('skip key stability','elapsed(&s->high,n,RM_SYNC_GUARD_MS)','elapsed(&s->high,n,0U)'),
  ('trust stale tacho coast','in->sensors_ok && n-in->sample_ms<=RM_SENSOR_AGE_MS &&','in->sensors_ok &&'),
- ('allow replay after reset','m->session==s->prior_session','false'),
+ ('allow replay after reset','m->session==s->prior_session)return false;','false)return false;'),
  ('disable tick gap trip','if(gap && (live(s)||s->synced))','if(false)'),
  ('one tick late on exact timeout','n-s->last_link>=','n-s->last_link>'),
  ('relax run timeout','s->run?RM_MOTION_MS:RM_LINK_MS','RM_LINK_MS'),
@@ -90,6 +90,8 @@ group('rm_safe',[
  ('ignore large aim change','>(int)RM_AIM_DEADBAND','>1000'),
  ('retract resets deadline','s->stroke=RM_RETRACT;s->stable_home','s->stroke=RM_RETRACT;s->stroke_start=n;s->stable_home'),
  ('allow reset while synced in off','if(s->synced || !s->qualified || !ok_permit || !discharged(s,in))','if(!s->qualified || !ok_permit || !discharged(s,in))'),
+ ('ignore STOP after soft_off',' ||\n       (s->session==0U && s->link_recover && s->prior_session!=0U && m->session==s->prior_session)',''),
+ ('leak last_event across soft_off','s->has_event=false;s->last_event=0U;\n',''),
 ])
 group('rm_bridge',[
  ('allow bootstrap with arm high','else if(b->enabled){','else if(true){'),
@@ -107,6 +109,7 @@ group('rm_bridge',[
  ('allow unconfirmed reset','if(!b->reset_ack)halt(b);','if(false)halt(b);'),
  ('accept stale seq in bridge reset_ack','p->phase==RM_OFF && p->session==0U && p->last_seq==0U','p->phase==RM_OFF && p->session==0U'),
  ('swallow STOP after link drop','if(b->state!=RM_HALTED || b->link_drop_halt){','if(b->state!=RM_HALTED){'),
+ ('sticky bridge reset_ack across relock','b->reset_ack=(p->phase==RM_OFF && p->session==0U && p->last_seq==0U);','if(p->phase==RM_OFF && p->session==0U && p->last_seq==0U)b->reset_ack=true;'),
 ])
 def main():
     cc=[os.environ.get('CC','gcc'),'-std=c11','-I','firmware/include','-O1','-DRM_FAST']
