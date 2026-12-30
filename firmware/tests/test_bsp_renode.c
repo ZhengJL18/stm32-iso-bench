@@ -11,6 +11,12 @@
 #include <stdbool.h>
 #include "bsp_c18_1.h"
 
+static uint32_t pin_cfg(uint32_t port, uint32_t bit) {
+    const rm_gpio_regs_t *g = rm_gpio_port(port);
+    const uint32_t reg = (bit < 8U) ? g->CRL : g->CRH;
+    return (reg >> ((bit & 7U) * 4U)) & 0xFUL;
+}
+
 void target_test(void) {
     volatile uint32_t *const mb = (volatile uint32_t *)0x20000000UL;
     mb[0] = 0xFEEDB501UL;
@@ -42,10 +48,38 @@ void target_test(void) {
     bsp_c18_1_update_afio_mapr(0UL, 0UL);
     if (((*mapr_shadow >> 24) & 7UL) != 2UL) fails |= (1UL << 16);
 
-    /* 2. Verify all safety outputs initialized LOW */
+    /* 2. Verify all safety outputs initialized LOW with push-pull 0x2 mode and inputs in 0x4/0x8 mode */
     if ((rm_gpio_port(RM_ARM_REQ_PORT)->ODR & (1UL << RM_ARM_REQ_BIT)) != 0U) fails |= (1UL << 3);
     if ((rm_gpio_port(RM_ARM_STB_PORT)->ODR & (1UL << RM_ARM_STB_BIT)) != 0U) fails |= (1UL << 4);
     if ((rm_gpio_port(RM_WDI_PORT)->ODR     & (1UL << RM_WDI_BIT))     != 0U) fails |= (1UL << 5);
+    if (pin_cfg(RM_ARM_REQ_PORT, RM_ARM_REQ_BIT) != 0x2U ||
+        pin_cfg(RM_ARM_STB_PORT, RM_ARM_STB_BIT) != 0x2U ||
+        pin_cfg(RM_WDI_PORT,     RM_WDI_BIT)     != 0x2U ||
+        pin_cfg(RM_STATUS_PORT,  RM_STATUS_BIT)  != 0x2U) {
+        fails |= (1UL << 24);
+    }
+#if defined(RM_BOARD_B1)
+    if (pin_cfg(RM_DIR_FL_PORT, RM_DIR_FL_BIT) != 0x2U ||
+        pin_cfg(RM_DIR_FR_PORT, RM_DIR_FR_BIT) != 0x2U ||
+        pin_cfg(RM_DIR_RL_PORT, RM_DIR_RL_BIT) != 0x2U ||
+        pin_cfg(RM_DIR_RR_PORT, RM_DIR_RR_BIT) != 0x2U) {
+        fails |= (1UL << 24);
+    }
+#else
+    if (pin_cfg(RM_FEED_REQ_PORT, RM_FEED_REQ_BIT) != 0x2U) fails |= (1UL << 24);
+#endif
+    if (pin_cfg(RM_ESTOP_IN_PORT,  RM_ESTOP_IN_BIT)  != 0x4U ||
+        pin_cfg(RM_KEY_IN_PORT,    RM_KEY_IN_BIT)    != 0x4U ||
+        pin_cfg(RM_K_IN_PORT,      RM_K_IN_BIT)      != 0x4U ||
+        pin_cfg(RM_WD_OK_PORT,     RM_WD_OK_BIT)     != 0x4U ||
+        pin_cfg(RM_COIL_OK_PORT,   RM_COIL_OK_BIT)   != 0x4U ||
+        pin_cfg(RM_RUN_LOCAL_PORT, RM_RUN_LOCAL_BIT) != 0x8U ||
+        (rm_gpio_port(RM_RUN_LOCAL_PORT)->ODR & (1UL << RM_RUN_LOCAL_BIT)) != 0U) {
+        fails |= (1UL << 25);
+    }
+    bool e_ok = true, k_ok = true, ko = true, wd = true, rl = true, co = true;
+    bsp_c18_1_read_safety_inputs(&e_ok, &k_ok, &ko, &wd, &rl, &co);
+    if (e_ok || k_ok || ko || wd || rl || co) fails |= (1UL << 26);
 
     /* 3. Assert active outputs & confirm exact ODR hardware bits set */
     bsp_c18_1_apply_safety_outputs(true, true, true, true);
@@ -79,11 +113,27 @@ void target_test(void) {
     if ((*apb2enr & (1UL << 9)) == 0U) fails |= (1UL << 18);
     if (*adc1_sm1 != 0x00B6DB6DUL) fails |= (1UL << 19);
     if (*adc1_sm2 != 0x2DB6DB6DUL) fails |= (1UL << 20);
-    if (*adc1_cr1 != 0UL || (*adc1_cr2 & ((1UL << 20) | (7UL << 17) | (1UL << 1) | 1UL)) != ((1UL << 20) | (7UL << 17) | 1UL)) {
+    /* On timeout, ADC1 must be powered down cleanly (CR2 == 0) to avoid leaving uncalibrated ADC active */
+    if (*adc1_cr1 != 0UL || *adc1_cr2 != 0UL) {
         fails |= (1UL << 21);
     }
-    /* Verify BUS_ADC pin (PA5 on B1, PC5 on B3) is set to analog input (0x0) */
-    if (((rm_gpio_port(RM_BUS_ADC_PORT)->CRL >> (RM_BUS_ADC_BIT * 4U)) & 0xFUL) != 0U) fails |= (1UL << 22);
+    /* Verify ALL board ADC pins are set to true analog input (0x0) */
+#if defined(RM_BOARD_B1)
+    if (pin_cfg(RM_BUS_ADC_PORT, RM_BUS_ADC_BIT) != 0x0U ||
+        pin_cfg(RM_BAT_ADC_PORT, RM_BAT_ADC_BIT) != 0x0U ||
+        pin_cfg(RM_M5_ADC_PORT,  RM_M5_ADC_BIT)  != 0x0U) {
+        fails |= (1UL << 22);
+    }
+#else
+    if (pin_cfg(RM_I_ADC_PORT,     RM_I_ADC_BIT)     != 0x0U ||
+        pin_cfg(RM_BAT_ADC_PORT,   RM_BAT_ADC_BIT)   != 0x0U ||
+        pin_cfg(RM_M5_ADC_PORT,    RM_M5_ADC_BIT)    != 0x0U ||
+        pin_cfg(RM_FEED_ADC_PORT,  RM_FEED_ADC_BIT)  != 0x0U ||
+        pin_cfg(RM_BUS_ADC_PORT,   RM_BUS_ADC_BIT)   != 0x0U ||
+        pin_cfg(RM_HOME_FILT_PORT, RM_HOME_FILT_BIT) != 0x0U) {
+        fails |= (1UL << 22);
+    }
+#endif
 
     mb[1] = fails;
     mb[0] = (fails == 0U) ? 0xB501600DUL : 0xB501BAADUL;

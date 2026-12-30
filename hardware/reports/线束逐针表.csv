@@ -9,7 +9,7 @@ B1,J2,Wireless bridge,B5B-XH-A(LF)(SN),2,GND,参考地
 B1,J2,Wireless bridge,B5B-XH-A(LF)(SN),3,RF_T,从 MCU 发，接对端 RX
 B1,J2,Wireless bridge,B5B-XH-A(LF)(SN),4,RF_R,到 MCU 收，接对端 TX
 B1,J2,Wireless bridge,B5B-XH-A(LF)(SN),5,GND,参考地
-B1,J3,I2C2 / bench UART,B7B-PH-K-S(LF)(SN),1,V33,3.3V。SWD 仅作电压参考
+B1,J3,I2C2 / bench UART,B7B-PH-K-S(LF)(SN),1,V33,3.3V 逻辑供电
 B1,J3,I2C2 / bench UART,B7B-PH-K-S(LF)(SN),2,SCL,3.3V 逻辑
 B1,J3,I2C2 / bench UART,B7B-PH-K-S(LF)(SN),3,SDA,3.3V 逻辑
 B1,J3,I2C2 / bench UART,B7B-PH-K-S(LF)(SN),4,GND,参考地
@@ -61,7 +61,7 @@ B1,J23,RR encoder,B4B-PH-K-S(LF)(SN),1,V5L,逻辑 5V。J12 必须先拆 R21 再�
 B1,J23,RR encoder,B4B-PH-K-S(LF)(SN),2,RR_AI,5V 编码器缓冲输入
 B1,J23,RR encoder,B4B-PH-K-S(LF)(SN),3,RR_BI,5V 编码器缓冲输入
 B1,J23,RR encoder,B4B-PH-K-S(LF)(SN),4,GND,参考地
-B1,J24,To isolated B2 / J1,B14B-PHDSS(LF)(SN),1,V33,3.3V。SWD 仅作电压参考
+B1,J24,To isolated B2 / J1,B14B-PHDSS(LF)(SN),1,V33,控制侧3.3V供电(送往B2 J1.1仅给ISO7740F原边供电)
 B1,J24,To isolated B2 / J1,B14B-PHDSS(LF)(SN),2,GND,参考地
 B1,J24,To isolated B2 / J1,B14B-PHDSS(LF)(SN),3,FL_IN1,3.3V 逻辑
 B1,J24,To isolated B2 / J1,B14B-PHDSS(LF)(SN),4,FL_IN2,3.3V 逻辑
@@ -75,22 +75,22 @@ B1,J24,To isolated B2 / J1,B14B-PHDSS(LF)(SN),11,RL_IN2,3.3V 逻辑
 B1,J24,To isolated B2 / J1,B14B-PHDSS(LF)(SN),12,GND,参考地
 B1,J24,To isolated B2 / J1,B14B-PHDSS(LF)(SN),13,RR_IN1,3.3V 逻辑
 B1,J24,To isolated B2 / J1,B14B-PHDSS(LF)(SN),14,RR_IN2,3.3V 逻辑
-B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),1,V33_CTRL,3.3V 逻辑
-B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),2,GND_CTRL,3.3V 逻辑
-B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),3,FL_IN1_C,3.3V 开漏输入
-B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),4,FL_IN2_C,3.3V 开漏输入
-B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),5,GND_CTRL,3.3V 逻辑
-B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),6,FR_IN1_C,3.3V 开漏输入
-B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),7,FR_IN2_C,3.3V 开漏输入
-B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),8,GND_CTRL,3.3V 逻辑
-B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),9,RUN_HW_C,3.3V 开漏输入
-B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),10,RL_IN1_C,3.3V 开漏输入
-B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),11,RL_IN2_C,3.3V 开漏输入
-B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),12,GND_CTRL,3.3V 逻辑
-B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),13,RR_IN1_C,3.3V 开漏输入
-B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),14,RR_IN2_C,3.3V 开漏输入
+B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),1,V33_CTRL,控制侧3.3V供电(来自B1 J24.1，仅给ISO7740F原边供电)
+B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),2,GND_CTRL,控制侧隔离参考地(来自B1 J24，禁接PGND)
+B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),3,FL_IN1_C,隔离控制侧3.3V推挽输入
+B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),4,FL_IN2_C,隔离控制侧3.3V推挽输入
+B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),5,GND_CTRL,控制侧隔离参考地(来自B1 J24，禁接PGND)
+B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),6,FR_IN1_C,隔离控制侧3.3V推挽输入
+B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),7,FR_IN2_C,隔离控制侧3.3V推挽输入
+B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),8,GND_CTRL,控制侧隔离参考地(来自B1 J24，禁接PGND)
+B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),9,RUN_HW_C,隔离控制侧3.3V推挽输入
+B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),10,RL_IN1_C,隔离控制侧3.3V推挽输入
+B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),11,RL_IN2_C,隔离控制侧3.3V推挽输入
+B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),12,GND_CTRL,控制侧隔离参考地(来自B1 J24，禁接PGND)
+B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),13,RR_IN1_C,隔离控制侧3.3V推挽输入
+B2,J1,From B1 / J24 (CTRL domain only),B14B-PHDSS(LF)(SN),14,RR_IN2_C,隔离控制侧3.3V推挽输入
 B2,J2,Switched 3S (PWR domain only),B2P-VH(LF)(SN),1,VM,受控 3S 动力输入
-B2,J2,Switched 3S (PWR domain only),B2P-VH(LF)(SN),2,PGND,3.3V 逻辑
+B2,J2,Switched 3S (PWR domain only),B2P-VH(LF)(SN),2,PGND,动力域主电源地(与GND_CTRL电气隔离>=3mm)
 B2,J3,FL motor,B2B-XH-A(LF)(SN),1,FL_A,电机端子，图纸正方向需装车核对
 B2,J3,FL motor,B2B-XH-A(LF)(SN),2,FL_B,电机端子，图纸正方向需装车核对
 B2,J4,FR motor,B2B-XH-A(LF)(SN),1,FR_A,电机端子，图纸正方向需装车核对
@@ -109,7 +109,7 @@ B3,J2,Wireless bridge,B5B-XH-A(LF)(SN),2,GND,参考地
 B3,J2,Wireless bridge,B5B-XH-A(LF)(SN),3,RF_T,从 MCU 发，接对端 RX
 B3,J2,Wireless bridge,B5B-XH-A(LF)(SN),4,RF_R,到 MCU 收，接对端 TX
 B3,J2,Wireless bridge,B5B-XH-A(LF)(SN),5,GND,参考地
-B3,J3,I2C2,B4B-PH-K-S(LF)(SN),1,V33,3.3V。SWD 仅作电压参考
+B3,J3,I2C2,B4B-PH-K-S(LF)(SN),1,V33,3.3V 逻辑供电
 B3,J3,I2C2,B4B-PH-K-S(LF)(SN),2,SCL,3.3V 逻辑
 B3,J3,I2C2,B4B-PH-K-S(LF)(SN),3,SDA,3.3V 逻辑
 B3,J3,I2C2,B4B-PH-K-S(LF)(SN),4,GND,参考地
@@ -119,7 +119,7 @@ B3,J4,Bench UART,B3B-PH-K-S(LF)(SN),3,GND,参考地
 B3,J5,Onboard vision,B3B-PH-K-S(LF)(SN),1,CAM_T,3.3V 逻辑
 B3,J5,Onboard vision,B3B-PH-K-S(LF)(SN),2,CAM_R,3.3V 逻辑
 B3,J5,Onboard vision,B3B-PH-K-S(LF)(SN),3,GND,参考地
-B3,J6,SPI2 / IMU,B7B-PH-K-S(LF)(SN),1,V33,3.3V。SWD 仅作电压参考
+B3,J6,SPI2 / IMU,B7B-PH-K-S(LF)(SN),1,V33,3.3V 逻辑供电
 B3,J6,SPI2 / IMU,B7B-PH-K-S(LF)(SN),2,GND,参考地
 B3,J6,SPI2 / IMU,B7B-PH-K-S(LF)(SN),3,IMU_CS,3.3V 逻辑
 B3,J6,SPI2 / IMU,B7B-PH-K-S(LF)(SN),4,IMU_CLK,3.3V 逻辑
@@ -158,7 +158,7 @@ B3,J18,ESC_R / ISO 5V BEC,B3B-ZR(LF)(SN),3,ESC_R_GND,外设独立隔离地(禁�
 B3,J19,Feeder / MG90S,B3B-XH-A(LF)(SN),1,FEED_S,5V 脉冲信号(板载V5M小舵机)
 B3,J19,Feeder / MG90S,B3B-XH-A(LF)(SN),2,FEED5,受控供弹 5V
 B3,J19,Feeder / MG90S,B3B-XH-A(LF)(SN),3,GND,参考地
-B3,J20,"Tach, exit, home",B8B-PH-K-S(LF)(SN),1,V33,3.3V。SWD 仅作电压参考
+B3,J20,"Tach, exit, home",B8B-PH-K-S(LF)(SN),1,V33,3.3V 逻辑供电
 B3,J20,"Tach, exit, home",B8B-PH-K-S(LF)(SN),2,TACH_L_C,3.3V 开漏输入
 B3,J20,"Tach, exit, home",B8B-PH-K-S(LF)(SN),3,GND,参考地
 B3,J20,"Tach, exit, home",B8B-PH-K-S(LF)(SN),4,TACH_R_C,3.3V 开漏输入

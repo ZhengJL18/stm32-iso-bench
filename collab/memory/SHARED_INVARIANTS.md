@@ -28,13 +28,13 @@ Every item below came from a real counterexample or defect caught during multi-a
 7. **NEVER Normalize Line Endings on Frozen Evidence CSVs (`CI Run 52127494291`)**:
    - `.gitattributes` locks `reference/peer/c18_frozen/*.csv -text` so `hardware/scripts/return_path.py` verifies exact byte SHA256 across Windows/macOS/Linux.
 8. **NEVER Skip Negative Controls & NEVER Confuse Simulation with Bench Sign-Off**:
-   - Every test suite requires a proven failure when a defect is injected (`73/73` HW mutants, `77/77` FW mutants, Renode `0xC010BAAD/41`).
+   - Every test suite requires a proven failure when a defect is injected (`105/105` HW mutants, `102/102` core + `40/40` module FW mutants, `46/46` PCB negative controls, Renode `0xC010BAAD/41`).
    - Physical fabrication & live battery power remain strictly gated by [`docs/02_BRINGUP_AND_BENCH_GATES.md`](../../docs/02_BRINGUP_AND_BENCH_GATES.md).
 9. **Single ECAD Source of Truth — KiCad 9 Only (Zero Parallel `.eprj3` Trees)**:
    - `hardware/src/` -> `hardware/boards/{B1,B2,B3}/RM27_{B1,B2,B3}.{kicad_sch,kicad_pcb}` is the **sole** authoritative ECAD source.
    - Never commit parallel `.eprj3` / `.esch2` / `.epcb2` copies (enforced by `scripts/cross_audit_all_domains.py` in CI) so hardware never splits into two divergent lines. Use `JLCEDA Pro` strictly as a read-only live LCSC SKU/package oracle, or one-way Gerber/manufacturing check after KiCad 9 DRC = 0.
 10. **Route A (`C18.1-AG-ISO7740`) Locked & `JE03 / T15 / JF03 / T16 / JF02` Hardening**:
    - Maintainer locked **Route A (`ISO7740FDBQR + LTV-356T-B + PHD14`)** as the sole hardware topology — never mix Codex Pack `12` (`PHD18 + 9x TLP2361 + TPS7B6933-Q1`) BOMs or harnesses.
-   - `B1/B3 U2 (MP2315)` `EN` pin MUST use `R22 = 75k` (`VB -> EN`) + `R28 = 22k` (`EN -> GND`, `4.95 V < 6.0 V` abs max at `21.5 V` `D11` clamp peak; `JE03`).
+   - `B1/B3 U2 (MP2315)` `EN` pin MUST use `R22 = 75k` (`VB -> EN`) + `R28 = 22k` (`EN -> GND`, `5.53 V` nom / `5.62 V < 6.0 V` worst-case at `C20.1 D11 SMBJ15A` `24.4 V` clamp peak; `1.724 V > 1.60 V` cold `8.4 V`; `JE03`).
    - `B2` `EEHZK1V101XP (C454360)` bulk capacitors MUST use exact Panasonic D8 land pattern `RM_CP_D8_6p3x7p7` (`5.0 mm` pitch, `3.2 × 1.6 mm` pads; `T15`).
    - `rm_safe.c` MUST enforce standalone `RM_RTT_MAX_MS = 40` (`age + 2 <= 40` ms covering `±200 ppm` + `1 ms` quantization; `T16/JS04–JS06`), non-forward stall accumulation (`JF03`), and premature-reset session blocking (`JF02`).

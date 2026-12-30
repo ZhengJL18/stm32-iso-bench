@@ -71,8 +71,9 @@ int main(void) {
     rm_cart_ctrl_v2_t ct; rm_cart_v2_init(&ct);
     int16_t pwm[4];
     ct.arm_theta_deg = -8.0f;
-    rm_cart_v2_step(&ct, true, 0.01f, +0.90f, 0.0f, -8.0f, -30.0f, false, true, false, 100U, pwm);
-    assert(ct.steep_30deg_fwd_blocked && pwm[0] <= 0 && pwm[1] <= 0);
+    rm_cart_v2_observe(&ct, -8.0f, false);
+    rm_cart_v2_step(&ct, true, 0.01f, +0.90f, +3.0f, -8.0f, -30.0f, false, true, false, 100U, pwm);
+    assert(!ct.gantry_chassis_locked && ct.steep_30deg_fwd_blocked && pwm[0] <= 0 && pwm[1] <= 0);
     ct.v_cmd_mps = 0.85f;
     rm_cart_v2_step(&ct, false, 0.01f, 0.0f, 0.0f, 0.0f, 0.0f, false, false, false, 200U, pwm);
     assert(ct.v_cmd_mps == 0.0f && pwm[0] == 0 && ct.grip_st == RM_GRIP2_IDLE);
@@ -89,14 +90,19 @@ int main(void) {
     rm_cart_v2_init(&ct); ct.arm_theta_deg = 48.0f;
     rm_cart_v2_step(&ct, true, 0.01f, 0.0f, 0.0f, 48.0f, qnan.f, true, true, true, 100U, pwm);
     assert(ct.grip_st != RM_GRIP2_SYNC_DROP_OPEN && pwm[0] == 0);
-    /* N07-03: gantry lock while moving must smoothly decel without step-jump surge on unlock */
+    /* N07-03 + N11-03: gantry lock while moving must smoothly decel & genuinely unlock with zero step-jump surge */
     rm_cart_v2_init(&ct); ct.arm_theta_deg = 12.0f; ct.v_cmd_mps = 0.90f;
     int16_t prev_p = 1000;
+    bool saw_locked = false, saw_unlocked = false;
     for (int k = 0; k < 10; ++k) {
+        rm_cart_v2_observe(&ct, ct.arm_theta_deg, false);
         rm_cart_v2_step(&ct, true, 0.01f, 0.0f, 0.0f, -8.0f, 8.0f, true, false, false, 500U + (uint32_t)(k * 10), pwm);
+        if (ct.gantry_chassis_locked) saw_locked = true;
+        else saw_unlocked = true;
         assert(pwm[0] <= prev_p); /* monotonically non-increasing, zero step-up surge! */
         prev_p = pwm[0];
     }
+    assert(saw_locked && saw_unlocked && pwm[0] == 0);
     float sp[6] = {qnan.f, pinf.f, ninf.f, -1e9f, 1e9f, 0.0f};
     for (int i = 0; i < 100000; ++i) {
         float fv0 = sp[xr() % 6U], fw0 = sp[xr() % 6U], fa0 = sp[xr() % 6U], fp0 = sp[xr() % 6U];

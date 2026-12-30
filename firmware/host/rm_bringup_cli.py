@@ -78,9 +78,18 @@ def audit_capture(frames):
     t = 0
     prev = None
     cutoff = None
+    off_hot_start = None
     feed_start = feed_stop = home_invalid = None
+    idle_cur_start = over_cur_start = None
+    adc_high_cnt = 0
     feed_seen = False
     fall = LIMITS['POWER_FALL_MS']
+    cur_div = LIMITS['ADC_MAX'] * LIMITS['SHUNT_MOHM'] * LIMITS['GAIN']
+    idle_ma = (LIMITS['IDLE_CURRENT_ADC'] * 3300 * 1000) // cur_div
+    over_ma = (LIMITS['STALL_CODE'] * 3300 * 1000) // cur_div
+    adc_high_ma = (LIMITS['ADC_HIGH'] * 3300 * 1000) // cur_div
+    v_bus_max_mv = 13900  # matches RM_LOGIC_MAX_ADC (sense.py) & rm_safe.c
+    v_5m_max_mv = 5600    # matches RM_M5_MAX_ADC (sense.py) & rm_safe.c
 
     def finish(c):
         if c is None:
@@ -110,6 +119,10 @@ def audit_capture(frames):
         was_running = bool(prev and prev['flags'] & RUN)
         if running and (flags & (ESTOP_TRIP | LOCK) or f['safety_state'] not in (1, 2)):
             issues.append(f'Frame {i} RUN conflicts with trip, lock or phase')
+        if f['v_bus_mv'] > v_bus_max_mv:
+            issues.append(f'Frame {i} bus overvoltage ({f["v_bus_mv"]} mV)')
+        if f['v_5m_mv'] > v_5m_max_mv:
+            issues.append(f'Frame {i} V5M overvoltage ({f["v_5m_mv"]} mV)')
         if f['safety_state'] == 2 and (not running or flags & K_OPEN):
             issues.append(f'Frame {i} ACTIVE without RUN or with main contact open')
         if f['safety_state'] == 2 and (f['v_bus_mv'] < 8000 or f['v_5m_mv'] < 4300 or not flags & LINK_OK):
@@ -117,6 +130,22 @@ def audit_capture(frames):
         if flags & FEED and (not running or f['safety_state'] != 2 or board != 3):
             issues.append(f'Frame {i} feed outside active B3 operation')
         if board == 3:
+            if f['feed5_adc'] > LIMITS['M5_MAX_ADC']:
+                issues.append(f'Frame {i} FEED5 overvoltage ({f["feed5_adc"]} code)')
+            if f['i_feed_ma'] >= adc_high_ma:
+                adc_high_cnt += 1
+                if adc_high_cnt >= LIMITS['ADC_HIGH_SAMPLES']:
+                    issues.append(f'Frame {i} feeder ADC saturation / hard short ({f["i_feed_ma"]} mA)')
+            else:
+                adc_high_cnt = 0
+            # N11-04: match rm_safe.c:140 unconditional overcurrent dwell across FEED=1 -> FEED=0 transitions
+            if f['i_feed_ma'] >= over_ma:
+                if over_cur_start is None:
+                    over_cur_start = t
+                if t - over_cur_start >= LIMITS['OVERCURRENT_MS']:
+                    issues.append(f'Frame {i} feeder overcurrent dwell ({f["i_feed_ma"]} mA)')
+            else:
+                over_cur_start = None
             if running and max(f['rpm_l'], f['rpm_r']) > 3000 and abs(f['rpm_l']-f['rpm_r']) > 150:
                 issues.append(f'Frame {i} flywheel mismatch')
             if home_state(f['home_adc']) == 'invalid':
@@ -127,10 +156,12 @@ def audit_capture(frames):
             else:
                 home_invalid = None
             if flags & FEED:
+                idle_cur_start = None
                 if feed_start is None:
                     feed_start, feed_seen = t, False
                     if feed_stop is not None:
                         issues.append(f'Frame {i} feed restarted before proof of discharge')
+                        feed_stop = None
                 if f['v_5m_mv'] < 4500:
                     issues.append(f'Frame {i} feeder V5M sag')
                 if f['feed5_adc'] >= LIMITS['FEED_ON_ADC']:
@@ -139,28 +170,38 @@ def audit_capture(frames):
                     issues.append(f'Frame {i} FEED5 drop or missing rise')
                 if t - feed_start >= LIMITS['FEEDER_MAX_MS']:
                     issues.append(f'Frame {i} prolonged feed command')
-            elif feed_start is not None:
-                if not feed_seen:
-                    issues.append(f'Frame {i} feed ended without observed power')
-                feed_start, feed_stop = None, t - dt
-            if feed_stop is not None:
-                if t - feed_stop >= LIMITS['FEED_FALL_MS'] and f['feed5_adc'] > LIMITS['FEED_OFF_ADC']:
-                    issues.append(f'Frame {i} FEED5 retained after cutoff')
-                if f['feed5_adc'] <= LIMITS['FEED_OFF_ADC']:
-                    if t - feed_stop > LIMITS['FEED_FALL_MS']:
-                        issues.append(f'Frame {i} FEED5 late or undersampled fall')
-                    feed_stop = None
-            elif not flags & FEED and f['feed5_adc'] > LIMITS['FEED_OFF_ADC']:
-                issues.append(f'Frame {i} unexpected FEED5 voltage or rebound')
+            else:
+                if f['i_feed_ma'] >= idle_ma:
+                    if idle_cur_start is None:
+                        idle_cur_start = t
+                    if t - idle_cur_start >= LIMITS['IDLE_CURRENT_MS']:
+                        issues.append(f'Frame {i} idle feeder current leakage ({f["i_feed_ma"]} mA)')
+                else:
+                    idle_cur_start = None
+                if feed_start is not None:
+                    if not feed_seen:
+                        issues.append(f'Frame {i} feed ended without observed power')
+                    feed_start, feed_stop = None, t - dt
+                if feed_stop is not None:
+                    if t - feed_stop >= LIMITS['FEED_FALL_MS'] and f['feed5_adc'] > LIMITS['FEED_OFF_ADC']:
+                        issues.append(f'Frame {i} FEED5 retained after cutoff')
+                    if f['feed5_adc'] <= LIMITS['FEED_OFF_ADC']:
+                        if t - feed_stop > LIMITS['FEED_FALL_MS']:
+                            issues.append(f'Frame {i} FEED5 late or undersampled fall')
+                        feed_stop = None
+                elif f['feed5_adc'] > LIMITS['FEED_OFF_ADC']:
+                    issues.append(f'Frame {i} unexpected FEED5 voltage or rebound')
         if running and not was_running:
             finish(cutoff)
             cutoff = None
+            off_hot_start = None
         if was_running and not running:
             if prev['safety_state'] != 2 or prev['flags'] & K_OPEN:
                 issues.append(f'Frame {i} cutoff lacks preceding closed, active contact')
             cutoff = dict(index=i, start_ms=t-dt, edge_uncertainty_ms=dt,
                           k_open_stable_by_ms=None, v5m_stable_by_ms=None,
                           bus_stable_by_ms=None, last_ms=0)
+            off_hot_start = None
         if cutoff is not None:
             elapsed = t - cutoff['start_ms']
             cutoff['last_ms'] = elapsed
@@ -174,12 +215,24 @@ def audit_capture(frames):
                     cutoff[key] = None
                     if elapsed >= fall:
                         issues.append(f'Frame {i} {name} retained or rebounded at +{elapsed} ms')
+        elif not running and f['safety_state'] in (0, 3):
+            if not (flags & K_OPEN) or f['v_bus_mv'] >= 1000 or f['v_5m_mv'] > 1000:
+                if off_hot_start is None:
+                    off_hot_start = t
+                if t - off_hot_start >= fall:
+                    issues.append(f'Frame {i} off-state energized rail or closed contactor dwell')
+            else:
+                off_hot_start = None
+        else:
+            off_hot_start = None
         prev = f
     finish(cutoff)
     if feed_start is not None or feed_stop is not None:
         issues.append('Incomplete feeder record')
     if home_invalid is not None:
         issues.append('Unresolved HOME_FILT transition at end of trace')
+    if idle_cur_start is not None or over_cur_start is not None or adc_high_cnt > 0:
+        issues.append('Unresolved B3 feeder current fault at end of trace')
     if not drops or frames[-1]['flags'] & RUN:
         issues.append('A complete RUN falling edge and observed off tail are required')
     result.update(cutoffs_checked=len(drops), board_id=board)

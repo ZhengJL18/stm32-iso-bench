@@ -32,7 +32,9 @@ def emit(boards):
       'R82k':'C20.1 #19 P0-3看门狗定时电阻(C17840，82kΩ±1%，与C40=1uF配U4将上限压至<=115ms，台架下限50ms)',
       'BLEED':'散热电阻，100 Ω 1 W。满压时耗散约 0.28 W，工作温度须实测','STI':'输入 RUN_LOCAL，低时拉高 B1 复用器的禁能脚','DCLAMP':'仅 B1/B3 D16。22 V 备用钳位，禁止与 B2 D1 互换','ST1':'C20 #2升级为车规现货SN74LVC1G17QDBVRQ1(C202202，贴片仓9562颗)','ST3':'DCU 0.50 mm 间距，禁止误装 DCT 0.65 mm','DF':'1 CLK 2 D 3 Q反 4 地 5 Q 6 清零 7 置位 8 电源','COIL_TVS':'同 D13 共阴极，单向，不可换成双向型号','MUX':'E 为高时关断。不得按 E# 误接',
       'RP':'C20 #17-4升级为逻辑级PMOS AP50P20K(C2995329，12mΩ@-2.5V，Vgs(th)<=1V)。1栅 2漏 3源'}
-    hints={'V33':'3.3V。SWD 仅作电压参考','GND':'参考地','V5L':'逻辑 5V。J12 必须先拆 R21 再注入',
+    hints={'V33':'3.3V 逻辑供电','GND':'参考地','PGND':'动力域主电源地(与GND_CTRL电气隔离>=3mm)',
+           'GND_CTRL':'控制侧隔离参考地(来自B1 J24，禁接PGND)','V33_CTRL':'控制侧3.3V供电(来自B1 J24.1，仅给ISO7740F原边供电)',
+           'V5L':'逻辑 5V。J12 必须先拆 R21 再注入',
            'V5M':'急停后小舵机 5V','VB':'保护后 3S 线圈电源','VM':'受控 3S 动力输入','BATT_F':'有保险的 3S 逻辑输入',
            'BUS':'受控母线采样，必须从外部小保险引入','COIL_P':'硬急停常闭触点后，线圈正端','COIL_N':'线圈负端，板上低侧开关',
            'BEC_F':'受控、带保险的稳压 5V 输入','TEST_SRC':'仅无源触点激励','ESTOP_OK':'急停常闭辅助触点',
@@ -46,7 +48,9 @@ def emit(boards):
             if c.spec.code:dist[c.part][int(b.id[1])-1].append(ref)
             if ref in b.ports:
                 for i,n in enumerate(c.nets,1):
-                    text=hints.get(n)
+                    if n=='V33' and ref=='J1':text='3.3V。SWD 仅作电压参考'
+                    elif n=='V33' and b.id=='B1' and ref=='J24':text='控制侧3.3V供电(送往B2 J1.1仅给ISO7740F原边供电)'
+                    else:text=hints.get(n)
                     if text==None:
                         if b.id=='B2' and ref in ['J3','J4','J5','J6']:text='电机端子，图纸正方向需装车核对'
                         elif n.endswith('_ISO'):text='C20隔离信号输出(与主控电气隔离>=1.5mm)'
@@ -54,6 +58,7 @@ def emit(boards):
                         elif n.endswith('_GND'):text='外设独立隔离地(禁接主控GND)'
                         elif n.endswith('_S'):text='5V 脉冲信号(板载V5M小舵机)'
                         elif n.endswith(('_AI','_BI')):text='5V 编码器缓冲输入'
+                        elif b.id=='B2' and n.endswith('_C'):text='隔离控制侧3.3V推挽输入'
                         elif n.endswith('_C'):text='3.3V 开漏输入'
                         else:text='3.3V 逻辑'
                     conn.append([b.id,ref,b.ports[ref],c.spec.mpn or '焊线孔',i,n,text])

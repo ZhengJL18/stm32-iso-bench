@@ -8,16 +8,16 @@ import hashlib
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-HW_CASES = 97
+HW_CASES = 105
 HOST_RESULTS = {
     'selftest': (
         'pair selftest: 0 (0=PASS, 11 cases, 44000 ticks)',
     ),
     'test_safe': (
-        'Boundary and injected fault cases: 121633 ticks',
+        'Boundary and injected fault cases: 122321 ticks',
         'PASS 19 radio scenarios at 12 ms round trip, lost ARM + ACK, blackout, bounce, reset, arena-recover',
         'PASS 18 x 424 s drifts +/-200 or 0 ppm, 1..6 ms gaps; 1 x 424 s corruption and loss; 196 asymmetries + 40ms RTT rejection',
-        'PASS ticks=4541264 checks=40930906 up=837247 down=829003',
+        'PASS ticks=4541952 checks=40937338 up=837247 down=829003',
     ),
     'test_wire': (
         'PASS 30000 C/Python packet comparisons 14182 accepted 15818 rejected',

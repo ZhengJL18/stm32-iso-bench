@@ -83,7 +83,8 @@ class EvidenceTests(unittest.TestCase):
 
     def test_optimized_entrypoint_rejected(self):
         for script in ('scripts/run_full_audit.py', 'firmware/tests/test_wire.py',
-                       'hardware/spice/run_c18_1_spice_suite.py', 'mechanics/scripts/verify_mech_and_c18_1_mounts.py'):
+                       'hardware/spice/run_c18_1_spice_suite.py', 'mechanics/scripts/verify_mech_and_c18_1_mounts.py',
+                       'mechanics/scripts/verify_jan15_fab_pack.py'):
             p = subprocess.run([sys.executable, '-O', script], cwd=ROOT, capture_output=True, text=True)
             self.assertNotEqual(p.returncode, 0, script)
             self.assertIn('assertions', p.stderr, script)

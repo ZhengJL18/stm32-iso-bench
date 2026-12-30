@@ -52,12 +52,13 @@ static void soft_off(rm_safe *s){
     s->strobe_sent=false;s->run_seen=false;s->contact.on=false;
     s->high.on=false;s->low.on=false;s->coast.on=false;
     s->k_bounce.on=false;s->feed_uv.on=false;s->adc_high_cnt=0U;
+    s->has_event=false;s->last_event=0U;
     if(s->seq==0U)s->seq=1U;
     s->prior_session=old;s->session=0U;s->link_recover=true;
     clear_motion(s);flush_echo(s);
 }
 void rm_init(rm_safe *s,uint8_t role,uint32_t now){
-    *s=(rm_safe){.role=role,.last_tick=now,.last_off=now,.feed_cut=now};
+    *s=(rm_safe){.role=role,.seq=1U,.last_tick=now,.last_off=now,.feed_cut=now};
     if(role!=RM_PICKUP && role!=RM_STATION)trip(s,RM_F_CONFIG);
 }
 bool rm_make_beacon(rm_safe *s,rm_beacon *out){
@@ -162,7 +163,11 @@ static void off_state(rm_safe *s,const rm_inputs *in,bool idle,bool gap){
     const bool ok=off && idle && common_ok(in) && !gap;
     if(!ok || !in->permit){
         s->high.on=false;
-        if(!in->permit || !in->nc_ok || !in->coil_ok || gap)s->link_recover=false;
+        if(!in->permit || !common_ok(in) || gap){
+            if(s->link_recover && !s->synced && s->seq==0U)s->seq=1U;
+            s->link_recover=false;
+        }
+        if(!ok && !s->synced && s->seq==0U)s->seq=1U;
         if(s->synced){trip(s,RM_F_STOP);}
         s->qualified=held(&s->low,ok&&!in->permit,n,RM_PERMIT_RESET_MS);
     }else{
@@ -265,16 +270,17 @@ static bool action(rm_safe *s,const rm_inputs *in,const rm_cmd *m){
 static bool receive(rm_safe *s,const rm_inputs *in,const rm_cmd *m,bool *taken){
     const uint32_t n=s->last_tick;
     if(m->role!=s->role || !rm_legal(m))return false;
-    if(m->op==RM_STOP && s->session!=0U && m->session==s->session){
+    if(m->op==RM_STOP && ((s->session!=0U && m->session==s->session) ||
+       (s->session==0U && s->link_recover && s->prior_session!=0U && m->session==s->prior_session))){
         trip(s,RM_F_STOP);s->accepted++;return true;
     }
     if(m->op==RM_RESET){
         if(s->phase==RM_OFF){
-            /* C20.2: legally acknowledge RM_RESET in RM_OFF (arena recovery keeps permit high;
-               post-interruption off-state requires physical key low 200 ms) and clear seq -> 0
-               so rm_bridge verifies genuine reset ack via beacon last_seq==0! */
+            /* C20.2 + N09-01: legally acknowledge RM_RESET in RM_OFF only BEFORE RM_SYNC
+               (arena recovery keeps permit high; post-interruption off-state requires physical key low 200 ms)
+               and clear seq -> 0 so rm_bridge verifies genuine reset ack via beacon last_seq==0! */
             const bool ok_permit=s->link_recover ? in->permit : !in->permit;
-            if(!s->qualified || !ok_permit || !discharged(s,in))return false;
+            if(s->synced || !s->qualified || !ok_permit || !discharged(s,in))return false;
             s->seq=0U;s->accepted++;return true;
         }
         if(s->phase!=RM_LOCKED || (s->faults&RM_F_CONFIG)!=0U)return false;
@@ -288,6 +294,7 @@ static bool receive(rm_safe *s,const rm_inputs *in,const rm_cmd *m,bool *taken){
         /* Keep physical quiet time, but require a NEW 200 ms low interval after reset. */
         const rm_timer coast=s->coast,still=s->still,home=s->stable_home,bus=s->bus_low;
         rm_init(s,s->role,n);
+        s->seq=0U;
         s->coast=coast;s->still=still;s->stable_home=home;s->bus_low=bus;
         s->prior_session=old;s->accepted=a+1U;s->rejected=r;s->actions=t;
         return true;

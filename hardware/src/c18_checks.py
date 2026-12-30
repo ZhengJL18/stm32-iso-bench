@@ -76,7 +76,10 @@ def harness(boards):
             if r=='J13':action='公共激励只接干触点。逐项断开 3/5/7，2/4/6 接地'
             if r=='J11':action='急停主触点串入线圈。4 只作带保险母线采样'
             if r=='J12':action='开 R21 且其他电源全拆后才可接限流 5 V'
-            if r in ['J15','J16','J17','J18','J19']:action='机构端挂同号签，卸载核方向。C20.1 隔离三针(SIG/BEC/GND)严禁并主控地；B3 J15/J16须异色PH3防错插J4/J5；电调3线全接5V BEC禁OPTO/6V；大电容放J14上游，J19<=47uF'
+            if (b.id=='B1' and r in ['J15','J18']) or (b.id=='B3' and r in ['J15','J16','J17','J18']):
+                action='机构端挂同号签，卸载核方向。C20.1 隔离三针(1 SIG_ISO | 2 EXT_BEC | 3 EXT_GND)严禁并主控地；B3 J15/J16须异色PH3防错插J4/J5；电调3线全接5V BEC禁OPTO/6V'
+            if (b.id=='B1' and r in ['J16','J17']) or (b.id=='B3' and r=='J19'):
+                action='机构端挂同号签，卸载核方向。板载非隔离XH3(V5M/FEED5+主控GND)；外置大电容放J14上游，B3 J19下游<=47uF'
             if b.id=='B3' and r in ('J4','J5'):action='核对 UART 两端，调试线与相机线分开收纳，严禁与 J15/J16 (6V PH3) 错插！'
             jobs.append([j,d.note,d.spec.mpn,mate,' | '.join(f'{k+1} {n}' for k,n in enumerate(d.nets)),', '.join(others),action,'未测',''])
     csvout('C18_线束标签与逐口复核.csv',jobs)

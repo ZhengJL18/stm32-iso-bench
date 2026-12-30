@@ -66,7 +66,7 @@ def check_host(py, gcc, env, core):
         interpreter = os.environ.get("ROBOMINI_SCI_PYTHON", py) if test == 'test_host_tools' else py
         print(run([interpreter, f"firmware/tests/{test}.py"], label=test).strip())
     mm = run([py, 'firmware/tests/mutate_modules.py'], label='module boundaries and mutations')
-    if mm.splitlines()[-1:] != ['Module mutations caught: 38/38']:
+    if mm.splitlines()[-1:] != ['Module mutations caught: 40/40']:
         raise RuntimeError('Incomplete module mutation evidence')
     (bld / 'module_mutations.log').write_text(mm, encoding='utf-8', newline='\n')
     print(mm.splitlines()[-1])
@@ -105,14 +105,14 @@ def main():
     summary = {"hardware": {}, "spice": {}, "firmware_host": {}, "firmware_arm_renode": {}, "mechanics": {}}
 
     # === 1. HARDWARE C20.1 ===
-    print(">>> [1/6] Hardware C20.1 schematics, BOM, ERC, 97 mutants, 4-layer PCBs & geometric DRC...")
+    print(">>> [1/6] Hardware C20.1 schematics, BOM, ERC, 105 mutants, 4-layer PCBs & geometric DRC...")
     run([py, ROOT / "hardware/src/draw.py"], label="draw.py")
     out_rep = run([py, ROOT / "hardware/src/reports.py"], label="reports.py")
     check_mutants(out_rep, ROOT / "hardware/reports/negative_net_tests.csv")
     run([py, ROOT / "hardware/src/c18_checks.py"], label="c18_checks.py")
     # No placement generator here. It would erase routed copper before review.
-    summary["hardware"] = {"status": "PASS", "mutants": "97/97"}
-    print("  [PASS] Hardware C20.1-AG-ISO7740 3-board compiler + 97/97 mutants")
+    summary["hardware"] = {"status": "PASS", "mutants": "105/105"}
+    print("  [PASS] Hardware C20.1-AG-ISO7740 3-board compiler + 105/105 mutants")
 
     # === 2. SPICE C18.1, C19, C20 and C20.1 regression suite ===
     print(">>> [2/6] Reproducing 47 SPICE scenarios including hazards & C20.1 mitigations...")
@@ -126,8 +126,8 @@ def main():
     print("  Reproduced", summary['spice'])
 
     summary["firmware_host"] = check_host(py, gcc, env, core)
-    summary['module_checks'] = ['38/38', 'diag', 'capture', 'lut', 'host_tools']
-    print("  [PASS] Host 4,540,819 ticks, 40,926,450 checks, 45k wire, 100k module inputs")
+    summary['module_checks'] = ['40/40', 'diag', 'capture', 'lut', 'host_tools']
+    print("  [PASS] Host 4.54M+ ticks, 40.9M+ checks, 45k wire, 100k module inputs")
     ext = ".exe" if os.name == "nt" else ""
 
     # === 4. FIRMWARE ARM CORTEX-M3 + RENODE EMULATION + NEGATIVE CONTROL + B1/B3 BSP ===
