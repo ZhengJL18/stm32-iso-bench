@@ -236,14 +236,38 @@ static void test_age(void){
         }
         for(unsigned j=1;j<=RM_BUS_OFF_HOLD_MS;j++){sense(&b,1);b.i.bus_adc=RM_BUS_OFF_ADC;cycle(&b,NULL);CK(!b.s.qualified);}
         sense(&b,1);b.i.bus_adc=RM_BUS_OFF_ADC;cycle(&b,NULL);CK(b.s.qualified);
-        /* C20.2 (DR F-P1-1): once discharged & qualified in link_recover, RM_RESET is accepted & clears seq->0 */
+        /* C20.2 (DR F-P1-1) + N11-02: once discharged & qualified in link_recover, RM_RESET is accepted & clears seq->0;
+           any subsequent fault (!nc_ok) or permit drop in RM_OFF restores seq!=0 so bridge revokes reset_ack;
+           cold rm_init() must also start with seq!=0 so MCU reboot never yields a false reset_ack. */
         {
+            rm_safe cold;rm_init(&cold,RM_STATION,100U);
+            CK(cold.seq!=0U);
+            rm_beacon cb={0};CK(rm_make_beacon(&cold,&cb) && cb.last_seq!=0U);
+            rm_bridge cbr;rm_bridge_init(&cbr,RM_STATION,0x1234U,100U);cbr.state=RM_RESETTING;
+            CK(!rm_bridge_feed(&cbr,&cb,105U) && !cbr.reset_ack);
+
             rig ar=b;rm_cmd okr=msg(&ar,RM_RESET,false);
             sense(&ar,1);ar.i.bus_adc=RM_BUS_OFF_ADC;cycle(&ar,&okr);
             CK(ar.o.accepted && ar.s.seq==0U);
             rm_bridge br;rm_bridge_init(&br,ar.s.role,0x1234U,0U);br.state=RM_RESETTING;
             rm_beacon bcn={.role=ar.s.role,.phase=ar.s.phase,.stroke=ar.s.stroke,.session=ar.s.session,.last_seq=ar.s.seq,.mcu_now_ms=ar.s.last_tick};
             CK(rm_bridge_feed(&br,&bcn,10U) && br.reset_ack);
+            /* Mid-reset E-stop in RM_OFF must restore seq!=0 and revoke bridge reset_ack */
+            rig ar_est=ar;
+            sense(&ar_est,1);ar_est.i.bus_adc=RM_BUS_OFF_ADC;ar_est.i.nc_ok=false;cycle(&ar_est,NULL);
+            CK(!ar_est.s.link_recover && ar_est.s.seq!=0U);
+            rm_beacon bcn2={.role=ar_est.s.role,.phase=ar_est.s.phase,.stroke=ar_est.s.stroke,.session=ar_est.s.session,.last_seq=ar_est.s.seq,.mcu_now_ms=ar_est.s.last_tick};
+            CK(!rm_bridge_feed(&br,&bcn2,20U) && !br.reset_ack);
+        }
+        /* N11-05: non-E-stop common_ok safety fault (!driver_ok / !interlock / supply OV) in RM_OFF must revoke link_recover */
+        {
+            rig cf=r;
+            sense(&cf,1);cf.i.bus_adc=RM_BUS_OFF_ADC;cf.i.driver_ok=false;cycle(&cf,NULL);
+            CK(!cf.s.link_recover && !cf.s.qualified);
+            for(unsigned j=0;j<=RM_BUS_OFF_HOLD_MS+5U;j++){
+                sense(&cf,1);cf.i.bus_adc=RM_BUS_OFF_ADC;cf.i.driver_ok=true;cycle(&cf,NULL);
+            }
+            CK(!cf.s.link_recover && !cf.s.qualified);
         }
         /* C20 (#18) + C20.2 (DR F-P1-1): E-stop while RM_OFF revokes link_recover -> RM_RESET with permit=true MUST fail
            and beacon last_seq!=0 MUST prevent false bridge reset_ack; physical key low 200 ms + RM_RESET succeeds. */
@@ -277,6 +301,9 @@ static void test_age(void){
             rm_bridge br;rm_bridge_init(&br,e.s.role,0x1234U,0U);br.state=RM_RESETTING;
             rm_beacon bcn={.role=e.s.role,.phase=e.s.phase,.stroke=e.s.stroke,.session=e.s.session,.last_seq=e.s.seq,.mcu_now_ms=e.s.last_tick};
             CK(rm_bridge_feed(&br,&bcn,10U) && br.reset_ack);
+            /* N11-02: mid-reset fault in !link_recover RM_OFF must also restore seq!=0 */
+            rig e_est=e;sense(&e_est,1);e_est.i.bus_adc=RM_BUS_OFF_ADC;e_est.i.permit=false;e_est.i.nc_ok=false;cycle(&e_est,NULL);
+            CK(e_est.s.seq!=0U);
         }
         /* N09-01: Once RM_SYNC has bound a session in RM_OFF (even with link_recover=true),
            an unrelated RM_RESET MUST be rejected and MUST NOT zero s->seq! */
@@ -823,22 +850,45 @@ static void test_remote(void){
         if(rm_bridge_step(&b,&r,&c))CK(c.op==(t<441U?RM_RESET:RM_STOP));
     }
     CK(b.state==RM_HALTED&&!b.have_beacon);
-    /* N10-03: During RM_RESETTING, a subsequent RM_LOCKED beacon must revoke prior reset_ack */
+    /* N10-03 + N11-01: During RM_RESETTING, relock revokes reset_ack, reordered older beacon is rejected,
+       downlink blackout fails reset_ack freshness, and slamming E-stop preserves prior stop_session! */
     {
         rm_bridge rb;rm_bridge_init(&rb,2,0x20U,9U);rb.state=RM_HALTED;
         rm_remote rr={.healthy=true,.reset=true,.now_ms=10U,.sample_ms=10U};
         rm_cmd rc={0};
-        CK(rm_bridge_step(&rb,&rr,&rc) && rc.op==RM_RESET && rb.state==RM_RESETTING);
+        CK(rm_bridge_step(&rb,&rr,&rc) && rc.op==RM_RESET && rc.session==0x21U && rb.state==RM_RESETTING);
         rm_beacon ok_off={.role=2,.phase=RM_OFF,.session=0U,.last_seq=0U,.mcu_now_ms=20U};
         CK(rm_bridge_feed(&rb,&ok_off,20U) && rb.reset_ack);
         rm_beacon relock={.role=2,.phase=RM_LOCKED,.session=0U,.last_seq=0U,.mcu_now_ms=30U};
         CK(!rm_bridge_feed(&rb,&relock,30U) && !rb.reset_ack);
+        /* Reordered/duplicate older RM_OFF beacon must NOT restore reset_ack */
+        const uint32_t bad_before=rb.rx_bad;
+        CK(!rm_bridge_feed(&rb,&ok_off,35U) && !rb.reset_ack && rb.rx_bad==bad_before+1U);
         rr.reset=false;
         for(unsigned t=11U;t<=310U;t++){
             rr.now_ms=t;rr.sample_ms=t;
             if(rm_bridge_step(&rb,&rr,&rc))CK(rc.op==(t<310U?RM_RESET:RM_STOP));
         }
-        CK(rb.state==RM_HALTED && !rb.reset_ack);
+        CK(rb.state==RM_HALTED && !rb.reset_ack && rc.session==0x20U);
+
+        /* N10-03 freshness: early RM_OFF followed by downlink blackout >= RM_BRIDGE_CONFIRM_MS must NOT enter RM_DOWN */
+        rm_bridge rb2;rm_bridge_init(&rb2,2,0x30U,9U);rb2.state=RM_HALTED;
+        rr=(rm_remote){.healthy=true,.reset=true,.now_ms=10U,.sample_ms=10U};
+        CK(rm_bridge_step(&rb2,&rr,&rc) && rc.op==RM_RESET && rb2.state==RM_RESETTING);
+        CK(rm_bridge_feed(&rb2,&ok_off,20U) && rb2.reset_ack);
+        rr.reset=false;
+        for(unsigned t=11U;t<=310U;t++){
+            rr.now_ms=t;rr.sample_ms=t;
+            if(rm_bridge_step(&rb2,&rr,&rc))CK(rc.op==(t<310U?RM_RESET:RM_STOP));
+        }
+        CK(rb2.state==RM_HALTED);
+
+        /* N11-01: E-stop slammed mid-RM_RESETTING or RM_DOWN must still emit RM_STOP with prior bound stop_session */
+        rm_bridge rb3;rm_bridge_init(&rb3,2,0x40U,9U);rb3.state=RM_HALTED;
+        rr=(rm_remote){.healthy=true,.reset=true,.now_ms=10U,.sample_ms=10U};
+        CK(rm_bridge_step(&rb3,&rr,&rc) && rc.op==RM_RESET && rc.session==0x41U && rb3.stop_session==0x40U);
+        rr.reset=false;rr.stop=true;rr.now_ms=11U;rr.sample_ms=11U;
+        CK(rm_bridge_step(&rb3,&rr,&rc) && rc.op==RM_STOP && rc.session==0x40U && rb3.state==RM_HALTED);
     }
 }
 int main(void){

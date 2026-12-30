@@ -176,32 +176,22 @@ def check_gate_c():
             if sym not in m1 or sym not in m3:
                 fail(f"Common BSP symbol {sym} missing from B1_map.h or B3_map.h")
 
-    # Verify config/safety.json <-> firmware/include/rm_limits.h exact numeric match
-    sj = json.loads((ROOT / "config/safety.json").read_text(encoding="utf-8"))
+    # Verify ALL safety.json / rev_c18.json <-> rm_limits.h / feeder_sense.csv / sense_limits.json via sense.py
+    import csv as _csv
+    sys.path.insert(0, str(HW / "scripts"))
+    import sense as _sense
+    sdata = json.loads((ROOT / "config/safety.json").read_text(encoding="utf-8"))
+    exp_h, exp_rows, exp_rep = _sense.calculate(sdata)
+    if (FW / "include/rm_limits.h").read_text(encoding="utf-8") != exp_h:
+        fail("firmware/include/rm_limits.h drifted from hardware/scripts/sense.py")
+    exp_csv = [['role','LCSC','manufacturer_part','value','footprint','source'], *exp_rows]
+    with (HW / "reference/feeder_sense.csv").open(encoding="utf-8-sig", newline="") as cf:
+        if list(_csv.reader(cf)) != exp_csv:
+            fail("hardware/reference/feeder_sense.csv drifted from sense.py")
+    if json.loads((ROOT / "evidence/sense_limits.json").read_text(encoding="utf-8")) != exp_rep:
+        fail("evidence/sense_limits.json drifted from sense.py")
     lim = parse_defines(FW / "include/rm_limits.h")
-    pairs = [
-        ("RM_LINK_MS", sj["timing"]["link_ms"]),
-        ("RM_MOTION_MS", sj["timing"]["motion_ms"]),
-        ("RM_FRAME_AGE_MS", sj["timing"]["frame_age_ms"]),
-        ("RM_RTT_MAX_MS", sj["timing"]["rtt_max_ms"]),
-        ("RM_FEED_FALL_MS", sj["timing"]["feed_fall_ms"]),
-        ("RM_FEED_RISE_MS", sj["timing"]["feed_rise_ms"]),
-        ("RM_BUS_OFF_HOLD_MS", sj["timing"]["bus_off_hold_ms"]),
-        ("RM_ENCODER_REVERSE_MS", sj["timing"]["encoder_reverse_ms"]),
-        ("RM_ECHO_GUARD_MS", sj["timing"]["echo_guard_ms"]),
-        ("RM_HOME_LOW", sj["analog"]["home_low"]),
-        ("RM_HOME_HIGH", sj["analog"]["home_high"]),
-        ("RM_AWAY_LOW", sj["analog"]["away_low"]),
-        ("RM_AWAY_HIGH", sj["analog"]["away_high"]),
-        ("RM_ADC_HIGH", sj["sense"]["adc_trip_high"]),
-        ("RM_SHUNT_MOHM", sj["sense"]["shunt_mohm"]),
-        ("RM_GAIN", sj["sense"]["gain"]),
-    ]
-    for macro, val in pairs:
-        got = int(lim[macro].strip().rstrip("UuLl"))
-        if got != int(val):
-            fail(f"rm_limits.h {macro}={got} != safety.json {val}")
-    print(f"  [PASS] Gate C: C18.1 pinmaps ({len(used)} BSP macros) + {len(pairs)} safety.json <-> rm_limits.h constants 100% locked")
+    print(f"  [PASS] Gate C: C18.1 pinmaps ({len(used)} BSP macros) + all {len(lim)} rm_limits.h constants & sense_limits.json 100% locked")
 
 def check_gate_d():
     sys.path.insert(0,str(HW/'src'))

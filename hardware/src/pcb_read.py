@@ -296,20 +296,28 @@ def inspect_regions(board,bid,holes,nets):
                 if hit:
                     need(False,label,n,'controller copper enters isolated pocket',pname)
 
+    def point_in_poly(pt,pts):
+        cx,cy=pt
+        inside=False
+        n=len(pts)
+        for i in range(n):
+            ax,ay=pts[i]
+            bx,by=pts[i+1] if i+1<n else pts[0]
+            if (ay>cy)!=(by>cy) and cx<ax+(cy-ay)*(bx-ax)/(by-ay):
+                inside=not inside
+        return inside
+
     def poly_hits_rect(pts,rx0,ry0,rx1,ry1,bb=None):
         eps=1e-4
         x0,y0,x1,y1=rx0+eps,ry0+eps,rx1-eps,ry1-eps
         if bb is not None and (bb[2]<=x0 or bb[0]>=x1 or bb[3]<=y0 or bb[1]>=y1):
             return False
-        cx,cy=(rx0+rx1)*.5,(ry0+ry1)*.5
-        inside=False
+        if point_in_poly(((rx0+rx1)*.5,(ry0+ry1)*.5),pts):
+            return True
         n=len(pts)
         for i in range(n):
-            a=pts[i]
-            b=pts[i+1] if i+1<n else pts[0]
-            ax,ay=a;bx,by=b
-            if (ay>cy)!=(by>cy) and cx<ax+(cy-ay)*(bx-ax)/(by-ay):
-                inside=not inside
+            ax,ay=pts[i]
+            bx,by=pts[i+1] if i+1<n else pts[0]
             if (ax<x0 and bx<x0) or (ax>x1 and bx>x1) or (ay<y0 and by<y0) or (ay>y1 and by>y1):
                 continue
             dx,dy=bx-ax,by-ay
@@ -323,7 +331,7 @@ def inspect_regions(board,bid,holes,nets):
                     else:t1=min(t1,t)
             else:
                 if t0<=t1:return True
-        return inside
+        return False
 
     for tag,z in index(board,'zone',lambda x:attr(x,'name')).items():
         if many(z,'keepout'):
@@ -369,12 +377,20 @@ def inspect_regions(board,bid,holes,nets):
             pbb=(min(p[0] for p in pts),min(p[1] for p in pts),max(p[0] for p in pts),max(p[1] for p in pts))
             barrier(tag,n,pbb[0],pbb[2])
             if bid!='B2':
-                # N10-04: Verify B1/B3 filled copper zones never invade external galvanic moats or foreign pockets.
+                # N10-04 + N11-05: Verify B1/B3 filled copper zones never cross external moats,
+                # controller pours never enter isolated pockets, and secondary pours stay inside their own pocket.
                 for mname,rect in EXT_MOATS[bid].items():
                     need(not poly_hits_rect(pts,*rect,pbb),tag,n,'filled zone crosses external moat',mname)
-                if n not in SEC_NET_POCKET[bid]:
+                sec_pk=SEC_NET_POCKET[bid].get(n)
+                if sec_pk:
+                    px0,py0,px1,py1=EXT_POCKETS[bid][sec_pk]
+                    need(pbb[0]>=px0-1e-4 and pbb[1]>=py0-1e-4 and pbb[2]<=px1+1e-4 and pbb[3]<=py1+1e-4,
+                         tag,n,'secondary filled zone escapes isolated pocket',sec_pk)
+                else:
                     for pname,rect in EXT_POCKETS[bid].items():
                         need(not poly_hits_rect(pts,*rect,pbb),tag,n,'filled zone enters isolated pocket',pname)
+            for center in holes:
+                need(not point_in_poly(center,pts),tag,'R4 hole buried in zone',center)
             for p,q in zip(pts,pts[1:]+pts[:1]):
                 for center in holes:
                     if (min(p[0],q[0])-4<=center[0]<=max(p[0],q[0])+4 and
@@ -408,6 +424,9 @@ def inspect(bid,file=None,root=None):
     nets={k:c[2] for k,c in index(board,'net',lambda n:n[1]).items()}
     need(len(set(nets.values()))==len(nets),bid,'duplicate net name')
     areas,gap,barrier=inspect_regions(board,bid,holes,nets)
+    for kind in ('gr_line','gr_rect','gr_poly','gr_circle','gr_arc','gr_text'):
+        for item in many(board,kind):
+            need(attr(item,'layer') not in LAYERS,bid,kind,'graphical copper forbidden')
     manifest=json.loads((REP/(bid+'.json')).read_bytes())
     need(manifest['mount']==MOUNTS['boards'][bid],bid,'mount data')
     devices=manifest['devices']

@@ -58,7 +58,7 @@ static void soft_off(rm_safe *s){
     clear_motion(s);flush_echo(s);
 }
 void rm_init(rm_safe *s,uint8_t role,uint32_t now){
-    *s=(rm_safe){.role=role,.last_tick=now,.last_off=now,.feed_cut=now};
+    *s=(rm_safe){.role=role,.seq=1U,.last_tick=now,.last_off=now,.feed_cut=now};
     if(role!=RM_PICKUP && role!=RM_STATION)trip(s,RM_F_CONFIG);
 }
 bool rm_make_beacon(rm_safe *s,rm_beacon *out){
@@ -163,7 +163,11 @@ static void off_state(rm_safe *s,const rm_inputs *in,bool idle,bool gap){
     const bool ok=off && idle && common_ok(in) && !gap;
     if(!ok || !in->permit){
         s->high.on=false;
-        if(!in->permit || !in->nc_ok || !in->coil_ok || gap)s->link_recover=false;
+        if(!in->permit || !common_ok(in) || gap){
+            if(s->link_recover && !s->synced && s->seq==0U)s->seq=1U;
+            s->link_recover=false;
+        }
+        if(!ok && !s->synced && s->seq==0U)s->seq=1U;
         if(s->synced){trip(s,RM_F_STOP);}
         s->qualified=held(&s->low,ok&&!in->permit,n,RM_PERMIT_RESET_MS);
     }else{
@@ -290,6 +294,7 @@ static bool receive(rm_safe *s,const rm_inputs *in,const rm_cmd *m,bool *taken){
         /* Keep physical quiet time, but require a NEW 200 ms low interval after reset. */
         const rm_timer coast=s->coast,still=s->still,home=s->stable_home,bus=s->bus_low;
         rm_init(s,s->role,n);
+        s->seq=0U;
         s->coast=coast;s->still=still;s->stable_home=home;s->bus_low=bus;
         s->prior_session=old;s->accepted=a+1U;s->rejected=r;s->actions=t;
         return true;

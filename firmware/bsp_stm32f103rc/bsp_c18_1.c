@@ -16,6 +16,9 @@ static void cfg_pin(uint32_t port, uint32_t bit, uint32_t mode_cnf) {
 }
 
 void bsp_c18_1_update_afio_mapr(uint32_t clear_mask, uint32_t set_mask) {
+    RM_RCC->APB2ENR |= 1UL; /* standalone-safe AFIOEN */
+    (void)RM_RCC->APB2ENR;
+    __asm__ volatile ("dsb" ::: "memory");
     uint32_t mapr = RM_AFIO->MAPR;
     mapr &= ~((7UL << 24) | clear_mask);
     mapr |= (2UL << 24) | (set_mask & ~(7UL << 24));
@@ -23,18 +26,21 @@ void bsp_c18_1_update_afio_mapr(uint32_t clear_mask, uint32_t set_mask) {
 }
 
 bool bsp_c18_1_init_adc1_safe(void) {
-    /* C20.2 (DR F-P1-2) + N09-02 (RM0008 §11.3.1/§11.4/§11.12.3):
-     * 1. Enable GPIOA/B/C + ADC1 clocks BEFORE configuring analog pins (standalone-call safe).
-     * 2. Set RCC->CFGR ADCPRE[15:14] = 10b (/6 -> 12 MHz <= 14 MHz max at 72 MHz SYSCLK).
+    /* C20.2 (DR F-P1-2) + N09-02 + N11-06 (RM0008 §11.3.1/§11.4/§11.12.3):
+     * 1. Set RCC->CFGR ADCPRE[15:14] = 10b (/6 -> 12 MHz <= 14 MHz max at 72 MHz SYSCLK)
+     *    BEFORE enabling ADC1EN so ADC1 is never briefly clocked at PCLK2/2 (36 MHz).
+     * 2. Enable GPIOA/B/C + ADC1 clocks with readback + DSB barrier before analog pin config.
      * 3. Configure all board ADC pins as true analog input (CNF=00, MODE=00).
      * 4. Sample time = 5 (0b101 = 55.5 cycles on all ch0..17):
      *    SMPR1 (ch10..17, 8x3 bits) = 0x00B6DB6DUL, SMPR2 (ch0..9, 10x3 bits) = 0x2DB6DB6DUL.
      * 5. Power down CR2=0 first so re-init never triggers a conversion during t_STAB, then
      *    CR1=0, CR2: CONT=0, EXTTRIG=1, EXTSEL=111 (SWSTART), ADON=1; wait >= t_STAB (>5 us @ 72 MHz)
-     *    before RM0008 RSTCAL + CAL; bail out early if RSTCAL times out and avoid re-writing ADON=1
-     *    after a clean CAL (which would start an unintended conversion on real STM32F103 silicon). */
-    RM_RCC->APB2ENR |= (1UL << 2) | (1UL << 3) | (1UL << 4) | (1UL << 9);
+     *    before RM0008 RSTCAL + CAL; power down CR2=0 on timeout (never leave uncalibrated ADC on
+     *    or re-write ADON=1) and avoid re-writing ADON=1 after a clean CAL. */
     RM_RCC->CFGR = (RM_RCC->CFGR & ~(3UL << 14)) | (2UL << 14);
+    RM_RCC->APB2ENR |= (1UL << 2) | (1UL << 3) | (1UL << 4) | (1UL << 9);
+    (void)RM_RCC->APB2ENR;
+    __asm__ volatile ("dsb" ::: "memory");
 #if defined(RM_BOARD_B1)
     cfg_pin(RM_BUS_ADC_PORT, RM_BUS_ADC_BIT, 0x0U);
     cfg_pin(RM_BAT_ADC_PORT, RM_BAT_ADC_BIT, 0x0U);
@@ -63,7 +69,7 @@ bool bsp_c18_1_init_adc1_safe(void) {
     }
     const bool rstcal_ok = (RM_ADC1->CR2 & (1UL << 3)) == 0U;
     if (!rstcal_ok) {
-        RM_ADC1->CR2 = cr2_base;
+        RM_ADC1->CR2 = 0UL;
         return false;
     }
     RM_ADC1->CR2   = cr2_base | (1UL << 2); /* CAL */
@@ -72,15 +78,17 @@ bool bsp_c18_1_init_adc1_safe(void) {
     }
     const bool cal_ok = (RM_ADC1->CR2 & (1UL << 2)) == 0U;
     if (!cal_ok) {
-        RM_ADC1->CR2 = cr2_base;
+        RM_ADC1->CR2 = 0UL;
         return false;
     }
     return true;
 }
 
 void bsp_c18_1_init_safe_pins(void) {
-    /* 1. Enable AFIO + GPIOA..D clocks */
+    /* 1. Enable AFIO + GPIOA..D clocks with RM0008 readback + DSB barrier */
     RM_RCC->APB2ENR |= (1UL << 0) | (1UL << 2) | (1UL << 3) | (1UL << 4) | (1UL << 5);
+    (void)RM_RCC->APB2ENR;
+    __asm__ volatile ("dsb" ::: "memory");
 
     /* 2. Disable JTAG while keeping SWD enabled (SWJ_CFG = 010b at bits 26:24)
      *    + USART3 partial remap (PC10/PC11) on both boards

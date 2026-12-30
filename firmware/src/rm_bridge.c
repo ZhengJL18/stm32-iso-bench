@@ -18,7 +18,7 @@ static void halt_link(rm_bridge *b){
     }
 }
 void rm_bridge_init(rm_bridge *b,uint8_t role,uint32_t seed,uint32_t now){
-    *b=(rm_bridge){.role=role,.session=seed,.last_tick=now,
+    *b=(rm_bridge){.role=role,.session=seed,.stop_session=seed,.last_tick=now,
          .session_valid=seed!=0U && (role==RM_PICKUP||role==RM_STATION)};
     if(!b->session_valid)halt(b);
 }
@@ -26,6 +26,11 @@ bool rm_bridge_feed(rm_bridge *b,const rm_beacon *p,uint32_t now){
     uint8_t tmp[RM_BEACON_SIZE];
     if(!p || p->role!=b->role || !rm_encode_beacon(tmp,p)){b->rx_bad++;return false;}
     if(b->state==RM_RESETTING){
+        if(b->have_beacon){
+            const uint32_t dt=p->mcu_now_ms-b->beacon.mcu_now_ms;
+            if(dt==0U || dt>=0x80000000U){b->rx_bad++;return false;}
+        }
+        b->have_beacon=true;b->beacon=*p;b->last_rx=now;
         b->reset_ack=(p->phase==RM_OFF && p->session==0U && p->last_seq==0U);
         return b->reset_ack;
     }
@@ -81,7 +86,7 @@ bool rm_bridge_step(rm_bridge *b,const rm_remote *r,rm_cmd *out){
     }else if(b->state==RM_RESETTING){
         if(r->arm||!centered(r))halt(b);
         else if(n-b->stage_at>=RM_RESET_HOLD_MS){
-            if(!b->reset_ack)halt(b);
+            if(!b->reset_ack || !b->have_beacon || n-b->last_rx>=RM_BRIDGE_CONFIRM_MS)halt(b);
             else{
                 b->state=RM_DOWN;discard(b);
                 b->session++;if(!b->session)b->session=1U;
@@ -93,7 +98,7 @@ bool rm_bridge_step(rm_bridge *b,const rm_remote *r,rm_cmd *out){
             if(!b->low){b->low=true;b->low_at=n;}
             if(n-b->low_at>=RM_SWITCH_SETTLE_MS)b->enabled=true;
         }else if(b->enabled){
-            b->state=RM_SYNCING;b->stage_at=n;b->have_tx=false;
+            b->state=RM_SYNCING;b->stop_session=b->session;b->stage_at=n;b->have_tx=false;
         }else discard(b);
     }else if(engaged(b)){
         if(!r->arm || (b->state!=RM_RUNNING&&!centered(r)) ||
@@ -103,13 +108,13 @@ bool rm_bridge_step(rm_bridge *b,const rm_remote *r,rm_cmd *out){
     if(b->state==RM_DOWN || (b->state==RM_HALTED && b->link_drop_halt) ||
        (b->have_tx && n-b->last_tx<RM_BRIDGE_TX_MS))return false;
     rm_cmd m={.role=b->role,.session=b->session,.sent_ms=n,.sequence=(uint16_t)(b->seq+1U)};
-    if(b->state==RM_HALTED)m.op=RM_STOP;
+    if(b->state==RM_HALTED){m.op=RM_STOP;m.session=b->stop_session;}
     else{
         m.age_ms=(uint16_t)(n-r->sample_ms);
         if(b->state==RM_RESETTING)m.op=RM_RESET;
         else if(b->state==RM_SYNCING)m.op=RM_SYNC;
         else {
-            if(!b->have_beacon){halt(b);m.op=RM_STOP;}
+            if(!b->have_beacon){halt(b);m.op=RM_STOP;m.session=b->stop_session;}
             else{
                 m.op=b->state==RM_ARMING?RM_ARM:RM_CONTROL;
                 m.flags=RM_FLAG_RTT_ECHO;m.echo_mcu_ms=b->beacon.mcu_now_ms;

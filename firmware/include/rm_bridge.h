@@ -13,7 +13,7 @@ typedef struct {
 } rm_remote;
 typedef struct {
     rm_beacon beacon;
-    uint32_t session,last_tick,last_tx,stage_at,last_rx,low_at;
+    uint32_t session,stop_session,last_tick,last_tx,stage_at,last_rx,low_at;
     uint32_t rx_good,rx_bad,sent;
     uint16_t seq,event,neutral_seq;
     uint8_t role,state;

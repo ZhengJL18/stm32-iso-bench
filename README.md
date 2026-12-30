@@ -7,10 +7,10 @@
 ## 从哪里复核
 
 - [复核与整改索引](docs/05_C19_FINDINGS.md)汇总 C19 33 项及 C20.1 全部红队闭环。[审计索引](AUDIT_MANIFEST.md)保留各轮编号与证据范围。
-- [原理图与四层 PCB](hardware/boards/)配套[布局源码和复算命令](hardware/layout/README.md)，[BOM/CPL](hardware/manufacturing/README.md)供装配核对。B1 两片 74HC4053 经 PHD14 连接 B2（两片 ISO7740FDBQR + LTV-356T-B）；六路外置执行器改为 3 针防呆独立隔离岛（四路 6 V 大舵机用 LTV-356T-B 浅饱和 `680 Ω / 470 Ω / 1 kΩ`，两路 5 V 电调用默认低电平 ISO6720FBDR，禁铜隔离带 ≥ 1.60 mm）。97/97 硬件变异全拒。
+- [原理图与四层 PCB](hardware/boards/)配套[布局源码和复算命令](hardware/layout/README.md)，[BOM/CPL](hardware/manufacturing/README.md)供装配核对。B1 两片 74HC4053 经 PHD14 连接 B2（两片 ISO7740FDBQR + LTV-356T-B）；六路外置执行器改为 3 针防呆独立隔离岛（四路 6 V 大舵机用 LTV-356T-B 浅饱和 `680 Ω / 470 Ω / 1 kΩ`，两路 5 V 电调用默认低电平 ISO6720FBDR，禁铜隔离带 ≥ 1.60 mm）。105/105 硬件变异与 46/46 PCB 负控全拒。
 - [47 个电路场景](hardware/spice/README.md)含历史反例复现与 C20.1 整改验证（含 B3 Q5 Opt C 3 A UBEC + 400 µF 开通浪涌 `V5M ≥ 4.758 V / M5_ADC = 3005`、旧 10 nF 拉垮 `2585` 反例、1,500 µF 母线 130 ms 残压 `0.279 V`、B2 D1=SMBJ18A 与 R10=3.3 kΩ）。请对照[板外配电](docs/01_WIRING_AND_OFFBOARD_POWER.md)复核。
-- [C10.3.1 / C20.1 固件](firmware/README.md)含 `4,540,819` 周期宿主机回归、86 项安全内核变异、38 项模块变异（含 `ctrl_v2 -> rm_safe` 闭环）及 STM32F103RCT6 Renode 寄存器检查（已修 `SMPR1 = 0x00B6DB6D` 与 `ADCPRE=/6`）。板上电气行为另验。
-- [机械复核](mechanics/README.md)在 OpenCascade 实算基础上，已加固偏航齿轮 P18（最薄壁 ≥ 10 mm + 平底沉头）、为 P27 增设 5.0 mm 舵盘沉槽，并按 P26/P27 STEP 真实 `22.35 mm` 挡墙-轴距修正 3 档 FDM 啮合试片。
+- [C10.3.1 / C20.1 固件](firmware/README.md)含 `4,541,900+` 周期宿主机回归、102 项安全内核变异、40 项模块变异（含 `ctrl_v2 -> rm_safe` 闭环）及 STM32F103RCT6 Renode 寄存器检查（已修 `SMPR1 = 0x00B6DB6D` 与 `ADCPRE=/6`）。板上电气行为另验。
+- [机械复核](mechanics/README.md)与冻结加工真源 [`Jan 15 Fab Rev 3`](mechanics/reports/JAN15_FAB_REV3_GO.md)（已覆盖早期 `C20.1` 草案：`P18` 最薄壁 ≥ 10 mm 平底沉头、`P27` Ø8.20 通孔 + `17.0×5.30×1.80 mm` 顶槽 + `±6.20 mm` 盲孔、`P13L` +25° 沉槽、`S16 = 19.5 mm`、`400 g` 免费配额）。
 - [硬件检录核对表](docs/03_S57_100PT_CHECKLIST.md)及[协作留言板](collab/BULLETIN.md)。三板正面丝印已替换为正式队名 `深中2华工`、绘制者 `郑俊林` 与日期 `2026-12-29`（`C20.1 / REV1`）。
 
 ## 三板审查图

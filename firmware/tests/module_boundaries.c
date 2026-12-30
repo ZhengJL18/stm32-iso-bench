@@ -105,6 +105,16 @@ static void cart(void) {
     rm_cart_v2_observe(&s,0,true);
     rm_cart_v2_step(&s,true,.01f,.8f,0,0,-20,false,false,false,100,pwm);
     CHECK(s.steep_30deg_fwd_blocked && !pwm[0]);
+    /* N11-03: steep nose-down cliff must block yaw forward wheel drive even with residual w_cmd_rps,
+       and anti-tip braking must use worst-case measured arm angle when open-loop estimate lags. */
+    rm_cart_v2_init(&s); s.arm_theta_deg=-8.0f; s.w_cmd_rps=2.5f;
+    rm_cart_v2_observe(&s,-8.0f,false);
+    rm_cart_v2_step(&s,true,.01f,.8f,3.0f,-8.0f,-25.0f,false,false,false,110,pwm);
+    CHECK(!s.gantry_chassis_locked && s.steep_30deg_fwd_blocked && pwm[0]<=0 && pwm[1]<=0);
+    rm_cart_v2_init(&s); s.arm_theta_deg=10.0f; s.v_cmd_mps=0.80f;
+    rm_cart_v2_observe(&s,48.0f,false);
+    rm_cart_v2_step(&s,true,.01f,0.0f,0.0f,10.0f,0.0f,false,false,false,120,pwm);
+    CHECK(s.downhill_brake_clamped && fabsf(s.v_cmd_mps-0.7915f)<1e-6f);
     for (int i=0;i<4;i++) {
         rm_cart_v2_init(&s);
         s.v_cmd_mps=.8f;

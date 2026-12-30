@@ -190,22 +190,25 @@ static inline void rm_cart_v2_step(rm_cart_ctrl_v2_t *st, bool enabled, float dt
         w_req = 0.0f;
     }
 
-    /* C103-13 FIX: Hard block forward motion on >= 20 deg nose-down steep slope (30 deg cliff!) */
+    /* C103-13 + N11-03 FIX: Hard block forward AND yaw forward-wheel drive on >= 20 deg nose-down steep slope! */
     st->steep_30deg_fwd_blocked = (pitch <= -20.0f);
-    if (st->steep_30deg_fwd_blocked && v_req > 0.0f) {
-        v_req = 0.0f;
+    if (st->steep_30deg_fwd_blocked) {
+        if (v_req > 0.0f) v_req = 0.0f;
+        w_req = 0.0f;
     }
 
-    /* 2. IMU-pitch-coupled downhill anti-tip braking limiter (BOTH 15.13deg fwd AND 30deg rev!) */
+    /* 2. IMU-pitch-coupled downhill anti-tip braking limiter (N11-03: use worst-case measured vs command arm angle!) */
     st->downhill_brake_clamped = false;
     float decel_fwd = RM_CART_DECEL_FLAT_MPS2;
     float decel_rev = RM_CART_DECEL_FLAT_MPS2;
+    const float arm_eff_deg = (arm_valid && st->arm_measured_deg > st->arm_theta_deg)
+                              ? st->arm_measured_deg : st->arm_theta_deg;
     const bool braking_fwd = (st->v_cmd_mps > 0.02f && v_req < st->v_cmd_mps);
     const bool braking_rev = (st->v_cmd_mps < -0.02f && v_req > st->v_cmd_mps);
     if (pitch < -6.0f && braking_fwd) {
-        decel_fwd = (st->arm_theta_deg > 0.0f) ? RM_CART_DECEL_RAISED_MPS2 : RM_CART_DECEL_DOWNHILL_MPS2;
+        decel_fwd = (arm_eff_deg > 0.0f) ? RM_CART_DECEL_RAISED_MPS2 : RM_CART_DECEL_DOWNHILL_MPS2;
         st->downhill_brake_clamped = true;
-    } else if (st->arm_theta_deg > 20.0f && braking_fwd) {
+    } else if (arm_eff_deg > 20.0f && braking_fwd) {
         decel_fwd = RM_CART_DECEL_RAISED_MPS2;
         st->downhill_brake_clamped = true;
     }
@@ -268,6 +271,10 @@ static inline void rm_cart_v2_step(rm_cart_ctrl_v2_t *st, bool enabled, float dt
     }
     float v_l = (st->v_cmd_mps - 0.100f * st->w_cmd_rps) / RM_CART_V_MAX_MPS;
     float v_r = (st->v_cmd_mps + 0.100f * st->w_cmd_rps) / RM_CART_V_MAX_MPS;
+    if (st->steep_30deg_fwd_blocked) {
+        if (v_l > 0.0f) v_l = 0.0f;
+        if (v_r > 0.0f) v_r = 0.0f;
+    }
     float ml = v_l < 0.0f ? -v_l : v_l;
     float mr = v_r < 0.0f ? -v_r : v_r;
     float mx = ml > mr ? ml : mr;

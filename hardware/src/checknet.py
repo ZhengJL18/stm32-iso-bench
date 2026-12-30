@@ -200,6 +200,7 @@ def validate(d):
         row('Q2','GND BEC_F V5M','RP');row('Q3','RUN_LOCAL GND EN_RAW','AO3400A')
         row('C40','WD_RC WD_C','C1u')
         require(sum(x['nets'].count('WD_C') for x in a.values())==2,id,'Cext floats')
+        between('R40','V33','TEST_SRC','R330')
         for i,n in [(41,'KEY_OK'),(42,'ESTOP_OK'),(43,'K_OPEN'),(44,'ARM_REQ'),(45,'WDI'),(48,'COIL_G'),(51,'RUN_LOCAL')]:
             between('R'+str(i),n,'GND','R10k')
         for r,k,n in [(21,'LINK','REG5 V5L'),(20,'R75k','AAM GND'),(22,'R75k','VB EN'),(28,'R22k','EN GND'),
@@ -280,12 +281,19 @@ def validate(d):
             row('C65','FEED_G FEED5','C100n');row('C66','SH_LOW FEED_G','C1u');row('R79','FET_LOW FEED_G','R2k2')
             row('R87','HOME_ADC HOME_FILT','R2k');row('C70','HOME_FILT GND','C100n')
             row('R88','FEED5 FEED_ADC','R10k');row('R89','FEED_ADC GND','R10k');row('C71','FEED_ADC GND','C100n')
+            between('R71','I_OUT','I_ADC','R100');between('R78','FEED_OD','FEED_S','R220')
+            for r,n in [(72,'FEED_REQ'),(73,'FEED_GATE'),(76,'FEED_PWM')]:
+                between('R'+str(r),n,'GND','R10k')
             require(sum(v['nets'].count('SH_LOW') for v in a.values())==5,id,'shunt bypass')
         else:
             row('R97','RUN_LOCAL RUN_HW','R330')
             require({r for r,c in a.items() if 'RUN_HW' in c['nets']}=={'R97','J24'},id,'bridge link backfeed')
             row('U19','- RUN_LOCAL GND INHIBIT_B1 V33','STI')
             between('R100','V33','INHIBIT_B1','R10k')
+            for i,n in enumerate(('FL_IN1','FL_IN2','FR_IN1','FR_IN2','RL_IN1','RL_IN2','RR_IN1','RR_IN2'),101):
+                between('R'+str(i),n,'GND','R10k')
+            for i,n in enumerate(('PWM_FL','DIR_FL','PWM_FR','DIR_FR','PWM_RL','DIR_RL','PWM_RR','DIR_RR'),109):
+                between('R'+str(i),n,'GND','R10k')
             for i,m in enumerate(('FL','FR','RL','RR')):
                 u=a['U'+str(17+i//2)]['nets']
                 j0,j1,z,sel=[(12,13,14,11),(2,1,15,10)][i%2]
@@ -326,7 +334,8 @@ MUTANTS=[
  ('B3','U11',3,'V33'),('B1','D17',1,'GND'),('B1','D15',2,'COIL_N'),('B3','J13',2,'TEST_SRC'),
  ('B3','R88',1,'V5M'),('B3','R79',1,'GND'),('B3','C66',1,'GND'),('B1','R64',1,'V5L'),
  ('B1','R15',1,'V33'),('B3','R87',2,'V33'),('B3','U13',1,'V33'),('B1','U13',6,'ESTOP_OK'),('B1','U16',5,'RR_A'),
- ('B1','U14',2,'GND'),('B2','U7',3,'V33_CTRL'),('B2','U8',3,'VM_FILT'),('B1','R28',2,'VB'),('B3','R28',2,'VB'),('B1','R90',1,'ESTOP_OK'),('B1','R98',1,'V33'),('B3','R75',1,'V5M'),('B3','R46',1,'GND')]
+ ('B1','U14',2,'GND'),('B2','U7',3,'V33_CTRL'),('B2','U8',3,'VM_FILT'),('B1','R28',2,'VB'),('B3','R28',2,'VB'),('B1','R90',1,'ESTOP_OK'),('B1','R98',1,'V33'),('B3','R75',1,'V5M'),('B3','R46',1,'GND'),
+ ('B1','R40',1,'VB'),('B3','R40',1,'VB'),('B1','R101',2,'V33'),('B1','R109',2,'V33'),('B3','R71',2,'GND'),('B3','R72',2,'V33'),('B3','R73',2,'V33'),('B3','R76',2,'V33')]
 BAD_CODES=[('B1','D16','C78409'),('B3','D16','C78409'),('B2','D1','C78409'),('B1','D11','C135042'),('B3','D11','C135042'),
            ('B1','Q2','C400894'),('B3','Q2','C400894'),('B1','U14','C7836'),('B3','U14','C7836'),
            ('B3','U20','C529547'),('B3','U21','C529547'),('B3','D19','C8592'),

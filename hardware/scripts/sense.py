@@ -65,7 +65,7 @@ def calculate(data):
     need(t['frame_age_ms']+t['link_ms']+t['tick_max_ms']+t['watchdog_max_ms']+t['power_fall_ms']<r['loss_max_ms'],'link safety budget')
     need(t['feeder_max_ms']+t['tick_max_ms']+t['watchdog_max_ms']+t['power_fall_ms']<r['jam_max_ms'],'feed safety budget')
     need(t['frame_age_ms']<t['motion_ms']<t['link_ms'],'control policy')
-    need(0<t['bus_off_hold_ms']<t['power_fall_ms'] and 0<t['k_bounce_ms']<=10 and 0<t['feed_uv_ms']<=20,'debounce bounds')
+    need(0<t['bus_off_hold_ms']<=20 and t['bus_off_hold_ms']<t['power_fall_ms'] and 0<t['k_bounce_ms']<=10 and 0<t['feed_uv_ms']<=20,'debounce bounds')
     need(t['feeder_start_ms']<t['feeder_forward_ms']<t['feeder_max_ms'],'travel policy')
     need(t['feeder_home_stable_ms']>=2*t['tick_max_ms'],'home time')
     need(t['overcurrent_ms']<t['feeder_forward_ms'],'overcurrent budget')
@@ -78,7 +78,7 @@ def calculate(data):
         'feed_fall_ms':'feed_unpowered_deadline_ms','coast_ms':'coast_proven_ms'}
     for key,name in mapping.items():need(t[key]==contract[name],key+' conflicts with electrical review')
     need(2*(t['watchdog_toggle_ms']+t['tick_max_ms'])<t['watchdog_min_ms'],'watchdog overlap')
-    need(t['arm_confirm_ms']<t['motion_ms'] and t['feed_rise_ms']<t['feeder_start_ms'],'power proof')
+    need(t['arm_confirm_ms']<t['motion_ms'] and t['bridge_confirm_ms']<t['motion_ms'] and t['feed_rise_ms']<t['feeder_start_ms'],'power proof')
     slow=1-data['clock_error_ppm']/1e6
     need(0.99<slow<1 and t['echo_guard_ms']<t['frame_age_ms'],'clock accuracy')
     # Sender age and receiver round-trip are each truncated to 1 ms.
@@ -106,7 +106,7 @@ def calculate(data):
     fields.update(RM_FEED_ON_ADC=code(contract['feed_on_mV'],True),RM_FEED_OFF_ADC=code(contract['feed_off_mV'],False),
         RM_FEED_SHORT_ADC=code(3000,True),
         RM_M5_ON_ADC=code(4300,True),RM_M5_OFF_ADC=code(1000,False),RM_BUS_ON_ADC=code(8000,True,47000),
-        RM_BUS_OFF_ADC=code(1000,False,47000),RM_LOGIC_MIN_ADC=code(8150,True,47000),
+        RM_BUS_OFF_ADC=code(contract['max_unpowered_bus_mV'],False,47000),RM_LOGIC_MIN_ADC=code(8150,True,47000),
         RM_LOGIC_MAX_ADC=code(13900,False,47000),RM_M5_MAX_ADC=code(5600,False))
     need(fields['RM_FEED_OFF_ADC']<fields['RM_FEED_SHORT_ADC']<fields['RM_FEED_ON_ADC'],'FEED5 short threshold')
     need(fields['RM_M5_OFF_ADC']<fields['RM_M5_ON_ADC']<fields['RM_M5_MAX_ADC']<full,'BEC window')
@@ -133,7 +133,7 @@ def main():
     data=json.loads(SPEC.read_text(encoding="utf-8")); h,rows,report=calculate(data)
     print(json.dumps(report,ensure_ascii=False,indent=2))
     rejected=0
-    for k,v in [('shunt_part','C105144'),('shunt_mohm',20),('gain',50),('nbits',10),('vdda_nominal_mV',5000),('link_ms',490),('feeder_max_ms',1990),('watchdog_max_ms',220),('watchdog_toggle_ms',25),('home_invalid_ms',1),('echo_guard_ms',2),('feed_fall_ms',95),('rtt_max_ms',51)]:
+    for k,v in [('shunt_part','C105144'),('shunt_mohm',20),('gain',50),('nbits',10),('vdda_nominal_mV',5000),('link_ms',490),('feeder_max_ms',1990),('watchdog_max_ms',220),('watchdog_toggle_ms',25),('home_invalid_ms',1),('echo_guard_ms',2),('feed_fall_ms',95),('rtt_max_ms',51),('bus_off_hold_ms',139),('bridge_confirm_ms',2000)]:
         corrupt=deepcopy(data)
         corrupt['timing' if k.endswith('_ms') else 'sense'][k]=v
         try:calculate(corrupt)
@@ -149,6 +149,6 @@ def main():
     need(HEADER.read_text(encoding="utf-8")==h,'stale safety header')
     with BOM.open(encoding='utf-8-sig',newline='') as f:need(list(csv.reader(f))==rows,'BOM drift')
     need(json.loads(DATA.read_text(encoding="utf-8"))==report,'stale worst-case report')
-    need(rejected==13,'fault count')
+    need(rejected==15,'fault count')
     print(f'PASS part catalog + frozen header + BOM + corner enumeration + {rejected} fault injections')
 if __name__=='__main__':main()

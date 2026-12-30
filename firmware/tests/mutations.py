@@ -28,7 +28,7 @@ group('rm_safe',[
  ('ignore stale sample','!in->sensors_ok || n-in->sample_ms>RM_SENSOR_AGE_MS','!in->sensors_ok'),
  ('ignore off weld','if(!off && n-s->last_off','if(false && n-s->last_off'),
  ('bypass bus_low 10ms hold','elapsed(&s->bus_low,s->last_tick,RM_BUS_OFF_HOLD_MS)','elapsed(&s->bus_low,s->last_tick,0U)'),
- ('keep link_recover across E-stop','!in->permit || !in->nc_ok || !in->coil_ok || gap','!in->permit || gap'),
+ ('keep link_recover across E-stop','!in->permit || !common_ok(in) || gap','!in->permit || gap'),
  ('ignore k_open in active','if(!rails_ok || k_fault)','if(!rails_ok)'),
  ('bypass k_open bounce filter','RM_K_BOUNCE_MS','0U'),
  ('skip physical reset wait','n,RM_PERMIT_RESET_MS','n,0U'),
@@ -92,6 +92,9 @@ group('rm_safe',[
  ('allow reset while synced in off','if(s->synced || !s->qualified || !ok_permit || !discharged(s,in))','if(!s->qualified || !ok_permit || !discharged(s,in))'),
  ('ignore STOP after soft_off',' ||\n       (s->session==0U && s->link_recover && s->prior_session!=0U && m->session==s->prior_session)',''),
  ('leak last_event across soft_off','s->has_event=false;s->last_event=0U;\n',''),
+ ('cold rm_init seq zero','.role=role,.seq=1U,','.role=role,.seq=0U,'),
+ ('leak link_recover across common_ok fault','if(!in->permit || !common_ok(in) || gap){','if(!in->permit || !in->nc_ok || !in->coil_ok || gap){'),
+ ('skip off_state seq restore on fault','if(!ok && !s->synced && s->seq==0U)s->seq=1U;\n',''),
 ])
 group('rm_bridge',[
  ('allow bootstrap with arm high','else if(b->enabled){','else if(true){'),
@@ -106,10 +109,13 @@ group('rm_bridge',[
  ('short reset pulse','n-b->stage_at>=RM_RESET_HOLD_MS','n-b->stage_at>=50U'),
  ('accept late reconnect','if(now-b->last_rx>=RM_BRIDGE_CONFIRM_MS)','if(false)'),
  ('send STOP on link timeout','else if(b->have_beacon && n-b->last_rx>=RM_BRIDGE_CONFIRM_MS)halt_link(b);','else if(b->have_beacon && n-b->last_rx>=RM_BRIDGE_CONFIRM_MS)halt(b);'),
- ('allow unconfirmed reset','if(!b->reset_ack)halt(b);','if(false)halt(b);'),
+ ('allow unconfirmed reset','if(!b->reset_ack || !b->have_beacon || n-b->last_rx>=RM_BRIDGE_CONFIRM_MS)halt(b);','if(false)halt(b);'),
  ('accept stale seq in bridge reset_ack','p->phase==RM_OFF && p->session==0U && p->last_seq==0U','p->phase==RM_OFF && p->session==0U'),
  ('swallow STOP after link drop','if(b->state!=RM_HALTED || b->link_drop_halt){','if(b->state!=RM_HALTED){'),
  ('sticky bridge reset_ack across relock','b->reset_ack=(p->phase==RM_OFF && p->session==0U && p->last_seq==0U);','if(p->phase==RM_OFF && p->session==0U && p->last_seq==0U)b->reset_ack=true;'),
+ ('overwrite stop session on reset','if(b->state==RM_HALTED){m.op=RM_STOP;m.session=b->stop_session;}','if(b->state==RM_HALTED){m.op=RM_STOP;}'),
+ ('accept reordered reset beacon','if(dt==0U || dt>=0x80000000U){b->rx_bad++;return false;}','if(false){b->rx_bad++;return false;}'),
+ ('accept stale reset_ack across blackout','if(!b->reset_ack || !b->have_beacon || n-b->last_rx>=RM_BRIDGE_CONFIRM_MS)halt(b);','if(!b->reset_ack)halt(b);'),
 ])
 def main():
     cc=[os.environ.get('CC','gcc'),'-std=c11','-I','firmware/include','-O1','-DRM_FAST']

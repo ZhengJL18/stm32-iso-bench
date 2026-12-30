@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Independent verification audit for the Jan 15 Rev 3 fabrication package."""
 import argparse
+import hashlib
 import io
 import math
 import sys
 import zipfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+if not __debug__:
+    raise RuntimeError("Verification requires assertions. Remove -O and PYTHONOPTIMIZE.")
 
 import OCP.TDF as _tdf
 if not hasattr(_tdf, "TDF_LabelSequence"):
@@ -66,12 +70,31 @@ def verify(out_root: Path, date_str: str = "20261230"):
         ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
         with zipfile.ZipFile(io.BytesIO(xlsx_bytes)) as xzf:
             assert "xl/styles.xml" in xzf.namelist()
+            listed_files = set()
             for sn in ("xl/worksheets/sheet1.xml", "xl/worksheets/sheet2.xml"):
                 xml_txt = xzf.read(sn).decode("utf-8")
                 assert "<cols>" in xml_txt and 'customWidth="1"' in xml_txt
-                ET.fromstring(xml_txt)
+                root = ET.fromstring(xml_txt)
+                for tnode in root.findall(".//m:t", ns):
+                    if tnode.text and (tnode.text.endswith(".dxf") or tnode.text.endswith(".step")):
+                        listed_files.add(tnode.text.strip())
+            assert wood_files | print_files <= listed_files, sorted((wood_files | print_files) - listed_files)
+        # N11-HW-06: verify byte-for-byte SHA256 parity between submitted ZIP entries and extracted preview
+        pdir = out_root / "01_官网1月15日提交包_解压预览/加工零件_解压预览/打印件"
+        wdir = out_root / "01_官网1月15日提交包_解压预览/加工零件_解压预览/木板"
+        for name in inames:
+            if name.startswith("打印件/") and name.endswith(".step"):
+                disk = pdir / Path(name).name
+                assert disk.exists() and hashlib.sha256(disk.read_bytes()).digest() == hashlib.sha256(izf.read(name)).digest(), name
+            elif name.startswith("木板/") and name.endswith(".dxf"):
+                disk = wdir / Path(name).name
+                assert disk.exists() and hashlib.sha256(disk.read_bytes()).digest() == hashlib.sha256(izf.read(name)).digest(), name
 
-    pdir = out_root / "01_官网1月15日提交包_解压预览/加工零件_解压预览/打印件"
+    with zipfile.ZipFile(outer_zip) as zf:
+        for asm_name in ("深中2华工_模块一_拾取车完整总装.step", "深中2华工_模块二_固定发射架完整总装.step"):
+            disk = out_root / "01_官网1月15日提交包_解压预览" / asm_name
+            assert disk.exists() and hashlib.sha256(disk.read_bytes()).digest() == hashlib.sha256(zf.read(asm_name)).digest(), asm_name
+
     for f in sorted(pdir.glob("*.step")):
         sh = read_step(f)
         assert valid(sh) and len(solids(sh)) == 1
@@ -110,6 +133,9 @@ def verify(out_root: Path, date_str: str = "20261230"):
                     assert overlap(ss[i], ss[j]) < 0.05, f"CLASH in {asm_name}: {i} vs {j}"
 
     with zipfile.ZipFile(ext_zip) as ezf:
+        enames = ezf.namelist()
+        ext_dxfs = [n for n in enames if n.endswith(".dxf")]
+        assert len(ext_dxfs) == 8, f"Expected 8 paid wood DXFs in ext_zip, got {len(ext_dxfs)}"
         assert "M3×14 低头" in ezf.read("下单参数与五金配套说明.txt").decode("utf-8")
 
     print("PASS verify_jan15_fab_pack: ALL Rev-3 physical geometry, side-wall, screw, DXF & ZIP checks passed 100%!")
