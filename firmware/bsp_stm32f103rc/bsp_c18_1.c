@@ -23,14 +23,17 @@ void bsp_c18_1_update_afio_mapr(uint32_t clear_mask, uint32_t set_mask) {
 }
 
 bool bsp_c18_1_init_adc1_safe(void) {
-    /* C20.2 (DR F-P1-2):
-     * 1. Set RCC->CFGR ADCPRE[15:14] = 10b (/6 -> 12 MHz <= 14 MHz max at 72 MHz SYSCLK).
-     * 2. Configure all board ADC pins as true analog input (CNF=00, MODE=00).
-     * 3. Enable ADC1 clock (APB2ENR bit 9). Sample time = 5 (0b101 = 55.5 cycles on all ch0..17):
+    /* C20.2 (DR F-P1-2) + N09-02 (RM0008 §11.3.1/§11.4/§11.12.3):
+     * 1. Enable GPIOA/B/C + ADC1 clocks BEFORE configuring analog pins (standalone-call safe).
+     * 2. Set RCC->CFGR ADCPRE[15:14] = 10b (/6 -> 12 MHz <= 14 MHz max at 72 MHz SYSCLK).
+     * 3. Configure all board ADC pins as true analog input (CNF=00, MODE=00).
+     * 4. Sample time = 5 (0b101 = 55.5 cycles on all ch0..17):
      *    SMPR1 (ch10..17, 8x3 bits) = 0x00B6DB6DUL, SMPR2 (ch0..9, 10x3 bits) = 0x2DB6DB6DUL.
-     * 4. CR1=0, CR2: CONT=0 (single SWSTART scan, no continuous charge-pumping DMA!), EXTTRIG=1,
-     *    EXTSEL=111 (SWSTART), ADON=1; wait >= t_STAB (>5 us @ 72 MHz) before RM0008 RSTCAL + CAL
-     *    and return false if either hardware calibration bit fails to clear within timeout. */
+     * 5. Power down CR2=0 first so re-init never triggers a conversion during t_STAB, then
+     *    CR1=0, CR2: CONT=0, EXTTRIG=1, EXTSEL=111 (SWSTART), ADON=1; wait >= t_STAB (>5 us @ 72 MHz)
+     *    before RM0008 RSTCAL + CAL; bail out early if RSTCAL times out and avoid re-writing ADON=1
+     *    after a clean CAL (which would start an unintended conversion on real STM32F103 silicon). */
+    RM_RCC->APB2ENR |= (1UL << 2) | (1UL << 3) | (1UL << 4) | (1UL << 9);
     RM_RCC->CFGR = (RM_RCC->CFGR & ~(3UL << 14)) | (2UL << 14);
 #if defined(RM_BOARD_B1)
     cfg_pin(RM_BUS_ADC_PORT, RM_BUS_ADC_BIT, 0x0U);
@@ -44,7 +47,7 @@ bool bsp_c18_1_init_adc1_safe(void) {
     cfg_pin(RM_BUS_ADC_PORT,   RM_BUS_ADC_BIT,   0x0U);
     cfg_pin(RM_HOME_FILT_PORT, RM_HOME_FILT_BIT, 0x0U);
 #endif
-    RM_RCC->APB2ENR |= (1UL << 9);
+    RM_ADC1->CR2   = 0UL;          /* ensure ADON=0 before wake so ADON=1 never starts conversion */
     RM_ADC1->SMPR1 = 0x00B6DB6DUL; /* ch10..17 = 5 (0b101 = 55.5 cycles) */
     RM_ADC1->SMPR2 = 0x2DB6DB6DUL; /* ch0..9   = 5 (0b101 = 55.5 cycles) */
     RM_ADC1->CR1   = 0UL;          /* single conversion, no continuous scan */
@@ -59,13 +62,20 @@ bool bsp_c18_1_init_adc1_safe(void) {
         __asm__ volatile ("nop");
     }
     const bool rstcal_ok = (RM_ADC1->CR2 & (1UL << 3)) == 0U;
+    if (!rstcal_ok) {
+        RM_ADC1->CR2 = cr2_base;
+        return false;
+    }
     RM_ADC1->CR2   = cr2_base | (1UL << 2); /* CAL */
     for (uint32_t w = 0U; w < 4096U && (RM_ADC1->CR2 & (1UL << 2)) != 0U; ++w) {
         __asm__ volatile ("nop");
     }
     const bool cal_ok = (RM_ADC1->CR2 & (1UL << 2)) == 0U;
-    RM_ADC1->CR2   = cr2_base;
-    return rstcal_ok && cal_ok;
+    if (!cal_ok) {
+        RM_ADC1->CR2 = cr2_base;
+        return false;
+    }
+    return true;
 }
 
 void bsp_c18_1_init_safe_pins(void) {

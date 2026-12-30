@@ -79,8 +79,11 @@ def audit_capture(frames):
     prev = None
     cutoff = None
     feed_start = feed_stop = home_invalid = None
+    idle_cur_start = over_cur_start = None
     feed_seen = False
     fall = LIMITS['POWER_FALL_MS']
+    idle_ma = round(LIMITS['IDLE_CURRENT_ADC'] * 3300 / 4095)
+    over_ma = round(LIMITS['STALL_CODE'] * 3300 / 4095)
 
     def finish(c):
         if c is None:
@@ -127,31 +130,49 @@ def audit_capture(frames):
             else:
                 home_invalid = None
             if flags & FEED:
+                idle_cur_start = None
                 if feed_start is None:
                     feed_start, feed_seen = t, False
                     if feed_stop is not None:
                         issues.append(f'Frame {i} feed restarted before proof of discharge')
+                        feed_stop = None
                 if f['v_5m_mv'] < 4500:
                     issues.append(f'Frame {i} feeder V5M sag')
+                if f['i_feed_ma'] >= over_ma:
+                    if over_cur_start is None:
+                        over_cur_start = t
+                    if t - over_cur_start >= LIMITS['OVERCURRENT_MS']:
+                        issues.append(f'Frame {i} feeder overcurrent dwell ({f["i_feed_ma"]} mA)')
+                else:
+                    over_cur_start = None
                 if f['feed5_adc'] >= LIMITS['FEED_ON_ADC']:
                     feed_seen = True
                 elif feed_seen or t - feed_start >= LIMITS['FEED_RISE_MS']:
                     issues.append(f'Frame {i} FEED5 drop or missing rise')
                 if t - feed_start >= LIMITS['FEEDER_MAX_MS']:
                     issues.append(f'Frame {i} prolonged feed command')
-            elif feed_start is not None:
-                if not feed_seen:
-                    issues.append(f'Frame {i} feed ended without observed power')
-                feed_start, feed_stop = None, t - dt
-            if feed_stop is not None:
-                if t - feed_stop >= LIMITS['FEED_FALL_MS'] and f['feed5_adc'] > LIMITS['FEED_OFF_ADC']:
-                    issues.append(f'Frame {i} FEED5 retained after cutoff')
-                if f['feed5_adc'] <= LIMITS['FEED_OFF_ADC']:
-                    if t - feed_stop > LIMITS['FEED_FALL_MS']:
-                        issues.append(f'Frame {i} FEED5 late or undersampled fall')
-                    feed_stop = None
-            elif not flags & FEED and f['feed5_adc'] > LIMITS['FEED_OFF_ADC']:
-                issues.append(f'Frame {i} unexpected FEED5 voltage or rebound')
+            else:
+                over_cur_start = None
+                if f['i_feed_ma'] >= idle_ma:
+                    if idle_cur_start is None:
+                        idle_cur_start = t
+                    if t - idle_cur_start >= LIMITS['IDLE_CURRENT_MS']:
+                        issues.append(f'Frame {i} idle feeder current leakage ({f["i_feed_ma"]} mA)')
+                else:
+                    idle_cur_start = None
+                if feed_start is not None:
+                    if not feed_seen:
+                        issues.append(f'Frame {i} feed ended without observed power')
+                    feed_start, feed_stop = None, t - dt
+                if feed_stop is not None:
+                    if t - feed_stop >= LIMITS['FEED_FALL_MS'] and f['feed5_adc'] > LIMITS['FEED_OFF_ADC']:
+                        issues.append(f'Frame {i} FEED5 retained after cutoff')
+                    if f['feed5_adc'] <= LIMITS['FEED_OFF_ADC']:
+                        if t - feed_stop > LIMITS['FEED_FALL_MS']:
+                            issues.append(f'Frame {i} FEED5 late or undersampled fall')
+                        feed_stop = None
+                elif f['feed5_adc'] > LIMITS['FEED_OFF_ADC']:
+                    issues.append(f'Frame {i} unexpected FEED5 voltage or rebound')
         if running and not was_running:
             finish(cutoff)
             cutoff = None

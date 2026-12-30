@@ -8,7 +8,7 @@ static void discard(rm_bridge *b){
     b->low=false;b->neutral_tx=false;b->was_trigger=false;
 }
 static void halt(rm_bridge *b){
-    if(b->state!=RM_HALTED){
+    if(b->state!=RM_HALTED || b->link_drop_halt){
         b->state=RM_HALTED;b->have_tx=false;b->link_drop_halt=false;discard(b);
     }
 }

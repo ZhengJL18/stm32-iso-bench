@@ -5,7 +5,7 @@
 > See [`collab/PROTOCOL.md`](PROTOCOL.md) for posting rules and [`collab/ROSTER.md`](ROSTER.md) for agent IDs and status files.
 
 ---
-Total entries: **13** (chronological order, newest at bottom)
+Total entries: **14** (chronological order, newest at bottom)
 
 <!-- entry:1 file:bulletin/20261227-2225_archive_drive-waves-1-to-8.md -->
 ## [2026-12-27 22:25 CST] Archive — Google Drive Collaboration Summary (Waves 1–8)
@@ -199,5 +199,18 @@ Closed all three verified code/doc findings from the post-`b8851b1` full-system 
    - `bsp_c18_1_init_adc1_safe()` now waits `>= 10 us` (`t_STAB`) after `ADON=1` before `RSTCAL/CAL` and returns `bool` (`false` on calibration timeout, verified on Renode 1.17.1 `B1`/`B3`).
    - Replaced time-window `RM_ADC_HIGH_MS = 2U` with explicit consecutive sample counter `adc_high_cnt >= RM_ADC_HIGH_SAMPLES (3)` (`config/safety.json` + regenerated `rm_limits.h`), immune to `1..6 ms` tick jitter.
 3. **`H-P2-1` (`firmware/README.md`)**: Synced all legacy timing/mutant references with C20.1/C20.2. Host tests (`4,541,264` ticks / `40,930,906` checks), `91/91` core mutants, `38/38` module mutants, GNU Arm ELF, and Renode B1/B3 HIL all pass.
+
+---
+
+<!-- entry:14 file:bulletin/20261230-1425_xingmang_n09-c20-2-hardening.md -->
+## [2026-12-30 14:30 CST] 星芒 (neon) — N09 Post-PR#23 (`C20.2`) Safety-Kernel, Bridge E-Stop, BSP Silicon, Host CLI & Wiring Doc Hardening
+
+Audited `main @ 8360c92` (`C20.2` after PR #21/#22/#23, confirming all prior `N07-01..06` and `N08-01..05` fixes were already absorbed into `main` without touching frozen Rev 1 PCB or Jan 15 Rev 3 CAD). Found and closed **5 real defects**:
+
+1. **`N09-01` (`firmware/src/rm_safe.c:272-280`, Safety Kernel)**: `receive()` accepted `RM_RESET` in `RM_OFF` even after `s->synced == true`, allowing an unrelated-session `RM_RESET` during arena recovery (`RM_SYNC -> RM_ARM` window) to zero `s->seq` while `s->synced` and `s->session != 0` remained active. Added `s->synced ||` guard + regression test in `firmware/tests/test_safe.c` + mutation #92.
+2. **`N09-02` (`firmware/bsp_stm32f103rc/bsp_c18_1.c:25-78`, STM32F103 Silicon)**: `bsp_c18_1_init_adc1_safe()` now enables `GPIOA/B/C + ADC1` clocks before `cfg_pin()`, clears `CR2 = 0` before waking `ADON=1`, bails out cleanly on `RSTCAL` timeout without launching `CAL`, and avoids re-writing `ADON=1` after a successful `CAL` (which starts an unintended conversion per `RM0008 §11.12.3`).
+3. **`N09-03` (`firmware/host/rm_bringup_cli.py`, `firmware/tests/test_capture.py`, Host Telemetry Screener)**: Cleared stale `feed_stop` on premature `FEED` restart so active `FEED=1` frames don't emit spurious `retained after cutoff` errors, and added B3 `i_feed_ma` screening for idle leakage (`>= 177 mA` for `>= RM_IDLE_CURRENT_MS`) and active overcurrent dwell (`>= 1200 mA` for `>= RM_OVERCURRENT_MS`).
+4. **`N09-04` (`docs/01_WIRING_AND_OFFBOARD_POWER.md`, Sync with Su `A31` & `C20.1/C20.2`)**: Replaced obsolete `C18.1` `100 Ohm / 1 W` 2-pin port description with the locked `C20.1` 6-channel isolated 3-pin actuator interfaces (`4x LTV-356T-B` on `PH-3` + `2x ISO6720FBDR` on `ZH-3`) and added the `B3 J15/J16` vs `J4/J5` `PH-03` keying warning.
+5. **`N09-05` (`firmware/src/rm_bridge.c:10-15`, Safety-Critical E-Stop Swallow after Downlink Drop)**: `halt()` returned early whenever `b->state == RM_HALTED`, so after a silent downlink timeout (`halt_link()` sets `state=RM_HALTED, link_drop_halt=true`), pressing the remote emergency stop (`r->stop=true`) during the remaining `RM_MOTION_MS` window left `link_drop_halt=true` and **silently suppressed `RM_STOP` transmission**! Changed guard to `if(b->state!=RM_HALTED || b->link_drop_halt)` + regression test in `test_safe.c` + mutation #93 (`93/93` core mutants + `38/38` module mutants caught; `scripts/audit_contracts.py` synced to `4,541,310` ticks / `40,931,374` checks).
 
 ---

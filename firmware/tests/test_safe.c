@@ -278,6 +278,22 @@ static void test_age(void){
             rm_beacon bcn={.role=e.s.role,.phase=e.s.phase,.stroke=e.s.stroke,.session=e.s.session,.last_seq=e.s.seq,.mcu_now_ms=e.s.last_tick};
             CK(rm_bridge_feed(&br,&bcn,10U) && br.reset_ack);
         }
+        /* N09-01: Once RM_SYNC has bound a session in RM_OFF (even with link_recover=true),
+           an unrelated RM_RESET MUST be rejected and MUST NOT zero s->seq! */
+        {
+            rig es=r;
+            for(unsigned j=0;j<=RM_BUS_OFF_HOLD_MS+RM_SYNC_GUARD_MS+2U;j++){
+                sense(&es,1);es.i.bus_adc=RM_BUS_OFF_ADC;cycle(&es,NULL);
+            }
+            CK(es.s.link_recover && es.s.qualified && !es.s.synced);
+            rm_cmd sy=msg(&es,RM_SYNC,false);sy.session=es.s.prior_session+1U;
+            sense(&es,1);es.i.bus_adc=RM_BUS_OFF_ADC;cycle(&es,&sy);
+            CK(es.o.accepted && es.s.synced && es.s.seq!=0U);
+            const uint16_t synced_seq=es.s.seq;
+            rm_cmd badr=msg(&es,RM_RESET,false);badr.session=0x7777U;
+            sense(&es,1);es.i.bus_adc=RM_BUS_OFF_ADC;cycle(&es,&badr);
+            CK(!es.o.accepted && es.s.synced && es.s.seq==synced_seq);
+        }
     }
     rig r=a;
     sense(&r,6);cycle(&r,NULL);CK(r.o.actuator_enable);
@@ -734,7 +750,13 @@ static void test_remote(void){
     bc.mcu_now_ms--;CK(!rm_bridge_feed(&b,&bc,140));
     bc.mcu_now_ms+=11U;bc.session++;CK(!rm_bridge_feed(&b,&bc,140));bc.session--;
     const rm_bridge saved=b;
-    CK(!rm_bridge_feed(&b,&bc,238));CK(b.state==RM_HALTED && !b.have_beacon);
+    CK(!rm_bridge_feed(&b,&bc,238));CK(b.state==RM_HALTED && !b.have_beacon && b.link_drop_halt);
+    /* N09-05: After a silent downlink timeout (link_drop_halt), pressing E-stop (r.stop=true)
+       MUST clear link_drop_halt and immediately transmit RM_STOP instead of staying silent! */
+    r.now_ms=139;r.sample_ms=139;r.stop=false;CK(!rm_bridge_step(&b,&r,&c));
+    r.now_ms=140;r.sample_ms=140;r.stop=true;
+    CK(rm_bridge_step(&b,&r,&c) && c.op==RM_STOP && !b.link_drop_halt);
+    r.stop=false;
     b=saved;r.now_ms=140;r.sample_ms=140;r.ch[3]=-1;
     CK(rm_bridge_step(&b,&r,&c)&&c.op==RM_STOP && !b.have_beacon);
     b=saved;b.state=RM_RUNNING;b.beacon.phase=RM_ACTIVE;

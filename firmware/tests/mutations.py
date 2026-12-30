@@ -82,13 +82,14 @@ group('rm_safe',[
  ('skip ADC trip','if(s->adc_high_cnt>=RM_ADC_HIGH_SAMPLES ||','if(false ||'),
  ('bypass PA0 3-sample filter','s->adc_high_cnt>=RM_ADC_HIGH_SAMPLES','s->adc_high_cnt>=1U'),
  ('skip PA0 glitch count reset','}else s->adc_high_cnt=0U;','}else (void)0;'),
- ('skip RM_OFF reset qualification','if(!s->qualified || !ok_permit || !discharged(s,in))return false;','if(!ok_permit || !discharged(s,in))return false;'),
+ ('skip RM_OFF reset qualification','if(s->synced || !s->qualified || !ok_permit || !discharged(s,in))return false;','if(s->synced || !ok_permit || !discharged(s,in))return false;'),
  ('bypass link_recover permit check','const bool ok_permit=s->link_recover ? in->permit : !in->permit;','const bool ok_permit=true;'),
  ('skip RM_OFF seq clear on reset','s->seq=0U;s->accepted++;return true;','s->accepted++;return true;'),
  ('no absolute jam limit','if(age>=RM_FEEDER_MAX_MS)','if(false)'),
  ('no departure check','!s->departed && age>=RM_FEEDER_START_MS','false'),
  ('ignore large aim change','>(int)RM_AIM_DEADBAND','>1000'),
  ('retract resets deadline','s->stroke=RM_RETRACT;s->stable_home','s->stroke=RM_RETRACT;s->stroke_start=n;s->stable_home'),
+ ('allow reset while synced in off','if(s->synced || !s->qualified || !ok_permit || !discharged(s,in))','if(!s->qualified || !ok_permit || !discharged(s,in))'),
 ])
 group('rm_bridge',[
  ('allow bootstrap with arm high','else if(b->enabled){','else if(true){'),
@@ -105,6 +106,7 @@ group('rm_bridge',[
  ('send STOP on link timeout','else if(b->have_beacon && n-b->last_rx>=RM_BRIDGE_CONFIRM_MS)halt_link(b);','else if(b->have_beacon && n-b->last_rx>=RM_BRIDGE_CONFIRM_MS)halt(b);'),
  ('allow unconfirmed reset','if(!b->reset_ack)halt(b);','if(false)halt(b);'),
  ('accept stale seq in bridge reset_ack','p->phase==RM_OFF && p->session==0U && p->last_seq==0U','p->phase==RM_OFF && p->session==0U'),
+ ('swallow STOP after link drop','if(b->state!=RM_HALTED || b->link_drop_halt){','if(b->state!=RM_HALTED){'),
 ])
 def main():
     cc=[os.environ.get('CC','gcc'),'-std=c11','-I','firmware/include','-O1','-DRM_FAST']

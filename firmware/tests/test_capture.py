@@ -105,6 +105,40 @@ class TestCapture(unittest.TestCase):
         fs=trace()
         fs[-1]['feed5_adc'] = 567
         self.bad(fs,'unexpected FEED5')
+        # N09-03: B3 i_feed_ma idle-leakage and active overcurrent dwell screening
+        fs=trace()
+        for f in fs[10:22]:
+            f['i_feed_ma'] = 250
+        self.bad(fs,'idle feeder current leakage')
+        fs=trace()
+        for f in fs[1:6]:
+            f['flags'] |= cli.FEED
+            f['feed5_adc'] = 2628
+            f['i_feed_ma'] = 1500
+        # 20 ms < OVERCURRENT_MS (70 ms) should pass; extend to >= 70 ms to trip
+        self.assertTrue(cli.audit_capture(fs)['pass'])
+        fs_over = []
+        for t in range(0, 321, 5):
+            run = t < 120
+            feed = 10 <= t < 95
+            fs_over.append(dict(version=2, board_id=3,
+                flags=(cli.RUN | cli.LINK_OK | (cli.FEED if feed else 0)) if run else (cli.K_OPEN if t >= 140 else 0),
+                safety_state=2 if run else 3, uptime_ms=t,
+                v_bus_mv=12000 if t < 180 else 820, v_5m_mv=5000 if t < 190 else 300,
+                i_feed_ma=1500 if feed else 0, home_adc=995,
+                feed5_adc=2628 if feed else 0, wdi_toggles=t//15,
+                rpm_l=5000 if run else 0, rpm_r=5000 if run else 0))
+        self.bad(fs_over, 'feeder overcurrent dwell')
+        # N09-03: premature feed restart clears stale feed_stop instead of emitting bogus retained-after-cutoff while FEED is ON
+        fs_re = [dict(f) for f in fs_over]
+        for f in fs_re:
+            f['i_feed_ma'] = 0
+        fs_re[3]['flags'] &= ~cli.FEED
+        fs_re[3]['feed5_adc'] = 1000
+        res_re = cli.audit_capture(fs_re)
+        self.assertFalse(res_re['pass'])
+        self.assertTrue(any('restarted before proof of discharge' in x for x in res_re['issues']))
+        self.assertFalse(any('retained after cutoff' in x for x in res_re['issues']))
 
 
 if __name__ == '__main__':

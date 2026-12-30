@@ -270,11 +270,11 @@ static bool receive(rm_safe *s,const rm_inputs *in,const rm_cmd *m,bool *taken){
     }
     if(m->op==RM_RESET){
         if(s->phase==RM_OFF){
-            /* C20.2: legally acknowledge RM_RESET in RM_OFF (arena recovery keeps permit high;
-               post-interruption off-state requires physical key low 200 ms) and clear seq -> 0
-               so rm_bridge verifies genuine reset ack via beacon last_seq==0! */
+            /* C20.2 + N09-01: legally acknowledge RM_RESET in RM_OFF only BEFORE RM_SYNC
+               (arena recovery keeps permit high; post-interruption off-state requires physical key low 200 ms)
+               and clear seq -> 0 so rm_bridge verifies genuine reset ack via beacon last_seq==0! */
             const bool ok_permit=s->link_recover ? in->permit : !in->permit;
-            if(!s->qualified || !ok_permit || !discharged(s,in))return false;
+            if(s->synced || !s->qualified || !ok_permit || !discharged(s,in))return false;
             s->seq=0U;s->accepted++;return true;
         }
         if(s->phase!=RM_LOCKED || (s->faults&RM_F_CONFIG)!=0U)return false;
